@@ -32,11 +32,13 @@ namespace Fogbound.Services
         private readonly string _deviceId;
         private readonly string _devToken;
         private readonly string _sessionId = Guid.NewGuid().ToString("N");
+        private readonly Func<string> _modelClass;
         private string? _token;
         private long _tokenExpiresMs;
 
-        public ProxyAiActor(string baseUrl, string deviceId, string devToken = "")
+        public ProxyAiActor(string baseUrl, string deviceId, string devToken = "", Func<string>? modelClass = null)
         {
+            _modelClass = modelClass ?? (() => RemoteKeys.AiModelClassDefault);
             _baseUrl = (baseUrl ?? "").TrimEnd('/');
             _deviceId = deviceId;
             _devToken = devToken ?? "";
@@ -49,6 +51,7 @@ namespace Fogbound.Services
             if (!Enabled) throw new ActorUnavailableException("disabled");
             var body = JObject.FromObject(req, JsonSerializer.Create(Json));
             body["sessionId"] = _sessionId;
+            body["modelClass"] = _modelClass();
             for (var attempt = 0; ; attempt++)
             {
                 await EnsureToken(ct);

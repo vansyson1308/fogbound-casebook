@@ -105,6 +105,8 @@ async function turn(req: Request, env: Env, ctx: ExecutionContext, deviceId: str
   const system = buildSystem(a);
   let reply: SuspectReply | null = null;
   let usd = 0;
+  // DECISION: the model stays pinned here (CLAUDE.md). ai_model_class is recorded per turn for the A/B readout;
+  // a "standard" model needs its own pinned ID and per-token prices, which arrive with LiveOps (M5).
   let modelUsed = env.MODEL_PRIMARY;
   let problem = "invalid";
   try {
@@ -142,7 +144,7 @@ async function turn(req: Request, env: Env, ctx: ExecutionContext, deviceId: str
     if (final.source === "model") await env.KV.put(key, JSON.stringify(final), { expirationTtl: 7 * 86400 });
     // 30-day log, device id hashed (Design Bible §5.6)
     const device = await hmac(env.SESSION_SECRET, deviceId);
-    await env.KV.put(`log:${Date.now()}:${device}`, JSON.stringify({ sessionId: a.sessionId, caseId: a.caseId, suspectId: a.suspectId, q: a.line, r: final, model: modelUsed, usd }), { expirationTtl: 30 * 86400 });
+    await env.KV.put(`log:${Date.now()}:${device}`, JSON.stringify({ sessionId: a.sessionId, caseId: a.caseId, suspectId: a.suspectId, q: a.line, r: final, model: modelUsed, modelClass: a.modelClass, usd }), { expirationTtl: 30 * 86400 });
   })());
   return json(final, 200, { "x-model": modelUsed, "x-cost-usd": usd.toFixed(6) });
 }

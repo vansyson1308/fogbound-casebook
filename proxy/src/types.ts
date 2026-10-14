@@ -41,6 +41,8 @@ export interface SuspectAsk {
   history: Exchange[];
   line: string;
   fallbackLines: string[];
+  /** Remote Config ai_model_class as the client saw it ("quick" | "standard"). Logged only; see index.ts. */
+  modelClass: "quick" | "standard";
 }
 
 export type Mood = "neutral" | "nervous" | "angry";

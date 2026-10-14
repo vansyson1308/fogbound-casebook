@@ -123,7 +123,7 @@ namespace Fogbound.Runtime
             }
 
             var ai = _ctx.Services.Ai;
-            if (!ai.Enabled || !_ctx.Services.Config.Get("ai_enabled", true))
+            if (!ai.Enabled || !_ctx.Services.Config.Get(RemoteKeys.AiEnabled, RemoteKeys.AiEnabledDefault))
             {
                 analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "disabled" });
                 return Session.ActorFailed(suspect, line);

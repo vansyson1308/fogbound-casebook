@@ -65,19 +65,20 @@ namespace Fogbound.Services
                 Debug.LogWarning($"[services] profile {profile} not implemented yet; using Mock services.");
             }
             var set = BuildMock(resolveCase);
-            var actor = LiveActor(set.Player.Id);
+            var config = set.Config;
+            var actor = LiveActor(set.Player.Id, () => config.Get(RemoteKeys.AiModelClass, RemoteKeys.AiModelClassDefault));
             if (actor != null) set = set with { Ai = actor };
             return set with { Speech = SpeechFactory.Create(set.Config, actor as ITranscriber) };
         }
 
         /// <summary>The proxy actor when one is configured (DevConfig in the Editor, proxyUrl in builds), else null.</summary>
-        private IAiActor? LiveActor(string deviceId)
+        private IAiActor? LiveActor(string deviceId, Func<string> modelClass)
         {
 #if UNITY_EDITOR
             if (devConfig == null || !devConfig.useLiveAi || string.IsNullOrEmpty(devConfig.proxyUrl)) return null;
-            return new ProxyAiActor(devConfig.proxyUrl, deviceId, devConfig.devToken);
+            return new ProxyAiActor(devConfig.proxyUrl, deviceId, devConfig.devToken, modelClass);
 #else
-            return string.IsNullOrEmpty(proxyUrl) ? null : new ProxyAiActor(proxyUrl, deviceId);
+            return string.IsNullOrEmpty(proxyUrl) ? null : new ProxyAiActor(proxyUrl, deviceId, "", modelClass);
 #endif
         }
 

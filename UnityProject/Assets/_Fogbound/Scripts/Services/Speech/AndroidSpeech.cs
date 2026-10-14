@@ -2,6 +2,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Android;
+using UnityEngine.Scripting;
 
 namespace Fogbound.Services
 {
@@ -84,10 +85,11 @@ namespace Fogbound.Services
                 _error = error;
             }
 
-            // Names match the Java interface; AndroidJavaProxy dispatches by name.
-            public void onPartial(string text) => _main.Post(() => _partial(text));
-            public void onFinal(string text) => _main.Post(() => _final(text));
-            public void onError(string code) => _main.Post(() => _error(code));
+            // Names match the Java interface; AndroidJavaProxy dispatches by name via reflection, so IL2CPP
+            // stripping must keep them.
+            [Preserve] public void onPartial(string text) => _main.Post(() => _partial(text));
+            [Preserve] public void onFinal(string text) => _main.Post(() => _final(text));
+            [Preserve] public void onError(string code) => _main.Post(() => _error(code));
         }
     }
 }

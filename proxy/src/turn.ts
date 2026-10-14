@@ -49,6 +49,7 @@ export function sanitizeAsk(body: unknown): SuspectAsk | null {
     pressure: typeof b.pressure === "number" ? b.pressure : 0,
     revealable: facts,
     topics,
+    modelClass: b.modelClass === "standard" ? "standard" : "quick",
     history: list<{ q: string; a: string }>(b.history, 6).map((h) => ({ q: clip(h?.q, MAX_LINE), a: clip(h?.a, MAX_REPLY_CHARS) })),
     line,
     fallbackLines: list<string>(b.fallbackLines, 8).map((l) => clip(l, 200)),

@@ -2,6 +2,7 @@
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace Fogbound.Services
 {
@@ -11,9 +12,16 @@ namespace Fogbound.Services
     /// </summary>
     public sealed class IosSpeech : ISpeech
     {
+#if UNITY_IOS && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern bool FBSpeech_IsAvailable(string languageTag);
         [DllImport("__Internal")] private static extern void FBSpeech_Start(string languageTag, string receiver);
         [DllImport("__Internal")] private static extern void FBSpeech_Stop();
+#else
+        // "__Internal" symbols exist only in the iOS player (IL2CPP links them statically elsewhere and fails).
+        private static bool FBSpeech_IsAvailable(string languageTag) => false;
+        private static void FBSpeech_Start(string languageTag, string receiver) { }
+        private static void FBSpeech_Stop() { }
+#endif
 
         private IosSpeechReceiver? _receiver;
         private bool? _available;
@@ -53,8 +61,11 @@ namespace Fogbound.Services
             _error = error;
         }
 
+        // Called by name from native code (UnitySendMessage): keep through IL2CPP stripping.
+        [Preserve]
         public void OnSpeechPartial(string text) => _partial?.Invoke(text);
 
+        [Preserve]
         public void OnSpeechFinal(string text)
         {
             var done = _final;
@@ -62,6 +73,7 @@ namespace Fogbound.Services
             done?.Invoke(text);
         }
 
+        [Preserve]
         public void OnSpeechError(string code)
         {
             var done = _error;
