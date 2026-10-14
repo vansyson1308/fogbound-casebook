@@ -267,10 +267,12 @@ namespace Fogbound.Runtime
             switch (e)
             {
                 case CardAdded c when c.Via.StartsWith("scene:"):
+                    _ctx.Sfx.Play(SfxId.Card);
                     a.Event("clue_found", new Dictionary<string, object> { ["caseId"] = Data.Id, ["factId"] = c.CardId });
                     Funnel("first_clue");
                     break;
                 case DeductionMade d:
+                    _ctx.Sfx.Play(SfxId.Stamp);
                     a.Event("deduction_made", new Dictionary<string, object> { ["id"] = d.DeductionId });
                     Funnel("first_deduction");
                     break;
@@ -280,6 +282,9 @@ namespace Fogbound.Runtime
                 case HintGiven h:
                     a.Event("hint_used", new Dictionary<string, object> { ["tier"] = h.Hint.Tier });
                     break;
+                case SuspectBroke _:
+                    _ctx.Sfx.Play(SfxId.Gasp);
+                    break;
                 case SuspectLocked l:
                     a.Event("patience_out", new Dictionary<string, object> { ["suspect"] = l.Suspect });
                     break;
@@ -287,6 +292,7 @@ namespace Fogbound.Runtime
                     a.Event("gully_rescue");
                     break;
                 case AccusationMade m:
+                    _ctx.Sfx.Play(SfxId.Stamp);
                     if (m.Result.Score != null) LastScore = m.Result.Score;
                     Funnel("accused");
                     a.Event("accusation", new Dictionary<string, object>

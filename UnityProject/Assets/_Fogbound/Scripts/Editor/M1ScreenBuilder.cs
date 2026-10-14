@@ -315,6 +315,9 @@ namespace Fogbound.EditorTools
             scroll.movementType = ScrollRect.MovementType.Clamped;
             var sceneImage = ui.Image("SceneImage", sceneRoot, UiFactory.Sprite(EditorPaths.ArtRoot + "/Scenes/scene_c01_shop.png"));
             UiFactory.Stretch(sceneImage.rectTransform);
+            // Atmosphere sits on the viewport (it does not scroll) and never takes taps from hotspots.
+            AtmosphereBuilder.Glow(viewport, new Vector2(-0.1f, -0.1f), new Vector2(1.1f, 1.1f), 0.12f);
+            AtmosphereBuilder.Fog(viewport, 0.32f, 3.4f);
 
             var hs = ui.Image("HotspotTemplate", sceneRoot, null, PaletteToken.Gaslight, 0f);
             hs.raycastTarget = true;

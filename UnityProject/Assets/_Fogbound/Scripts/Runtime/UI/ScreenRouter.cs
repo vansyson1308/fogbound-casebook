@@ -38,6 +38,7 @@ namespace Fogbound.Runtime
             screen.Bind(this, _context);
             _stack.Add(screen);
             screen.Show();
+            if (_stack.Count > 1) _context.Sfx.Play(SfxId.Paper);
             return screen;
         }
 

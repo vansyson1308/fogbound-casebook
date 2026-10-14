@@ -30,6 +30,9 @@ namespace Fogbound.Runtime
         public CaseRepository Cases { get; }
         public Loc Loc { get; }
         public ScreenCatalog Screens { get; set; }
+
+        /// <summary>One-shot effects; silent unless the Bootstrapper wires a catalog.</summary>
+        public Sfx Sfx { get; set; } = Sfx.Silent;
         public SettingsData Settings => Save.Current.Settings;
 
         /// <summary>Set when the player refuses the mic: the mic stays hidden for the rest of this app session.</summary>

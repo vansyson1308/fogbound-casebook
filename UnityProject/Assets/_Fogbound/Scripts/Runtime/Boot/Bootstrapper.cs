@@ -14,6 +14,7 @@ namespace Fogbound.Runtime
         [SerializeField] private FogboundTheme theme;
         [SerializeField] private ArtCatalog art;
         [SerializeField] private ScreenCatalog screens;
+        [SerializeField] private SfxCatalog sfx;
         [SerializeField] private ScreenRouter router;
         [SerializeField] private ScreenBase firstScreen;
 
@@ -46,7 +47,11 @@ namespace Fogbound.Runtime
                 ct.ThrowIfCancellationRequested();
 
                 var loc = new Loc();
-                Context = new GameContext(services, save, theme, art, cases, loc) { Screens = screens };
+                Context = new GameContext(services, save, theme, art, cases, loc)
+                {
+                    Screens = screens,
+                    Sfx = new Sfx(sfx, gameObject.AddComponent<AudioSource>()),
+                };
                 await GameContext.ApplyLocale(save.Current.Settings.Lang);
                 await loc.Preload();
                 ct.ThrowIfCancellationRequested();

@@ -71,7 +71,9 @@ namespace Fogbound.Runtime
             showCard.onClick.AddListener(OpenPicker);
             tea.onClick.AddListener(() =>
             {
-                if (_case.UseTea(_suspect).Ok) toast.Show(Context.Loc.Ui("ui.suspect.teaDone"));
+                if (!_case.UseTea(_suspect).Ok) return;
+                Context.Sfx.Play(SfxId.Teacup);
+                toast.Show(Context.Loc.Ui("ui.suspect.teaDone"));
             });
             // Never show a dead mic: hidden when no recogniser exists or the player refused the microphone.
             mic.gameObject.SetActive(Context.VoiceAvailable);

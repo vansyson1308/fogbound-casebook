@@ -61,6 +61,8 @@ namespace Fogbound.EditorTools
             // Portrait: wordmark in the open sky, menu over a fog scrim at the bottom.
             var portrait = Layout("Portrait", root);
             ui.Cover("Background", portrait, UiFactory.Sprite(EditorPaths.ArtRoot + "/Brand/key_art_portrait.png"));
+            AtmosphereBuilder.Glow(portrait, new Vector2(0.45f, 0.42f), new Vector2(1.05f, 0.80f), 0.32f);
+            AtmosphereBuilder.Fog(portrait, 0.5f, 2.6f);
             UiFactory.Anchor(ui.Image("Scrim", portrait, scrim, PaletteToken.Fog, 0.85f).rectTransform, 0, 0, 1, 0.55f);
             var pSafe = SafeRoot(portrait);
             Wordmark(ui, pSafe, 0.06f, 0.70f, 0.94f, 0.985f);
@@ -69,6 +71,8 @@ namespace Fogbound.EditorTools
             // Landscape: the art's open left side carries wordmark + menu.
             var landscape = Layout("Landscape", root);
             ui.Cover("Background", landscape, UiFactory.Sprite(EditorPaths.ArtRoot + "/Brand/key_art_landscape.png"));
+            AtmosphereBuilder.Glow(landscape, new Vector2(0.55f, 0.25f), new Vector2(0.95f, 0.95f), 0.3f);
+            AtmosphereBuilder.Fog(landscape, 0.5f, 3.2f);
             var lScrim = ui.Image("Scrim", landscape, scrim, PaletteToken.Fog, 0.8f).rectTransform;
             UiFactory.Anchor(lScrim, 0, 0, 0.5f, 1);
             lScrim.localRotation = Quaternion.identity;
@@ -299,6 +303,7 @@ namespace Fogbound.EditorTools
             bso.FindProperty("theme").objectReferenceValue = theme;
             bso.FindProperty("art").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ArtCatalog>(M1ScreenBuilder.ArtCatalogPath);
             bso.FindProperty("screens").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ScreenCatalog>(M1ScreenBuilder.ScreenCatalogPath);
+            bso.FindProperty("sfx").objectReferenceValue = AtmosphereBuilder.BuildSfxCatalog();
             bso.FindProperty("router").objectReferenceValue = router;
             bso.FindProperty("firstScreen").objectReferenceValue = title;
             bso.ApplyModifiedPropertiesWithoutUndo();

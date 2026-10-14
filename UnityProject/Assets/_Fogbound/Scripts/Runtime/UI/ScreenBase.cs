@@ -10,7 +10,7 @@ namespace Fogbound.Runtime
     public abstract class ScreenBase : MonoBehaviour
     {
         protected ScreenRouter Router { get; private set; }
-        protected GameContext Context { get; private set; }
+        public GameContext Context { get; private set; }
 
         internal void Bind(ScreenRouter router, GameContext context)
         {
