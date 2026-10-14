@@ -38,4 +38,4 @@ Add questions as one JSON object per line: `variant`, `suspect`, `line`, optiona
 
 ## Status
 - [x] Design Bible v2, research, Case 1 JSON (3 variants, validator green), prompts, proxy skeleton, tooling
-- [x] M0 Bootstrap · [x] M1 Engine + Case 1 · [~] M2 Live AI + voice (deploy/device pending) · [~] M3 Chapter 1 + daily (dashboard/uploads pending) · [~] M4 Stores (accounts/listings pending) · [ ] M5 LiveOps
+- [x] M0 Bootstrap · [x] M1 Engine + Case 1 · [~] M2 Live AI + voice (deploy/device pending) · [~] M3 Chapter 1 + daily (dashboard/uploads pending) · [~] M4 Stores (accounts/listings pending) · [~] M5 LiveOps (Remote Config publish/store achievements/Christmas art pending) — see docs/ACCEPTANCE_REPORT.md

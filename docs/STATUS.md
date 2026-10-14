@@ -1,7 +1,7 @@
-# STATUS (updated 2026-10-15 02:30)
-Current milestone: M5 — step 1 (LiveOps)
-Next action: read docs/prompts/M5-liveops.md and start; M2–M4 owner items below can be done in parallel.
-Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL (accounts/keystore/listings/CDN BLOCKED) · M5 TODO
+# STATUS (updated 2026-10-15 03:30)
+Current milestone: all milestones built — only owner (BLOCKED) items remain. Acceptance: docs/ACCEPTANCE_REPORT.md.
+Next action: owner works through the BLOCKED list below (accounts → proxy deploy → UGS dashboard → art → store uploads).
+Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL (accounts/keystore/listings/CDN BLOCKED) · M5 PARTIAL (Remote Config publish/store achievements/Christmas art BLOCKED)
 
 How to work here (learned in M0):
 - Unity MCP: use the official server (`mcp__unity-official__Unity_RunCommand` / `Unity_GetConsoleLogs`). CoplayDev "MCP for Unity" did not connect; not needed.
@@ -33,7 +33,7 @@ BLOCKED (owner):
 - [M2] Replace placeholder SFX: drop final clips over `UnityProject/Assets/_Fogbound/Audio/Sfx/sfx_{paper,card,stamp,teacup,gasp}.wav` (same names).
 - [M4] Developer accounts: Apple Developer Program, Google Play Console, Steamworks (app + DLC). Then:
   - Products (same ids as `Core/Commerce/Store.cs`): `pack1_lamplighter` (non-consumable), `hints_10` (consumable), `decor_gaslight`, `outfit_scarf`, `outfit_bowtie` (non-consumable) in App Store Connect and Play Console; set prices there.
-  - Steam: put the AppID in `Fogbound.Services.SteamIds.App` and DLC ids in `DlcByPack`; create achievements `ACH_FIRST_CASE`, `ACH_NO_HINT_SOLVE`, `ACH_UNDER_PAR`, `ACH_FULL_CASEBOOK`, `ACH_STREAK_7`, `ACH_ALL_INKWELLS`, `ACH_QUESTIONS_100`.
+  - Steam: put the AppID in `Fogbound.Services.SteamIds.App` and DLC ids in `DlcByPack`; create the achievements listed in `docs/ACHIEVEMENTS.md` (Steam API names `ACH_<ID>`).
 - [M4] Release keystore: create one (`keytool -genkeypair -v -keystore fogbound-release.keystore -alias fogbound -keyalg RSA -keysize 2048 -validity 10000`), keep it outside the repo, set env vars `FOGBOUND_KEYSTORE` (path), `FOGBOUND_KEYSTORE_PASS`, `FOGBOUND_KEY_ALIAS`, `FOGBOUND_KEY_PASS`, then Unity menu Fogbound → Build → Android App Bundle.
 - [M4] IAP receipt verification secrets on the proxy: `npx wrangler secret put APPLE_ISSUER_ID` / `APPLE_KEY_ID` / `APPLE_PRIVATE_KEY` / `APPLE_BUNDLE_ID` (App Store Connect → Keys → In-App Purchase), `GOOGLE_SERVICE_ACCOUNT` (JSON) / `GOOGLE_PACKAGE`; then I finish the two TODO verification calls in `proxy/src/store.ts`. Also `ADMIN_TOKEN` for the reports export.
 - [M4] CDN for packs: create an HTTPS bucket (e.g. Cloudflare R2 + custom domain), upload `UnityProject/ServerData/<platform>/` per `tools/publish_pack.md`, set Remote Config `cdn_base`.
@@ -44,6 +44,15 @@ BLOCKED (owner):
 - [M3] UGS dashboard (cloud.unity.com, project 72da6462…): (1) Authentication → enable Anonymous sign-in; (2) Leaderboards → create `morning_edition`, sort descending, reset daily at 00:00 UTC (keep archived versions); (3) Cloud Save → no setup needed; (4) Remote Config → add keys `ai_enabled` (bool true), `ai_model_class` ("quick"), `daily_schedule` (JSON array, may be `[]`), `hint_price` (int 1), `stt_cloud` (bool false); (5) Analytics → create custom events listed in docs/reports/M1-report.md + M3 (`daily_open`, `daily_complete`, `achievement_unlocked`, `notify_optin`, `decor_bought`, `decor_placed`, `voice_used`, `voice_unavailable`). Then install the APK/AAB on a phone, solve one Morning Edition, and confirm the entry appears in the leaderboard page.
 - [M3] Store test uploads: (Android) create an upload keystore in Player Settings → Publishing Settings, rebuild with Unity menu Fogbound → Build → Android App Bundle, upload `UnityProject/Builds/Android/fogbound.aab` to Play Console → Internal testing. (iOS) copy `UnityProject/Builds/iOS` to a Mac, open `Unity-iPhone.xcodeproj`, set your team + bundle id, Product → Archive → upload to TestFlight; paste the sizes App Store Connect reports.
 - [M3] On a phone: turn on airplane mode, play today's Morning Edition to the result screen, confirm the reminder notification arrives at the chosen hour.
+
+- [M5] Remote Config: create keys `cdn_base`, `interrogation_cap`, `interrogation_cap_per_pack`, `seasonal_sale` (defaults in `docs/LIVEOPS.md`); run `python tools/make_schedule.py --start 2026-11-01 --days 90`, paste the printed JSON into `daily_schedule`, Publish. Set `seasonal_sale` = `xmas` on 1 Dec, `""` on 6 Jan. Refill the schedule before mid-January 2027.
+- [M5] Store achievements: create every id in `docs/ACHIEVEMENTS.md` on Steamworks (Stats & Achievements), App Store Connect (Game Center) and Play Console (Play Games, then map resource names → ids). Tell me when Game Center / Play Games are set up and I add their SDK hooks behind `IPlatformAchievements`.
+- [M5] Product `seasonal_xmas` (non-consumable) in App Store Connect and Play Console; Steam DLC id into `SteamIds.DlcByPack["xmas"]`.
+- [M5] Christmas art per `docs/ART_REQUESTS.md` (2 scenes, 4 suspects × 4 expressions, victim engraving, evidence) by ~20 Nov for a 1 Dec sale; the case must not be sold with the Chapter 1 stand-in faces.
+- [M5] Vietnamese review of `content/strings/vi/m15…m20_*.json` and `c05_christmas.json`.
+- [M5] UGS Analytics Event Manager: register every event/parameter in `docs/TELEMETRY.md` (new: `daily_complete.date`, `daily_complete.offline`, `share.type=library_case`).
+
+Decisions in M5 (details in docs/reports/M5-report.md): schedule = no (mini,variant) repeat in 30 days + full rotation, deterministic, hash fallback; Christmas cast is new characters on stand-in portraits; seasonal case listed only during `seasonal_sale`, owners keep it; no mipmaps (NPOT + mips imported as RGBA32); Settle flushes the save before achievements.
 
 Decisions in M4 (details in docs/reports/M4-report.md): grants only on verified+confirmed orders; packs remote via Addressables with static PackPaths.CdnBase; c04_sample is placeholder pack content; Steam premium includes Pack 1; Windows Mono until the IL2CPP module; analytics opt-out + Delete my data.
 
@@ -60,6 +69,7 @@ Decisions in M0 (details in docs/reports/M0-report.md):
 
 Known issues:
 - Casebook card detail view not built yet (transcript search done in M3).
-- Build report shows ~8 MB per scene texture despite ASTC overrides — audit in M4 (possible 40–60 MB saving).
-- AAB is 119.2 MB (budget ≤ 120 MB) — no headroom; do the texture audit before Pack 1 art.
-- bundleVersion 1.0 (set version scheme in M4).
+- Christmas case uses Chapter 1 portraits and two existing scenes as stand-ins (see docs/ART_REQUESTS.md).
+- Game Center / Play Games achievement SDK hooks not added yet (need the owner's store setup); Steam and the Editor mock work.
+- Pack bundles are built for the active target (Android); rebuild per platform before CDN upload.
+- (Fixed in M5) scene textures imported as RGBA32 — AAB now 84.5 MB (1.0.31). Version scheme `1.0.<commit count>` since M4.
