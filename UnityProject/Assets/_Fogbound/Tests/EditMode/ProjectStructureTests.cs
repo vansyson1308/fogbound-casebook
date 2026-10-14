@@ -103,10 +103,15 @@ namespace Fogbound.Tests.EditMode
                 Assert.IsNotNull(font, "theme font assigned");
                 Assert.IsFalse(new SerializedObject(font).FindProperty("m_ClearDynamicDataOnBuild").boolValue, font.name + " clears on build");
                 Assert.IsTrue(font.HasCharacters("Detective 9:40 — “Q.”"), font.name + " Latin pre-filled");
-                CollectionAssert.Contains(font.fallbackFontAssetTable, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetBuilder.AssetPath(FontAssetBuilder.FallbackAsset)), font.name + " VI fallback");
+                Assert.AreEqual(1, font.fallbackFontAssetTable.Count, font.name + " has exactly one VI fallback");
+                Assert.IsTrue(font.fallbackFontAssetTable[0].HasCharacters("Tiếng Việt — Thám tử Hattie đã tìm thấy manh mối"), font.name + " VI fallback covers VI text");
             }
-            var vi = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetBuilder.AssetPath(FontAssetBuilder.FallbackAsset));
-            Assert.IsTrue(vi.HasCharacters("Tiếng Việt — Thám tử Hattie đã tìm thấy manh mối"), "Vietnamese fallback covers VI text");
+            foreach (var font in new[] { theme.viTitle, theme.viBody, theme.viBodyItalic, theme.viCard, theme.viAccessible, theme.viAccessibleBold })
+            {
+                Assert.IsNotNull(font, "theme VI font assigned");
+                Assert.IsTrue(font.HasCharacters("Tiếng Việt — Thám tử Hattie đã tìm thấy manh mối"), font.name + " VI pre-filled");
+            }
+            Assert.IsNull(AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetBuilder.AssetPath(FontAssetBuilder.LegacyFallbackAsset)), "LiberationSans fallback retired");
         }
 
         [Test]

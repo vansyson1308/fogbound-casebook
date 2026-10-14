@@ -31,6 +31,12 @@ namespace Fogbound.EditorTools
             theme.card = Font("SpecialElite SDF");
             theme.accessible = Font("AtkinsonHyperlegible SDF");
             theme.accessibleBold = Font("AtkinsonHyperlegible Bold SDF");
+            theme.viTitle = Font("PlayfairDisplaySC SDF");
+            theme.viBody = Font("Lora SDF");
+            theme.viBodyItalic = Font("Lora Italic SDF");
+            theme.viCard = Font("IBMPlexMono SDF");
+            theme.viAccessible = Font("Lexend SDF");
+            theme.viAccessibleBold = Font("Lexend SDF");
             EditorUtility.SetDirty(theme);
             EditorUtility.SetDirty(locator);
             EditorUtility.SetDirty(dev);

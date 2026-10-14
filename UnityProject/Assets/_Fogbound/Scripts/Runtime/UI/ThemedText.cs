@@ -17,7 +17,7 @@ namespace Fogbound.Runtime
         public void Apply(FogboundTheme theme, SettingsData settings)
         {
             var text = GetComponent<TMP_Text>();
-            var font = theme.Font(role, settings.AccessibleFont);
+            var font = theme.Font(role, settings.AccessibleFont, settings.Lang);
             if (font != null) text.font = font;
             var size = baseSize * SettingsRules.Scale(settings.TextSize);
             text.fontSize = size;

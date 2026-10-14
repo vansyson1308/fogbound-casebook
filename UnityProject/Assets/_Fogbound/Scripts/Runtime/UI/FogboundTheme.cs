@@ -31,6 +31,15 @@ namespace Fogbound.Runtime
         public TMP_FontAsset accessible;
         public TMP_FontAsset accessibleBold;
 
+        [Header("Vietnamese fonts")]
+        [Tooltip("Primary faces when the language is Vietnamese (full VI coverage); also the fallbacks of the EN faces.")]
+        public TMP_FontAsset viTitle;
+        public TMP_FontAsset viBody;
+        public TMP_FontAsset viBodyItalic;
+        public TMP_FontAsset viCard;
+        public TMP_FontAsset viAccessible;
+        public TMP_FontAsset viAccessibleBold;
+
         public Color Get(PaletteToken token) => token switch
         {
             PaletteToken.Fog => fog,
@@ -43,6 +52,34 @@ namespace Fogbound.Runtime
             PaletteToken.Moss => moss,
             _ => Color.magenta,
         };
+
+        /// <summary>
+        /// DECISION: Vietnamese uses its own faces as primaries instead of relying on fallback. The EN faces cover
+        /// part of the VI alphabet (Libre Baskerville has "ă" but not "ấ"), so fallback alone would mix two typefaces
+        /// inside one word. EN keeps its period faces; the VI faces stay in their fallback lists for typed VI text.
+        /// </summary>
+        public TMP_FontAsset Font(TextRole role, bool accessibleFont, string lang)
+        {
+            if (lang == "vi")
+            {
+                var vi = ViFont(role, accessibleFont);
+                if (vi != null) return vi;
+            }
+            return Font(role, accessibleFont);
+        }
+
+        private TMP_FontAsset ViFont(TextRole role, bool accessibleFont)
+        {
+            if (accessibleFont)
+                return role == TextRole.Title && viAccessibleBold != null ? viAccessibleBold : viAccessible;
+            return role switch
+            {
+                TextRole.Title => viTitle,
+                TextRole.BodyItalic => viBodyItalic != null ? viBodyItalic : viBody,
+                TextRole.Card => viCard,
+                _ => viBody,
+            };
+        }
 
         public TMP_FontAsset Font(TextRole role, bool accessibleFont)
         {
