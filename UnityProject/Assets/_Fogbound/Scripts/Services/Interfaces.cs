@@ -83,6 +83,9 @@ namespace Fogbound.Services
 
     public sealed record Entry(int Rank, string PlayerName, int Score, bool Assisted);
 
+    /// <summary>Platform achievements (Steam now; Game Center / Play Games later). Ids are the game's own.</summary>
+    public interface IPlatformAchievements { void Unlock(string achievementId); }
+
     /// <summary>The services one build uses, picked by <see cref="ServiceLocator"/>.</summary>
     public sealed record ServiceSet(
         IStorage Storage,
@@ -94,5 +97,9 @@ namespace Fogbound.Services
         IAnalytics Analytics,
         INotify Notify,
         IRemoteConfig Config,
-        IPlayer Player);
+        IPlayer Player)
+    {
+        /// <summary>Optional platform achievements; null where the platform has none wired.</summary>
+        public IPlatformAchievements? Achievements { get; init; }
+    }
 }

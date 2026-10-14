@@ -24,6 +24,17 @@ namespace Fogbound.Services
         public const string HintPrice = "hint_price";
         public const int HintPriceDefault = 1;
 
+        /// <summary>Live-AI questions per app session (0 = unlimited). Steam builds cap by default (live-AI cost rule).</summary>
+        public const string InterrogationCap = "interrogation_cap";
+#if STEAM
+        public const int InterrogationCapDefault = 200;
+#else
+        public const int InterrogationCapDefault = 0;
+#endif
+        /// <summary>Extra live questions per session for every owned pack/DLC.</summary>
+        public const string InterrogationCapPerPack = "interrogation_cap_per_pack";
+        public const int InterrogationCapPerPackDefault = 50;
+
         /// <summary>Cloud STT fallback via /v1/stt when the device has no recogniser.</summary>
         public const string SttCloud = SpeechFactory.CloudFlag;
         public const bool SttCloudDefault = false;

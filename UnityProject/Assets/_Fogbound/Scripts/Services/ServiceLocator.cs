@@ -63,6 +63,18 @@ namespace Fogbound.Services
         public async System.Threading.Tasks.Task<ServiceSet> BuildAsync(Func<string, CaseData?> resolveCase, System.Threading.CancellationToken ct)
         {
             var set = Build(resolveCase);
+#if STEAM
+            if (ResolveProfile() == ServicesProfile.Steam && Steam.Initialize())
+            {
+                var steamPurchases = new SteamPurchases();
+                return set with
+                {
+                    Purchases = steamPurchases,
+                    Player = new SteamPlayer(set.Player),
+                    Achievements = new SteamPlatformAchievements(),
+                };
+            }
+#endif
             if (ResolveProfile() != ServicesProfile.Ugs) return set;
             await Ugs.Initialize(ct);
             var config = new UgsRemoteConfig(set.Config);
@@ -86,12 +98,7 @@ namespace Fogbound.Services
 
         public ServiceSet Build(Func<string, CaseData?> resolveCase)
         {
-            var profile = ResolveProfile();
-            if (profile == ServicesProfile.Steam)
-            {
-                // DECISION: Steam* implementations arrive with M4; Steam builds run on the local mocks until then.
-                Debug.LogWarning("[services] Steam profile not implemented yet; using local services.");
-            }
+            // Steam services are layered on in BuildAsync (Steamworks init); storage/analytics stay local on Steam.
             var set = BuildMock(resolveCase);
             var config = set.Config;
             var actor = LiveActor(set.Player.Id, () => config.Get(RemoteKeys.AiModelClass, RemoteKeys.AiModelClassDefault));

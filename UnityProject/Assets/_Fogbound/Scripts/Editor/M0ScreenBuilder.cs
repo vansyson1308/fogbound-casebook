@@ -197,6 +197,8 @@ namespace Fogbound.EditorTools
             Group(ui, column, stacked, SettingsRules.Hunches, "ui.settings.hunches", OnOff());
             Group(ui, column, stacked, SettingsRules.AccessibleFont, "ui.settings.accessibleFont", OnOff());
             Group(ui, column, stacked, SettingsRules.AiReplies, "ui.settings.aiReplies", OnOff());
+            var budget = ui.Text("Budget", column, TextRole.Card, PaletteToken.Moss, 30, TextAlignmentOptions.Left, "Interrogation budget: 200 questions left this session", "interrogation budget");
+            UiFactory.Size(budget, 56);
             var privacy = ui.Label("Privacy", column, "ui.settings.privacy", TextRole.Body, PaletteToken.Ink, 30, TextAlignmentOptions.Left);
             UiFactory.Size(privacy, stacked ? 160 : 90);
             Group(ui, column, stacked, SettingsRules.Analytics, "ui.settings.analytics", OnOff());
@@ -325,6 +327,8 @@ namespace Fogbound.EditorTools
             rso.ApplyModifiedPropertiesWithoutUndo();
 
             var boot = new GameObject("Boot").AddComponent<Bootstrapper>();
+            // Sfx plays 2D one-shots; the scene needs exactly one listener.
+            boot.gameObject.AddComponent<AudioListener>();
             var bso = new SerializedObject(boot);
             bso.FindProperty("locator").objectReferenceValue = ProjectAssets.Locator;
             bso.FindProperty("theme").objectReferenceValue = theme;

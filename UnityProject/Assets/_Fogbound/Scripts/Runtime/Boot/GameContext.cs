@@ -61,6 +61,15 @@ namespace Fogbound.Runtime
                 stories.Sum(c => c.Scenes.SelectMany(s => s.Hotspots).Count(h => h.Kind == "inkwell")));
         }
 
+        /// <summary>Live-AI calls made this app session (Interrogation budget).</summary>
+        public int ActorCallsThisSession { get; set; }
+
+        /// <summary>Live questions left this session, or int.MaxValue when uncapped.</summary>
+        public int InterrogationsLeft => InterrogationBudget.Remaining(
+            Services.Config.Get(RemoteKeys.InterrogationCap, RemoteKeys.InterrogationCapDefault),
+            Services.Config.Get(RemoteKeys.InterrogationCapPerPack, RemoteKeys.InterrogationCapPerPackDefault),
+            Save.Current.OwnedPacks.Count, ActorCallsThisSession);
+
         /// <summary>Set when the player refuses the mic: the mic stays hidden for the rest of this app session.</summary>
         public bool VoiceRefused { get; set; }
 

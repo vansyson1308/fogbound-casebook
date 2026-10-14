@@ -83,6 +83,10 @@ namespace Fogbound.Runtime
             }
         }
 
+#if STEAM
+        private void Update() => Fogbound.Services.Steam.RunCallbacks();
+#endif
+
         private void OnApplicationPause(bool paused)
         {
             if (paused) _ = Context?.ActiveCase?.Flush();

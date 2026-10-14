@@ -68,6 +68,7 @@ namespace Fogbound.Runtime
             send.onClick.AddListener(() => _ = SendLine(AskMode.Free));
             input.characterLimit = MaxLineChars;
             input.onSubmit.AddListener(submitted => _ = SendLine(AskMode.Free));
+            input.onSelect.AddListener(_ => ShowGamepadKeyboard());
             showCard.onClick.AddListener(OpenPicker);
             tea.onClick.AddListener(() =>
             {
@@ -232,6 +233,19 @@ namespace Fogbound.Runtime
         }
 
         public bool Listening => _listening;
+
+        /// <summary>Steam Deck / Big Picture: Steam's floating keyboard over the question field.</summary>
+        private void ShowGamepadKeyboard()
+        {
+#if STEAM
+            var rt = (RectTransform)input.transform;
+            var corners = new Vector3[4];
+            rt.GetWorldCorners(corners);
+            var min = RectTransformUtility.WorldToScreenPoint(null, corners[0]);
+            var max = RectTransformUtility.WorldToScreenPoint(null, corners[2]);
+            Fogbound.Services.Steam.ShowGamepadKeyboard(new RectInt((int)min.x, Screen.height - (int)max.y, (int)(max.x - min.x), (int)(max.y - min.y)));
+#endif
+        }
 
         private void SetListening(bool on)
         {

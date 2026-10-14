@@ -56,5 +56,14 @@ namespace Fogbound.Tests.Core
         {
             Assert.AreEqual(expected, HintPolicy.Check(daily, used, owned));
         }
+
+        [TestCase(0, 50, 1, 999, int.MaxValue)]
+        [TestCase(200, 50, 0, 0, 200)]
+        [TestCase(200, 50, 1, 120, 130)]
+        [TestCase(200, 50, 2, 400, 0)]
+        public void Should_CapLiveQuestionsPerSession_When_CapConfigured(int cap, int bonus, int packs, int used, int remaining)
+        {
+            Assert.AreEqual(remaining, InterrogationBudget.Remaining(cap, bonus, packs, used));
+        }
     }
 }

@@ -86,6 +86,14 @@ namespace Fogbound.Runtime
 
         private void Refresh(SettingsData settings)
         {
+            // Interrogation budget (Steam live-AI cap): shown only when a cap is configured.
+            var left = Context.InterrogationsLeft;
+            foreach (var t in GetComponentsInChildren<TMPro.TMP_Text>(true))
+            {
+                if (t.name != "Budget") continue;
+                t.gameObject.SetActive(left != int.MaxValue);
+                if (left != int.MaxValue) t.text = Context.Loc.UiFormat("ui.settings.budget", left);
+            }
             foreach (var choice in GetComponentsInChildren<SettingChoice>(true))
             {
                 if (choice.background == null) continue;

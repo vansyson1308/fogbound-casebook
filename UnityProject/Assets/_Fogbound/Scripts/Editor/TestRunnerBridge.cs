@@ -38,6 +38,18 @@ namespace Fogbound.EditorTools
             api.Execute(new ExecutionSettings(new Filter { testMode = mode }) { runSynchronously = mode == TestMode.EditMode });
         }
 
+        /// <summary>Runs PlayMode tests by group (namespace/class) name, including [Explicit] ones like the store capture.</summary>
+        [MenuItem("Fogbound/Store/Capture Store Screenshots", priority = 85)]
+        public static void CaptureStoreScreenshots() => RunPlayModeTests("Fogbound.Tests.PlayMode.StoreShots");
+
+        public static void RunPlayModeTests(params string[] groupNames)
+        {
+            Directory.CreateDirectory(SummaryDir);
+            File.WriteAllText(Path.Combine(SummaryDir, TestMode.PlayMode + ".txt"), $"RUNNING {DateTime.Now:O}\n");
+            var api = ScriptableObject.CreateInstance<TestRunnerApi>();
+            api.Execute(new ExecutionSettings(new Filter { testMode = TestMode.PlayMode, groupNames = groupNames }));
+        }
+
         private sealed class SummaryWriter : ICallbacks
         {
             public void RunStarted(ITestAdaptor testsToRun) { }

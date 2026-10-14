@@ -157,6 +157,13 @@ namespace Fogbound.Runtime
                 return Session.ActorFailed(suspect, line);
             }
             if (ai is IRemoteActor && ensureConsent != null && !await ensureConsent()) return first;
+            if (_ctx.InterrogationsLeft <= 0)
+            {
+                // Session cap reached: suggested questions keep working; nothing is sent or charged.
+                analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "cap" });
+                return Session.ActorFailed(suspect, line);
+            }
+            _ctx.ActorCallsThisSession++;
 
             var clock = Stopwatch.StartNew();
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -436,7 +443,10 @@ namespace Fogbound.Runtime
             if (earned.Count == 0) return;
             await _ctx.Save.Update(d => Achievements.Grant(d, earned));
             foreach (var id in earned)
+            {
                 _ctx.Services.Analytics.Event("achievement_unlocked", new Dictionary<string, object> { ["id"] = id });
+                _ctx.Services.Achievements?.Unlock(id);
+            }
             LastAchievements = earned;
         }
 
