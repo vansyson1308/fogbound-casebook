@@ -10,7 +10,9 @@ namespace Fogbound.EditorTools
     /// <summary>
     /// TMP SDF font assets for the bundled OFL fonts, pre-filled with Latin + Vietnamese.
     /// DECISION: atlases stay Dynamic (multi-atlas) so player-typed text never shows missing glyphs; the
-    /// pre-filled characters are saved in the asset, so common text needs no runtime rasterisation.
+    /// pre-filled characters are saved in the asset and "clear dynamic data on build" is off, so builds ship them
+    /// (no runtime rasterisation for common text, and builds no longer rewrite the assets). 1024² at 44 pt keeps the
+    /// six fonts at ~7 MB of Alpha8 texture memory.
     /// DECISION: none of the bundled OFL faces cover Vietnamese (checked with fontTools: Baskerville lacks 68/102
     /// VI letters, the others ~95). Every font falls back to LiberationSans (OFL, shipped with TMP Essentials), which
     /// covers all of them. Owner item: supply VI-capable serif faces (see docs/STATUS.md).
@@ -44,7 +46,18 @@ namespace Fogbound.EditorTools
             return sb.ToString();
         }
 
+        public const int SamplingPointSize = 44;
+        public const int Padding = 5;
+        public const int AtlasSize = 1024;
+
         public static string AssetPath(string assetName) => $"{OutDir}/{assetName}.asset";
+
+        [MenuItem("Fogbound/Fonts/Rebuild TMP Font Assets (delete + recreate)", priority = 31)]
+        public static void RebuildAll()
+        {
+            foreach (var (_, assetName) in Fonts) AssetDatabase.DeleteAsset(AssetPath(assetName));
+            BuildAll();
+        }
 
         [MenuItem("Fogbound/Fonts/Build TMP Font Assets", priority = 30)]
         public static void BuildAll()
@@ -76,7 +89,7 @@ namespace Fogbound.EditorTools
                     Debug.LogError($"[fonts] missing {ttf}");
                     return;
                 }
-                fa = TMP_FontAsset.CreateFontAsset(font, 64, 8, GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, true);
+                fa = TMP_FontAsset.CreateFontAsset(font, SamplingPointSize, Padding, GlyphRenderMode.SDFAA, AtlasSize, AtlasSize, AtlasPopulationMode.Dynamic, true);
                 fa.name = assetName;
                 AssetDatabase.CreateAsset(fa, path);
                 fa.atlasTextures[0].name = assetName + " Atlas";
@@ -85,6 +98,9 @@ namespace Fogbound.EditorTools
                 AssetDatabase.AddObjectToAsset(fa.material, fa);
             }
             fa.TryAddCharacters(charset, out _);
+            var so = new SerializedObject(fa);
+            so.FindProperty("m_ClearDynamicDataOnBuild").boolValue = false;
+            so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(fa);
             AssetDatabase.SaveAssets();
             var missingCount = charset.Count(ch => !fa.HasCharacter(ch));

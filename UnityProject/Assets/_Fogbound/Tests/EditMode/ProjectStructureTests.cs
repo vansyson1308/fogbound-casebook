@@ -66,6 +66,22 @@ namespace Fogbound.Tests.EditMode
         }
 
         [Test]
+        public void Should_KeepPrefilledGlyphs_When_FontAssetsBuilt()
+        {
+            var theme = ProjectAssets.Theme;
+            Assert.IsNotNull(theme, "FogboundTheme.asset");
+            foreach (var font in new[] { theme.title, theme.body, theme.bodyItalic, theme.card, theme.accessible, theme.accessibleBold })
+            {
+                Assert.IsNotNull(font, "theme font assigned");
+                Assert.IsFalse(new SerializedObject(font).FindProperty("m_ClearDynamicDataOnBuild").boolValue, font.name + " clears on build");
+                Assert.IsTrue(font.HasCharacters("Detective 9:40 — “Q.”"), font.name + " Latin pre-filled");
+                CollectionAssert.Contains(font.fallbackFontAssetTable, AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetBuilder.AssetPath(FontAssetBuilder.FallbackAsset)), font.name + " VI fallback");
+            }
+            var vi = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetBuilder.AssetPath(FontAssetBuilder.FallbackAsset));
+            Assert.IsTrue(vi.HasCharacters("Tiếng Việt — Thám tử Hattie đã tìm thấy manh mối"), "Vietnamese fallback covers VI text");
+        }
+
+        [Test]
         public void Should_HaveOnlyBootInBuild_When_BeforeM3()
         {
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
