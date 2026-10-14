@@ -6,12 +6,14 @@ using UnityEngine;
 namespace Fogbound.Runtime
 {
     /// <summary>
-    /// Boot scene entry point: services → save → settings → app_open → first screen.
+    /// Boot scene entry point: cases index → services → save → locale + string tables → app_open → first screen.
     /// </summary>
     public sealed class Bootstrapper : MonoBehaviour
     {
         [SerializeField] private ServiceLocator locator;
         [SerializeField] private FogboundTheme theme;
+        [SerializeField] private ArtCatalog art;
+        [SerializeField] private ScreenCatalog screens;
         [SerializeField] private ScreenRouter router;
         [SerializeField] private ScreenBase firstScreen;
 
@@ -20,23 +22,34 @@ namespace Fogbound.Runtime
         /// <summary>True once the first screen is on screen (PlayMode tests wait for it).</summary>
         public bool IsBooted { get; private set; }
 
+        public ScreenRouter Router => router;
+
         private async Awaitable Start()
         {
+            // Read the token once: after a fast scene reload this object may be destroyed mid-boot, and the property
+            // itself throws on a destroyed MonoBehaviour.
+            var ct = destroyCancellationToken;
             try
             {
-                // DECISION: the case catalog (StreamingAssets/Addressables) arrives in M1; the mock actor resolves no case until then.
-                var services = locator.Build(_ => null);
+                var cases = new CaseRepository();
+                await cases.LoadIndex(ct);
+                foreach (var entry in cases.Index) await cases.Load(entry.Id, ct);
+
+                // Tests may install their own services (temp storage, scripted actor) before loading Boot.
+                var services = ServiceLocator.IsReady ? ServiceLocator.Current : locator.Build(cases.Find);
                 ServiceLocator.Install(services);
 
                 var save = new SaveStore(services.Storage);
                 await save.Load();
                 if (save.IsFresh)
                     await save.Save(save.Current with { Settings = save.Current.Settings with { Lang = services.Player.Lang } });
-                destroyCancellationToken.ThrowIfCancellationRequested();
+                ct.ThrowIfCancellationRequested();
 
-                Context = new GameContext(services, save, theme);
+                var loc = new Loc();
+                Context = new GameContext(services, save, theme, art, cases, loc) { Screens = screens };
                 await GameContext.ApplyLocale(save.Current.Settings.Lang);
-                destroyCancellationToken.ThrowIfCancellationRequested();
+                await loc.Preload();
+                ct.ThrowIfCancellationRequested();
 
                 services.Analytics.Event("app_open", new Dictionary<string, object>
                 {
@@ -58,5 +71,12 @@ namespace Fogbound.Runtime
                 Debug.LogException(e);
             }
         }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) _ = Context?.ActiveCase?.Flush();
+        }
+
+        private void OnDestroy() => Context?.CloseCase();
     }
 }

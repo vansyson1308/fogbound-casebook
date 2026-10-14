@@ -15,7 +15,7 @@ namespace Fogbound.Tests.EditMode
             AssetDatabase.FindAssets("t:Prefab", new[] { EditorPaths.ScreensRoot }).Select(AssetDatabase.GUIDToAssetPath).ToArray();
 
         [Test]
-        public void Should_HaveBothLayoutsAndSafeArea_When_ScreenPrefabExists()
+        public void Should_HandleBothOrientationsAndSafeArea_When_ScreenPrefabExists()
         {
             var paths = ScreenPrefabs();
             Assert.IsNotEmpty(paths, "no screen prefabs");
@@ -25,11 +25,34 @@ namespace Fogbound.Tests.EditMode
                 Assert.IsNotNull(go.GetComponent<ScreenBase>(), path + ": ScreenBase");
                 var w = go.GetComponent<OrientationWatcher>();
                 Assert.IsNotNull(w, path + ": OrientationWatcher");
-                Assert.IsNotNull(w.portrait, path + ": Portrait layout");
-                Assert.IsNotNull(w.landscape, path + ": Landscape layout");
-                Assert.IsNotNull(w.portrait.GetComponentInChildren<SafeArea>(true), path + ": portrait SafeRoot");
-                Assert.IsNotNull(w.landscape.GetComponentInChildren<SafeArea>(true), path + ": landscape SafeRoot");
+                if (w.portrait != null || w.landscape != null)
+                {
+                    // Two-layout screens: both layouts, each with its SafeRoot.
+                    Assert.IsNotNull(w.portrait, path + ": Portrait layout");
+                    Assert.IsNotNull(w.landscape, path + ": Landscape layout");
+                    Assert.IsNotNull(w.portrait.GetComponentInChildren<SafeArea>(true), path + ": portrait SafeRoot");
+                    Assert.IsNotNull(w.landscape.GetComponentInChildren<SafeArea>(true), path + ": landscape SafeRoot");
+                }
+                else
+                {
+                    // Single-tree screens: orientation-specific anchors on the main regions.
+                    Assert.IsNotEmpty(go.GetComponentsInChildren<AdaptiveRect>(true), path + ": AdaptiveRect regions");
+                    Assert.IsNotNull(go.GetComponentInChildren<SafeArea>(true), path + ": SafeRoot");
+                }
             }
+        }
+
+        [Test]
+        public void Should_ListEveryScreen_When_CatalogBuilt()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<ScreenCatalog>(M1ScreenBuilder.ScreenCatalogPath);
+            Assert.IsNotNull(catalog);
+            foreach (var screen in new Object[] { catalog.title, catalog.settings, catalog.caseSelect, catalog.briefing, catalog.caseScreen, catalog.suspect, catalog.accusation, catalog.verdict })
+                Assert.IsNotNull(screen);
+            var art = AssetDatabase.LoadAssetAtPath<ArtCatalog>(M1ScreenBuilder.ArtCatalogPath);
+            Assert.IsNotNull(art.Get("scene_c01_shop"));
+            Assert.IsNotNull(art.Portrait("char_c01_lottie", "nervous"));
+            Assert.IsNotNull(art.Icon("ev_c01_cup"));
         }
 
         [Test]
@@ -41,7 +64,12 @@ namespace Fogbound.Tests.EditMode
                 foreach (var tmp in go.GetComponentsInChildren<TMP_Text>(true))
                 {
                     var loc = tmp.GetComponent<LocalizedText>();
-                    Assert.IsNotNull(loc, $"{path}: '{tmp.name}' has text but no LocalizedText");
+                    if (loc == null)
+                    {
+                        // Presenter-filled labels must say so (DynamicText); anything else would be a literal.
+                        Assert.IsNotNull(tmp.GetComponent<DynamicText>(), $"{path}: '{tmp.name}' has text but neither LocalizedText nor DynamicText");
+                        continue;
+                    }
                     Assert.IsNotEmpty(loc.key, $"{path}: '{tmp.name}' LocalizedText has no key");
                 }
             }

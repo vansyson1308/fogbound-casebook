@@ -294,6 +294,8 @@ namespace Fogbound.EditorTools
             var bso = new SerializedObject(boot);
             bso.FindProperty("locator").objectReferenceValue = ProjectAssets.Locator;
             bso.FindProperty("theme").objectReferenceValue = theme;
+            bso.FindProperty("art").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ArtCatalog>(M1ScreenBuilder.ArtCatalogPath);
+            bso.FindProperty("screens").objectReferenceValue = AssetDatabase.LoadAssetAtPath<ScreenCatalog>(M1ScreenBuilder.ScreenCatalogPath);
             bso.FindProperty("router").objectReferenceValue = router;
             bso.FindProperty("firstScreen").objectReferenceValue = title;
             bso.ApplyModifiedPropertiesWithoutUndo();

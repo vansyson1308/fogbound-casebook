@@ -52,6 +52,34 @@ namespace Fogbound.Runtime
             Top.Show();
         }
 
+        /// <summary>Closes the top screen and opens <paramref name="prefab"/> in its place.</summary>
+        public T Replace<T>(T prefab) where T : ScreenBase
+        {
+            if (_stack.Count > 0)
+            {
+                var top = Top;
+                _stack.RemoveAt(_stack.Count - 1);
+                top.Hide();
+                Destroy(top.gameObject);
+            }
+            return Push(prefab);
+        }
+
+        /// <summary>Pops until a screen of type <typeparamref name="T"/> is on top (or only the root is left).</summary>
+        public void PopTo<T>() where T : ScreenBase
+        {
+            while (_stack.Count > 1 && !(Top is T)) Pop();
+        }
+
+        public T Find<T>() where T : ScreenBase
+        {
+            for (var i = _stack.Count - 1; i >= 0; i--)
+                if (_stack[i] is T t) return t;
+            return null;
+        }
+
+        public GameContext Context => _context;
+
         public void Back()
         {
             if (Top != null && !Top.OnBack()) Pop();

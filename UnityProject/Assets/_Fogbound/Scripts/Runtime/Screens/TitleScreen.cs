@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Fogbound.Runtime
 {
-    /// <summary>Title: Continue / Cases / Morning Edition / Office / Settings. Only Settings is live in M0.</summary>
+    /// <summary>Title: Continue / Cases / Morning Edition / Office / Settings. Morning Edition and Office arrive in M3.</summary>
     public sealed class TitleScreen : ScreenBase
     {
         public const string Continue = "continue";
@@ -34,16 +34,40 @@ namespace Fogbound.Runtime
                 case Settings:
                     Router.Push(settingsScreen);
                     break;
-                case Continue:
                 case Cases:
+                    Router.Push(Context.Screens.caseSelect);
+                    break;
+                case Continue:
+                    _ = ContinueCase();
+                    break;
                 case Morning:
                 case Office:
-                    // DECISION: stubs until M1 (Cases/Continue) and M3 (Morning Edition, Office).
+                    // DECISION: stubs until M3 (Morning Edition, The Study).
                     _ = ShowComingSoon();
                     break;
                 default:
                     Debug.LogWarning($"[title] unknown action '{action}'");
                     break;
+            }
+        }
+
+        /// <summary>Resumes the case in progress, or opens the case list when there is none.</summary>
+        private async Awaitable ContinueCase()
+        {
+            var caseId = Context.InProgressCaseId();
+            if (caseId == null)
+            {
+                Router.Push(Context.Screens.caseSelect);
+                return;
+            }
+            try
+            {
+                await Context.OpenCase(caseId, destroyCancellationToken);
+                Router.Push(Context.Screens.caseScreen);
+            }
+            catch (OperationCanceledException)
+            {
+                // Title closed while loading.
             }
         }
 

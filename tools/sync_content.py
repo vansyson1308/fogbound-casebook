@@ -19,12 +19,20 @@ if subprocess.call([sys.executable, os.path.join(root, "tools", "validate_cases.
 def put(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst); print("→", os.path.relpath(dst, root))
 
-for p in glob.glob(os.path.join(root, "content", "cases", "*.json")):
+index = []
+for p in sorted(glob.glob(os.path.join(root, "content", "cases", "*.json"))):
     c = json.load(open(p, encoding="utf-8"))
+    entry = {"id": c["id"], "chapter": c["chapter"], "order": c["order"], "free": c.get("free", False), "par": c["par"]}
     if c.get("free", False):
         put(p, os.path.join(up, "StreamingAssets", "cases", os.path.basename(p)))
+        entry["path"] = "cases/" + os.path.basename(p)
     else:
         put(p, os.path.join(up, "_Fogbound", "Content", "Packs", f"chapter{c['chapter']}", os.path.basename(p)))
+    index.append(entry)
+# StreamingAssets can't be listed on Android, so the game reads this index instead.
+idx = os.path.join(up, "StreamingAssets", "cases", "index.json")
+json.dump({"cases": index}, open(idx, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+print("→", os.path.relpath(idx, root))
 for p in glob.glob(os.path.join(root, "content", "minis", "*.json")):
     put(p, os.path.join(up, "StreamingAssets", "minis", os.path.basename(p)))
 for lang in os.listdir(os.path.join(root, "content", "strings")):

@@ -1,0 +1,391 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21c4d28bfe8a66546bdfd6a9b37df50c, type: 3}
+  m_Name: ArtCatalog
+  m_EditorClassIdentifier: Fogbound.Runtime::Fogbound.Runtime.ArtCatalog
+  entries:
+  - id: app_icon
+    sprite: {fileID: 21300000, guid: 36186c44775c69d46b1d5aa7e36ebb02, type: 3}
+  - id: app_icon_120
+    sprite: {fileID: 21300000, guid: de7e4121cef8fe44997113a4ef7d49ec, type: 3}
+  - id: app_icon_180
+    sprite: {fileID: 21300000, guid: bfb008f5243906c409d7520d2c264111, type: 3}
+  - id: app_icon_192
+    sprite: {fileID: 21300000, guid: 622555558278c1645800511ace260995, type: 3}
+  - id: app_icon_512
+    sprite: {fileID: 21300000, guid: 4821c141ad5f6c6408e91a08ec20fc62, type: 3}
+  - id: key_art_landscape
+    sprite: {fileID: 21300000, guid: 2e843695442096c448a401c0c4eec11d, type: 3}
+  - id: key_art_portrait
+    sprite: {fileID: 21300000, guid: dc95b371aad223747bd06df6fc0bdb44, type: 3}
+  - id: logo_wordmark
+    sprite: {fileID: 21300000, guid: 86b9cd64ab3df934c88012e9a9f45b65, type: 3}
+  - id: share_card_bg
+    sprite: {fileID: 21300000, guid: 651ea8f2f6d75b543bdf41f6b819ba19, type: 3}
+  - id: char_c01_crane_angry
+    sprite: {fileID: 21300000, guid: fabe9e9ffa848394794b16a1570df178, type: 3}
+  - id: char_c01_crane_broken
+    sprite: {fileID: 21300000, guid: 692c1fffcdb3feb47bb9f68f9abb224d, type: 3}
+  - id: char_c01_crane_nervous
+    sprite: {fileID: 21300000, guid: f01a974baf91f5e41a09c1447dce25f3, type: 3}
+  - id: char_c01_crane_neutral
+    sprite: {fileID: 21300000, guid: fa1228d4fa07cad48968e54bc0069768, type: 3}
+  - id: char_c01_lottie_angry
+    sprite: {fileID: 21300000, guid: 71f4e552faa755a4081b66f0a64af257, type: 3}
+  - id: char_c01_lottie_broken
+    sprite: {fileID: 21300000, guid: ac1528233153ccc48b38bd9a39a3533e, type: 3}
+  - id: char_c01_lottie_nervous
+    sprite: {fileID: 21300000, guid: 37277d5c445951f41a99ec6d9648909a, type: 3}
+  - id: char_c01_lottie_neutral
+    sprite: {fileID: 21300000, guid: 4f625730bcb3ea74c9ae82970969671e, type: 3}
+  - id: char_c01_pymm_angry
+    sprite: {fileID: 21300000, guid: 66f39e0f29414754bb1e73df1c9541f9, type: 3}
+  - id: char_c01_pymm_broken
+    sprite: {fileID: 21300000, guid: 80d9cb54ebf0c044c9fd6c7bc17cb0c5, type: 3}
+  - id: char_c01_pymm_nervous
+    sprite: {fileID: 21300000, guid: 9a6a8b0dcdd062143a65910ec4378b82, type: 3}
+  - id: char_c01_pymm_neutral
+    sprite: {fileID: 21300000, guid: 50f9e49d673e4d947a535b6da5e3f3ef, type: 3}
+  - id: char_c02_ashby_angry
+    sprite: {fileID: 21300000, guid: f6135fe785df39c49996026e6f23cce0, type: 3}
+  - id: char_c02_ashby_broken
+    sprite: {fileID: 21300000, guid: 906371fed1da45f43ae344d7eeef3e06, type: 3}
+  - id: char_c02_ashby_nervous
+    sprite: {fileID: 21300000, guid: 0ca926a5c51b63249bf90259c6013e9f, type: 3}
+  - id: char_c02_ashby_neutral
+    sprite: {fileID: 21300000, guid: 57f859e80e673264bbd5410b7c92f00a, type: 3}
+  - id: char_c02_reek_angry
+    sprite: {fileID: 21300000, guid: 6427d53581561cb419a28d20b098ed58, type: 3}
+  - id: char_c02_reek_broken
+    sprite: {fileID: 21300000, guid: c29eebdebdbd34144b95261ff55aafee, type: 3}
+  - id: char_c02_reek_nervous
+    sprite: {fileID: 21300000, guid: e7d8db9e2a8a2ea46bc2d51e9d5d940e, type: 3}
+  - id: char_c02_reek_neutral
+    sprite: {fileID: 21300000, guid: d0f5806080d5a2342ab389850f9edff6, type: 3}
+  - id: char_c02_rosa_angry
+    sprite: {fileID: 21300000, guid: 39a13037b12e4144ebb056ec20de4209, type: 3}
+  - id: char_c02_rosa_broken
+    sprite: {fileID: 21300000, guid: 00c419c7162cfef41b50ad32427bc1c3, type: 3}
+  - id: char_c02_rosa_nervous
+    sprite: {fileID: 21300000, guid: 221e6d1703f6dd84baa3029f1a07b512, type: 3}
+  - id: char_c02_rosa_neutral
+    sprite: {fileID: 21300000, guid: e82e6231509cf534b8f05c7468047c18, type: 3}
+  - id: char_c03_clara_angry
+    sprite: {fileID: 21300000, guid: 49e426b8ac2e81b4d8b0de867662b30f, type: 3}
+  - id: char_c03_clara_broken
+    sprite: {fileID: 21300000, guid: d45ef8724d2c5ca49bdb254e1985a7ca, type: 3}
+  - id: char_c03_clara_nervous
+    sprite: {fileID: 21300000, guid: 916b95434e78c944c8266c3e73dd4125, type: 3}
+  - id: char_c03_clara_neutral
+    sprite: {fileID: 21300000, guid: e7a7198022dbd894a8b603bf211bbbcd, type: 3}
+  - id: char_c03_dunmore_angry
+    sprite: {fileID: 21300000, guid: 7a98be362308fd942a76ab25fcfb8d28, type: 3}
+  - id: char_c03_dunmore_broken
+    sprite: {fileID: 21300000, guid: a0fdbd192afa2b04c96cb51c0f9eb796, type: 3}
+  - id: char_c03_dunmore_nervous
+    sprite: {fileID: 21300000, guid: de3fd8ae166e12d418e69a4403c4405e, type: 3}
+  - id: char_c03_dunmore_neutral
+    sprite: {fileID: 21300000, guid: 8ea0364761db7e14aaccba48b6076e4b, type: 3}
+  - id: char_c03_prentice_angry
+    sprite: {fileID: 21300000, guid: 7c2ac9ac49af647469698e1d6e266676, type: 3}
+  - id: char_c03_prentice_broken
+    sprite: {fileID: 21300000, guid: 88eb53b9a567acd45a1ffa0bba2e60ff, type: 3}
+  - id: char_c03_prentice_nervous
+    sprite: {fileID: 21300000, guid: ba5ae1652be5ff648bb8e7b86e3a0a5c, type: 3}
+  - id: char_c03_prentice_neutral
+    sprite: {fileID: 21300000, guid: 9dfc6ea859d86af4bbf2cb90e3cb5edb, type: 3}
+  - id: char_gully_gruff
+    sprite: {fileID: 21300000, guid: 537f3ccb1838ec44598af1323440dc93, type: 3}
+  - id: char_gully_neutral
+    sprite: {fileID: 21300000, guid: 8dea85a4b2a4b2b4eab9fe41055bf9bd, type: 3}
+  - id: char_gully_pleased
+    sprite: {fileID: 21300000, guid: 64afb31d48aee4e4f87f0d91d8681f33, type: 3}
+  - id: char_gully_surprised
+    sprite: {fileID: 21300000, guid: 3f45106e0c75a9a4fb04491db1f892d5, type: 3}
+  - id: char_hattie_neutral
+    sprite: {fileID: 21300000, guid: 0b6195dc999ca864b8262bced9642858, type: 3}
+  - id: char_hattie_smile
+    sprite: {fileID: 21300000, guid: da52eedf4e0fc384a8ab124f2f51a389, type: 3}
+  - id: char_hattie_thinking
+    sprite: {fileID: 21300000, guid: 80350938569d810408b87014bfe625f5, type: 3}
+  - id: char_hattie_worried
+    sprite: {fileID: 21300000, guid: d9afb0cb7b5a56f41a35668a04c586fc, type: 3}
+  - id: char_inkwell_peek
+    sprite: {fileID: 21300000, guid: d39b5abef90dfe44d805b2e9b1916214, type: 3}
+  - id: char_inkwell_sit
+    sprite: {fileID: 21300000, guid: ac155a92190cf364980c8127eef1dd17, type: 3}
+  - id: char_inkwell_sleep
+    sprite: {fileID: 21300000, guid: bb51546a628fb3d419955eb2fb379eff, type: 3}
+  - id: char_inkwell_walk
+    sprite: {fileID: 21300000, guid: 469923f0fa293444b89a247c4ffee60d, type: 3}
+  - id: char_pell_neutral
+    sprite: {fileID: 21300000, guid: 5086f2cdba06fef4385e71e55338862e, type: 3}
+  - id: char_pell_smile
+    sprite: {fileID: 21300000, guid: 5195ca3b518eb714ba886cc96d9e4877, type: 3}
+  - id: portrait_c01_edwin
+    sprite: {fileID: 21300000, guid: 43ee070e179e109438dc103b4dc21e93, type: 3}
+  - id: portrait_c02_isadora
+    sprite: {fileID: 21300000, guid: 84caf2e917c9ecc4f86bdf839e57c0c3, type: 3}
+  - id: portrait_c03_fenwick
+    sprite: {fileID: 21300000, guid: d62f4b6fb88075d478f45cd1072f0c4e, type: 3}
+  - id: ev_arc_matches
+    sprite: {fileID: 21300000, guid: 3b34f6a9e0166f74aa16f981353a465d, type: 3}
+  - id: ev_arc_matches_256
+    sprite: {fileID: 21300000, guid: fc8512cd5284c61489dacdbbf3fa728b, type: 3}
+  - id: ev_c01_beeswax_block
+    sprite: {fileID: 21300000, guid: 94e35a4f09d70334fb7be960a8d9a337, type: 3}
+  - id: ev_c01_beeswax_block_256
+    sprite: {fileID: 21300000, guid: e44d73a9afced5a42b95046128e0e90b, type: 3}
+  - id: ev_c01_bottle
+    sprite: {fileID: 21300000, guid: f8bfca78466cce840ac990f709bc2c09, type: 3}
+  - id: ev_c01_bottle_256
+    sprite: {fileID: 21300000, guid: 31be92df3e351464391f31c1e6661d7d, type: 3}
+  - id: ev_c01_cab_ticket
+    sprite: {fileID: 21300000, guid: b332ebbdbc679d74eb161d958e6af249, type: 3}
+  - id: ev_c01_cab_ticket_256
+    sprite: {fileID: 21300000, guid: 656439da8896bd449a98336538a48758, type: 3}
+  - id: ev_c01_clocks
+    sprite: {fileID: 21300000, guid: c7fbf591a8239eb4b904d7e5c9e4cfaa, type: 3}
+  - id: ev_c01_clocks_256
+    sprite: {fileID: 21300000, guid: af1d2c7c448e569479f46f98f7c02b76, type: 3}
+  - id: ev_c01_cocoa_pot
+    sprite: {fileID: 21300000, guid: 665f8324da833d24696b7c26d659ea6c, type: 3}
+  - id: ev_c01_cocoa_pot_256
+    sprite: {fileID: 21300000, guid: 8ade32f31c2836b489b59688b7e9f6ed, type: 3}
+  - id: ev_c01_cup
+    sprite: {fileID: 21300000, guid: 0621b2e44c9ad1f4a825211ca8d4e62b, type: 3}
+  - id: ev_c01_cup_256
+    sprite: {fileID: 21300000, guid: 8aa7343bfdee4684aa1ca758039bcd32, type: 3}
+  - id: ev_c01_fragment
+    sprite: {fileID: 21300000, guid: 0ccaf378e10b1f547adcb74078295d25, type: 3}
+  - id: ev_c01_fragment_256
+    sprite: {fileID: 21300000, guid: 37ac584930d3d7a4fb3b4387d13a6edc, type: 3}
+  - id: ev_c01_glove
+    sprite: {fileID: 21300000, guid: 7c0626e2ab9d8e84495483fb657b111d, type: 3}
+  - id: ev_c01_glove_256
+    sprite: {fileID: 21300000, guid: 0185d4c482f72ae4b9b27eaac5491340, type: 3}
+  - id: ev_c01_ledger
+    sprite: {fileID: 21300000, guid: b9a6bbd8fcdfb8c4094fc101e1de81f2, type: 3}
+  - id: ev_c01_ledger_256
+    sprite: {fileID: 21300000, guid: f9d70c874dc51654b8d365a27b74ebc4, type: 3}
+  - id: ev_c01_letter
+    sprite: {fileID: 21300000, guid: 3ae6d8cdb6e05c84fbc6351624296c75, type: 3}
+  - id: ev_c01_letter_256
+    sprite: {fileID: 21300000, guid: ee2ce61e9ad6a574f9523a5389866398, type: 3}
+  - id: ev_c01_patten_print
+    sprite: {fileID: 21300000, guid: e08c5e640efe54a4ebcbf8f4ec6c1321, type: 3}
+  - id: ev_c01_patten_print_256
+    sprite: {fileID: 21300000, guid: 11060837d52e16d4cb5a2c1b8f9fd816, type: 3}
+  - id: ev_c01_smudge_beeswax
+    sprite: {fileID: 21300000, guid: ed9aeb7328c97a74b9cee53c551a19cc, type: 3}
+  - id: ev_c01_smudge_beeswax_256
+    sprite: {fileID: 21300000, guid: 0ae93b75b3b0abe4888fd872e294bdff, type: 3}
+  - id: ev_c01_smudge_snuff
+    sprite: {fileID: 21300000, guid: 0dc836ced326e8b4882fd43e2eb43512, type: 3}
+  - id: ev_c01_smudge_snuff_256
+    sprite: {fileID: 21300000, guid: 917bfa65fcc23b445bc701460b6b26d9, type: 3}
+  - id: ev_c01_smudge_tallow
+    sprite: {fileID: 21300000, guid: 6576654d73aa36442be09469ac7c9315, type: 3}
+  - id: ev_c01_smudge_tallow_256
+    sprite: {fileID: 21300000, guid: 480c40b2e39d8c74fab7566b35ba9927, type: 3}
+  - id: ev_c01_tallow_candle
+    sprite: {fileID: 21300000, guid: 37747f812426baa4fa5f6c11eadafb82, type: 3}
+  - id: ev_c01_tallow_candle_256
+    sprite: {fileID: 21300000, guid: d98c6084d2a65664982d34618eb02f51, type: 3}
+  - id: ev_c01_yard_door
+    sprite: {fileID: 21300000, guid: ce0663c3f3c68c34bb84d2bebf756e6a, type: 3}
+  - id: ev_c01_yard_door_256
+    sprite: {fileID: 21300000, guid: acc9081d88f5dc54aad784019d27d988, type: 3}
+  - id: ev_c02_button
+    sprite: {fileID: 21300000, guid: c574e9368831bfe4aad954556f313e19, type: 3}
+  - id: ev_c02_button_256
+    sprite: {fileID: 21300000, guid: 23b6329dca20c7845a96e6a56a8b09d7, type: 3}
+  - id: ev_c02_case_empty
+    sprite: {fileID: 21300000, guid: 841dc95abc02d764e9be6ec39b634533, type: 3}
+  - id: ev_c02_case_empty_256
+    sprite: {fileID: 21300000, guid: 2a78ca06998b56845962dd8c1887a45f, type: 3}
+  - id: ev_c02_chloral
+    sprite: {fileID: 21300000, guid: 925fd0165da3d1b449e0f8099ccf7560, type: 3}
+  - id: ev_c02_chloral_256
+    sprite: {fileID: 21300000, guid: cae577f2a6cbd3f4582ca0aa36dbf2d9, type: 3}
+  - id: ev_c02_countess
+    sprite: {fileID: 21300000, guid: 576b3d4c83caf0a428fe12286984bed6, type: 3}
+  - id: ev_c02_countess_256
+    sprite: {fileID: 21300000, guid: 04f3c254ace14fe448128e4989c80eff, type: 3}
+  - id: ev_c02_glass_cloudy
+    sprite: {fileID: 21300000, guid: f1705ab517b2ff2488c869bbf1d168c5, type: 3}
+  - id: ev_c02_glass_cloudy_256
+    sprite: {fileID: 21300000, guid: 25fc36204215d5745a5073b45b4687a3, type: 3}
+  - id: ev_c02_glass_mud
+    sprite: {fileID: 21300000, guid: d91ac5f3a74110043827aca2824af9f2, type: 3}
+  - id: ev_c02_glass_mud_256
+    sprite: {fileID: 21300000, guid: 183404c0f159eeb44b047919ac17a04f, type: 3}
+  - id: ev_c02_glass_rouge
+    sprite: {fileID: 21300000, guid: 4c151e35ac8874041aed59d10e32a886, type: 3}
+  - id: ev_c02_glass_rouge_256
+    sprite: {fileID: 21300000, guid: 6a5f1ce8552a54442859c04fb3c74a4f, type: 3}
+  - id: ev_c02_hook
+    sprite: {fileID: 21300000, guid: bfe4a5a2899c39e4e8ec17507d93155d, type: 3}
+  - id: ev_c02_hook_256
+    sprite: {fileID: 21300000, guid: b3880c79fb15d2541bac0359a5cbe8c4, type: 3}
+  - id: ev_c02_letter
+    sprite: {fileID: 21300000, guid: c5e661db1abff30409b7b3195ce7eacd, type: 3}
+  - id: ev_c02_letter_256
+    sprite: {fileID: 21300000, guid: c2bf80278fcb6034e90b93b672ccd655, type: 3}
+  - id: ev_c02_rope
+    sprite: {fileID: 21300000, guid: 7fb563a72d5cd4745a84869c0398b299, type: 3}
+  - id: ev_c02_rope_256
+    sprite: {fileID: 21300000, guid: 433b7e304ca5b4142be0c98b5cbb44e2, type: 3}
+  - id: ev_c02_scarf
+    sprite: {fileID: 21300000, guid: b5809e6b8d1ad0347988535bd9c780cb, type: 3}
+  - id: ev_c02_scarf_256
+    sprite: {fileID: 21300000, guid: 74e85fe9f3f63bd4284929a5c7d01285, type: 3}
+  - id: ev_c02_scuffs
+    sprite: {fileID: 21300000, guid: 9e2ff627b04547a4fa829b731c729eae, type: 3}
+  - id: ev_c02_scuffs_256
+    sprite: {fileID: 21300000, guid: dcf6ad78342c71f408d9212230cdf48b, type: 3}
+  - id: ev_c02_skiff
+    sprite: {fileID: 21300000, guid: 7342bbf0cc6ac034b98595a434b913a0, type: 3}
+  - id: ev_c02_skiff_256
+    sprite: {fileID: 21300000, guid: 436e640b86c7d5743871cb82aaaaa4be, type: 3}
+  - id: ev_c02_string
+    sprite: {fileID: 21300000, guid: 876a25466c15d9949b219a3187c75cb9, type: 3}
+  - id: ev_c02_string_256
+    sprite: {fileID: 21300000, guid: 53dd421c3dd7598448772e77c214d072, type: 3}
+  - id: ev_c02_telegram
+    sprite: {fileID: 21300000, guid: c9a2f878e1ac78c4295ecda6d3bf5643, type: 3}
+  - id: ev_c02_telegram_256
+    sprite: {fileID: 21300000, guid: 57592e634ffbac94c85334171a9bdb84, type: 3}
+  - id: ev_c03_ash_paper
+    sprite: {fileID: 21300000, guid: ed6261d3c51f6844daf447e21d90c566, type: 3}
+  - id: ev_c03_ash_paper_256
+    sprite: {fileID: 21300000, guid: 77cf7750611858f428924cf258cfc44d, type: 3}
+  - id: ev_c03_brother_wire
+    sprite: {fileID: 21300000, guid: bdfded2fd517a4144a9019d7320892c3, type: 3}
+  - id: ev_c03_brother_wire_256
+    sprite: {fileID: 21300000, guid: f1ae01b9ee323154585f2df3d76bd1f9, type: 3}
+  - id: ev_c03_cigar_ash
+    sprite: {fileID: 21300000, guid: d5c7c4ee5a4628f4f9576d5cf7c0594d, type: 3}
+  - id: ev_c03_cigar_ash_256
+    sprite: {fileID: 21300000, guid: c2611a78ee6697f48a6501c5491d9bc7, type: 3}
+  - id: ev_c03_form
+    sprite: {fileID: 21300000, guid: e54d61c31242173478b048afe0c9b218, type: 3}
+  - id: ev_c03_form_256
+    sprite: {fileID: 21300000, guid: c5826b8e94775f5499e52b8b8f00adf5, type: 3}
+  - id: ev_c03_foxglove
+    sprite: {fileID: 21300000, guid: f52a643c15224ca4dacd147d4e1483b7, type: 3}
+  - id: ev_c03_foxglove_256
+    sprite: {fileID: 21300000, guid: 7f9a8ba4fb6f2724eaa20d0efa4114c7, type: 3}
+  - id: ev_c03_ink_print
+    sprite: {fileID: 21300000, guid: 986a160c0803947489723efe7ba2a560, type: 3}
+  - id: ev_c03_ink_print_256
+    sprite: {fileID: 21300000, guid: d9eb79dd917af524f9ec5d7bedaa42c6, type: 3}
+  - id: ev_c03_ious
+    sprite: {fileID: 21300000, guid: b8df5360f6c1c4e45858f5aa3516c657, type: 3}
+  - id: ev_c03_ious_256
+    sprite: {fileID: 21300000, guid: 3c4921abde52bb44ca1a3815a21ab9c9, type: 3}
+  - id: ev_c03_ledger
+    sprite: {fileID: 21300000, guid: 149b63e7d2d1563448ec3ab5f267b372, type: 3}
+  - id: ev_c03_ledger_256
+    sprite: {fileID: 21300000, guid: 64dd2a3682c24b54a9b2f03836628a7f, type: 3}
+  - id: ev_c03_port_glass
+    sprite: {fileID: 21300000, guid: a5b87bd43bfadc147b34194da8a0af15, type: 3}
+  - id: ev_c03_port_glass_256
+    sprite: {fileID: 21300000, guid: 0861b7fb8cbe5ca40946ef2b6be57f4e, type: 3}
+  - id: ev_c03_stopper_lavender
+    sprite: {fileID: 21300000, guid: e5348550d6e4b1345ab2b52596e9288b, type: 3}
+  - id: ev_c03_stopper_lavender_256
+    sprite: {fileID: 21300000, guid: 85af52a73bf1f124684eeab8a231b811, type: 3}
+  - id: ev_c03_telegram
+    sprite: {fileID: 21300000, guid: be00dbef882d3404ba90e12ab3ad3bd8, type: 3}
+  - id: ev_c03_telegram_256
+    sprite: {fileID: 21300000, guid: 7d889dc3927118843ad0726627c80cdb, type: 3}
+  - id: ev_c03_wire_carbon
+    sprite: {fileID: 21300000, guid: 2993a64b5198ef943bf2c6e44d58e57b, type: 3}
+  - id: ev_c03_wire_carbon_256
+    sprite: {fileID: 21300000, guid: 15bbb6ec818106447994128b2200ea24, type: 3}
+  - id: ui_scrim
+    sprite: {fileID: 21300000, guid: 5c1ce665ca346c24cad8f63eeecd886c, type: 3}
+  - id: scene_c01_shop
+    sprite: {fileID: 21300000, guid: 7b4262684d3959942ae3f0e83aee1236, type: 3}
+  - id: scene_c01_workshop
+    sprite: {fileID: 21300000, guid: 9eab5118cfacdd0468ce24e87453802e, type: 3}
+  - id: scene_c02_dressing
+    sprite: {fileID: 21300000, guid: 0644c0cd5e3adcd468a692c08d329e53, type: 3}
+  - id: scene_c02_stairs
+    sprite: {fileID: 21300000, guid: a96ccb77d03dcdc428e1136ada70ba9e, type: 3}
+  - id: scene_c03_club
+    sprite: {fileID: 21300000, guid: d2dffb66c1325f847bef4740ef6102ac, type: 3}
+  - id: scene_c03_telegraph
+    sprite: {fileID: 21300000, guid: 5c9ef507c0a07f24c91690e018bd03df, type: 3}
+  - id: scene_hub_study
+    sprite: {fileID: 21300000, guid: ce664b4da13eca9438c01da69d68a23a, type: 3}
+  - id: scene_map_ch1
+    sprite: {fileID: 21300000, guid: 666b19d567d08c44e83e1c413f494b02, type: 3}
+  - id: ui_badge_chief
+    sprite: {fileID: 21300000, guid: 00d5f0d15b5204742b152d088f30d9e4, type: 3}
+  - id: ui_badge_constable
+    sprite: {fileID: 21300000, guid: 6236653e2789bc94c85f84330a140129, type: 3}
+  - id: ui_badge_inspector
+    sprite: {fileID: 21300000, guid: e53e2e14f84fd4c4da4524fdc0e4d8ec, type: 3}
+  - id: ui_badge_master
+    sprite: {fileID: 21300000, guid: 1081620abc6092846a1383346fe015f2, type: 3}
+  - id: ui_badge_sergeant
+    sprite: {fileID: 21300000, guid: 5effb08c1690a994399e0c36cd055423, type: 3}
+  - id: ui_card_frame_deduction
+    sprite: {fileID: 21300000, guid: c8e4e4a79c4fda74ca7abee5bf458bc0, type: 3}
+  - id: ui_card_frame_evidence
+    sprite: {fileID: 21300000, guid: 211d8714fd2c9f84985f1bb9335d7b2e, type: 3}
+  - id: ui_card_frame_report
+    sprite: {fileID: 21300000, guid: 76c4467e215892249b4de3ff57b4324f, type: 3}
+  - id: ui_card_frame_testimony
+    sprite: {fileID: 21300000, guid: 0bc1fe649b71bfa47807f3cc0d178112, type: 3}
+  - id: ui_corkboard_tile
+    sprite: {fileID: 21300000, guid: 9c9524dde855b404c8311c2fc16e04cb, type: 3}
+  - id: ui_icon_accuse
+    sprite: {fileID: 21300000, guid: c76f6282a833b0649802ab7e2f299ab5, type: 3}
+  - id: ui_icon_board
+    sprite: {fileID: 21300000, guid: a94421863e44a5040a61da040f08070c, type: 3}
+  - id: ui_icon_casebook
+    sprite: {fileID: 21300000, guid: 96ec67209ce14194596d5d421cff3ddd, type: 3}
+  - id: ui_icon_hint
+    sprite: {fileID: 21300000, guid: 4365d6d3b0150c241ae5405e1e3146a8, type: 3}
+  - id: ui_icon_magnifier
+    sprite: {fileID: 21300000, guid: 6151065f481848443a4ec40fbf16d5b2, type: 3}
+  - id: ui_icon_menu
+    sprite: {fileID: 21300000, guid: 5862c9e109c81be499dea6a5090e0460, type: 3}
+  - id: ui_icon_mic
+    sprite: {fileID: 21300000, guid: e28e81eaef31f8f419d16af00f44b0d8, type: 3}
+  - id: ui_icon_scene
+    sprite: {fileID: 21300000, guid: 040a855f461b8624397535d028e1a4ae, type: 3}
+  - id: ui_icon_share
+    sprite: {fileID: 21300000, guid: 54e23df2920461d489e2694c398ab9a5, type: 3}
+  - id: ui_icon_suspects
+    sprite: {fileID: 21300000, guid: 1706476102113fc4aa4f4b55f2fc2655, type: 3}
+  - id: ui_leather_cover
+    sprite: {fileID: 21300000, guid: f4bd26b6d831a6b4395aadacfaf6bc13, type: 3}
+  - id: ui_masthead_gazette
+    sprite: {fileID: 21300000, guid: 11878738c586cbe4fbff4f07d15a1311, type: 3}
+  - id: ui_paper_tile
+    sprite: {fileID: 21300000, guid: 7b493194fe09fa146b890daa33877cad, type: 3}
+  - id: ui_pin
+    sprite: {fileID: 21300000, guid: d4c0b16c19c53d14fbfafbf800065937, type: 3}
+  - id: ui_stamp_closed
+    sprite: {fileID: 21300000, guid: 1edcd8cfe86eb054d9d8e54cf1cebc0a, type: 3}
+  - id: ui_stamp_unsolved
+    sprite: {fileID: 21300000, guid: e68fd0842d5725b47ad0229e8c3434b8, type: 3}
+  - id: ui_teacup_empty
+    sprite: {fileID: 21300000, guid: e170697f047eefb4aadaa65575107147, type: 3}
+  - id: ui_teacup_full
+    sprite: {fileID: 21300000, guid: 7ce6a75ae00e9ca468e678675ddd60a0, type: 3}
+  - id: ui_wax_seal
+    sprite: {fileID: 21300000, guid: 590a1fd4445b5bb42a59fbd58f90741e, type: 3}
