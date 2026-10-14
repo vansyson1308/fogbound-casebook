@@ -40,6 +40,24 @@ namespace Fogbound.Core
         public int Score { get; init; }
         public string? Rank { get; init; }
         public IReadOnlyList<string> VariantsSolved { get; init; } = Array.Empty<string>();
+
+        // M1 additions (optional in JSON; absent in older saves → defaults, no migration needed).
+        public string Status { get; init; } = "inProgress";
+        public IReadOnlyList<string> NewCards { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> Starred { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> Visited { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> Broken { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> Locked { get; init; } = Array.Empty<string>();
+        public IReadOnlyDictionary<string, string> Moods { get; init; } = new Dictionary<string, string>();
+        public IReadOnlyDictionary<string, int> TopicAsks { get; init; } = new Dictionary<string, int>();
+        public IReadOnlyList<string> UnlockedTopics { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> FiredTriggers { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> Confronted { get; init; } = Array.Empty<string>();
+        public int FailedLinks { get; init; }
+        public IReadOnlyList<string> Rescues { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<string> RescuedFacts { get; init; } = Array.Empty<string>();
+        public IReadOnlyList<TranscriptEntry> Transcript { get; init; } = Array.Empty<TranscriptEntry>();
+        public IReadOnlyList<string> TutorialShown { get; init; } = Array.Empty<string>();
     }
 
     public sealed record DailyProgress
@@ -85,6 +103,7 @@ namespace Fogbound.Core
             MissingMemberHandling = MissingMemberHandling.Ignore,
             NullValueHandling = NullValueHandling.Ignore,
             Formatting = Formatting.None,
+            Converters = { new Newtonsoft.Json.Converters.StringEnumConverter(new CamelCaseNamingStrategy()) },
         };
 
         public static string ToJson(SaveData data) => JsonConvert.SerializeObject(data, Settings);
