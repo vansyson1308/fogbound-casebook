@@ -1,0 +1,26 @@
+{
+    "name": "Fogbound.Services",
+    "rootNamespace": "Fogbound.Services",
+    "references": [
+        "Fogbound.Core",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.CloudSave",
+        "Unity.Services.Leaderboards",
+        "Unity.Services.RemoteConfig",
+        "Unity.Services.Analytics",
+        "Unity.Services.PushNotifications",
+        "Unity.Purchasing"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

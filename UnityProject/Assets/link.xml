@@ -1,0 +1,6 @@
+<linker>
+  <!-- Fogbound.Core is reflected over by Newtonsoft (case model records); keep it whole under IL2CPP stripping. -->
+  <assembly fullname="Fogbound.Core" preserve="all"/>
+  <assembly fullname="Fogbound.Services" preserve="all"/>
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
+</linker>

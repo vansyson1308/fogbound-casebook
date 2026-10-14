@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-Assets-Shared
+  m_GUID: 7a1639ef0e68700498a78d369eeb9f72
+  m_SerializeEntries:
+  - m_GUID: 66e5175b21b90ca4d9ecec5ed9a902fa
+    m_Address: Assets/_Fogbound/Localization/Tables/ui/ui Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba84e01ed5949a74393cc582980d7335
+    m_Address: Assets/_Fogbound/Localization/Tables/c01_clockmaker/c01_clockmaker
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 3213d8833ba5595479beedc7dc5c6071, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: d418ce0b863673d4ea9e0e2c906a6b9c, type: 2}
+    - {fileID: 11400000, guid: 3b9d632ac00a40f4f9a4867ab8a83660, type: 2}
+    - {fileID: 11400000, guid: 037b9da59e388bf439cdcd31931cb681, type: 2}

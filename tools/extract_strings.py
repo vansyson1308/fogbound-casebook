@@ -8,6 +8,7 @@ to prove no clue token was lost in translation.
 Usage: python tools/extract_strings.py [--lang en] [content/cases/c01_clockmaker.json ...]
 """
 import argparse, glob, json, os, sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 
 def extract(case):
     t = {}

@@ -9,6 +9,7 @@ Paid cases (free: false) go to UnityProject/Assets/_Fogbound/Content/Packs/<pack
 Runs the validator first and aborts on failure.
 """
 import json, os, shutil, subprocess, sys, glob
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 up = os.path.join(root, "UnityProject", "Assets")

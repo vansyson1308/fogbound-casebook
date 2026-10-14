@@ -23,6 +23,7 @@ Checks, for every variant of every case:
 """
 from __future__ import annotations
 import argparse, json, os, sys, glob
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 
 OK, WARN, FAIL = "ok", "warn", "FAIL"
 
