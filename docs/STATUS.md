@@ -1,7 +1,9 @@
-﻿# STATUS (updated 2026-10-15 03:30)
-Current milestone: M6 — QC fixes + VI fonts + polish + Pack 1 content (docs/prompts/M6-qc-polish.md). Independent QC on 15 Oct 2026 confirmed Core 328/328, EditMode 62/64, PlayMode 15/15, proxy 12/12, validator green.
-Next action: run docs/prompts/M6-qc-polish.md in the RUN_ALL loop (milestone M6 TODO). Vietnamese fonts are already in Assets/_Fogbound/Fonts (Playfair Display SC, Lora, IBM Plex Mono, Lexend).
-Milestones: M0 DONE Â· M1 DONE Â· M2 PARTIAL Â· M3 PARTIAL Â· M4 PARTIAL (accounts/keystore/listings/CDN BLOCKED) Â· M5 PARTIAL (Remote Config publish/store achievements/Christmas art BLOCKED)
+# STATUS (updated 2026-10-15 04:50)
+Current milestone: M6 — QC fixes + VI fonts + polish + Pack 1 content (docs/prompts/M6-qc-polish.md).
+Done in M6 so far: §1 VI fonts (commit 4f94045); §2 visual bugs, §3 chrome, §4 card detail / Game Center + Play Games hooks / per-platform pack builds / s01 overlays, §6 eval --mock (commit 276667a).
+In progress: §5 Pack 1 cases c04_lamplighter_1, c05_lamplighter_2, c06_lamplighter_3 (story bible docs/PACK1_ARC.md; art requests go to docs/art_requests/<id>.md, then merge into docs/ART_REQUESTS.md); c05_christmas renamed s01_christmas; c04_sample deleted (content/ only — run sync_content + delete stale Unity copies Content/Packs/pack1/c04_sample.json, Packs/xmas/c05_christmas.json, Localization/Source/*/c04_sample.json + c05_christmas.json).
+Next action: when the three cases validate, sync content, LocalizationSetup, run Core/EditMode/PlayMode (M4FlowTests now plays c04_lamplighter_1 with show_art_pending), write docs/reports/M6-report.md, update ACCEPTANCE_REPORT + this file.
+Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL (accounts/keystore/listings/CDN BLOCKED) · M5 PARTIAL (Remote Config publish/store achievements/Christmas art BLOCKED) · M6 IN PROGRESS
 
 How to work here (learned in M0):
 - Unity MCP: use the official server (`mcp__unity-official__Unity_RunCommand` / `Unity_GetConsoleLogs`). CoplayDev "MCP for Unity" did not connect; not needed.
