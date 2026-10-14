@@ -1,7 +1,7 @@
-# STATUS (updated 2026-10-15 01:00)
-Current milestone: M4 — step 1 (stores: IAP, Steam, store listings prep)
-Next action: read docs/prompts/M4-*.md and start; M2/M3 owner items below can be done in parallel.
-Milestones: M0 DONE · M1 DONE · M2 PARTIAL (deploy/device BLOCKED) · M3 PARTIAL (dashboard/uploads/device BLOCKED) · M4 TODO · M5 TODO
+# STATUS (updated 2026-10-15 02:30)
+Current milestone: M5 — step 1 (LiveOps)
+Next action: read docs/prompts/M5-liveops.md and start; M2–M4 owner items below can be done in parallel.
+Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL (accounts/keystore/listings/CDN BLOCKED) · M5 TODO
 
 How to work here (learned in M0):
 - Unity MCP: use the official server (`mcp__unity-official__Unity_RunCommand` / `Unity_GetConsoleLogs`). CoplayDev "MCP for Unity" did not connect; not needed.
@@ -13,6 +13,9 @@ How to work here (learned in M0):
 - Active build target is now **Android** (switched by the APK build).
 - Android APK from inside the open Editor: RunCommand `Fogbound.EditorTools.BuildScripts.BuildAndroid()` (synchronous, ~3–20 min; `EditorApplication.delayCall` did not fire reliably). Check `Build Finished` in Editor.log.
 - Local proxy: `cd proxy; npx wrangler dev` (reads `proxy/.dev.vars`); worker logs via `POST /cdn-cgi/local/explorer/api/local/observability/query` with SQL on table `logs`.
+- Run PlayMode tests in their own RunCommand after BuildAll / LocalizationSetup (same-tick runs time out at boot).
+- Builds switch the active target themselves (BuildScripts); switch back to Android afterwards (`EditorUserBuildSettings.SwitchActiveBuildTarget`).
+- Store screenshots: `TestRunnerBridge.CaptureStoreScreenshots()` (explicit PlayMode test) → docs/store/assets/screenshots.
 - `git commit` with `-n` anywhere in the same shell line trips the no-verify hook: commit in its own command with `-F -` heredoc.
 
 BLOCKED (owner):
@@ -28,10 +31,21 @@ BLOCKED (owner):
 - [M2] Run the actor eval against the deployed proxy and paste the result (or let me run it once the URL + DEV_TOKEN are in `proxy/.dev.vars`): `$env:FOGBOUND_DEV_TOKEN="<DEV_TOKEN>"; python tools/eval_actor.py --proxy https://<worker>.workers.dev`. Gates: 0 leaks, rejection < 5 %, p95 < 4 s. Extend `content/eval/c01_clockmaker.questions.jsonl` to 10 lines per suspect as you planned.
 - [M2] On an Android phone: `adb install -r UnityProject/Builds/Android/fogbound.apk`; open Case 1 → a suspect, hold the mic, ask a question in English and in Vietnamese; allow the microphone. Then `adb logcat -s Unity | findstr voice_used` and paste the line. Also refuse the permission once (Settings → Apps → reset) and confirm the mic disappears with the keyboard tip.
 - [M2] Replace placeholder SFX: drop final clips over `UnityProject/Assets/_Fogbound/Audio/Sfx/sfx_{paper,card,stamp,teacup,gasp}.wav` (same names).
+- [M4] Developer accounts: Apple Developer Program, Google Play Console, Steamworks (app + DLC). Then:
+  - Products (same ids as `Core/Commerce/Store.cs`): `pack1_lamplighter` (non-consumable), `hints_10` (consumable), `decor_gaslight`, `outfit_scarf`, `outfit_bowtie` (non-consumable) in App Store Connect and Play Console; set prices there.
+  - Steam: put the AppID in `Fogbound.Services.SteamIds.App` and DLC ids in `DlcByPack`; create achievements `ACH_FIRST_CASE`, `ACH_NO_HINT_SOLVE`, `ACH_UNDER_PAR`, `ACH_FULL_CASEBOOK`, `ACH_STREAK_7`, `ACH_ALL_INKWELLS`, `ACH_QUESTIONS_100`.
+- [M4] Release keystore: create one (`keytool -genkeypair -v -keystore fogbound-release.keystore -alias fogbound -keyalg RSA -keysize 2048 -validity 10000`), keep it outside the repo, set env vars `FOGBOUND_KEYSTORE` (path), `FOGBOUND_KEYSTORE_PASS`, `FOGBOUND_KEY_ALIAS`, `FOGBOUND_KEY_PASS`, then Unity menu Fogbound → Build → Android App Bundle.
+- [M4] IAP receipt verification secrets on the proxy: `npx wrangler secret put APPLE_ISSUER_ID` / `APPLE_KEY_ID` / `APPLE_PRIVATE_KEY` / `APPLE_BUNDLE_ID` (App Store Connect → Keys → In-App Purchase), `GOOGLE_SERVICE_ACCOUNT` (JSON) / `GOOGLE_PACKAGE`; then I finish the two TODO verification calls in `proxy/src/store.ts`. Also `ADMIN_TOKEN` for the reports export.
+- [M4] CDN for packs: create an HTTPS bucket (e.g. Cloudflare R2 + custom domain), upload `UnityProject/ServerData/<platform>/` per `tools/publish_pack.md`, set Remote Config `cdn_base`.
+- [M4] Pack 1 art (scenes, suspect portraits ×4 expressions, evidence icons) — then I write cases c04–c06 and remove the placeholder `c04_sample`.
+- [M4] Optional: Unity Hub → 6000.3.25f1 → Add modules → "Windows Build Support (IL2CPP)" (Steam builds then use IL2CPP automatically).
+- [M4] Store listings: fill `REPLACE_WITH_…` placeholders in `docs/store/privacy-policy.md`, host it at a public URL, choose disclosure option A or B in `docs/store/disclosure.md`, answer the rating questionnaires from `docs/store/age-rating.md`, upload `docs/store/assets/*`.
 - [M3] Review the Vietnamese text: `content/strings/vi/ui.json`, `c01_clockmaker.json`, `c02_violinist.json`, `c03_telegram.json`, `m01…m14_*.json` (edit in place; then `python tools/validate_cases.py --strings content/strings` and `python tools/sync_content.py`).
 - [M3] UGS dashboard (cloud.unity.com, project 72da6462…): (1) Authentication → enable Anonymous sign-in; (2) Leaderboards → create `morning_edition`, sort descending, reset daily at 00:00 UTC (keep archived versions); (3) Cloud Save → no setup needed; (4) Remote Config → add keys `ai_enabled` (bool true), `ai_model_class` ("quick"), `daily_schedule` (JSON array, may be `[]`), `hint_price` (int 1), `stt_cloud` (bool false); (5) Analytics → create custom events listed in docs/reports/M1-report.md + M3 (`daily_open`, `daily_complete`, `achievement_unlocked`, `notify_optin`, `decor_bought`, `decor_placed`, `voice_used`, `voice_unavailable`). Then install the APK/AAB on a phone, solve one Morning Edition, and confirm the entry appears in the leaderboard page.
 - [M3] Store test uploads: (Android) create an upload keystore in Player Settings → Publishing Settings, rebuild with Unity menu Fogbound → Build → Android App Bundle, upload `UnityProject/Builds/Android/fogbound.aab` to Play Console → Internal testing. (iOS) copy `UnityProject/Builds/iOS` to a Mac, open `Unity-iPhone.xcodeproj`, set your team + bundle id, Product → Archive → upload to TestFlight; paste the sizes App Store Connect reports.
 - [M3] On a phone: turn on airplane mode, play today's Morning Edition to the result screen, confirm the reminder notification arrives at the chosen hour.
+
+Decisions in M4 (details in docs/reports/M4-report.md): grants only on verified+confirmed orders; packs remote via Addressables with static PackPaths.CdnBase; c04_sample is placeholder pack content; Steam premium includes Pack 1; Windows Mono until the IL2CPP module; analytics opt-out + Delete my data.
 
 Decisions in M3 (details in docs/reports/M3-report.md): UTC day boundary + yesterday-alive streaks; one UGS board with daily reset; rewards once per case:variant/day; local save truth + cloud mirror; icons for the on-screen grid; Pin-this-line folded into automatic testimony cards + transcript search; Sentis/Pipeline/GDK packages removed.
 
@@ -47,5 +61,5 @@ Decisions in M0 (details in docs/reports/M0-report.md):
 Known issues:
 - Casebook card detail view not built yet (transcript search done in M3).
 - Build report shows ~8 MB per scene texture despite ASTC overrides — audit in M4 (possible 40–60 MB saving).
-- AAB is 113 MB after removing Sentis/Pipeline/GDK (budget ≤ 120 MB).
+- AAB is 119.2 MB (budget ≤ 120 MB) — no headroom; do the texture audit before Pack 1 art.
 - bundleVersion 1.0 (set version scheme in M4).
