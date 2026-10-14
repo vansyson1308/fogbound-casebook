@@ -6,6 +6,7 @@
  *   POST /v1/turn     SuspectAsk (Design Bible §5.5)        → SuspectReply (strict JSON)
  *   POST /v1/stt      audio/wav|webm body, ?lang=vi-VN       → { text }                  (cloud STT fallback)
  *   POST /v1/report   { sessionId, turn, reason, reply }     → { ok }
+ *   POST /v1/delete   {}                                     → { removed }  (player's "Delete my data")
  *   POST /v1/iap/verify { store, productId, receipt, transactionId } → { valid, productId, reason? }
  *   GET  /v1/reports?since=<ms>&limit=<n>  (Authorization: Bearer <ADMIN_TOKEN>) → reported replies for review
  *   GET  /healthz
@@ -19,7 +20,7 @@
 import { askClaude } from "./anthropic.ts";
 import { askOpenAI } from "./openai.ts";
 import { buildSystem, cacheMaterial, fallbackReply, sanitizeAsk, validateReply } from "./turn.ts";
-import { listReports, parseVerify, verifyPurchase } from "./store.ts";
+import { deleteDeviceData, listReports, parseVerify, verifyPurchase } from "./store.ts";
 import type { SuspectReply } from "./types.ts";
 
 export interface Env {
@@ -201,6 +202,10 @@ export default {
       return json({ ok: true });
     }
 
+    if (url.pathname === "/v1/delete") {
+      return json({ removed: await deleteDeviceData(env.KV, await hmac(env.SESSION_SECRET, deviceId)) });
+    }
+
     if (url.pathname === "/v1/iap/verify") {
       const v = parseVerify(await req.json().catch(() => null));
       if (!v) return json({ valid: false, productId: "", reason: "bad_request" }, 400);
@@ -218,7 +223,8 @@ export default {
       const length = Number(req.headers.get("content-length") ?? "0");
       if (!(length > 0) || length > STT_MAX_BYTES) return json({ error: "audio too large" }, 413);
       const lang = (url.searchParams.get("lang") ?? "en").split("-")[0];
-      const r = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&language=${encodeURIComponent(lang)}&smart_format=true`, {
+      // mip_opt_out: keep players' audio out of Deepgram's model-improvement programme.
+      const r = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&language=${encodeURIComponent(lang)}&smart_format=true&mip_opt_out=true`, {
         method: "POST",
         headers: { authorization: `Token ${env.DEEPGRAM_API_KEY}`, "content-type": req.headers.get("content-type") ?? "audio/wav" },
         body: req.body,

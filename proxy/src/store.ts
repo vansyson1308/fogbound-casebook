@@ -7,6 +7,28 @@ export interface KvLike {
   get(key: string): Promise<string | null>;
   put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
   list(opts: { prefix: string; cursor?: string; limit?: number }): Promise<{ keys: { name: string }[]; list_complete: boolean; cursor?: string }>;
+  delete(key: string): Promise<void>;
+}
+
+/**
+ * "Delete my data" (privacy policy; Play/App Store account-deletion rules): removes every turn log and report stored
+ * for this device's hashed id. Purchase replay guards are kept (fraud prevention, no content). Returns the count.
+ */
+export async function deleteDeviceData(kv: KvLike, deviceHash: string): Promise<number> {
+  let removed = 0;
+  for (const prefix of ["log:", "report:"]) {
+    let cursor: string | undefined;
+    do {
+      const page = await kv.list({ prefix, cursor, limit: 1000 });
+      for (const k of page.keys) {
+        if (!k.name.endsWith(`:${deviceHash}`)) continue;
+        await kv.delete(k.name);
+        removed++;
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+  }
+  return removed;
 }
 
 export type StoreName = "apple" | "google" | "steam" | "mock";

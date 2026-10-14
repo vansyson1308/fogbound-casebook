@@ -17,7 +17,7 @@ namespace Fogbound.Services
     /// model. Short-lived bearer tokens from /v1/session; 12 s timeout; one retry on 429/5xx; a proxy fallback reply
     /// (source = fallback) is surfaced as <see cref="ActorUnavailableException"/> so the player is not charged.
     /// </summary>
-    public sealed class ProxyAiActor : IAiActor, IRemoteActor, ITranscriber
+    public sealed class ProxyAiActor : IAiActor, IRemoteActor, ITranscriber, IReceiptVerifier
     {
         public const int TimeoutSeconds = 12;
         private const int RetryDelayMs = 600;
@@ -79,6 +79,26 @@ namespace Fogbound.Services
             body["sessionId"] = _sessionId;
             var (code, _) = await Post("/v1/report", body.ToString(Formatting.None), _token, ct);
             if (code != 200) Debug.LogWarning($"[ai] report failed: {code}");
+        }
+
+        public async Task<int> DeleteMyData(CancellationToken ct)
+        {
+            if (!Enabled) return 0;
+            await EnsureToken(ct);
+            var (code, text) = await Post("/v1/delete", "{}", _token, ct);
+            if (code != 200) throw new ActorUnavailableException(code == 0 ? "network" : $"delete_{code}");
+            return (int?)JObject.Parse(text)["removed"] ?? 0;
+        }
+
+        /// <summary>Server-side receipt check; false keeps the order pending (the store re-delivers it).</summary>
+        public async Task<bool> Verify(string store, string productId, string receipt, string transactionId, CancellationToken ct)
+        {
+            if (!Enabled) return false;
+            await EnsureToken(ct);
+            var body = new JObject { ["store"] = store, ["productId"] = productId, ["receipt"] = receipt, ["transactionId"] = transactionId };
+            var (code, text) = await Post("/v1/iap/verify", body.ToString(Formatting.None), _token, ct);
+            if (code != 200) return false;
+            return (bool?)JObject.Parse(text)["valid"] ?? false;
         }
 
         /// <summary>Cloud STT fallback: one WAV → /v1/stt → transcript.</summary>

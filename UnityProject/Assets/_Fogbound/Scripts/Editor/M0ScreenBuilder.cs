@@ -129,18 +129,40 @@ namespace Fogbound.EditorTools
         private static GameObject BuildSettings(UiFactory ui)
         {
             var root = ScreenRoot("SettingsScreen");
-            root.gameObject.AddComponent<SettingsScreen>();
+            var screen = root.gameObject.AddComponent<SettingsScreen>();
             var paper = UiFactory.Sprite(EditorPaths.ArtRoot + "/UI/ui_paper_tile.png");
 
+            // Both columns scroll: privacy controls made the list taller than a 360×640 phone.
             var portrait = Layout("Portrait", root);
             Paper(ui, portrait, paper);
-            SettingsColumn(ui, UiFactory.Anchor(UiFactory.Rect("Column", SafeRoot(portrait)), 0.05f, 0.02f, 0.95f, 0.98f), stacked: true);
+            var (pScroll, pContent) = ui.Scroll("Column", SafeRoot(portrait), true, 12, 0);
+            UiFactory.Anchor((RectTransform)pScroll.transform, 0.05f, 0.02f, 0.95f, 0.98f);
+            SettingsColumn(ui, pContent, stacked: true);
 
             var landscape = Layout("Landscape", root);
             Paper(ui, landscape, paper);
-            SettingsColumn(ui, UiFactory.Anchor(UiFactory.Rect("Column", SafeRoot(landscape)), 0.18f, 0.03f, 0.82f, 0.97f), stacked: false);
+            var (lScroll, lContent) = ui.Scroll("Column", SafeRoot(landscape), true, 10, 0);
+            UiFactory.Anchor((RectTransform)lScroll.transform, 0.18f, 0.03f, 0.82f, 0.97f);
+            SettingsColumn(ui, lContent, stacked: false);
 
             Watch(root, portrait, landscape);
+
+            var (confirm, card) = ui.Modal("DeleteConfirm", root, new Vector2(0.06f, 0.3f), new Vector2(0.94f, 0.7f), new Vector2(0.25f, 0.2f), new Vector2(0.75f, 0.8f));
+            var ask = ui.Label("Ask", card, "ui.settings.deleteAsk", TextRole.Body, PaletteToken.Ink, 38);
+            UiFactory.Anchor(ask.rectTransform, 0.06f, 0.35f, 0.94f, 0.94f);
+            ask.enableAutoSizing = true;
+            ask.fontSizeMin = 22;
+            ask.fontSizeMax = 38;
+            var buttons = UiFactory.Anchor(UiFactory.Rect("Buttons", card), 0.06f, 0.06f, 0.94f, 0.3f);
+            UiFactory.Row(buttons, 20);
+            var cancel = ui.Button("Cancel", buttons, "ui.settings.deleteCancel", 120, TextRole.Body, 32, PaletteToken.Mist);
+            var ok = ui.Button("Confirm", buttons, "ui.settings.deleteConfirm", 120, TextRole.Body, 32, PaletteToken.Oxblood);
+            confirm.SetActive(false);
+            var so = new SerializedObject(screen);
+            so.FindProperty("deletePanel").objectReferenceValue = confirm;
+            so.FindProperty("deleteConfirm").objectReferenceValue = ok;
+            so.FindProperty("deleteCancel").objectReferenceValue = cancel;
+            so.ApplyModifiedPropertiesWithoutUndo();
             return root.gameObject;
         }
 
@@ -154,7 +176,8 @@ namespace Fogbound.EditorTools
 
         private static void SettingsColumn(UiFactory ui, RectTransform column, bool stacked)
         {
-            var v = UiFactory.Column(column, stacked ? 12 : 10);
+            // Unity's fake-null makes `??` unsafe on GetComponent; TryGetComponent is exact.
+            var v = column.TryGetComponent<VerticalLayoutGroup>(out var existing) ? existing : UiFactory.Column(column, stacked ? 12 : 10);
             v.childAlignment = TextAnchor.UpperCenter;
 
             var header = UiFactory.Rect("Header", column);
@@ -175,8 +198,12 @@ namespace Fogbound.EditorTools
             Group(ui, column, stacked, SettingsRules.AccessibleFont, "ui.settings.accessibleFont", OnOff());
             Group(ui, column, stacked, SettingsRules.AiReplies, "ui.settings.aiReplies", OnOff());
             var privacy = ui.Label("Privacy", column, "ui.settings.privacy", TextRole.Body, PaletteToken.Ink, 30, TextAlignmentOptions.Left);
-            UiFactory.Size(privacy, stacked ? 120 : 80);
+            UiFactory.Size(privacy, stacked ? 160 : 90);
+            Group(ui, column, stacked, SettingsRules.Analytics, "ui.settings.analytics", OnOff());
             Group(ui, column, stacked, SettingsRules.Lang, "ui.settings.language", ("en", "ui.settings.lang.en"), ("vi", "ui.settings.lang.vi"));
+            var delete = ui.Button("DeleteData", column, "ui.settings.deleteData", ChoiceHeight, TextRole.Body, 34, PaletteToken.Mist);
+            delete.gameObject.AddComponent<MenuAction>().action = SettingsScreen.DeleteAction;
+            UiFactory.Size(delete, ChoiceHeight);
         }
 
         private static (string, string)[] OnOff() => new[] { (SettingsRules.On, "ui.common.on"), (SettingsRules.Off, "ui.common.off") };

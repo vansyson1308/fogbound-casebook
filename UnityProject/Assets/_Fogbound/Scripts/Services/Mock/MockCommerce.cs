@@ -5,29 +5,43 @@ using System.Threading.Tasks;
 
 namespace Fogbound.Services
 {
-    /// <summary>Static catalog (Design Bible §6 prices); every purchase succeeds in the Editor.</summary>
+    /// <summary>Every product of the game's catalog at placeholder prices; every purchase succeeds in the Editor.</summary>
     public sealed class MockPurchases : IPurchases
     {
-        public static readonly IReadOnlyList<Product> DefaultCatalog = new[]
+        public static readonly IReadOnlyDictionary<string, string> Prices = new Dictionary<string, string>
         {
-            new Product("full_casebook", "ui.shop.full_casebook", "$4.99", false),
-            new Product("pack1", "ui.shop.pack1", "$3.99", false),
-            new Product("hints10", "ui.shop.hints10", "$0.99", true),
+            ["pack1_lamplighter"] = "$4.99", ["hints_10"] = "$0.99", ["decor_gaslight"] = "$1.99",
+            ["outfit_scarf"] = "$0.99", ["outfit_bowtie"] = "$0.49",
         };
 
         private readonly HashSet<string> _owned = new HashSet<string>();
 
-        public Task<IReadOnlyList<Product>> Catalog() => Task.FromResult(DefaultCatalog);
+        /// <summary>When set, the next Buy fails with this error (tests).</summary>
+        public string? FailNext { get; set; }
+
+        public Task<IReadOnlyList<Product>> Catalog() => Task.FromResult<IReadOnlyList<Product>>(
+            Core.StoreCatalog.Products.Select(p => new Product(p.Id, "ui.shop." + p.Id, Prices.TryGetValue(p.Id, out var price) ? price : "$0.99", p.Consumable)).ToArray());
 
         public Task<PurchaseResult> Buy(string id)
         {
-            var product = DefaultCatalog.FirstOrDefault(p => p.Id == id);
+            var product = Core.StoreCatalog.Find(id);
             if (product == null) return Task.FromResult(new PurchaseResult(false, id, "unknown_product"));
+            if (FailNext != null)
+            {
+                var error = FailNext;
+                FailNext = null;
+                return Task.FromResult(new PurchaseResult(false, id, error));
+            }
             if (!product.Consumable) _owned.Add(id);
+            Granted?.Invoke(id);
             return Task.FromResult(new PurchaseResult(true, id));
         }
 
         public Task<IReadOnlyList<string>> Owned() => Task.FromResult<IReadOnlyList<string>>(_owned.ToArray());
+
+        public Task<IReadOnlyList<string>> Restore() => Owned();
+
+        public event System.Action<string>? Granted;
     }
 
     public sealed class MockLeaderboard : ILeaderboard

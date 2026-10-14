@@ -8,6 +8,8 @@ namespace Fogbound.Core
     {
         None, CaseClosed, UnknownSuspect, SuspectLocked, UnknownTopic, TopicUnavailable, UnknownHotspot,
         CardNotKnown, SameCard, TeaUsed, TeaNotNeeded, NoAttemptsLeft, InvalidAccusation, NothingToHint,
+        /// <summary>Story case past its free hints with none owned: offer the hint bundle (never in the daily).</summary>
+        HintsExhausted,
     }
 
     /// <summary>Outcome of a question, a presented card or a free-text line.</summary>

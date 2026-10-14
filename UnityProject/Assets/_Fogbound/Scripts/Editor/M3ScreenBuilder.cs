@@ -20,6 +20,7 @@ namespace Fogbound.EditorTools
         {
             screens.morningEdition = M1ScreenBuilder.Save<MorningEditionScreen>(BuildMorningEdition(ui));
             screens.study = M1ScreenBuilder.Save<StudyScreen>(BuildStudy(ui));
+            screens.shop = M1ScreenBuilder.Save<ShopScreen>(BuildShop(ui));
             screens.shareCard = BuildShareCard(ui);
         }
 
@@ -179,7 +180,9 @@ namespace Fogbound.EditorTools
             var safe = SafeRoot(root);
             var (bar, back, _) = Header(ui, safe, "ui.study.title");
             var shillings = ui.Text("Shillings", bar, TextRole.Card, PaletteToken.Oxblood, 36, TextAlignmentOptions.MidlineRight, "12 shillings", "shillings");
-            UiFactory.Size(shillings, 120, 0, 300);
+            UiFactory.Size(shillings, 120, 0, 260);
+            var shopButton = ui.Button("Shop", bar, "ui.study.shop", 110, TextRole.Body, 34, PaletteToken.Gaslight);
+            UiFactory.Size(shopButton, 110, 0, 170);
             var titleLine = ui.Text("TitleLine", safe, TextRole.BodyItalic, PaletteToken.Ink, 30, TextAlignmentOptions.Center, "Constable · 120 XP · Sergeant in 130 XP", "title line");
             UiFactory.TopStrip(titleLine.rectTransform, 60, 140);
 
@@ -289,6 +292,7 @@ namespace Fogbound.EditorTools
             var toast = ToastStrip(ui, root, 150);
             UiFactory.SetRef(screen, "back", back);
             UiFactory.SetRef(screen, "shillings", shillings);
+            UiFactory.SetRef(screen, "shopButton", shopButton);
             UiFactory.SetRef(screen, "titleLine", titleLine);
             UiFactory.SetRefs(screen, "tabs", tabs);
             UiFactory.SetRefs(screen, "panels", panels);
@@ -308,6 +312,56 @@ namespace Fogbound.EditorTools
             UiFactory.SetRef(screen, "readerClose", rClose);
             UiFactory.SetRef(screen, "achievements", achContent);
             UiFactory.SetRef(screen, "achievementRowTemplate", aRow.rectTransform);
+            UiFactory.SetRef(screen, "toast", toast);
+            M1ScreenBuilder.Watch(root);
+            return root.gameObject;
+        }
+
+        // ---------------- Shop ----------------
+
+        private static GameObject BuildShop(UiFactory ui)
+        {
+            var root = M1ScreenBuilder.Root("ShopScreen");
+            var screen = root.gameObject.AddComponent<ShopScreen>();
+            Paper(ui, root);
+            var safe = SafeRoot(root);
+            var (_, back, _) = Header(ui, safe, "ui.shop.title");
+            var hints = ui.Text("HintsOwned", safe, TextRole.Card, PaletteToken.Moss, 32, TextAlignmentOptions.Center, "Hints in your pocket: 0", "hints owned");
+            UiFactory.TopStrip(hints.rectTransform, 60, 140);
+            var status = ui.Text("Status", safe, TextRole.BodyItalic, PaletteToken.Fog, 30, TextAlignmentOptions.Center, "", "shop status");
+            UiFactory.TopStrip(status.rectTransform, 60, 200);
+
+            var (scroll, content) = ui.Scroll("Products", safe, true, 16, 24);
+            UiFactory.Adaptive(scroll, Vector2.zero, Vector2.one, new Vector2(0.15f, 0), new Vector2(0.85f, 1), new Vector4(0, 150, 0, 270));
+            var row = ui.Image("RowTemplate", content, UiFactory.Sprite(Ui("ui_paper_tile")), PaletteToken.Parchment);
+            row.type = Image.Type.Tiled;
+            UiFactory.Size(row, 230);
+            var name = ui.Text("Name", row.transform, TextRole.Title, PaletteToken.Ink, 44, TextAlignmentOptions.TopLeft, "The Lamplighter (case pack)", "product name");
+            UiFactory.Anchor(name.rectTransform, 0.04f, 0.58f, 0.66f, 0.94f);
+            name.enableAutoSizing = true;
+            name.fontSizeMin = 26;
+            name.fontSizeMax = 44;
+            var desc = ui.Text("Desc", row.transform, TextRole.Body, PaletteToken.Ink, 28, TextAlignmentOptions.TopLeft, "Follow the crossed matches…", "product description");
+            UiFactory.Anchor(desc.rectTransform, 0.04f, 0.06f, 0.66f, 0.56f);
+            desc.enableAutoSizing = true;
+            desc.fontSizeMin = 18;
+            desc.fontSizeMax = 28;
+            var buy = DynButton(ui, row.transform, "Buy", PaletteToken.Gaslight, out _, 110, 32);
+            UiFactory.Anchor((RectTransform)buy.transform, 0.69f, 0.25f, 0.97f, 0.75f);
+            row.gameObject.SetActive(false);
+
+            var restore = ui.Button("Restore", safe, "ui.shop.restore", 110, TextRole.Body, 32, PaletteToken.Mist);
+            var rrt = UiFactory.BottomStrip((RectTransform)restore.transform, 110, 30);
+            rrt.offsetMin = new Vector2(120, rrt.offsetMin.y);
+            rrt.offsetMax = new Vector2(-120, rrt.offsetMax.y);
+            var toast = ToastStrip(ui, root, 150);
+
+            UiFactory.SetRef(screen, "back", back);
+            UiFactory.SetRef(screen, "list", content);
+            UiFactory.SetRef(screen, "rowTemplate", row.rectTransform);
+            UiFactory.SetRef(screen, "restore", restore);
+            UiFactory.SetRef(screen, "status", status);
+            UiFactory.SetRef(screen, "hintsOwned", hints);
             UiFactory.SetRef(screen, "toast", toast);
             M1ScreenBuilder.Watch(root);
             return root.gameObject;

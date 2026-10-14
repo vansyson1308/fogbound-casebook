@@ -5,10 +5,16 @@ using System.Linq;
 
 namespace Fogbound.Core
 {
-    /// <summary>A purchasable décor item for one Study slot. Name key: "ui.decor.&lt;id&gt;"; art id: "decor_&lt;id&gt;".</summary>
-    public sealed record DecorItem(string Id, string Slot, int Price);
+    /// <summary>
+    /// A décor item for one Study slot. Name key: "ui.decor.&lt;id&gt;"; art id: "decor_&lt;id&gt;". Items with a
+    /// <paramref name="Set"/> come only with that store product (never with Shillings).
+    /// </summary>
+    public sealed record DecorItem(string Id, string Slot, int Price, string? Set = null)
+    {
+        public bool Premium => Set != null;
+    }
 
-    public enum StudyError { None, UnknownItem, NotOwned, AlreadyOwned, NotEnoughShillings }
+    public enum StudyError { None, UnknownItem, NotOwned, AlreadyOwned, NotEnoughShillings, PremiumOnly }
 
     public sealed record StudyResult(SaveData Save, StudyError Error)
     {
@@ -33,23 +39,27 @@ namespace Fogbound.Core
             new DecorItem("rug_rag", "rug", 0), new DecorItem("rug_persian", "rug", 35), new DecorItem("rug_tartan", "rug", 20),
             new DecorItem("window_plain", "window", 0), new DecorItem("window_lace", "window", 15), new DecorItem("window_stained", "window", 55),
             new DecorItem("fire_coal", "fireplace", 0), new DecorItem("fire_kettle", "fireplace", 20), new DecorItem("fire_screen", "fireplace", 40),
+            // Store set "decor_gaslight".
+            new DecorItem("desk_brass", "desk", 0, "gaslight"), new DecorItem("wall_gaslamp", "wall", 0, "gaslight"),
+            new DecorItem("fire_marble", "fireplace", 0, "gaslight"),
         };
 
         public static DecorItem? Item(string id) => Catalog.FirstOrDefault(i => i.Id == id);
 
         public static IEnumerable<DecorItem> ForSlot(string slot) => Catalog.Where(i => i.Slot == slot);
 
-        public static bool Owns(SaveData save, DecorItem item) => item.Price == 0 || save.DecorOwned.Contains(item.Id);
+        public static bool Owns(SaveData save, DecorItem item) => (item.Price == 0 && !item.Premium) || save.DecorOwned.Contains(item.Id);
 
         /// <summary>Placed item per slot (the free starter until the player chooses).</summary>
         public static DecorItem Placed(SaveData save, string slot) =>
-            (save.Decor.TryGetValue(slot, out var id) ? Item(id) : null) ?? ForSlot(slot).First(i => i.Price == 0);
+            (save.Decor.TryGetValue(slot, out var id) ? Item(id) : null) ?? ForSlot(slot).First(i => i.Price == 0 && !i.Premium);
 
         public static StudyResult Buy(SaveData save, string itemId)
         {
             var item = Item(itemId);
             if (item == null) return new StudyResult(save, StudyError.UnknownItem);
             if (Owns(save, item)) return new StudyResult(save, StudyError.AlreadyOwned);
+            if (item.Premium) return new StudyResult(save, StudyError.PremiumOnly);
             if (save.Shillings < item.Price) return new StudyResult(save, StudyError.NotEnoughShillings);
             return new StudyResult(save with
             {

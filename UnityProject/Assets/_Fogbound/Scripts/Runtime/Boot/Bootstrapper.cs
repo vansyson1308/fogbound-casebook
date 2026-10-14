@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Fogbound.Services;
 using UnityEngine;
 
@@ -34,7 +35,7 @@ namespace Fogbound.Runtime
             {
                 var cases = new CaseRepository();
                 await cases.LoadIndex(ct);
-                foreach (var entry in cases.Index) await cases.Load(entry.Id, ct);
+                foreach (var entry in cases.Index.Where(e => !e.InPack)) await cases.Load(entry.Id, ct);
 
                 // Tests may install their own services (temp storage, scripted actor) before loading Boot.
                 var services = ServiceLocator.IsReady ? ServiceLocator.Current : await locator.BuildAsync(cases.Find, ct);
@@ -52,10 +53,13 @@ namespace Fogbound.Runtime
                     Screens = screens,
                     Sfx = new Sfx(sfx, gameObject.AddComponent<AudioSource>()),
                 };
+                PackPaths.CdnBase = services.Config.Get(PackPaths.RemoteConfigKey, PackPaths.DefaultCdnBase);
+                Context.Shop = new Shop(Context, new PackInstaller(cases, art));
                 await GameContext.ApplyLocale(save.Current.Settings.Lang);
                 await loc.Preload();
                 ct.ThrowIfCancellationRequested();
 
+                services.Analytics.SetConsent(save.Current.Settings.Analytics);
                 services.Analytics.Event("app_open", new Dictionary<string, object>
                 {
                     ["version"] = Application.version,
@@ -67,6 +71,7 @@ namespace Fogbound.Runtime
                 router.Push(firstScreen);
                 IsBooted = true;
                 _ = DailyNotifications.Replan(Context);
+                _ = Context.Shop.InstallOwnedPacks(ct);
             }
             catch (OperationCanceledException)
             {

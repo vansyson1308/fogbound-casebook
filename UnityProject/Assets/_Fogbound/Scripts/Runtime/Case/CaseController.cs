@@ -206,7 +206,19 @@ namespace Fogbound.Runtime
 
         public TurnResult UseTea(string suspect) => Session.UseTea(suspect);
         public LinkResult Link(string a, string b) => Session.Link(a, b);
-        public HintResult Hint(int tier) => Session.Hint(tier);
+        /// <summary>
+        /// Hattie's hint with the Design Bible §6 budget: 3 free per story case, then owned hints (bought 10 at a time);
+        /// none left → <see cref="CommandError.HintsExhausted"/> so the screen can offer the bundle. Daily hints are free.
+        /// </summary>
+        public HintResult Hint(int tier)
+        {
+            var access = HintPolicy.Check(IsDaily, State.Hints, _ctx.Save.Current.HintsOwned);
+            if (access == HintAccess.NeedsPurchase) return new HintResult { Error = CommandError.HintsExhausted };
+            var r = Session.Hint(tier);
+            if (r.Ok && access == HintAccess.UsesOwned)
+                _ = _ctx.Save.Update(d => d with { HintsOwned = System.Math.Max(0, d.HintsOwned - 1) });
+            return r;
+        }
         public AccusationResult Accuse(string who, string motive, string method, string a, string b) => Session.Accuse(who, motive, method, a, b);
         public void ToggleStar(string cardId) => Session.ToggleStar(cardId);
         public void MarkSeen(IEnumerable<string> cards) => Session.MarkSeen(cards);

@@ -21,6 +21,14 @@ namespace Fogbound.Runtime
         public List<Entry> entries = new List<Entry>();
 
         private Dictionary<string, Sprite> _map;
+        private readonly Dictionary<string, Sprite> _packs = new Dictionary<string, Sprite>();
+
+        /// <summary>Sprites loaded from an installed content pack (Addressables); looked up after the built-in ones.</summary>
+        public void Register(IEnumerable<Sprite> sprites)
+        {
+            foreach (var s in sprites)
+                if (s != null) _packs[s.name] = s;
+        }
 
         public Sprite Get(string id)
         {
@@ -31,7 +39,7 @@ namespace Fogbound.Runtime
                 foreach (var e in entries)
                     if (!string.IsNullOrEmpty(e.id) && e.sprite != null) _map[e.id] = e.sprite;
             }
-            return _map.TryGetValue(id, out var s) ? s : null;
+            return _map.TryGetValue(id, out var s) ? s : _packs.TryGetValue(id, out var p) ? p : null;
         }
 
         /// <summary>Small (256-px) evidence icon when one exists, else the full image.</summary>

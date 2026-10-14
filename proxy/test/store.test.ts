@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { listReports, parseVerify, verifyPurchase, type KvLike } from "../src/store.ts";
+import { deleteDeviceData, listReports, parseVerify, verifyPurchase, type KvLike } from "../src/store.ts";
 
 function memoryKv(): KvLike & { data: Map<string, string> } {
   const data = new Map<string, string>();
@@ -11,6 +11,9 @@ function memoryKv(): KvLike & { data: Map<string, string> } {
     },
     async put(k, v) {
       data.set(k, v);
+    },
+    async delete(k) {
+      data.delete(k);
     },
     async list({ prefix }) {
       return { keys: [...data.keys()].filter((k) => k.startsWith(prefix)).sort().map((name) => ({ name })), list_complete: true };
@@ -55,4 +58,14 @@ test("exports reports newer than since, oldest first, capped", async () => {
   assert.deepEqual(all.map((r) => r.reply), ["one", "three"]);
   assert.deepEqual((await listReports(kv, 1000, 10)).map((r) => r.at), [3000]);
   assert.equal((await listReports(kv, 0, 1)).length, 1);
+});
+
+test("deletes only this device's logs and reports", async () => {
+  const kv = memoryKv();
+  await kv.put("log:1:devA", "{}");
+  await kv.put("log:2:devB", "{}");
+  await kv.put("report:3:devA", "{}");
+  await kv.put("iap:mock:t1", "devA");
+  assert.equal(await deleteDeviceData(kv, "devA"), 2);
+  assert.deepEqual([...kv.data.keys()].sort(), ["iap:mock:t1", "log:2:devB"]);
 });

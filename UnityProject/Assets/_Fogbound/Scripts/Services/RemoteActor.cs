@@ -12,6 +12,9 @@ namespace Fogbound.Services
     public interface IRemoteActor
     {
         Task Report(ReplyReport report, CancellationToken ct);
+
+        /// <summary>Deletes this device's turn logs and reports on the proxy. Returns how many records were removed.</summary>
+        Task<int> DeleteMyData(CancellationToken ct);
     }
 
     public sealed record ReplyReport(string CaseId, string SuspectId, int Turn, string Reason, string Reply);

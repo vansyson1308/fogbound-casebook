@@ -15,20 +15,20 @@ MonoBehaviour:
   m_DefaultGroup: 9a0457264407cb3479d9324f6bb79f88
   m_currentHash:
     serializedVersion: 2
-    Hash: afef8db428b5b4590fe39cb088e94d4b
+    Hash: 00000000000000000000000000000000
   m_OptimizeCatalogSize: 0
-  m_BuildRemoteCatalog: 0
+  m_BuildRemoteCatalog: 1
   m_CatalogRequestsTimeout: 0
   m_DisableCatalogUpdateOnStart: 0
   m_InternalIdNamingMode: 0
   m_InternalBundleIdMode: 1
   m_AssetLoadMode: 0
   m_BundledAssetProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider
   m_AssetBundleProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider
   m_IgnoreUnsupportedFilesInBuild: 0
   m_UniqueBundleIds: 0
   m_EnableJsonCatalog: 0
@@ -51,9 +51,9 @@ MonoBehaviour:
   m_CheckForContentUpdateRestrictionsOption: 0
   m_MonoScriptBundleCustomNaming: 
   m_RemoteCatalogBuildPath:
-    m_Id: 
+    m_Id: 527f5af96f0fd2d4cb56105e4107743d
   m_RemoteCatalogLoadPath:
-    m_Id: 
+    m_Id: 37bfd43648705af4493dbf60ac89ff27
   m_ContentStateBuildPathProfileVariableName: 
   m_CustomContentStateBuildPath: 
   m_ContentStateBuildPath: 
@@ -61,6 +61,7 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: de56874f1bf1f7c4b942ae1ee9d018df, type: 2}
+  - {fileID: 11400000, guid: f24d59b94e488a64f8818c19ade05658, type: 2}
   - {fileID: 11400000, guid: 815ad0b5de27d3c44bef01adbeffccc7, type: 2}
   - {fileID: 11400000, guid: 4e5069e05a9ea2f4e821ab54220d289a, type: 2}
   - {fileID: 11400000, guid: 58c25d4a71e59df43b0755b553065b24, type: 2}
@@ -77,7 +78,7 @@ MonoBehaviour:
       - m_Id: 0c99df652ef29a045aca9f5bd3df9f94
         m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
       - m_Id: 37bfd43648705af4493dbf60ac89ff27
-        m_Value: <undefined>
+        m_Value: '{Fogbound.Runtime.PackPaths.CdnBase}/[BuildTarget]'
       - m_Id: 527f5af96f0fd2d4cb56105e4107743d
         m_Value: 'ServerData/[BuildTarget]'
       - m_Id: 84244e25135151b4cb3582c69915b548
@@ -107,6 +108,7 @@ MonoBehaviour:
     - Locale
     - Locale-en
     - Locale-vi
+    - pack:pack1
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 41c4c7bd12558e5468c0bd52aa2997aa, type: 2}

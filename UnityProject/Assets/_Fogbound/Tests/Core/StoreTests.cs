@@ -1,0 +1,60 @@
+#nullable enable
+using System.Linq;
+using Fogbound.Core;
+using NUnit.Framework;
+
+namespace Fogbound.Tests.Core
+{
+    public class StoreTests
+    {
+        [Test]
+        public void Should_UnlockPackOnce_When_PackBoughtOrRestoredTwice()
+        {
+            var s = Entitlements.Apply(SaveData.New(), "pack1_lamplighter");
+            s = Entitlements.Apply(s, "pack1_lamplighter");
+            CollectionAssert.AreEqual(new[] { StoreCatalog.Pack1 }, s.OwnedPacks.ToArray());
+            Assert.IsTrue(Entitlements.OwnsPack(s, StoreCatalog.Pack1));
+            Assert.IsTrue(Entitlements.OwnsPack(SaveData.New(), null), "free content needs no pack");
+            Assert.IsTrue(Entitlements.Owns(s, "pack1_lamplighter"));
+        }
+
+        [Test]
+        public void Should_StackHints_When_ConsumableBought()
+        {
+            var s = Entitlements.Apply(Entitlements.Apply(SaveData.New(), "hints_10"), "hints_10");
+            Assert.AreEqual(20, s.HintsOwned);
+            Assert.IsFalse(Entitlements.Owns(s, "hints_10"), "consumables are never 'owned'");
+        }
+
+        [Test]
+        public void Should_GrantWholeSetOnlyByPurchase_When_DecorSetBought()
+        {
+            var rich = SaveData.New() with { Shillings = 999 };
+            Assert.AreEqual(StudyError.PremiumOnly, Study.Buy(rich, "wall_gaslamp").Error);
+            Assert.AreEqual(StudyError.NotOwned, Study.Place(rich, "wall_gaslamp").Error);
+            var s = Entitlements.Apply(rich, "decor_gaslight");
+            Assert.IsTrue(Study.Catalog.Where(i => i.Set == "gaslight").All(i => Study.Owns(s, i)));
+            Assert.IsTrue(Study.Place(s, "wall_gaslamp").Ok);
+            Assert.AreEqual(999, s.Shillings, "no Shillings spent");
+        }
+
+        [Test]
+        public void Should_KeepEveryProductKnown_When_CatalogDefined()
+        {
+            Assert.AreEqual(StoreCatalog.Products.Count, StoreCatalog.Products.Select(p => p.Id).Distinct().Count());
+            Assert.AreEqual("pack1_lamplighter", StoreCatalog.ForPack(StoreCatalog.Pack1)!.Id);
+            var s = SaveData.New();
+            Assert.AreSame(s, Entitlements.Apply(s, "no_such_product"), "unknown products change nothing");
+        }
+
+        [TestCase(false, 0, 0, HintAccess.Free)]
+        [TestCase(false, 2, 0, HintAccess.Free)]
+        [TestCase(false, 3, 4, HintAccess.UsesOwned)]
+        [TestCase(false, 3, 0, HintAccess.NeedsPurchase)]
+        [TestCase(true, 9, 0, HintAccess.Free)]
+        public void Should_GiveThreeFreeHintsThenSpendOwned_When_StoryCase(bool daily, int used, int owned, HintAccess expected)
+        {
+            Assert.AreEqual(expected, HintPolicy.Check(daily, used, owned));
+        }
+    }
+}

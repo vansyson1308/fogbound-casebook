@@ -64,6 +64,8 @@ public final class FogboundSpeech {
                 intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag);
                 intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
                 intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+                // Keep audio on the device where the recogniser supports it (privacy policy).
+                intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
                 recognizer.startListening(intent);
             }
         });

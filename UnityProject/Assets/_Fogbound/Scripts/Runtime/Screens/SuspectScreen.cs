@@ -172,6 +172,12 @@ namespace Fogbound.Runtime
         public void StartVoice()
         {
             if (_busy || _listening || !input.interactable || !Context.VoiceAvailable) return;
+            // Cloud transcription sends audio to our server: the consent sheet comes first; the player then holds again.
+            if (Context.Services.Speech is CloudSpeech && !Context.Settings.AiConsent)
+            {
+                _ = EnsureConsent();
+                return;
+            }
             var attempt = ++_voiceAttempt;
             SetListening(true);
             input.text = "";
@@ -246,7 +252,7 @@ namespace Fogbound.Runtime
             consentPanel.transform.SetAsLastSibling();
             var agreed = await _consent.Awaitable;
             if (agreed) await Context.UpdateSettings(st => st with { AiConsent = true });
-            typing.SetActive(agreed);
+            typing.SetActive(agreed && _busy);
             return agreed;
         }
 

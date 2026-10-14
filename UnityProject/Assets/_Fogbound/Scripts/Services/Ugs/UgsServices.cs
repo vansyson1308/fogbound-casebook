@@ -93,6 +93,14 @@ namespace Fogbound.Services
             }
         }
 
+        public async Task DeleteAll()
+        {
+            await _local.DeleteAll();
+            if (!Ugs.Ready) return;
+            await CloudSaveService.Instance.Data.Player.DeleteAllAsync(new Unity.Services.CloudSave.Models.Data.Player.DeleteAllOptions());
+            await AuthenticationService.Instance.DeleteAccountAsync();
+        }
+
         public async Task Set(string key, string json)
         {
             await _local.Set(key, json);
@@ -205,8 +213,25 @@ namespace Fogbound.Services
     public sealed class UgsAnalytics : IAnalytics
     {
         private readonly IAnalytics _local;
+        private bool _consent = true;
 
         public UgsAnalytics(IAnalytics local) => _local = local;
+
+        public void SetConsent(bool granted)
+        {
+            _consent = granted;
+            _local.SetConsent(granted);
+            if (!Ugs.Ready) return;
+            var consent = UnityEngine.UnityConsent.EndUserConsent.GetConsentState();
+            consent.AnalyticsIntent = granted ? UnityEngine.UnityConsent.ConsentStatus.Granted : UnityEngine.UnityConsent.ConsentStatus.Denied;
+            UnityEngine.UnityConsent.EndUserConsent.SetConsentState(consent);
+        }
+
+        public void RequestDataDeletion()
+        {
+            _local.RequestDataDeletion();
+            if (Ugs.Ready) AnalyticsService.Instance.RequestDataDeletion();
+        }
 
         public void Start()
         {
@@ -221,7 +246,7 @@ namespace Fogbound.Services
         public void Event(string name, IDictionary<string, object>? props = null)
         {
             _local.Event(name, props);
-            if (!Ugs.Ready) return;
+            if (!Ugs.Ready || !_consent) return;
             try
             {
                 var e = new CustomEvent(name);

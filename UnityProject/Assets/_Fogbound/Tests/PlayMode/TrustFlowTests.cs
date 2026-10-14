@@ -42,6 +42,8 @@ namespace Fogbound.Tests.PlayMode
                 Reports.Add(report);
                 return Task.CompletedTask;
             }
+
+            public Task<int> DeleteMyData(CancellationToken ct) => Task.FromResult(0);
         }
 
         private string _dir;

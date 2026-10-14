@@ -72,6 +72,8 @@ namespace Fogbound.Services
             var ugs = set with
             {
                 Storage = new UgsStorage(set.Storage),
+                // Real store purchases need the proxy for receipt checks; without one the mock store stays (dev builds).
+                Purchases = set.Ai is IReceiptVerifier verifier ? new UgsPurchases(verifier) : set.Purchases,
                 Leaderboard = new UgsLeaderboard(set.Leaderboard),
                 Config = config,
                 Analytics = analytics,

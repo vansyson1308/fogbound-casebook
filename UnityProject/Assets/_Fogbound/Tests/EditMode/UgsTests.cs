@@ -35,5 +35,26 @@ namespace Fogbound.Tests.EditMode
             CollectionAssert.AllItemsAreUnique(ids);
             Assert.AreEqual(ids[0], LocalNotify.NumericId(Reminders.Ids[0]));
         }
+
+        [Test]
+        public void Should_ForgetEverything_When_StorageDeleted()
+        {
+            var dir = System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath, "del_" + System.Guid.NewGuid().ToString("N"));
+            var storage = new MockStorage(dir);
+            storage.Set("fogbound_save_v1", "{}").GetAwaiter().GetResult();
+            storage.DeleteAll().GetAwaiter().GetResult();
+            Assert.IsNull(storage.Get("fogbound_save_v1").GetAwaiter().GetResult());
+            Assert.IsNull(new MockStorage(dir).Get("fogbound_save_v1").GetAwaiter().GetResult(), "gone from disk too");
+            System.IO.Directory.Delete(dir, true);
+        }
+
+        [Test]
+        public void Should_StoreAnalyticsChoice_When_ToggledInSettings()
+        {
+            var off = SettingsRules.Apply(new SettingsData(), SettingsRules.Analytics, SettingsRules.Off);
+            Assert.IsFalse(off.Analytics);
+            Assert.AreEqual(SettingsRules.Off, SettingsRules.Selected(off, SettingsRules.Analytics));
+            Assert.IsTrue(new SettingsData().Analytics, "on by default");
+        }
     }
 }

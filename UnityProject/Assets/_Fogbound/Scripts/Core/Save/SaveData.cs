@@ -33,6 +33,10 @@ namespace Fogbound.Core
         public IReadOnlyList<string> Achievements { get; init; } = Array.Empty<string>();
         /// <summary>"caseId:variant" keys already paid XP/Shillings (replays and reopens pay nothing).</summary>
         public IReadOnlyList<string> Rewarded { get; init; } = Array.Empty<string>();
+
+        // M4 additions.
+        /// <summary>Content packs unlocked by purchase or restore (e.g. "pack1").</summary>
+        public IReadOnlyList<string> OwnedPacks { get; init; } = Array.Empty<string>();
         public NotifyPrefs Notify { get; init; } = new NotifyPrefs();
 
         public static SaveData New() => new SaveData();
@@ -125,6 +129,8 @@ namespace Fogbound.Core
         public bool AccessibleFont { get; init; }
         /// <summary>The player accepted that typed/spoken questions go to our server and a third-party model.</summary>
         public bool AiConsent { get; init; }
+        /// <summary>Share anonymous play statistics (gameplay events only). On by default; Settings can turn it off.</summary>
+        public bool Analytics { get; init; } = true;
     }
 
     public sealed class SaveFormatException : Exception

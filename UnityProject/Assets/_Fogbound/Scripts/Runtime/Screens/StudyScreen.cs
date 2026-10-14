@@ -20,6 +20,7 @@ namespace Fogbound.Runtime
         public const string AchievementsTab = "achievements";
 
         [SerializeField] private Button back;
+        [SerializeField] private Button shopButton;
         [SerializeField] private TMP_Text shillings;
         [SerializeField] private TMP_Text titleLine;
         [SerializeField] private Button[] tabs = new Button[3];
@@ -58,6 +59,7 @@ namespace Fogbound.Runtime
         protected override void OnBound()
         {
             back.onClick.AddListener(Router.Pop);
+            shopButton.onClick.AddListener(() => Router.Push(Context.Screens.shop));
             var ids = new[] { RoomTab, LibraryTab, AchievementsTab };
             for (var i = 0; i < tabs.Length; i++)
             {

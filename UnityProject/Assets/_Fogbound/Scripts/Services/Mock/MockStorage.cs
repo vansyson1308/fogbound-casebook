@@ -38,6 +38,14 @@ namespace Fogbound.Services
             return Task.FromResult<string?>(json);
         }
 
+        public Task DeleteAll()
+        {
+            _memory.Clear();
+            if (_directory != null && Directory.Exists(_directory))
+                foreach (var f in Directory.GetFiles(_directory)) File.Delete(f);
+            return Task.CompletedTask;
+        }
+
         public Task Set(string key, string json)
         {
             Validate(key);

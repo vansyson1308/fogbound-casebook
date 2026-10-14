@@ -31,6 +31,9 @@ namespace Fogbound.Runtime
         public Loc Loc { get; }
         public ScreenCatalog Screens { get; set; }
 
+        /// <summary>Purchases, entitlements and pack installs (set by the Bootstrapper).</summary>
+        public Shop Shop { get; set; }
+
         /// <summary>One-shot effects; silent unless the Bootstrapper wires a catalog.</summary>
         public Sfx Sfx { get; set; } = Sfx.Silent;
         public SettingsData Settings => Save.Current.Settings;
@@ -73,6 +76,7 @@ namespace Fogbound.Runtime
             var next = change(Settings);
             var langChanged = next.Lang != Settings.Lang;
             await Save.Update(d => d with { Settings = next });
+            Services.Analytics.SetConsent(next.Analytics);
             if (langChanged)
             {
                 await ApplyLocale(next.Lang);
@@ -90,6 +94,30 @@ namespace Fogbound.Runtime
             await Loc.Preload(caseId);
             ActiveCase = CaseController.Open(this, data);
             return ActiveCase;
+        }
+
+        /// <summary>
+        /// "Delete my data": the proxy's logs/reports for this device, analytics, the cloud copy and account, then the
+        /// local save. The caller reloads the Boot scene afterwards (a fresh start).
+        /// </summary>
+        public async Task DeleteAllData()
+        {
+            CloseCase();
+            if (Services.Ai is IRemoteActor remote)
+            {
+                try
+                {
+                    await remote.DeleteMyData(CancellationToken.None);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[privacy] proxy deletion failed: {e.Message}");
+                }
+            }
+            Services.Analytics.RequestDataDeletion();
+            await Services.Storage.DeleteAll();
+            await Save.Save(SaveData.New());
+            UnityEngine.PlayerPrefs.DeleteAll();
         }
 
         /// <summary>Opens (or returns the already open) Morning Edition for <paramref name="pick"/>.</summary>
@@ -111,7 +139,7 @@ namespace Fogbound.Runtime
 
         /// <summary>The case to resume from the title's Continue button, if any.</summary>
         public string InProgressCaseId() =>
-            Save.Current.Cases.Where(kv => !kv.Key.StartsWith("me:") && Cases.Index.Any(e => e.Id == kv.Key)
+            Save.Current.Cases.Where(kv => !kv.Key.StartsWith("me:") && Cases.Index.Any(e => e.Id == kv.Key) && Cases.IsLoaded(kv.Key)
                                            && kv.Value.Status == CaseProgressMapper.StatusName(CaseStatus.InProgress) && kv.Value.Cards.Count > 0)
                 .Select(kv => kv.Key).FirstOrDefault();
 

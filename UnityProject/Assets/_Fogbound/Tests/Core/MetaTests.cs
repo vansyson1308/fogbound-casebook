@@ -94,7 +94,7 @@ namespace Fogbound.Tests.Core
         public void Should_HaveFreeStarterInEverySlot_When_CatalogDefined()
         {
             foreach (var slot in Study.Slots)
-                Assert.AreEqual(1, Study.ForSlot(slot).Count(i => i.Price == 0), slot);
+                Assert.AreEqual(1, Study.ForSlot(slot).Count(i => i.Price == 0 && !i.Premium), slot + ": one free starter");
             Assert.AreEqual(Study.Catalog.Count, Study.Catalog.Select(i => i.Id).Distinct().Count());
         }
 

@@ -151,9 +151,9 @@ namespace Fogbound.Tests.EditMode
         public void Should_SucceedAndRemember_When_BuyingNonConsumable()
         {
             var shop = new MockPurchases();
-            Assert.IsTrue(shop.Buy("full_casebook").GetAwaiter().GetResult().Success);
+            Assert.IsTrue(shop.Buy("pack1_lamplighter").GetAwaiter().GetResult().Success);
             Assert.IsFalse(shop.Buy("nope").GetAwaiter().GetResult().Success);
-            CollectionAssert.AreEqual(new[] { "full_casebook" }, shop.Owned().GetAwaiter().GetResult().ToArray());
+            CollectionAssert.AreEqual(new[] { "pack1_lamplighter" }, shop.Owned().GetAwaiter().GetResult().ToArray());
         }
 
         [Test]

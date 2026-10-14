@@ -27,6 +27,13 @@ namespace Fogbound.Services
 
         public void Milestone(string name) => Record(name, null, true);
 
+        /// <summary>Local ring only: kept for the debug overlay regardless of consent (nothing leaves the device).</summary>
+        public bool Consent { get; private set; } = true;
+
+        public void SetConsent(bool granted) => Consent = granted;
+
+        public void RequestDataDeletion() => _recent.Clear();
+
         private void Record(string name, IDictionary<string, object>? props, bool milestone)
         {
             if (string.IsNullOrEmpty(name)) throw new ArgumentException("Event name is required.", nameof(name));

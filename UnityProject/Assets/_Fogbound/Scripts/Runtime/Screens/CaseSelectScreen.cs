@@ -7,7 +7,10 @@ using UnityEngine.UI;
 
 namespace Fogbound.Runtime
 {
-    /// <summary>Chapter map: one door per case (others locked), solved stamp and rank badge.</summary>
+    /// <summary>
+    /// Chapter map: one door per case (others locked), solved stamp and rank badge; then one door per pack case —
+    /// locked (opens the shop), downloadable (installs with progress) or ready.
+    /// </summary>
     public sealed class CaseSelectScreen : ScreenBase
     {
         public const int CasesPerChapter = 3;
@@ -61,6 +64,66 @@ namespace Fogbound.Runtime
                 var id = entry.Id;
                 door.onClick.AddListener(() => _ = Open(id));
             }
+            AddPackDoors();
+        }
+
+        private void AddPackDoors()
+        {
+            var save = Context.Save.Current;
+            foreach (var entry in Context.Cases.Index.Where(e => e.InPack).OrderBy(e => e.Chapter).ThenBy(e => e.Order))
+            {
+                var door = UiList.Add(doorTemplate, doors, entry.Id);
+                var product = StoreCatalog.ForPack(entry.Pack);
+                Text(door, "Number").text = Context.Loc.Ui(product != null ? "ui.shop." + product.Id : "ui.cases.pack");
+                door.transform.Find("Badge").GetComponent<Image>().enabled = false;
+                var title = Text(door, "Title");
+                var status = Text(door, "Status");
+                var id = entry.Id;
+                var pack = entry.Pack;
+                if (!Entitlements.OwnsPack(save, pack))
+                {
+                    title.text = Context.Loc.Ui("ui.cases.packLocked");
+                    status.text = Context.Loc.Ui("ui.cases.packShop");
+                    door.onClick.AddListener(() => Router.Push(Context.Screens.shop));
+                    continue;
+                }
+                var data = Context.Cases.Find(id);
+                title.text = data != null ? Context.Loc.Get(id, StringKeys.CaseTitle(id), data.Title) : Context.Loc.Ui("ui.cases.packDownload");
+                save.Cases.TryGetValue(id, out var progress);
+                status.text = data == null ? "" : StatusKey(progress) is { } key ? Context.Loc.Ui(key) : "";
+                door.onClick.AddListener(() => _ = OpenPackCase(id, pack, status));
+            }
+        }
+
+        private async Awaitable OpenPackCase(string caseId, string pack, TMP_Text status)
+        {
+            if (!Context.Shop.Packs.IsInstalled(pack))
+            {
+                void Show(string p, float f)
+                {
+                    if (p == pack && status != null) status.text = Context.Loc.UiFormat("ui.shop.downloading", Mathf.RoundToInt(f * 100));
+                }
+                Context.Shop.Packs.Progress += Show;
+                bool ok;
+                try
+                {
+                    ok = await Context.Shop.Packs.Install(pack, destroyCancellationToken);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                finally
+                {
+                    Context.Shop.Packs.Progress -= Show;
+                }
+                if (!ok)
+                {
+                    if (status != null) status.text = Context.Loc.Ui("ui.cases.packOffline");
+                    return;
+                }
+            }
+            await Open(caseId);
         }
 
         private async Awaitable Open(string caseId)

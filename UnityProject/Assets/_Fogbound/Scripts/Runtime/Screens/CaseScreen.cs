@@ -120,6 +120,13 @@ namespace Fogbound.Runtime
         {
             _hintTier = tier;
             var h = _case.Hint(tier);
+            if (h.Error == CommandError.HintsExhausted)
+            {
+                // Out of free hints: offer the bundle in the shop (prices from the store, never hard-coded).
+                hattie.Show(Context.Art.Get("char_hattie_worried"), Context.Loc.Ui("ui.hint.out"), Context.Loc.Ui("ui.hint.thanks"), null,
+                    Context.Loc.Ui("ui.hint.shop"), () => Router.Push(Context.Screens.shop));
+                return;
+            }
             if (!h.Ok) return;
             var face = Context.Art.Get(tier == 3 ? "char_hattie_smile" : "char_hattie_thinking");
             var line = HintLine(h);

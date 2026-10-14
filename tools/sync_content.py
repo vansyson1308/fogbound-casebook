@@ -5,7 +5,7 @@ Copy canonical content into the Unity project.
   content/minis/*.json              → UnityProject/Assets/StreamingAssets/minis/
   content/strings/<lang>/*.json     → UnityProject/Assets/_Fogbound/Localization/Source/<lang>/   (imported by an Editor script into String Tables)
   content/prompts/*                 → UnityProject/Assets/StreamingAssets/prompts/  (the proxy also bundles them)
-Paid cases (free: false) go to UnityProject/Assets/_Fogbound/Content/Packs/<packId>/ for Addressables.
+Paid cases (free: false) go to UnityProject/Assets/_Fogbound/Content/Packs/<pack>/ for Addressables (index lists them with "pack").
 Runs the validator first and aborts on failure.
 """
 import json, os, shutil, subprocess, sys, glob
@@ -27,7 +27,10 @@ for p in sorted(glob.glob(os.path.join(root, "content", "cases", "*.json"))):
         put(p, os.path.join(up, "StreamingAssets", "cases", os.path.basename(p)))
         entry["path"] = "cases/" + os.path.basename(p)
     else:
-        put(p, os.path.join(up, "_Fogbound", "Content", "Packs", f"chapter{c['chapter']}", os.path.basename(p)))
+        # Paid cases ship in their pack's Addressables group (Editor: Fogbound/Content/Build Pack Groups).
+        pack = c.get("pack") or f"chapter{c['chapter']}"
+        put(p, os.path.join(up, "_Fogbound", "Content", "Packs", pack, os.path.basename(p)))
+        entry["pack"] = pack
     index.append(entry)
 # StreamingAssets can't be listed on Android, so the game reads this index instead.
 idx = os.path.join(up, "StreamingAssets", "cases", "index.json")
