@@ -65,16 +65,14 @@ namespace Fogbound.Services
         public const uint App = 480; // Valve's public test app (Spacewar) until the real AppID exists.
         public static readonly IReadOnlyDictionary<string, uint> DlcByPack = new Dictionary<string, uint> { [CoreCatalog.Pack1] = 0 };
 
-        /// <summary>Game achievement id → Steam API name (create these in Steamworks → Achievements).</summary>
-        public static readonly IReadOnlyDictionary<string, string> Achievements = CoreAchievements.All.ToDictionary(id => id, id => "ACH_" + id.ToUpperInvariant());
     }
 
     public sealed class SteamPlatformAchievements : IPlatformAchievements
     {
         public void Unlock(string achievementId)
         {
-            if (!Steam.Ready || !SteamIds.Achievements.TryGetValue(achievementId, out var api)) return;
-            SteamUserStats.SetAchievement(api);
+            if (!Steam.Ready) return;
+            SteamUserStats.SetAchievement(CoreAchievements.PlatformIds(achievementId).steam);
             SteamUserStats.StoreStats();
         }
     }

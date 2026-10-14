@@ -33,8 +33,12 @@ namespace Fogbound.EditorTools
         public static bool Atlased(string path) =>
             Group(path) == "UI" || (Group(path) == "Evidence" && path.EndsWith("_256.png", System.StringComparison.OrdinalIgnoreCase));
 
-        /// <summary>DECISION: scenes keep mipmaps (they are panned/zoomed out); everything shown at ~1:1 has none.</summary>
-        public static bool Mipmaps(string group) => group == "Scenes";
+        /// <summary>
+        /// DECISION: no mipmaps anywhere. Scenes had them (they are zoomed out in landscape), but a non-power-of-two
+        /// texture with mipmaps silently imported as RGBA32 instead of ASTC — 8 MB per scene in the build. Bilinear
+        /// sampling at the ~0.6× landscape fit looks fine on the painted art.
+        /// </summary>
+        public static bool Mipmaps(string group) => false;
 
         private void OnPreprocessTexture()
         {

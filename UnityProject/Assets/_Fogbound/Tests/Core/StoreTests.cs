@@ -65,5 +65,15 @@ namespace Fogbound.Tests.Core
         {
             Assert.AreEqual(remaining, InterrogationBudget.Remaining(cap, bonus, packs, used));
         }
+
+        [Test]
+        public void Should_ListSeasonalCaseOnlyDuringSale_When_NotOwned()
+        {
+            var xmas = StoreCatalog.Find("seasonal_xmas")!;
+            Assert.IsFalse(StoreCatalog.Listed(xmas, "", owned: false));
+            Assert.IsTrue(StoreCatalog.Listed(xmas, StoreCatalog.Xmas, owned: false));
+            Assert.IsTrue(StoreCatalog.Listed(xmas, "", owned: true), "owners keep it after the sale");
+            Assert.IsTrue(StoreCatalog.Listed(StoreCatalog.Find("pack1_lamplighter")!, "", owned: false));
+        }
     }
 }

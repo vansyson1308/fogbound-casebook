@@ -1,0 +1,305 @@
+{
+  "schema": 2,
+  "id": "m17_rose",
+  "chapter": 0,
+  "order": 17,
+  "title": "The Yellow Rose",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "LOVE TELEGRAM WILTS ON THE WIRE — 'RED' ROSE ARRIVES 'YELLOW'",
+    "summary": "On Thursday 30 October 1890 a love telegram in the language of flowers, handed in at the Ravensgate Street telegraph office, reached its sweetheart with one word changed — and broke off a courtship.",
+    "briefing": [
+      "A love letter in flowers, Detective. Red rose for love. It arrived yellow — love that is fading — and the young lady has sent back all his letters.",
+      "Mr Arthur Quill, bank clerk, handed it in at seven for Miss Violet Harker, the Postmaster's daughter. Only two people were near it: Ned Prentice, the clerk at the key, and Lady Clara Fenwick, who sat at the customers' desk writing a wire of her own.",
+      "Mr Quill swears he wrote RED. Somebody, it seems, has opinions about roses."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "telegraph_office",
+      "title": "The Telegraph Office, Ravensgate Street",
+      "art": "scene_c03_telegraph",
+      "ambience": "amb_telegraph_tick",
+      "hotspots": [
+        { "id": "h_form", "kind": "evidence", "fact": "f_form", "shape": { "x": 0.79, "y": 0.57, "w": 0.06, "h": 0.05 } },
+        { "id": "h_tape", "kind": "evidence", "fact": "f_tape", "shape": { "x": 0.22, "y": 0.48, "w": 0.12, "h": 0.14 } },
+        { "id": "h_basket", "kind": "evidence", "fact": "f_basket", "shape": { "x": 0.908, "y": 0.83, "w": 0.09, "h": 0.165 } },
+        { "id": "h_clock", "kind": "flavour", "text": "The office clock. Every wire is timed by it, to the minute. It keeps no secrets, only the hour.", "shape": { "x": 0.47, "y": 0.02, "w": 0.12, "h": 0.18 } },
+        { "id": "h_pigeonholes", "kind": "flavour", "text": "Pigeonholes of forms, sorted by district. Love, debt and funerals, all in the same neat stacks.", "shape": { "x": 0.33, "y": 0.21, "w": 0.32, "h": 0.2 } },
+        { "id": "h_cat_stool", "kind": "inkwell", "text": "Inkwell sits on the clerk's tall stool, tail tapping. Dot. Dash. Dot. It probably means fish.", "overlay": "char_inkwell_sit", "shape": { "x": 0.66, "y": 0.6, "w": 0.11, "h": 0.1 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "prentice",
+      "name": "Ned Prentice",
+      "age": 19,
+      "role": "clerk at the Ravensgate Street telegraph office, on the evening key",
+      "portrait": "char_c03_prentice",
+      "personality": "Quick, eager to please, proud of his speed on the telegraph key. Ink always on his fingers. Shy and hopelessly sweet on the Postmaster's daughter. Goes pale and talks too fast when frightened.",
+      "speechStyle": "'Sir' in every sentence, a touch of London in the vowels, telegraph habits ('received', 'all in order', 'stop'). Rushes when nervous.",
+      "coverStory": {
+        "A": "LIE: You sent Mr Quill's wire at twenty past seven exactly as written, word for word. (In truth at ten past seven you scraped RED off his form with your penknife and printed YELLOW over it, because you are sweet on Miss Violet yourself; the scrapings went in your basket.)",
+        "B": "TRUE: You sent Mr Quill's wire at twenty past seven exactly as written, word for word. At ten past seven Lady Clara read the Quill form on the spike, said 'Not again', and sent you to the back for a fresh nib; she was alone with the spike a full minute.",
+        "C": "LIE: You sent Mr Quill's wire at twenty past seven exactly as written, word for word. (In truth Mr Quill called you 'Ink-fingers' and short-paid you a penny at seven; at twenty past you tapped YELLOW down the wire though his form says RED.)"
+      },
+      "tells": { "A": "You hide your penknife hand whenever the form is mentioned.", "C": "You go scarlet whenever ink is mentioned." },
+      "deflectTopics": ["Miss Violet", "Mr Quill's manners"],
+      "fallbackLines": [
+        "Beg pardon, sir — could you send that again?",
+        "All in order, sir. Received and understood.",
+        "I'd better not say, sir. The Postmaster is very strict."
+      ],
+      "breakLine": {
+        "A": "She brings the Postmaster's tea down at six, sir, and she smiles at me. At me! And he'd have had her at the bandstand Sunday. I only changed one word, sir. One.",
+        "B": "Alright, sir — I'm sweet on Miss Violet. Have been since the summer. But I'd never spoil her Sunday, sir. Never. Stop.",
+        "C": "'Ink-fingers', sir, and five pennies for a sixpenny wire — and him Miss Violet's young man! My hand just... tapped yellow. I'm sorry, sir. Truly."
+      }
+    },
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "wife of Lord Percival Fenwick; amateur botanist",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. In mourning for her mother. Knows the language of flowers as well as their Latin names. Turns icy when someone she loves is wronged.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "TRUE: You came in at five to seven to wire the Botanical Society and sat at the customers' desk till half past. You never touched another soul's form. At ten past seven you saw the young clerk at the spike with a penknife, scratching at a form, red to the ears.",
+        "B": "LIE: You came in at five to seven to wire the Botanical Society and sat at the customers' desk till half past. You never touched another soul's form. (In truth Arthur Quill jilted your god-daughter last spring when he learned her money was in trust; at ten past seven, alone at the spike, you struck out RED and wrote YELLOW above it, after practising the word on your mourning paper.)",
+        "C": "TRUE: You came in at five to seven to wire the Botanical Society and sat at the customers' desk till half past. You never touched another soul's form. At seven you heard Mr Quill call the clerk 'Ink-fingers' and throw down five pennies for a sixpenny wire."
+      },
+      "tells": { "B": "You smooth your black cuffs whenever Mr Quill is mentioned." },
+      "deflectTopics": ["your mourning", "your god-daughter"],
+      "fallbackLines": [
+        "I hardly think that is a question, Detective.",
+        "One does not prune a rose by shouting at it. Try again.",
+        "You will forgive me if I decline to answer."
+      ],
+      "breakLine": {
+        "A": "Very well. I have asked Madame Roux to dye two of my black gowns lilac — a month early. Mama would have hated me in black so long. That is my secret, Detective.",
+        "B": "Arthur Quill courted my god-daughter last spring, Detective, and dropped her the day he learned her money was in trust. A yellow rose is the kindest thing anyone will ever send him.",
+        "C": "Very well. I have asked Madame Roux to dye two of my black gowns lilac — a month early. Mama would have hated me in black so long. That is my secret, Detective."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "At seven Mr Arthur Quill handed in a telegram for Miss Violet Harker in the language of flowers: RED ROSE PRIMROSE SUNDAY BANDSTAND — 'I love you; meet me Sunday at the bandstand'. It went out at twenty past seven. Miss Harker received YELLOW ROSE — love that is fading — and has returned his letters.",
+      "cardText": "Quill handed in RED ROSE at 7; Violet received YELLOW ROSE.",
+      "clueTokens": ["YELLOW", "7"]
+    },
+    {
+      "id": "f_form", "type": "evidence", "source": "h_form", "variants": "all", "required": ["A", "B"],
+      "variantText": {
+        "A": "Mr Quill's form, on the spike by the customers' desk: RED ROSE PRIMROSE SUNDAY BANDSTAND — but RED has been scraped thin with a blade, and YELLOW printed over it in neat clerk's capitals.",
+        "B": "Mr Quill's form, on the spike by the customers' desk: RED ROSE PRIMROSE SUNDAY BANDSTAND — but RED has been struck through with one fine stroke, and YELLOW written above it in a lady's slanting hand.",
+        "C": "Mr Quill's form, on the spike by the customers' desk: RED ROSE PRIMROSE SUNDAY BANDSTAND, in his own hand. Untouched."
+      },
+      "variantCardText": {
+        "A": "Quill's form: RED scraped off with a blade; YELLOW printed over it in clerk's capitals.",
+        "B": "Quill's form: RED struck through; YELLOW written above in a lady's slanting hand.",
+        "C": "Quill's form: RED ROSE PRIMROSE SUNDAY BANDSTAND — untouched."
+      },
+      "clueTokensByVariant": { "A": ["capitals|chữ in hoa"], "B": ["slanting|nghiêng"], "C": ["RED"] }
+    },
+    {
+      "id": "f_tape", "type": "evidence", "source": "h_tape", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "The register tape: Mr Quill's wire went out at twenty past seven as YELLOW ROSE PRIMROSE SUNDAY BANDSTAND, exactly as the form now reads.",
+        "B": "The register tape: Mr Quill's wire went out at twenty past seven as YELLOW ROSE PRIMROSE SUNDAY BANDSTAND, exactly as the form now reads.",
+        "C": "The register tape: Mr Quill's wire went out at twenty past seven as YELLOW ROSE PRIMROSE SUNDAY BANDSTAND — though his form plainly says RED."
+      },
+      "variantCardText": {
+        "A": "Register tape: the wire went out at 7:20 just as the form now reads.",
+        "B": "Register tape: the wire went out at 7:20 just as the form now reads.",
+        "C": "Register tape: the wire went out at 7:20 as YELLOW — though the form says RED."
+      },
+      "clueTokensByVariant": { "A": ["7:20"], "B": ["7:20"], "C": ["7:20", "YELLOW"] }
+    },
+    {
+      "id": "f_basket", "type": "evidence", "source": "h_basket", "variants": "all", "required": ["A", "B"],
+      "variantText": {
+        "A": "In the wastepaper basket by the counter: thin grey curls of paper, scraped from a form with a blade.",
+        "B": "In the wastepaper basket by the counter: a blotted scrap of black-bordered mourning paper — 'YELLOW' tried twice in a slanting hand.",
+        "C": "In the wastepaper basket by the counter: spoiled forms and an apple core. Nothing of note."
+      },
+      "variantCardText": {
+        "A": "Wastebasket: thin curls of paper scraped from a form.",
+        "B": "Wastebasket: 'YELLOW' tried twice on black-bordered mourning paper.",
+        "C": "Wastebasket: spoiled forms, an apple core."
+      },
+      "clueTokensByVariant": { "A": ["scraped|cạo"], "B": ["mourning|tang"], "C": [] }
+    },
+    {
+      "id": "f_ned_alibi", "type": "testimony", "source": "prentice", "variants": "all", "required": ["A", "C"],
+      "text": "I sent Mr Quill's wire at twenty past seven exactly as written, sir. Word for word. All in order.",
+      "cardText": "Ned: sent Quill's wire at 7:20 exactly as written.",
+      "clueTokens": ["7:20"]
+    },
+    {
+      "id": "f_clara_alibi", "type": "testimony", "source": "clara", "variants": "all", "required": ["B"],
+      "text": "I came in at five to seven to wire the Botanical Society, Detective, and sat at the customers' desk till half past. I never touched another soul's form.",
+      "cardText": "Clara: at the customers' desk from 6:55; touched no one else's form.",
+      "clueTokens": ["6:55"]
+    },
+    {
+      "id": "f_ned_violet", "type": "testimony", "source": "prentice", "variants": "all",
+      "text": "Miss Violet brings the Postmaster's tea down at six, sir. She's... ever so kind. Mr Quill's a lucky man, sir. Received and understood.",
+      "cardText": "Ned is sweet on Violet Harker himself.",
+      "clueTokens": ["Violet"]
+    },
+    {
+      "id": "f_clara_saw_knife", "type": "testimony", "source": "clara", "variants": ["A"], "required": ["A"],
+      "text": "At ten past seven the young clerk had his penknife out at the spike, Detective, scratching at a form and red to the ears.",
+      "cardText": "Clara: at 7:10 Ned was scratching at a form on the spike with a penknife.",
+      "clueTokens": ["7:10"]
+    },
+    {
+      "id": "f_ned_saw_clara", "type": "testimony", "source": "prentice", "variants": ["B"], "required": ["B"],
+      "text": "Her ladyship read Mr Quill's form on the spike and said 'Not again', cold as glass, sir. Then she sent me to the back for a fresh nib. She was alone at the spike a full minute — ten past seven, sir.",
+      "cardText": "Ned: Clara said 'Not again' at Quill's form, then was alone with it at 7:10.",
+      "clueTokens": ["7:10"]
+    },
+    {
+      "id": "f_clara_saw_rude", "type": "testimony", "source": "clara", "variants": ["C"], "required": ["C"],
+      "text": "At seven Mr Quill called the boy 'Ink-fingers' and threw down five pennies for a sixpenny wire. The boy went scarlet, Detective.",
+      "cardText": "Clara: at 7 Quill called Ned 'Ink-fingers' and short-paid him a penny.",
+      "clueTokens": ["Ink-fingers"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_pr_wire", "suspect": "prentice", "label": "What happened to Mr Quill's wire?",
+      "aliases": ["quill's wire", "the telegram", "what happened", "did you send it", "bức điện", "đã gửi chưa"],
+      "answer": { "all": "I sent Mr Quill's wire at twenty past seven exactly as written, sir. Word for word. All in order." },
+      "reveals": ["f_ned_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_pr_odd", "suspect": "prentice", "label": "Notice anything odd this evening?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "No, sir. Quiet as a chapel, sir. All in order.",
+        "B": "Her ladyship read Mr Quill's form on the spike and said 'Not again', cold as glass, sir. Then she sent me to the back for a fresh nib. She was alone at the spike a full minute — ten past seven, sir.",
+        "C": "No, sir. Quiet as a chapel, sir. All in order."
+      },
+      "reveals": { "A": [], "B": ["f_ned_saw_clara"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_pr_violet", "suspect": "prentice", "label": "About Miss Harker",
+      "aliases": ["miss harker", "violet", "the postmaster's daughter", "sweetheart", "cô harker", "con gái ông trưởng bưu cục"],
+      "answer": { "all": "Miss Violet brings the Postmaster's tea down at six, sir. She's... ever so kind. Mr Quill's a lucky man, sir. Received and understood." },
+      "reveals": ["f_ned_violet"],
+      "requires": []
+    },
+    {
+      "id": "t_cl_where", "suspect": "clara", "label": "What were you doing here?",
+      "aliases": ["where were you", "what were you doing", "this evening", "alibi", "ở đâu", "làm gì ở đây"],
+      "answer": { "all": "I came in at five to seven to wire the Botanical Society, Detective, and sat at the customers' desk till half past. I never touched another soul's form." },
+      "reveals": ["f_clara_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_cl_odd", "suspect": "clara", "label": "Notice anything odd this evening?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "At ten past seven the young clerk had his penknife out at the spike, Detective, scratching at a form and red to the ears.",
+        "B": "Nothing, Detective. A telegraph office is a hothouse of small dramas. I attend to my own pots.",
+        "C": "At seven Mr Quill called the boy 'Ink-fingers' and threw down five pennies for a sixpenny wire. The boy went scarlet, Detective."
+      },
+      "reveals": { "A": ["f_clara_saw_knife"], "B": [], "C": ["f_clara_saw_rude"] },
+      "requires": []
+    },
+    {
+      "id": "t_cl_flowers", "suspect": "clara", "label": "About the language of flowers",
+      "aliases": ["language of flowers", "yellow rose", "red rose", "what it means", "ngôn ngữ loài hoa", "hoa hồng vàng"],
+      "answer": { "all": "Red rose, love. Yellow, love that is waning — or jealousy. Primrose, I cannot live without thee. Any schoolgirl knows it, Detective. Anyone who wished to be cruel would know it too." },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_pr_form", "suspect": "prentice", "card": "f_form", "variants": ["A"], "pressure": 1, "reaction": "Lots of people print in capitals, sir! It's — it's tidier, sir.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_scrapings", "suspect": "prentice", "card": "f_basket", "variants": ["A"], "pressure": 1, "reaction": "I sharpen my pencils over that basket, sir. All day. All in order.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_knife", "suspect": "prentice", "card": "f_clara_saw_knife", "variants": ["A"], "pressure": 1, "reaction": "Her ladyship watches very close for someone writing to botanists, sir.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_scraped", "suspect": "prentice", "card": "d_ned_knife", "variants": ["A"], "pressure": 1, "reaction": "She smiles at me, sir. At me. And he'd have had her at the bandstand Sunday.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_violet", "suspect": "prentice", "card": "f_ned_violet", "variants": ["B"], "pressure": 1, "reaction": "That's — that's nobody's business, sir. Stop.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_hand_hint", "suspect": "prentice", "card": "f_form", "variants": ["B"], "pressure": 0, "reaction": "That's a lady's hand, sir. Mr Quill writes like a bank ledger.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_tape", "suspect": "prentice", "card": "f_tape", "variants": ["C"], "pressure": 1, "reaction": "The register — the register sticks sometimes, sir. Old machine.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_rude", "suspect": "prentice", "card": "f_clara_saw_rude", "variants": ["C"], "pressure": 1, "reaction": "A penny's a penny, sir. I made it up myself. All in order.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_keyed", "suspect": "prentice", "card": "d_ned_wire", "variants": ["C"], "pressure": 1, "reaction": "'Ink-fingers', sir. In front of a lady. My hand just... went.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_rude_ded", "suspect": "prentice", "card": "d_ned_rude", "variants": ["C"], "pressure": 1, "reaction": "Five pennies for a sixpenny wire, sir, and him Miss Violet's young man!", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_capitals_hint", "suspect": "clara", "card": "f_form", "variants": ["A"], "pressure": 0, "reaction": "Clerk's capitals, Detective. I have not printed in capitals since the schoolroom.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_form", "suspect": "clara", "card": "f_form", "variants": ["B"], "pressure": 1, "reaction": "Many ladies write a slanting hand, Detective. It is how we are taught.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_paper", "suspect": "clara", "card": "f_basket", "variants": ["B"], "pressure": 1, "reaction": "Half of London is in mourning, Detective. It is a wet autumn.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_seen", "suspect": "clara", "card": "f_ned_saw_clara", "variants": ["B"], "pressure": 1, "reaction": "I asked for a nib. A clerk who listens so closely ought to be in the Foreign Office.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_alone", "suspect": "clara", "card": "d_clara_alone", "variants": ["B"], "pressure": 1, "reaction": "Arthur Quill has courted before, Detective. I have seen how his roses end.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_tape_hint", "suspect": "clara", "card": "f_tape", "variants": ["C"], "pressure": 0, "reaction": "Then the change was made on the wire, Detective. I assure you I do not tap Morse.", "mood": "neutral", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_ned_knife", "pair": ["f_ned_alibi", "f_clara_saw_knife"], "variants": ["A"], "suspect": "prentice", "result": "Ned says he sent the wire exactly as written — but at ten past seven he was at the spike with a penknife, scratching at a form." },
+    { "id": "d_scraped", "pair": ["f_form", "f_basket"], "variants": ["A"], "suspect": "prentice", "result": "RED scraped off and YELLOW printed in clerk's capitals, the scrapings in the clerk's own basket: the clerk altered the form before he keyed it." },
+    { "id": "d_clara_alone", "pair": ["f_clara_alibi", "f_ned_saw_clara"], "variants": ["B"], "suspect": "clara", "result": "Lady Clara says she touched no one's form — yet she said 'Not again' over Quill's, then sent the clerk away and was alone with it at ten past seven." },
+    { "id": "d_mourning", "pair": ["f_form", "f_basket"], "variants": ["B"], "suspect": "clara", "result": "YELLOW in a lady's slanting hand, practised twice on black-bordered mourning paper — and only one lady in mourning sat by the spike." },
+    { "id": "d_ned_wire", "pair": ["f_ned_alibi", "f_tape"], "variants": ["C"], "suspect": "prentice", "result": "Ned says he sent it exactly as written — the form says RED, but the tape says the wire went out YELLOW. The change was made at the key." },
+    { "id": "d_ned_rude", "pair": ["f_tape", "f_clara_saw_rude"], "variants": ["C"], "suspect": "prentice", "result": "Twenty minutes after Quill called him 'Ink-fingers' and short-paid him, the clerk keyed YELLOW for RED: a small revenge, tapped out in Morse." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_jealous", "text": "To spoil a rival's courtship" },
+      { "id": "m_protect", "text": "To warn a girl off a fortune-hunter" },
+      { "id": "m_rude", "text": "To pay back a rude customer" },
+      { "id": "m_bet", "text": "To win a wager with the messenger boys" }
+    ],
+    "methods": [
+      { "id": "x_scraped", "text": "Scraped the word off the form and printed another" },
+      { "id": "x_struck", "text": "Struck out the word on the form while left alone with it" },
+      { "id": "x_keyed", "text": "Tapped a different word down the wire" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "prentice", "motive": "m_jealous", "method": "x_scraped", "weight": 1,
+      "proof": ["d_ned_knife", "d_scraped", "f_form"],
+      "confession": "She smiles at me when she brings the tea, sir. Every evening at six. And he walks in with his red roses and his bandstand. One word, sir. I scraped one word. I'll tell her myself, sir. Received and understood."
+    },
+    {
+      "id": "B", "culprit": "clara", "motive": "m_protect", "method": "x_struck", "weight": 1,
+      "proof": ["d_clara_alone", "d_mourning", "f_form"],
+      "confession": "Last spring that young man sent my god-daughter red roses every week, Detective, until he learned her money was in trust. Then he sent nothing at all. I have only told Miss Harker in April what she would have learned in June."
+    },
+    {
+      "id": "C", "culprit": "prentice", "motive": "m_rude", "method": "x_keyed", "weight": 1,
+      "proof": ["d_ned_wire", "d_ned_rude", "f_tape"],
+      "confession": "'Ink-fingers', sir, in front of her ladyship, and five pennies on the counter like I was a crossing-sweeper. My hand knew yellow before I did. I never thought it'd break her heart, sir. Only his."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Ned is sweet on Miss Violet himself.", "cards": ["f_ned_violet"] },
+      { "text": "At ten past seven he scraped RED off Quill's form with his penknife — Lady Clara saw him at it.", "cards": ["f_clara_saw_knife", "d_ned_knife"] },
+      { "text": "He printed YELLOW over it in clerk's capitals and keyed it as written.", "cards": ["f_form", "d_scraped"] }
+    ],
+    "B": [
+      { "text": "Lady Clara read Quill's name on the spike and said 'Not again'.", "cards": ["f_ned_saw_clara"] },
+      { "text": "She sent the clerk for a nib and was alone with the form at ten past seven.", "cards": ["d_clara_alone"] },
+      { "text": "She struck out RED and wrote YELLOW, after trying it twice on her mourning paper.", "cards": ["f_form", "f_basket", "d_mourning"] }
+    ],
+    "C": [
+      { "text": "At seven Quill called Ned 'Ink-fingers' and short-paid him a penny.", "cards": ["f_clara_saw_rude"] },
+      { "text": "The form stayed RED, exactly as Quill wrote it.", "cards": ["f_form"] },
+      { "text": "At twenty past seven Ned keyed YELLOW down the wire instead.", "cards": ["f_tape", "d_ned_wire", "d_ned_rude"] }
+    ]
+  },
+  "hattieOpener": "A rose by any other colour, my dear, is a different letter altogether."
+}

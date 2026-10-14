@@ -35,6 +35,13 @@ namespace Fogbound.Services
         public const string InterrogationCapPerPack = "interrogation_cap_per_pack";
         public const int InterrogationCapPerPackDefault = 50;
 
+        /// <summary>Pack id of the seasonal case currently on sale (e.g. "xmas"); empty = none. Owners keep access.</summary>
+        public const string SeasonalSale = "seasonal_sale";
+        public const string SeasonalSaleDefault = "";
+
+        /// <summary>Remote root for content pack bundles (Addressables).</summary>
+        public const string CdnBase = "cdn_base";
+
         /// <summary>Cloud STT fallback via /v1/stt when the device has no recogniser.</summary>
         public const string SttCloud = SpeechFactory.CloudFlag;
         public const bool SttCloudDefault = false;

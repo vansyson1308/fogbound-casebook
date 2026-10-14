@@ -10,7 +10,7 @@ namespace Fogbound.Services
     {
         public static readonly IReadOnlyDictionary<string, string> Prices = new Dictionary<string, string>
         {
-            ["pack1_lamplighter"] = "$4.99", ["hints_10"] = "$0.99", ["decor_gaslight"] = "$1.99",
+            ["pack1_lamplighter"] = "$4.99", ["seasonal_xmas"] = "$2.99", ["hints_10"] = "$0.99", ["decor_gaslight"] = "$1.99",
             ["outfit_scarf"] = "$0.99", ["outfit_bowtie"] = "$0.49",
         };
 

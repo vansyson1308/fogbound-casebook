@@ -12,15 +12,18 @@ namespace Fogbound.Core
     /// </summary>
     /// <param name="Grant">Pack id, décor set id or outfit id the product unlocks.</param>
     /// <param name="Amount">Hints per purchase (consumables).</param>
-    public sealed record StoreProduct(string Id, ProductKind Kind, bool Consumable, string Grant = "", int Amount = 0);
+    /// <param name="Seasonal">Time-limited: listed only while Remote Config <c>seasonal_sale</c> names its pack (owners always see it).</param>
+    public sealed record StoreProduct(string Id, ProductKind Kind, bool Consumable, string Grant = "", int Amount = 0, bool Seasonal = false);
 
     public static class StoreCatalog
     {
         public const string Pack1 = "pack1";
+        public const string Xmas = "xmas";
 
         public static readonly IReadOnlyList<StoreProduct> Products = new[]
         {
             new StoreProduct("pack1_lamplighter", ProductKind.Pack, false, Pack1),
+            new StoreProduct("seasonal_xmas", ProductKind.Pack, false, Xmas, Seasonal: true),
             new StoreProduct("hints_10", ProductKind.Hints, true, Amount: 10),
             new StoreProduct("decor_gaslight", ProductKind.Decor, false, "gaslight"),
             new StoreProduct("outfit_scarf", ProductKind.Outfit, false, "scarf"),
@@ -28,6 +31,10 @@ namespace Fogbound.Core
         };
 
         public static StoreProduct? Find(string id) => Products.FirstOrDefault(p => p.Id == id);
+
+        /// <summary>Whether a product may be offered now: seasonal products only during their sale (or when owned).</summary>
+        public static bool Listed(StoreProduct p, string? seasonalSale, bool owned) =>
+            !p.Seasonal || owned || (!string.IsNullOrEmpty(seasonalSale) && seasonalSale == p.Grant);
 
         /// <summary>The product that unlocks a pack (null for free content).</summary>
         public static StoreProduct? ForPack(string packId) => Products.FirstOrDefault(p => p.Kind == ProductKind.Pack && p.Grant == packId);

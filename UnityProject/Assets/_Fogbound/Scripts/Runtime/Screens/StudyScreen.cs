@@ -202,6 +202,8 @@ namespace Fogbound.Runtime
                 badge.enabled = badge.sprite != null;
                 var read = row.Find("Read").GetComponent<Button>();
                 read.onClick.AddListener(() => _ = OpenReader(data, progress));
+                var share = row.Find("Share").GetComponent<Button>();
+                share.onClick.AddListener(() => _ = ShareCase(data, progress));
             }
         }
 
@@ -222,17 +224,42 @@ namespace Fogbound.Runtime
             reader.transform.SetAsLastSibling();
         }
 
+        /// <summary>Share a solved case's card (title, CASE CLOSED, best rank and score — never the culprit).</summary>
+        private async Awaitable ShareCase(CaseData data, CaseProgress progress)
+        {
+            var loc = Context.Loc;
+            var title = loc.Get(data.Id, StringKeys.CaseTitle(data.Id), data.Title);
+            var png = await ShareCard.Render(Context.Screens.shareCard, Context, title, loc.Ui("ui.share.closed"),
+                loc.UiFormat("ui.study.shareNumbers", progress.VariantsSolved.Distinct().Count(), data.Variants.Count, progress.Score),
+                progress.Rank ?? Scoring.Rank(progress.Score));
+            if (png == null) return;
+            _ = Context.Services.Share.Image(png, title);
+            Context.Services.Analytics.Event("share", new Dictionary<string, object> { ["type"] = "library_case", ["caseId"] = data.Id });
+        }
+
         // ---------- achievements ----------
 
         private void RefreshAchievements(SaveData save)
         {
             UiList.Clear(achievements, achievementRowTemplate.gameObject);
-            foreach (var id in Core.Achievements.All)
+            foreach (var id in Core.Achievements.AllFor(Context.ContentFacts()))
             {
                 var row = UiList.Add(achievementRowTemplate, achievements, id);
                 var have = save.Achievements.Contains(id);
-                row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.ach." + id);
-                row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.ach." + id + ".desc");
+                var perCase = id.StartsWith(Core.Achievements.FullCasebook + "_");
+                if (perCase)
+                {
+                    var caseId = id.Substring(Core.Achievements.FullCasebook.Length + 1);
+                    var data = Context.Cases.Find(caseId);
+                    var title = data != null ? Context.Loc.Get(caseId, StringKeys.CaseTitle(caseId), data.Title) : caseId;
+                    row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.UiFormat("ui.ach.fullCase", title);
+                    row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.ach.fullCase.desc");
+                }
+                else
+                {
+                    row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.ach." + id);
+                    row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.ach." + id + ".desc");
+                }
                 row.Find("Seal").GetComponent<Image>().color = have ? Color.white : new Color(1, 1, 1, 0.2f);
                 row.GetComponent<CanvasGroup>().alpha = have ? 1f : 0.6f;
             }

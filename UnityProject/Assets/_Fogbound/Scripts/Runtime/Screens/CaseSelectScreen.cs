@@ -70,8 +70,11 @@ namespace Fogbound.Runtime
         private void AddPackDoors()
         {
             var save = Context.Save.Current;
+            var sale = Context.Services.Config.Get(Services.RemoteKeys.SeasonalSale, Services.RemoteKeys.SeasonalSaleDefault);
             foreach (var entry in Context.Cases.Index.Where(e => e.InPack).OrderBy(e => e.Chapter).ThenBy(e => e.Order))
             {
+                var listing = StoreCatalog.ForPack(entry.Pack);
+                if (listing != null && !StoreCatalog.Listed(listing, sale, Entitlements.OwnsPack(save, entry.Pack))) continue;
                 var door = UiList.Add(doorTemplate, doors, entry.Id);
                 var product = StoreCatalog.ForPack(entry.Pack);
                 Text(door, "Number").text = Context.Loc.Ui(product != null ? "ui.shop." + product.Id : "ui.cases.pack");

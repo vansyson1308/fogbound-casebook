@@ -67,8 +67,11 @@ namespace Fogbound.Runtime
             var save = Context.Save.Current;
             hintsOwned.text = Context.Loc.UiFormat("ui.shop.hintsOwned", save.HintsOwned);
             UiList.Clear(list, rowTemplate.gameObject);
+            var sale = Context.Services.Config.Get(Services.RemoteKeys.SeasonalSale, Services.RemoteKeys.SeasonalSaleDefault);
             foreach (var p in _catalog)
             {
+                var def = StoreCatalog.Find(p.Id);
+                if (def != null && !StoreCatalog.Listed(def, sale, Entitlements.Owns(save, p.Id))) continue;
                 var row = UiList.Add(rowTemplate, list, p.Id);
                 row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui(p.TitleKey);
                 row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui(p.TitleKey + ".desc");

@@ -48,7 +48,7 @@ export interface VerifyResult {
 }
 
 /** Product ids the game sells (mirror of Fogbound.Core.StoreCatalog). */
-export const PRODUCTS = new Set(["pack1_lamplighter", "hints_10", "decor_gaslight", "outfit_scarf", "outfit_bowtie"]);
+export const PRODUCTS = new Set(["pack1_lamplighter", "seasonal_xmas", "hints_10", "decor_gaslight", "outfit_scarf", "outfit_bowtie"]);
 export const CONSUMABLES = new Set(["hints_10"]);
 
 export interface StoreCredentials {

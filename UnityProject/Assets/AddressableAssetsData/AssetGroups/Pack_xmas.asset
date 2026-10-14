@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Pack_xmas
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Pack_xmas
+  m_GUID: 581f0f7bbd98a0f45b03d366dd52037d
+  m_SerializeEntries:
+  - m_GUID: d6f0bc250b0e83a41a6271c19df3244f
+    m_Address: c05_christmas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack:xmas
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3213d8833ba5595479beedc7dc5c6071, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: be82142323296974ab872017ecc51e0d, type: 2}
+    - {fileID: 11400000, guid: a7a1ef4b945bf83438a246efaa7ff864, type: 2}

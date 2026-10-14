@@ -131,7 +131,10 @@ namespace Fogbound.Services
                 Analytics: new MockAnalytics(devConfig == null || devConfig.logAnalytics),
                 Notify: new MockNotify(),
                 Config: new MockRemoteConfig(devConfig != null ? devConfig.remoteConfig : new System.Collections.Generic.List<DevConfig.Entry>()),
-                Player: player);
+                Player: player)
+            {
+                Achievements = new MockPlatformAchievements(),
+            };
         }
 
         private string ResolvePlayerId()

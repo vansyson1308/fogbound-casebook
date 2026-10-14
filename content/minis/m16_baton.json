@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "id": "m16_baton",
+  "chapter": 0,
+  "order": 16,
+  "title": "The Lost Baton",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "MAESTRO'S SILVER BATON VANISHES ON LARK STAIRS",
+    "summary": "On Wednesday 29 October 1890, an hour before curtain-up, Julian Ashby's silver-mounted presentation baton went missing from its case by the Gilded Lark's river door.",
+    "briefing": [
+      "A conductor without his baton, Detective. I am told it is like a bishop without his hat.",
+      "Mr Ashby says he set the baton in its case on the crate by the river door at six, and walked down Lark Stairs to 'conduct the tide', as he does before every performance. At twenty past six the case was empty.",
+      "The only other soul by the river door was Tobias Reek, the stagehand. Curtain is at half past seven."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "lark_stairs",
+      "title": "Lark Stairs, by the Gilded Lark's river door",
+      "art": "scene_c02_stairs",
+      "ambience": "amb_river_fog",
+      "hotspots": [
+        { "id": "h_crate", "kind": "evidence", "fact": "f_case", "shape": { "x": 0.89, "y": 0.57, "w": 0.1, "h": 0.12 } },
+        { "id": "h_trunk", "kind": "evidence", "fact": "f_trunk", "shape": { "x": 0.92, "y": 0.72, "w": 0.08, "h": 0.19 } },
+        { "id": "h_water", "kind": "evidence", "fact": "f_water", "shape": { "x": 0.56, "y": 0.84, "w": 0.06, "h": 0.06 } },
+        { "id": "h_lamp", "kind": "flavour", "text": "The lamp over the river door, lit early against the fog. It makes everyone on the stairs look guilty.", "shape": { "x": 0.74, "y": 0.11, "w": 0.06, "h": 0.18 } },
+        { "id": "h_bridge", "kind": "flavour", "text": "The bridge, half lost in fog. Mr Ashby says the tide keeps better time than his brass section.", "shape": { "x": 0.3, "y": 0.32, "w": 0.4, "h": 0.1 } },
+        { "id": "h_cat_rope", "kind": "inkwell", "text": "Inkwell is asleep in a coil of rope on the steps, as if moored there.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.03, "y": 0.6, "w": 0.08, "h": 0.1 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Soft about animals and the river birds, though he'd never admit it. Defensive about being thought a thief.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'.",
+      "coverStory": {
+        "A": "LIE: You were carrying flats in the scene dock by the river door from six and never set foot on the stairs till Mr Ashby hollered at twenty past. (In truth at ten past six a gull with a broken wing came down on the top step; you took the baton from the open case as a splint, bound it with a strip of red curtain, and shut the bird in the prop trunk to keep warm.)",
+        "B": "TRUE: You were carrying flats in the scene dock by the river door from six and never set foot on the stairs till Mr Ashby hollered at twenty past. At ten past six you heard a crack like a stick snapping down by the water, and then a splash.",
+        "C": "TRUE: You were carrying flats in the scene dock by the river door from six and never set foot on the stairs till Mr Ashby hollered at twenty past. When Mr Ashby set his case down at six it went down light — an empty case."
+      },
+      "tells": { "A": "You glance at the prop trunk whenever a gull cries." },
+      "deflectTopics": ["the prop trunk", "what you read in your dinner hour"],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "I shift scenery, guv. Batons ain't scenery.",
+        "Ask the river, guv. It sees more than me."
+      ],
+      "breakLine": {
+        "A": "It were a gull, guv! Wing snapped, floppin' about on the top step. That stick were the right length and nobody usin' it. Would you rather I'd let it die?",
+        "B": "Alright! It's a primer, guv. I'm learnin' me letters, at my age. Laugh if you like.",
+        "C": "Alright! It's a primer, guv. I'm learnin' me letters, at my age. Laugh if you like."
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Lives beyond his means and dresses beautifully. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, coda, crescendo). Calls the detective 'my dear Detective'. Grows clipped and quiet when cornered.",
+      "coverStory": {
+        "A": "TRUE: You set the baton in its case on the crate at six and walked down to the water's edge empty-handed to conduct the tide. At ten past six a gull screamed behind you; you turned and saw Reek on the top step with something flapping in his arms.",
+        "B": "LIE: You set the baton in its case on the crate at six and walked down to the water's edge empty-handed to conduct the tide. (In truth you took the baton down with you; when a barge band drowned out your overture at ten past six you snapped it over your knee in a temper and flung it in the river, then cried thief.)",
+        "C": "LIE: You set the baton in its case on the crate at six and walked down to the water's edge empty-handed to conduct the tide. (In truth the baton has been in Mr Crane's pawnshop in Holborn since Monday 27 October, for fifteen shillings towards your tailor's bill; you set down an empty case and cried thief.)"
+      },
+      "tells": { "B": "You rub your knee whenever the river is mentioned.", "C": "You tug at your waistcoat whenever money is mentioned." },
+      "deflectTopics": ["your tailor", "the theatre's accounts"],
+      "fallbackLines": [
+        "My dear Detective, that question is out of tune.",
+        "I conduct an orchestra, not an inquiry.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "Very well — my tailor and I are not on speaking terms. A man of art cannot be expected to pay for his waistcoats promptly.",
+        "B": "I broke it, my dear Detective. Over my knee. A barge band was playing a music-hall tune across my overture and the baton simply... protested.",
+        "C": "Fifteen shillings, my dear Detective, and Pomeroy would have had me in the County Court. A conductor in the County Court! A stolen baton is a tragedy. A pawned one is a farce."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "Mr Ashby says he set his silver-mounted presentation baton in its case on the crate by the river door at six and went down to the water. At twenty past six he found the case empty and raised the alarm.",
+      "cardText": "Ashby says the baton was in its case at 6; the case was empty at 6:20.",
+      "clueTokens": ["6:20"]
+    },
+    {
+      "id": "f_case", "type": "evidence", "source": "h_crate", "variants": "all", "required": ["A", "C"],
+      "variantText": {
+        "A": "The baton case, open and empty on the crate by the river door. A grey-and-white gull feather is caught in the brass clasp.",
+        "B": "The baton case, open and empty on the crate by the river door. The velvet lining still holds the baton's shape.",
+        "C": "The baton case, open and empty on the crate by the river door — and tucked under the lining, a pawn ticket: 'S. Crane, Holborn. One silver-mounted baton. 15s. 27 Oct.'"
+      },
+      "variantCardText": {
+        "A": "Empty baton case; a gull feather caught in the clasp.",
+        "B": "Empty baton case; the lining still holds the baton's shape.",
+        "C": "Under the case lining: a pawn ticket — 'S. Crane, Holborn. One silver-mounted baton. 15s.'"
+      },
+      "clueTokensByVariant": { "A": ["feather|lông"], "B": [], "C": ["Crane", "15s"] }
+    },
+    {
+      "id": "f_trunk", "type": "evidence", "source": "h_trunk", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "From inside the old prop trunk, a furious squawk: a herring gull on a nest of costume rags, its wing splinted to Mr Ashby's ivory baton with a strip of red curtain, tied off in a neat clove hitch.",
+        "B": "In the old prop trunk, under the tin crowns: a child's reading primer, well thumbed, with 'T. Reek' pencilled inside the cover.",
+        "C": "In the old prop trunk, under the tin crowns: a child's reading primer, well thumbed, with 'T. Reek' pencilled inside the cover."
+      },
+      "variantCardText": {
+        "A": "In the prop trunk: a gull, its wing splinted to the baton, tied in a rigger's clove hitch.",
+        "B": "Prop trunk: a well-thumbed reading primer marked 'T. Reek'.",
+        "C": "Prop trunk: a well-thumbed reading primer marked 'T. Reek'."
+      },
+      "clueTokensByVariant": { "A": ["clove hitch|nút"], "B": ["primer|vỡ lòng"], "C": ["primer|vỡ lòng"] }
+    },
+    {
+      "id": "f_water", "type": "evidence", "source": "h_water", "variants": "all", "required": ["B", "C"],
+      "variantText": {
+        "A": "At the water's edge, caught on the old stump: a sodden bill from Pomeroy, tailor, addressed to J. Ashby — 'third and final request'.",
+        "B": "Wedged between the stones at the water's edge: the baton's silver end-cap, engraved 'J.A. — from his grateful patrons', the ivory snapped off clean.",
+        "C": "At the water's edge, caught on the old stump: a sodden bill from Pomeroy, tailor, addressed to J. Ashby — 'third and final request'."
+      },
+      "variantCardText": {
+        "A": "At the water's edge: Ashby's tailor's bill — 'third and final request'.",
+        "B": "At the water's edge: the baton's silver end-cap, the ivory snapped off clean.",
+        "C": "At the water's edge: Ashby's tailor's bill — 'third and final request'."
+      },
+      "clueTokensByVariant": { "A": ["tailor|thợ may"], "B": ["snapped|gãy"], "C": ["tailor|thợ may"] }
+    },
+    {
+      "id": "f_reek_alibi", "type": "testimony", "source": "reek", "variants": "all", "required": ["A"],
+      "text": "Carryin' flats in the scene dock by the river door from six, guv. Never set foot on the stairs till Mr Ashby 'ollered at twenty past.",
+      "cardText": "Reek: in the scene dock from 6; never on the stairs till 6:20.",
+      "clueTokens": ["6:20"]
+    },
+    {
+      "id": "f_ashby_alibi", "type": "testimony", "source": "ashby", "variants": "all", "required": ["B", "C"],
+      "text": "I laid the baton in its case on the crate at six, my dear Detective, and walked down to the water empty-handed to conduct the tide.",
+      "cardText": "Ashby: left the baton in its case at 6; went down to the water empty-handed.",
+      "clueTokens": ["6"]
+    },
+    {
+      "id": "f_ashby_saw_reek", "type": "testimony", "source": "ashby", "variants": ["A"], "required": ["A"],
+      "text": "At ten past six a gull screamed behind me. I turned, my dear Detective, and there was Reek on the top step with something flapping in his arms.",
+      "cardText": "Ashby saw Reek on the top step at 6:10, something flapping in his arms.",
+      "clueTokens": ["6:10"]
+    },
+    {
+      "id": "f_reek_heard_crack", "type": "testimony", "source": "reek", "variants": ["B"], "required": ["B"],
+      "text": "At ten past six, guv, from the river door, I 'eard a crack down by the water like a stick snappin'. Then a splash.",
+      "cardText": "Reek heard a crack by the water at 6:10, then a splash.",
+      "clueTokens": ["6:10"]
+    },
+    {
+      "id": "f_reek_light_case", "type": "testimony", "source": "reek", "variants": ["C"], "required": ["C"],
+      "text": "When Mr Ashby set that case down at six, guv, it went down light — clack. I carry instruments all day. That case was empty.",
+      "cardText": "Reek: Ashby's case went down light at 6 — empty.",
+      "clueTokens": ["6"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_re_where", "suspect": "reek", "label": "Where were you from six?",
+      "aliases": ["where were you", "from six", "this evening", "alibi", "ở đâu", "từ sáu giờ"],
+      "answer": { "all": "Carryin' flats in the scene dock by the river door from six, guv. Never set foot on the stairs till Mr Ashby 'ollered at twenty past." },
+      "reveals": ["f_reek_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_re_odd", "suspect": "reek", "label": "Notice anything odd?",
+      "aliases": ["anything odd", "noticed anything", "strange", "hear anything", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nah, guv. Fog and gulls. Same as always.",
+        "B": "At ten past six, guv, from the river door, I 'eard a crack down by the water like a stick snappin'. Then a splash.",
+        "C": "When Mr Ashby set that case down at six, guv, it went down light — clack. I carry instruments all day. That case was empty."
+      },
+      "reveals": { "A": [], "B": ["f_reek_heard_crack"], "C": ["f_reek_light_case"] },
+      "requires": []
+    },
+    {
+      "id": "t_re_baton", "suspect": "reek", "label": "About the baton",
+      "aliases": ["the baton", "his stick", "silver baton", "cây đũa", "đũa chỉ huy"],
+      "answer": { "all": "Ivory and silver, guv, from the patrons. 'E waves it at the river every night like the Thames owes 'im money. Band laughed at 'is new overture Monday. 'E's been in a black mood since." },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_as_where", "suspect": "ashby", "label": "Where were you from six?",
+      "aliases": ["where were you", "from six", "this evening", "alibi", "ở đâu", "từ sáu giờ"],
+      "answer": { "all": "I laid the baton in its case on the crate at six, my dear Detective, and walked down to the water empty-handed to conduct the tide." },
+      "reveals": ["f_ashby_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_as_odd", "suspect": "ashby", "label": "Notice anything odd?",
+      "aliases": ["anything odd", "noticed anything", "strange", "hear anything", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "At ten past six a gull screamed behind me. I turned, my dear Detective, and there was Reek on the top step with something flapping in his arms.",
+        "B": "Nothing but a vulgar barge band, my dear Detective. The river has no taste.",
+        "C": "Nothing but a vulgar barge band, my dear Detective. The river has no taste."
+      },
+      "reveals": { "A": ["f_ashby_saw_reek"], "B": [], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_as_baton", "suspect": "ashby", "label": "About the baton",
+      "aliases": ["the baton", "his stick", "silver baton", "cây đũa", "đũa chỉ huy"],
+      "answer": { "all": "Ivory, with silver mounts, presented by my grateful patrons. Engraved. Irreplaceable. Well — replaceable, at a price, but the sentiment, my dear Detective, the sentiment!" },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_re_feather", "suspect": "reek", "card": "f_case", "variants": ["A"], "pressure": 1, "reaction": "Gulls everywhere on the river, guv. Feathers get in everythin'.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_gull", "suspect": "reek", "card": "f_trunk", "variants": ["A"], "pressure": 1, "reaction": "Don't you 'urt 'im, guv. 'E's 'ad a bad enough day.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_seen", "suspect": "reek", "card": "f_ashby_saw_reek", "variants": ["A"], "pressure": 1, "reaction": "Mr Ashby sees what 'e likes with 'is back to you.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_out", "suspect": "reek", "card": "d_reek_out", "variants": ["A"], "pressure": 1, "reaction": "Wing snapped, guv. Floppin' on the top step. What was I meant to splint it with, a kipper?", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_primer", "suspect": "reek", "card": "f_trunk", "variants": ["B", "C"], "pressure": 1, "reaction": "That's private, guv. Put it back where it was.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_cap_hint", "suspect": "reek", "card": "f_water", "variants": ["B"], "pressure": 0, "reaction": "Down by the water? Only one gent was down by the water at ten past six, guv, and it weren't me.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_ticket_hint", "suspect": "reek", "card": "f_case", "variants": ["C"], "pressure": 0, "reaction": "Crane's of 'Olborn? Told you that case went down light, guv.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_trunk_hint", "suspect": "ashby", "card": "f_trunk", "variants": ["A"], "pressure": 0, "reaction": "A clove hitch! That is a rigger's knot, my dear Detective. I would not know one from a crotchet.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_bill", "suspect": "ashby", "card": "f_water", "variants": ["A"], "pressure": 1, "reaction": "Pomeroy writes the most tedious letters, my dear Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_cap", "suspect": "ashby", "card": "f_water", "variants": ["B"], "pressure": 1, "reaction": "The thief must have... dropped it. On his way to the water. Thieves are careless.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_crack", "suspect": "ashby", "card": "f_reek_heard_crack", "variants": ["B"], "pressure": 1, "reaction": "A crack? The river is full of cracks. And stagehands full of stories.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_snapped", "suspect": "ashby", "card": "d_ashby_crack", "variants": ["B"], "pressure": 1, "reaction": "A barge band, my dear Detective. 'Champagne Charlie', fortissimo, straight across my overture.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_ticket", "suspect": "ashby", "card": "f_case", "variants": ["C"], "pressure": 1, "reaction": "Some prankster's idea of wit, my dear Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_bill_c", "suspect": "ashby", "card": "f_water", "variants": ["C"], "pressure": 1, "reaction": "Pomeroy is a tradesman, my dear Detective. Tradesmen are always requesting things.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_light", "suspect": "ashby", "card": "f_reek_light_case", "variants": ["C"], "pressure": 1, "reaction": "Reek can hear an empty case, can he? Then let him conduct.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_empty", "suspect": "ashby", "card": "d_ashby_empty", "variants": ["C"], "pressure": 1, "reaction": "A stolen baton is a tragedy, my dear Detective. A pawned one is a farce.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_reek_out", "pair": ["f_reek_alibi", "f_ashby_saw_reek"], "variants": ["A"], "suspect": "reek", "result": "Reek swears he never set foot on the stairs before twenty past — Ashby saw him on the top step at ten past six with something flapping in his arms." },
+    { "id": "d_splint", "pair": ["f_case", "f_trunk"], "variants": ["A"], "suspect": "reek", "result": "A gull feather in the clasp, and a gull in the trunk splinted with the baton in a rigger's clove hitch: the baton went from its case to a broken wing, by a stagehand's hands." },
+    { "id": "d_ashby_crack", "pair": ["f_ashby_alibi", "f_reek_heard_crack"], "variants": ["B"], "suspect": "ashby", "result": "Ashby says he went down to the water empty-handed — yet a crack and a splash came from the water's edge at ten past six, where only Ashby stood." },
+    { "id": "d_snapped", "pair": ["f_water", "f_reek_heard_crack"], "variants": ["B"], "suspect": "ashby", "result": "The baton's end-cap, snapped clean, at the water's edge, and a crack then a splash at ten past six: the baton was broken and thrown in by the man conducting the tide." },
+    { "id": "d_ashby_empty", "pair": ["f_ashby_alibi", "f_reek_light_case"], "variants": ["C"], "suspect": "ashby", "result": "Ashby says he laid the baton in its case at six — but the case went down light. There was no baton to lay." },
+    { "id": "d_pawned", "pair": ["f_case", "f_water"], "variants": ["C"], "suspect": "ashby", "result": "A pawn ticket for the baton from Crane's of Holborn, and a tailor pressing for payment: the baton was pawned to pay Ashby's tailor before the case ever left the theatre." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_gull", "text": "To splint a gull's broken wing" },
+      { "id": "m_temper", "text": "To hide a fit of temper" },
+      { "id": "m_tailor", "text": "To pay a pressing tailor's bill" },
+      { "id": "m_silver", "text": "To sell the silver mounts" }
+    ],
+    "methods": [
+      { "id": "x_splint", "text": "Took it from the case to splint a wing, and hid the bird in the prop trunk" },
+      { "id": "x_snapped", "text": "Snapped it over a knee and flung it in the river" },
+      { "id": "x_pawned", "text": "Pawned it, then set down an empty case and cried thief" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "reek", "motive": "m_gull", "method": "x_splint", "weight": 1,
+      "proof": ["d_reek_out", "d_splint", "f_trunk"],
+      "confession": "Gull come down on the top step with 'is wing all wrong, guv. That stick was just the length, and Mr Ashby busy wavin' at the river. Strip o' curtain, clove hitch, warm trunk. 'E'll fly by Sunday. The baton'll wipe."
+    },
+    {
+      "id": "B", "culprit": "ashby", "motive": "m_temper", "method": "x_snapped", "weight": 1,
+      "proof": ["d_ashby_crack", "d_snapped", "f_water"],
+      "confession": "'Champagne Charlie', my dear Detective, fortissimo, from a coal barge, straight across my overture. I raised the baton — and brought it down on my knee. A thief seemed so much more dignified than a tantrum."
+    },
+    {
+      "id": "C", "culprit": "ashby", "motive": "m_tailor", "method": "x_pawned", "weight": 1,
+      "proof": ["d_ashby_empty", "d_pawned", "f_case"],
+      "confession": "Fifteen shillings from Mr Crane on Monday, my dear Detective, and Pomeroy quiet for a week. I meant to redeem it before anyone noticed. Then I noticed the patrons were coming tonight. A thief was the only graceful coda."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "At ten past six a gull with a broken wing came down on the top step.", "cards": ["f_ashby_saw_reek", "d_reek_out"] },
+      { "text": "Reek took the baton from the open case, leaving a feather in the clasp.", "cards": ["f_case"] },
+      { "text": "He splinted the wing with it, tied off in a clove hitch, and hid the bird in the prop trunk.", "cards": ["f_trunk", "d_splint"] }
+    ],
+    "B": [
+      { "text": "Ashby took the baton down to the water with him, whatever he says.", "cards": ["f_ashby_alibi"] },
+      { "text": "At ten past six, with a barge band drowning his overture, he snapped it over his knee.", "cards": ["f_reek_heard_crack", "d_ashby_crack"] },
+      { "text": "He flung it in the river, but its silver end-cap lodged in the stones.", "cards": ["f_water", "d_snapped"] }
+    ],
+    "C": [
+      { "text": "On Monday Ashby pawned the baton at Crane's in Holborn for fifteen shillings.", "cards": ["f_case"] },
+      { "text": "The money went towards a tailor's bill on its third and final request.", "cards": ["f_water", "d_pawned"] },
+      { "text": "At six he set down an empty case — Reek heard it go down light — and cried thief.", "cards": ["f_reek_light_case", "d_ashby_empty"] }
+    ]
+  },
+  "hattieOpener": "A baton is only a stick, my dear, until someone loses it. Then it is a symphony."
+}

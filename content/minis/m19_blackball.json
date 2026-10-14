@@ -1,0 +1,317 @@
+{
+  "schema": 2,
+  "id": "m19_blackball",
+  "chapter": 0,
+  "order": 19,
+  "title": "The Extra Black Ball",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "EIGHT MEMBERS, NINE BALLS — RAVENSGATE BALLOT BLACKBALLED BY A PHANTOM",
+    "summary": "At the Ravensgate Club's members' ballot on Wednesday 5 November 1890, eight members voted on Mr Ezra Moss, tea merchant. Every one swears he dropped a white ball. The box held eight white balls — and one black.",
+    "briefing": [
+      "One black ball keeps a man out of the Ravensgate for good, Detective. Tonight there was a black ball that nobody cast.",
+      "Eight members voted at half past nine, while the rest of London watched the Fifth of November fireworks. Two people were in the smoking room who might have added a ninth: Major Hugh Dunmore, who voted, and Lady Clara Fenwick, who did not.",
+      "The Secretary would like to know whether to apologise to Mr Moss, or to somebody else."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "smoking_room",
+      "title": "The Smoking Room, the Ravensgate Club",
+      "art": "scene_c03_club",
+      "ambience": "amb_club_fire",
+      "hotspots": [
+        { "id": "h_ballot", "kind": "evidence", "fact": "f_box", "shape": { "x": 0.815, "y": 0.545, "w": 0.18, "h": 0.08 } },
+        { "id": "h_chair", "kind": "evidence", "fact": "f_chair", "shape": { "x": 0.12, "y": 0.44, "w": 0.22, "h": 0.15 } },
+        { "id": "h_salver", "kind": "evidence", "fact": "f_candidate", "shape": { "x": 0.19, "y": 0.735, "w": 0.16, "h": 0.06 } },
+        { "id": "h_raven", "kind": "flavour", "text": "The Ravensgate raven glowers from its frame. It has blackballed better men than Mr Moss.", "shape": { "x": 0.333, "y": 0.0, "w": 0.23, "h": 0.275 } },
+        { "id": "h_window", "kind": "flavour", "text": "Rockets bursting over the river for the Fifth of November. Every head in the room was turned this way at some point tonight.", "shape": { "x": 0.805, "y": 0.0, "w": 0.17, "h": 0.46 } },
+        { "id": "h_cat_scuttle", "kind": "inkwell", "text": "Inkwell is curled beside the coal scuttle, toasting his whiskers. He is not a member, and does not care.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.6, "y": 0.62, "w": 0.06, "h": 0.07 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "Ravensgate club member, retired Indian Army",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle, a waxed moustache and an ever-present cigar. Tells long stories about his old regiment. A great deal of pride. Blusters when cornered.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "LIE: You voted at half past nine like everyone else — one ball, white — then went back to the fire. (In truth Moss wants the club bar shut on Sundays and has pressed temperance tracts on you all week; you palmed a spare black ball from the bowl on the mantelpiece and dropped it in with your white.)",
+        "B": "TRUE: You voted at half past nine like everyone else — one ball, white — then went back to the fire. At a quarter to ten, while the steward fetched the Secretary, you saw Lady Clara alone at the card table with her hand in the ballot box.",
+        "C": "LIE: You voted at half past nine like everyone else — one ball, white — then went back to the fire. (In truth Moss served in your old regiment and tells everyone your famous charge at Bhutpur was a mule stampede; the steward was watching the spare-ball bowl, so you dropped one of your liquorice comfits in with your white.)"
+      },
+      "tells": { "A": "You twirl your moustache whenever temperance is mentioned.", "C": "You change the subject to the fireworks whenever Bhutpur is mentioned." },
+      "deflectTopics": ["your old regiment", "the bar on Sundays"],
+      "fallbackLines": [
+        "Couldn't say, old chap. Couldn't say.",
+        "Dash it, Detective, ask a fellow something sensible, what?",
+        "Pass. As we say at the card table."
+      ],
+      "breakLine": {
+        "A": "A temperance man, Detective! In the Ravensgate! He'd have had the decanters locked on the Sabbath and a tract under every glass. A fellow has a duty to his club, what?",
+        "B": "Dash it — I've mislaid my monocle and can't tell a white ball from a black one at arm's length. There. Don't tell the Committee.",
+        "C": "A mule stampede! Thirty years I've told that story, Detective, and it gets better every year. One fellow in the smoking room who was there, and it's finished. Finished, what?"
+      }
+    },
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "wife of Lord Percival Fenwick; amateur botanist; guest of the club on ballot night",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. In mourning for her mother, whose garden she loved. Turns icy the moment her family is touched.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "TRUE: You waited by the fire for your husband all evening and never went near the card table; ladies do not vote. Before he voted the Major went to the spare-ball bowl on the mantelpiece, kept his fist closed all the way to the box, and had his hand inside twice as long as anyone.",
+        "B": "LIE: You waited by the fire for your husband all evening and never went near the card table; ladies do not vote. (In truth Moss bought your late mother's house in Kensington and grubbed up her roses for a carriage drive; at a quarter to ten, alone at the card table while the steward fetched the Secretary, you dropped a spare black ball into the box.)",
+        "C": "TRUE: You waited by the fire for your husband all evening and never went near the card table; ladies do not vote. The Major ate liquorice from a paper bag all evening and stopped the moment he went up to vote."
+      },
+      "tells": { "B": "You touch the rose at your collar whenever Mr Moss is mentioned." },
+      "deflectTopics": ["your mother's house", "the Committee"],
+      "fallbackLines": [
+        "I hardly think that is a question, Detective.",
+        "One does not prune a rose by shouting at it. Try again.",
+        "You will forgive me if I decline to answer."
+      ],
+      "breakLine": {
+        "A": "Very well. I have written the Committee an anonymous letter proposing that ladies be admitted as members. Percy would be mortified. That is my only plot tonight.",
+        "B": "Forty years my mother tended those roses, Detective. He had them up in a morning for a carriage drive. He may buy her house. He may not sit in my husband's club.",
+        "C": "Very well. I have written the Committee an anonymous letter proposing that ladies be admitted as members. Percy would be mortified. That is my only plot tonight."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "Eight members voted on Mr Ezra Moss at half past nine; the spare balls sit in a bowl on the mantelpiece. Every voter swears he dropped one white ball. When the box was opened at ten it held eight white balls and one black.",
+      "cardText": "8 members voted at 9:30; at 10 the box held 8 white balls and 1 black.",
+      "clueTokens": ["8", "black|đen"]
+    },
+    {
+      "id": "f_box", "type": "evidence", "source": "h_ballot", "variants": "all", "required": true,
+      "variantText": {
+        "A": "The mahogany ballot box on the card table. The one black ball smells faintly of moustache wax.",
+        "B": "The mahogany ballot box on the card table. The one black ball is dusted with rose-scented face powder.",
+        "C": "The mahogany ballot box on the card table. The 'black ball' is not a ball at all: it is a round liquorice comfit, exactly the right size."
+      },
+      "variantCardText": {
+        "A": "Ballot box: the black ball smells of moustache wax.",
+        "B": "Ballot box: the black ball is dusted with rose-scented face powder.",
+        "C": "Ballot box: the 'black ball' is a liquorice comfit of the same size."
+      },
+      "clueTokensByVariant": { "A": ["wax|sáp"], "B": ["powder|phấn"], "C": ["liquorice|cam thảo"] }
+    },
+    {
+      "id": "f_chair", "type": "evidence", "source": "h_chair", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "Pushed down the side of the wing chair by the fire: a temperance tract, 'The Demon Drink and the Club Man', inscribed 'With compliments, E. Moss' — crumpled into a ball.",
+        "B": "Pushed down the side of the wing chair by the fire: a white rose corsage, its petals pulled off one by one.",
+        "C": "Pushed down the side of the wing chair by the fire: a paper bag of liquorice comfits, half empty."
+      },
+      "variantCardText": {
+        "A": "In the wing chair: a temperance tract from E. Moss, crumpled into a ball.",
+        "B": "In the wing chair: a white rose corsage, petals pulled off.",
+        "C": "In the wing chair: a half-empty bag of liquorice comfits."
+      },
+      "clueTokensByVariant": { "A": ["Moss"], "B": ["rose|hồng"], "C": ["liquorice|cam thảo"] }
+    },
+    {
+      "id": "f_candidate", "type": "evidence", "source": "h_salver", "variants": "all", "required": ["B", "C"],
+      "text": "On the salver, the candidate's paper: 'Mr Ezra Moss, tea merchant, of Linden House, Kensington. Late Lieutenant, 9th Rajpur Lancers. Proposed by Mr Pelham.'",
+      "cardText": "Candidate: Ezra Moss, tea merchant, of Linden House; late of the 9th Rajpur Lancers.",
+      "clueTokens": ["Linden", "Rajpur"]
+    },
+    {
+      "id": "f_dunmore_alibi", "type": "testimony", "source": "dunmore", "variants": "all", "required": ["A"],
+      "text": "Voted at half past nine like everybody else, what? One ball. White. Then back to the fire.",
+      "cardText": "Dunmore: voted once, white, at 9:30.",
+      "clueTokens": ["9:30"]
+    },
+    {
+      "id": "f_clara_alibi", "type": "testimony", "source": "clara", "variants": "all", "required": ["B"],
+      "text": "I waited by the fire for my husband all evening, Detective. I never went near the card table. Ladies do not vote.",
+      "cardText": "Clara: by the fire all evening; never near the card table.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_clara_saw_fist", "type": "testimony", "source": "clara", "variants": ["A"], "required": ["A"],
+      "text": "Before he voted the Major went to the spare-ball bowl on the mantelpiece, Detective, and kept his fist closed all the way to the box. His hand was inside twice as long as anyone's.",
+      "cardText": "Clara: Dunmore went to the spare-ball bowl, then kept his hand in the box twice as long as anyone.",
+      "clueTokens": ["twice|gấp đôi"]
+    },
+    {
+      "id": "f_clara_tracts", "type": "testimony", "source": "clara", "variants": ["A"],
+      "text": "Mr Moss is a teetotaller, Detective. He has been pressing temperance tracts on the Major all week. The Major has been pressing back.",
+      "cardText": "Clara: Moss has been pressing temperance tracts on the Major all week.",
+      "clueTokens": ["Moss"]
+    },
+    {
+      "id": "f_dunmore_saw_clara", "type": "testimony", "source": "dunmore", "variants": ["B"], "required": ["B"],
+      "text": "At a quarter to ten, while the steward fetched the Secretary, Lady Clara was alone at the card table with her hand in the box — 'to see how a ballot works', what? Ha!",
+      "cardText": "Dunmore: at 9:45 Clara was alone at the card table, hand in the ballot box.",
+      "clueTokens": ["9:45"]
+    },
+    {
+      "id": "f_dunmore_linden", "type": "testimony", "source": "dunmore", "variants": ["B"], "required": ["B"],
+      "text": "Moss? Bought Lady Clara's late mother's house in Kensington, what? Linden House. Grubbed up the old lady's roses for a carriage drive. Dash it.",
+      "cardText": "Dunmore: Moss bought Clara's late mother's house and grubbed up her roses.",
+      "clueTokens": ["roses|hồng"]
+    },
+    {
+      "id": "f_clara_saw_bag", "type": "testimony", "source": "clara", "variants": ["C"], "required": ["C"],
+      "text": "The Major ate liquorice from a paper bag all evening, Detective — and stopped the moment he went up to vote.",
+      "cardText": "Clara: Dunmore ate liquorice all evening, and stopped when he went up to vote.",
+      "clueTokens": ["liquorice|cam thảo"]
+    },
+    {
+      "id": "f_clara_bhutpur", "type": "testimony", "source": "clara", "variants": ["C"], "required": ["C"],
+      "text": "Mr Moss served in the Major's old regiment, I believe. He tells everyone that the Major's famous charge at Bhutpur was a mule stampede.",
+      "cardText": "Clara: Moss served with the Major and says the charge at Bhutpur was a mule stampede.",
+      "clueTokens": ["Bhutpur"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_du_vote", "suspect": "dunmore", "label": "How did you vote?",
+      "aliases": ["how did you vote", "your vote", "the ballot", "alibi", "bỏ phiếu", "phiếu của ông"],
+      "answer": { "all": "Voted at half past nine like everybody else, what? One ball. White. Then back to the fire." },
+      "reveals": ["f_dunmore_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_du_odd", "suspect": "dunmore", "label": "Notice anything odd tonight?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nothing, old chap. Rockets over the river. Grand show, what?",
+        "B": "At a quarter to ten, while the steward fetched the Secretary, Lady Clara was alone at the card table with her hand in the box — 'to see how a ballot works', what? Ha!",
+        "C": "Nothing, old chap. Rockets over the river. Grand show, what?"
+      },
+      "reveals": { "A": [], "B": ["f_dunmore_saw_clara"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_du_moss", "suspect": "dunmore", "label": "About Mr Moss",
+      "aliases": ["mr moss", "the candidate", "ezra moss", "the tea merchant", "ông moss", "ứng viên"],
+      "answer": {
+        "A": "Never met the feller, what? Sells tea. Can't abide tea.",
+        "B": "Moss? Bought Lady Clara's late mother's house in Kensington, what? Linden House. Grubbed up the old lady's roses for a carriage drive. Dash it.",
+        "C": "Never met the feller, what? Never. Sells tea. Can't abide tea."
+      },
+      "reveals": { "A": [], "B": ["f_dunmore_linden"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_cl_where", "suspect": "clara", "label": "Where were you tonight?",
+      "aliases": ["where were you", "tonight", "alibi", "by the fire", "ở đâu", "tối nay"],
+      "answer": { "all": "I waited by the fire for my husband all evening, Detective. I never went near the card table. Ladies do not vote." },
+      "reveals": ["f_clara_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_cl_odd", "suspect": "clara", "label": "Notice anything odd tonight?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Before he voted the Major went to the spare-ball bowl on the mantelpiece, Detective, and kept his fist closed all the way to the box. His hand was inside twice as long as anyone's.",
+        "B": "Nothing, Detective. Gentlemen dropping marbles into a box, very solemnly. One learns not to stare.",
+        "C": "The Major ate liquorice from a paper bag all evening, Detective — and stopped the moment he went up to vote."
+      },
+      "reveals": { "A": ["f_clara_saw_fist"], "B": [], "C": ["f_clara_saw_bag"] },
+      "requires": []
+    },
+    {
+      "id": "t_cl_moss", "suspect": "clara", "label": "About Mr Moss",
+      "aliases": ["mr moss", "the candidate", "ezra moss", "the tea merchant", "ông moss", "ứng viên"],
+      "answer": {
+        "A": "Mr Moss is a teetotaller, Detective. He has been pressing temperance tracts on the Major all week. The Major has been pressing back.",
+        "B": "I would rather not speak of Mr Moss, Detective. Some weeds are best left unnamed.",
+        "C": "Mr Moss served in the Major's old regiment, I believe. He tells everyone that the Major's famous charge at Bhutpur was a mule stampede."
+      },
+      "reveals": { "A": ["f_clara_tracts"], "B": [], "C": ["f_clara_bhutpur"] },
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_du_wax", "suspect": "dunmore", "card": "f_box", "variants": ["A"], "pressure": 1, "reaction": "Moustache wax? Half the club waxes, old chap. It's a club.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_tract", "suspect": "dunmore", "card": "f_chair", "variants": ["A"], "pressure": 1, "reaction": "'The Demon Drink'! Feller pressed it on me at the door. A man may crumple what he likes, what?", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_fist", "suspect": "dunmore", "card": "f_clara_saw_fist", "variants": ["A"], "pressure": 1, "reaction": "A fellow takes his time over a ballot. Solemn occasion, what?", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_twice", "suspect": "dunmore", "card": "d_major_twice", "variants": ["A"], "pressure": 1, "reaction": "A temperance man in the Ravensgate, Detective! Decanters locked on the Sabbath!", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_powder_hint", "suspect": "dunmore", "card": "f_box", "variants": ["B"], "pressure": 0, "reaction": "Face powder? Rose-scented? Well, it ain't mine, old chap. Only one lady in the room tonight.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_comfit", "suspect": "dunmore", "card": "f_box", "variants": ["C"], "pressure": 1, "reaction": "A sweet? In the ballot? Some joker, what? Ha. Ha.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_bag", "suspect": "dunmore", "card": "f_chair", "variants": ["C"], "pressure": 1, "reaction": "Fortt's liquorice. Best in London. A man may have a sweet tooth, dash it.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_seen_bag", "suspect": "dunmore", "card": "f_clara_saw_bag", "variants": ["C"], "pressure": 1, "reaction": "Lady Clara counts a fellow's sweets, does she?", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_bhutpur", "suspect": "dunmore", "card": "f_clara_bhutpur", "variants": ["C"], "pressure": 1, "reaction": "Mule stampede! It was a CHARGE, madam. With mules in it. Some mules.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_comfit_ded", "suspect": "dunmore", "card": "d_comfit", "variants": ["C"], "pressure": 1, "reaction": "Steward was watching the bowl like a hawk, what? A fellow improvises. Army training.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_powder", "suspect": "clara", "card": "f_box", "variants": ["B"], "pressure": 1, "reaction": "Every lady in London wears rose powder, Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_corsage", "suspect": "clara", "card": "f_chair", "variants": ["B"], "pressure": 1, "reaction": "A rose may lose its petals by the fire, Detective. Heat does that.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_seen", "suspect": "clara", "card": "f_dunmore_saw_clara", "variants": ["B"], "pressure": 1, "reaction": "I was curious how gentlemen decide who is fit to sit with them. Now I know.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_alone", "suspect": "clara", "card": "d_clara_alone", "variants": ["B"], "pressure": 1, "reaction": "Forty years my mother tended those roses, Detective. He had them up in a morning.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_wax_hint", "suspect": "clara", "card": "f_box", "variants": ["A"], "pressure": 0, "reaction": "Moustache wax. There is only one moustache in this room waxed to points, Detective.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_comfit_hint", "suspect": "clara", "card": "f_box", "variants": ["C"], "pressure": 0, "reaction": "A liquorice comfit. How very like the Major. He cannot even cheat without a sweet in it.", "mood": "neutral", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_major_twice", "pair": ["f_dunmore_alibi", "f_clara_saw_fist"], "variants": ["A"], "suspect": "dunmore", "result": "The Major says he dropped one white ball — but he went to the spare-ball bowl first, and his hand stayed in the box twice as long as anyone's." },
+    { "id": "d_temperance", "pair": ["f_box", "f_chair"], "variants": ["A"], "suspect": "dunmore", "result": "Moustache wax on the extra black ball, and Moss's temperance tract crumpled in the chair by the fire: the Major blackballed the teetotaller." },
+    { "id": "d_clara_alone", "pair": ["f_clara_alibi", "f_dunmore_saw_clara"], "variants": ["B"], "suspect": "clara", "result": "Lady Clara says she never went near the card table — the Major saw her alone there at a quarter to ten, hand in the ballot box." },
+    { "id": "d_roses", "pair": ["f_candidate", "f_dunmore_linden"], "variants": ["B"], "suspect": "clara", "result": "Moss lives at Linden House — Lady Clara's late mother's house, whose roses he grubbed up. The one guest who could not vote had the best reason to." },
+    { "id": "d_comfit", "pair": ["f_box", "f_clara_saw_bag"], "variants": ["C"], "suspect": "dunmore", "result": "The 'black ball' is a liquorice comfit, and the Major ate liquorice all evening — until he went up to vote." },
+    { "id": "d_bhutpur", "pair": ["f_candidate", "f_clara_bhutpur"], "variants": ["C"], "suspect": "dunmore", "result": "Moss, late of the Rajpur Lancers, calls the Major's famous charge a mule stampede: the one man the Major needed kept out of the smoking room." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_temperance", "text": "To keep a temperance man out of the club" },
+      { "id": "m_roses", "text": "To keep out the man who grubbed up her mother's roses" },
+      { "id": "m_tall_tales", "text": "To keep out a man who knows his war stories are tall" },
+      { "id": "m_proposer", "text": "To spite the member who proposed him" }
+    ],
+    "methods": [
+      { "id": "x_two_balls", "text": "Palmed a spare black ball and dropped it in with his own vote" },
+      { "id": "x_alone", "text": "Dropped a ball in while left alone at the card table" },
+      { "id": "x_comfit", "text": "Dropped a liquorice comfit in for a black ball" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "dunmore", "motive": "m_temperance", "method": "x_two_balls", "weight": 1,
+      "proof": ["d_major_twice", "d_temperance", "f_box"],
+      "confession": "Tracts in my coat pocket, Detective, tracts under my glass, a tract in my soup on Monday! A temperance man would have had the decanters locked on the Sabbath. One white for form's sake, one black for the club. A fellow has his duty, what?"
+    },
+    {
+      "id": "B", "culprit": "clara", "motive": "m_roses", "method": "x_alone", "weight": 1,
+      "proof": ["d_clara_alone", "d_roses", "f_box"],
+      "confession": "Forty years my mother tended those roses, Detective, and Mr Moss had them grubbed up in a single morning for a carriage drive. He may buy her house. He may buy all the tea in Ceylon. He may not sit by my husband's fire."
+    },
+    {
+      "id": "C", "culprit": "dunmore", "motive": "m_tall_tales", "method": "x_comfit", "weight": 1,
+      "proof": ["d_comfit", "d_bhutpur", "f_box"],
+      "confession": "Thirty years I've told Bhutpur in this room, Detective, and it gets better every year. One feller who was there, and it's finished. The steward had his eye on the bowl, so I used what I had. Liquorice. It was very nearly black."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Mr Moss had been pressing temperance tracts on the Major all week.", "cards": ["f_chair"] },
+      { "text": "Before he voted, the Major palmed a spare black ball from the mantelpiece bowl — Lady Clara saw his closed fist.", "cards": ["f_clara_saw_fist", "d_major_twice"] },
+      { "text": "He dropped it in with his white, and it carried his moustache wax into the box.", "cards": ["f_box", "d_temperance"] }
+    ],
+    "B": [
+      { "text": "Mr Moss bought Lady Clara's late mother's house and grubbed up her roses.", "cards": ["f_candidate", "f_dunmore_linden", "d_roses"] },
+      { "text": "At a quarter to ten she was alone at the card table while the steward fetched the Secretary.", "cards": ["f_dunmore_saw_clara", "d_clara_alone"] },
+      { "text": "She dropped a black ball into the box, and left rose powder on it.", "cards": ["f_box"] }
+    ],
+    "C": [
+      { "text": "Mr Moss served in the Major's old regiment, and calls the charge at Bhutpur a mule stampede.", "cards": ["f_clara_bhutpur", "d_bhutpur"] },
+      { "text": "With the steward watching the spare-ball bowl, the Major used what was in his pocket.", "cards": ["f_clara_saw_bag"] },
+      { "text": "The ninth 'black ball' was a liquorice comfit.", "cards": ["f_box", "d_comfit"] }
+    ]
+  },
+  "hattieOpener": "A club, my dear, is a room full of men agreeing to dislike the same people. Find out who disliked this one first."
+}

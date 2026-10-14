@@ -1,0 +1,375 @@
+{
+  "schema": 2,
+  "id": "m18_overture",
+  "chapter": 0,
+  "order": 18,
+  "title": "The Swapped Overture",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "MATINEE OPENS WITH A MUSIC-HALL DITTY — OVERTURE VANISHES FROM THE STANDS",
+    "summary": "At the Gilded Lark's matinee on Tuesday 4 November 1890 the orchestra opened their folders to find a comic song where the overture should be. The audience loved it. Mr Ashby did not.",
+    "briefing": [
+      "Two o'clock, Detective: the baton comes down, and the whole band strikes up 'The Lodger's Lament'. A comic song, about a lodger. The gallery sang along.",
+      "The band's folders were stacked on the dressing-room stool from one o'clock. Three people could have reached them before a quarter to two: Julian Ashby the conductor, Rosa Delacroix of the second violins, and Tobias Reek the stagehand.",
+      "The overture parts themselves are missing. Find them and you may find the hand that moved them."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "dressing_room",
+      "title": "The Dressing Room, the Gilded Lark",
+      "art": "scene_c02_dressing",
+      "ambience": "amb_dressing_candles",
+      "hotspots": [
+        { "id": "h_drawer", "kind": "evidence", "fact": "f_drawer", "shape": { "x": 0.1, "y": 0.68, "w": 0.13, "h": 0.08 } },
+        { "id": "h_screen", "kind": "evidence", "fact": "f_screen", "shape": { "x": 0.49, "y": 0.17, "w": 0.13, "h": 0.4 } },
+        { "id": "h_stool", "kind": "evidence", "fact": "f_stool", "shape": { "x": 0.66, "y": 0.535, "w": 0.115, "h": 0.15 } },
+        { "id": "h_mirror", "kind": "flavour", "text": "The candle-ringed mirror. It has seen a hundred overtures go wrong, and smiled at every one.", "shape": { "x": 0.07, "y": 0.02, "w": 0.18, "h": 0.36 } },
+        { "id": "h_bouquet", "kind": "flavour", "text": "A bouquet thrown from the gallery after the comic song. Nobody has ever thrown flowers at the overture.", "shape": { "x": 0.49, "y": 0.6, "w": 0.16, "h": 0.15 } },
+        { "id": "h_cat_chaise", "kind": "inkwell", "text": "Inkwell is asleep on the chaise, humming. Or purring. It is hard to tell, and it is definitely 'The Lodger's Lament'.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.8, "y": 0.8, "w": 0.12, "h": 0.12 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Fancies himself a composer. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, coda, overture). Calls the detective 'my dear Detective'. Grows clipped and quiet when cornered.",
+      "coverStory": {
+        "A": "LIE: From twenty past one you were in the manager's office over the accounts, and went straight down to the pit at a quarter to two. (In truth your overture borrows eight bars from Herr Brandt's 'Linden Waltz', and Brandt is in the stage box today; at half past one you hid the overture parts in the dressing-table drawer and filled the folders with the comic song, meaning to blame a prankster.)",
+        "B": "TRUE: From twenty past one you were in the manager's office over the accounts, and went straight down to the pit at a quarter to two. On your way to the office at twenty past one you passed Rosa on the dressing-room stair with an armful of green folders and a pink ribbon.",
+        "C": "TRUE: From twenty past one you were in the manager's office over the accounts, and went straight down to the pit at a quarter to two. At half past one you sent Reek up from the office to carry the folders down to the pit."
+      },
+      "tells": { "A": "You hum a waltz under your breath whenever the overture is mentioned." },
+      "deflectTopics": ["Herr Brandt", "your own compositions"],
+      "fallbackLines": [
+        "My dear Detective, that question is out of tune.",
+        "I conduct an orchestra, not an inquiry.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "Eight bars, my dear Detective. Eight! Every composer borrows. Only the clumsy are caught — and Brandt sat ten yards from the pit.",
+        "B": "Very well — Herr Brandt unsettles me. He once called my overture 'pleasant'. Pleasant! I have not slept properly since.",
+        "C": "Very well — Herr Brandt unsettles me. He once called my overture 'pleasant'. Pleasant! I have not slept properly since."
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued and gifted; hides every soft feeling behind wit. Fiercely loyal to the second desk and to the theatre's underdogs.",
+      "speechStyle": "Dry, cutting one-liners and musical jokes. Drops into a soft French phrase (mon Dieu, chérie) when rattled.",
+      "coverStory": {
+        "A": "TRUE: You were in the band room tuning from one and never came up until the overture call at a quarter to two.",
+        "B": "LIE: You were in the band room tuning from one and never came up until the overture call at a quarter to two. (In truth it is Reek's birthday and 'The Lodger's Lament' is his favourite song; at twenty past one you brought the song up in green folders tied with pink ribbon and swapped them for the overture, as a surprise from the second desk.)",
+        "C": "TRUE: You were in the band room tuning from one and never came up until the overture call at a quarter to two. At twenty-five to two you saw Reek come out of the music store by the band room with an armful of green folders, his sleeves soaked."
+      },
+      "tells": { "B": "You hum 'The Lodger's Lament' whenever Reek is mentioned." },
+      "deflectTopics": ["the second desk", "what day it is"],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play second violin. I am used to not being listened to."
+      ],
+      "breakLine": {
+        "A": "Très bien. I have been teaching Tobias his letters from the band parts, in the dinner hour. He asked me not to tell anyone. So I have not. Until now.",
+        "B": "His birthday today, Detective, and nobody in this theatre knew but the second desk. Two minutes of 'The Lodger's Lament' at a matinee. Julian survived.",
+        "C": "Très bien. I have been teaching Tobias his letters from the band parts, in the dinner hour. He asked me not to tell anyone. So I have not. Until now."
+      }
+    },
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Knows every rope in the flies. Can barely read, and would rather die than say so.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'.",
+      "coverStory": {
+        "A": "TRUE: You were up in the flies from one, trimming the borders, and never touched the music. From the fly gallery at half past one you saw Mr Ashby come out of the dressing room humming some waltz, pleased as punch.",
+        "B": "TRUE: You were up in the flies from one, trimming the borders, and never touched the music.",
+        "C": "LIE: You were up in the flies from one, trimming the borders, and never touched the music. (In truth at half past one Mr Ashby sent you to carry the folders down; you tripped and the overture parts went into the fire bucket. You cannot read the titles, so you hung the wet parts over the screen to dry and fetched green folders from the music store that looked the same.)"
+      },
+      "tells": { "C": "You wipe your sleeves on your trousers whenever the folders are mentioned." },
+      "deflectTopics": ["reading", "the fire bucket"],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "Ropes I understand. Music, not so much.",
+        "I shift scenery, guv. I don't do riddles."
+      ],
+      "breakLine": {
+        "A": "Alright! I can't read the titles, guv. Not proper. I go by the colours. That's all I'm 'idin'.",
+        "B": "Alright! I can't read the titles, guv. Not proper. I go by the colours. That's all I'm 'idin'.",
+        "C": "Tripped on the stair, guv, and the 'ole lot went in the fire bucket. I can't read the names, so I fetched the green ones from the store. Green's green, ain't it?"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "The band's overture folders were stacked on the dressing-room stool from one o'clock and carried down to the pit at a quarter to two. At two every folder held 'The Lodger's Lament', a comic song. The overture parts were nowhere in the pit.",
+      "cardText": "Folders on the dressing-room stool from 1; at 2 they held 'The Lodger's Lament'.",
+      "clueTokens": ["Lodger"]
+    },
+    {
+      "id": "f_drawer", "type": "evidence", "source": "h_drawer", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "In the dressing-table drawer, under the greasepaint: the missing overture parts — and tucked among them a printed page of Herr Brandt's 'Linden Waltz', eight bars ringed in pencil.",
+        "B": "The dressing-table drawer: greasepaint, hairpins and a broken fan.",
+        "C": "The dressing-table drawer: greasepaint, hairpins and a broken fan."
+      },
+      "variantCardText": {
+        "A": "In the drawer: the overture parts, with Brandt's 'Linden Waltz' — eight bars ringed in pencil.",
+        "B": "Drawer: greasepaint, hairpins, a broken fan.",
+        "C": "Drawer: greasepaint, hairpins, a broken fan."
+      },
+      "clueTokensByVariant": { "A": ["Linden"], "B": [], "C": [] }
+    },
+    {
+      "id": "f_screen", "type": "evidence", "source": "h_screen", "variants": "all", "required": ["B", "C"],
+      "variantText": {
+        "A": "Behind the folding screen: a pair of dancing slippers. Nothing else.",
+        "B": "Behind the folding screen: a birthday card signed by the whole second desk — 'Many happy returns, Tobias! Sing up!'",
+        "C": "Draped over the top of the folding screen to dry: the overture parts, soaked through, the ink run in blue rivers."
+      },
+      "variantCardText": {
+        "A": "Behind the screen: dancing slippers. Nothing else.",
+        "B": "Behind the screen: a birthday card from the second desk — 'Many happy returns, Tobias!'",
+        "C": "Over the screen to dry: the overture parts, soaked, the ink run."
+      },
+      "clueTokensByVariant": { "A": [], "B": ["Tobias"], "C": ["soaked|ướt"] }
+    },
+    {
+      "id": "f_stool", "type": "evidence", "source": "h_stool", "variants": "all",
+      "variantText": {
+        "A": "The velvet stool where the folders were stacked. On it lies a sharpened pencil stamped in gilt: 'J.A.'",
+        "B": "The velvet stool where the folders were stacked. On it: a scrap of pink ribbon and a pin.",
+        "C": "The velvet stool where the folders were stacked. A ring of dirty water has soaked into the velvet, where something wet was set down."
+      },
+      "variantCardText": {
+        "A": "Folder stool: a gilt-stamped pencil, 'J.A.'",
+        "B": "Folder stool: a scrap of pink ribbon and a pin.",
+        "C": "Folder stool: a ring of dirty water soaked into the velvet."
+      },
+      "clueTokensByVariant": { "A": ["J.A."], "B": ["ribbon|ruy băng"], "C": ["water|nước"] }
+    },
+    {
+      "id": "f_ashby_alibi", "type": "testimony", "source": "ashby", "variants": "all", "required": ["A"],
+      "text": "From twenty past one I was in the manager's office over the accounts, my dear Detective, and I went straight down to the pit at a quarter to two.",
+      "cardText": "Ashby: in the manager's office from 1:20; down to the pit at 1:45.",
+      "clueTokens": ["1:20"]
+    },
+    {
+      "id": "f_rosa_alibi", "type": "testimony", "source": "rosa", "variants": "all", "required": ["B"],
+      "text": "In the band room tuning from one, Detective. I never came up until the overture call at a quarter to two.",
+      "cardText": "Rosa: in the band room from 1; never came up till 1:45.",
+      "clueTokens": ["1:45"]
+    },
+    {
+      "id": "f_reek_alibi", "type": "testimony", "source": "reek", "variants": "all", "required": ["C"],
+      "text": "Up in the flies from one, guv, trimmin' the borders. Never touched the music.",
+      "cardText": "Reek: in the flies from 1; never touched the music.",
+      "clueTokens": ["1"]
+    },
+    {
+      "id": "f_brandt", "type": "testimony", "source": "reek", "variants": "all", "required": ["A"],
+      "text": "Big 'ouse, guv. There's a German composer in the stage box — 'Err Brandt. Mr Ashby went white as a sheet when 'e saw the box list.",
+      "cardText": "Composer Herr Brandt is in the stage box; Ashby went white at the news.",
+      "clueTokens": ["Brandt"]
+    },
+    {
+      "id": "f_reek_song", "type": "testimony", "source": "reek", "variants": "all", "required": ["B"],
+      "text": "'The Lodger's Lament'? That's my song, guv! I sing it up in the flies. Every word.",
+      "cardText": "'The Lodger's Lament' is Reek's favourite song.",
+      "clueTokens": ["Lodger"]
+    },
+    {
+      "id": "f_reek_saw_ashby", "type": "testimony", "source": "reek", "variants": ["A"], "required": ["A"],
+      "text": "From the fly gallery at 'alf past one, guv, I saw Mr Ashby come out of the dressing room, 'ummin' some waltz, pleased as punch.",
+      "cardText": "Reek saw Ashby leave the dressing room at 1:30, humming a waltz.",
+      "clueTokens": ["1:30"]
+    },
+    {
+      "id": "f_ashby_saw_rosa", "type": "testimony", "source": "ashby", "variants": ["B"], "required": ["B"],
+      "text": "On my way to the office at twenty past one, my dear Detective, I passed Rosa on the dressing-room stair with an armful of green folders and a pink ribbon in her teeth.",
+      "cardText": "Ashby passed Rosa on the dressing-room stair at 1:20 with green folders.",
+      "clueTokens": ["1:20"]
+    },
+    {
+      "id": "f_ashby_sent_reek", "type": "testimony", "source": "ashby", "variants": ["C"], "required": ["C"],
+      "text": "At half past one I sent Reek up from the office to carry the folders down to the pit. He is the only man who can manage that stair with an armful.",
+      "cardText": "Ashby sent Reek to carry the folders down to the pit at 1:30.",
+      "clueTokens": ["1:30"]
+    },
+    {
+      "id": "f_rosa_saw_reek", "type": "testimony", "source": "rosa", "variants": ["C"], "required": ["C"],
+      "text": "At twenty-five to two I saw Reek come out of the music store by the band room with an armful of green folders, Detective. His sleeves were soaked to the elbow.",
+      "cardText": "Rosa saw Reek leave the music store at 1:35 with green folders, sleeves soaked.",
+      "clueTokens": ["1:35"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_as_where", "suspect": "ashby", "label": "Where were you before the matinee?",
+      "aliases": ["where were you", "before the matinee", "this afternoon", "alibi", "ở đâu", "trước buổi diễn"],
+      "answer": { "all": "From twenty past one I was in the manager's office over the accounts, my dear Detective, and I went straight down to the pit at a quarter to two." },
+      "reveals": ["f_ashby_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_as_odd", "suspect": "ashby", "label": "Notice anything odd this afternoon?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nothing, my dear Detective, until two o'clock, when everything was odd at once.",
+        "B": "On my way to the office at twenty past one, my dear Detective, I passed Rosa on the dressing-room stair with an armful of green folders and a pink ribbon in her teeth.",
+        "C": "At half past one I sent Reek up from the office to carry the folders down to the pit. He is the only man who can manage that stair with an armful."
+      },
+      "reveals": { "A": [], "B": ["f_ashby_saw_rosa"], "C": ["f_ashby_sent_reek"] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_where", "suspect": "rosa", "label": "Where were you before the matinee?",
+      "aliases": ["where were you", "before the matinee", "this afternoon", "alibi", "ở đâu", "trước buổi diễn"],
+      "answer": { "all": "In the band room tuning from one, Detective. I never came up until the overture call at a quarter to two." },
+      "reveals": ["f_rosa_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_ro_odd", "suspect": "rosa", "label": "Notice anything odd this afternoon?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nothing, chérie. A band room before a matinee is a cage of nervous birds. Nothing is odd in it.",
+        "B": "Nothing, chérie. A band room before a matinee is a cage of nervous birds. Nothing is odd in it.",
+        "C": "At twenty-five to two I saw Reek come out of the music store by the band room with an armful of green folders, Detective. His sleeves were soaked to the elbow."
+      },
+      "reveals": { "A": [], "B": [], "C": ["f_rosa_saw_reek"] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_song", "suspect": "rosa", "label": "About the comic song",
+      "aliases": ["comic song", "lodger's lament", "the song", "bài hát", "bài hát hài"],
+      "answer": { "all": "Four verses about a lodger and his landlady's cat. It is vulgar, it is catchy, and the gallery has never been happier. I do not know what you want me to say, chérie." },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_re_where", "suspect": "reek", "label": "Where were you before the matinee?",
+      "aliases": ["where were you", "before the matinee", "this afternoon", "alibi", "ở đâu", "trước buổi diễn"],
+      "answer": { "all": "Up in the flies from one, guv, trimmin' the borders. Never touched the music." },
+      "reveals": ["f_reek_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_re_odd", "suspect": "reek", "label": "Notice anything odd this afternoon?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "From the fly gallery at 'alf past one, guv, I saw Mr Ashby come out of the dressing room, 'ummin' some waltz, pleased as punch.",
+        "B": "Nah, guv. Quiet afternoon. Too quiet.",
+        "C": "Nah, guv. Quiet afternoon. Too quiet."
+      },
+      "reveals": { "A": ["f_reek_saw_ashby"], "B": [], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_re_house", "suspect": "reek", "label": "About today's audience",
+      "aliases": ["the audience", "who's in", "the house", "stage box", "khán giả", "lô sân khấu"],
+      "answer": { "all": "Big 'ouse, guv. There's a German composer in the stage box — 'Err Brandt. Mr Ashby went white as a sheet when 'e saw the box list." },
+      "reveals": ["f_brandt"],
+      "requires": []
+    },
+    {
+      "id": "t_re_song", "suspect": "reek", "label": "About the comic song",
+      "aliases": ["comic song", "lodger's lament", "the song", "bài hát", "bài hát hài"],
+      "answer": { "all": "'The Lodger's Lament'? That's my song, guv! I sing it up in the flies. Every word." },
+      "reveals": ["f_reek_song"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_as_drawer", "suspect": "ashby", "card": "f_drawer", "variants": ["A"], "pressure": 1, "reaction": "Brandt's waltz? Every pit in London has a copy, my dear Detective. It is very... popular.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_pencil", "suspect": "ashby", "card": "f_stool", "variants": ["A"], "pressure": 1, "reaction": "I lend my pencils to everyone. Generosity is my curse.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_seen", "suspect": "ashby", "card": "f_reek_saw_ashby", "variants": ["A"], "pressure": 1, "reaction": "A stagehand in the flies is not a witness, my dear Detective. He is scenery.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_out", "suspect": "ashby", "card": "d_ashby_out", "variants": ["A"], "pressure": 1, "reaction": "Eight bars, my dear Detective. Every composer borrows a little.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_brandt", "suspect": "ashby", "card": "f_brandt", "variants": ["B", "C"], "pressure": 1, "reaction": "Herr Brandt is a critic in a composer's coat. I went pale at the box list because the gas was low.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_card_hint", "suspect": "ashby", "card": "f_screen", "variants": ["B"], "pressure": 0, "reaction": "'Sing up!' Signed by the whole second desk. Of course. The second desk would set fire to Rome if it were a friend's birthday.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_card", "suspect": "rosa", "card": "f_screen", "variants": ["B"], "pressure": 1, "reaction": "A birthday card is not a crime, Detective. Not even in this theatre.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_ribbon", "suspect": "rosa", "card": "f_stool", "variants": ["B"], "pressure": 1, "reaction": "Pink ribbon, mon Dieu. Half the chorus wears pink ribbon.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_seen", "suspect": "rosa", "card": "f_ashby_saw_rosa", "variants": ["B"], "pressure": 1, "reaction": "Julian notices the second desk only when it is on a staircase.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_up", "suspect": "rosa", "card": "d_rosa_up", "variants": ["B"], "pressure": 1, "reaction": "Two minutes of his favourite song, chérie. On his birthday. Is the theatre so poor it cannot spare two minutes?", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_drawer_hint", "suspect": "rosa", "card": "f_drawer", "variants": ["A"], "pressure": 0, "reaction": "The Linden Waltz, ringed in pencil! Mon Dieu. I always said Julian's overture sounded like somebody else's.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_wet", "suspect": "reek", "card": "f_screen", "variants": ["C"], "pressure": 1, "reaction": "Wet music? Leak in the roof, guv. Always leakin', this place.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_ring", "suspect": "reek", "card": "f_stool", "variants": ["C"], "pressure": 1, "reaction": "Somebody set a bucket down. Theatres is full o' buckets, guv.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_sent", "suspect": "reek", "card": "f_ashby_sent_reek", "variants": ["C"], "pressure": 1, "reaction": "Mr Ashby sends me everywhere, guv. Don't mean I went.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_store", "suspect": "reek", "card": "f_rosa_saw_reek", "variants": ["C"], "pressure": 1, "reaction": "Miss Rosa sees a lot from the band room door.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_carried", "suspect": "reek", "card": "d_reek_carried", "variants": ["C"], "pressure": 1, "reaction": "Tripped on the stair, guv. Right into the fire bucket. The 'ole lot.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_song_hint", "suspect": "reek", "card": "f_screen", "variants": ["B"], "pressure": 0, "reaction": "Many 'appy returns? To me? Nobody knew it was today, guv. Nobody but... oh. The second desk.", "mood": "neutral", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_ashby_out", "pair": ["f_ashby_alibi", "f_reek_saw_ashby"], "variants": ["A"], "suspect": "ashby", "result": "Ashby says he was in the manager's office from twenty past one — Reek saw him leave the dressing room at half past, humming a waltz." },
+    { "id": "d_borrowed", "pair": ["f_drawer", "f_brandt"], "variants": ["A"], "suspect": "ashby", "result": "The overture hidden with Brandt's 'Linden Waltz', eight bars ringed — and Brandt in the stage box: the overture borrows from the man listening, and its composer made sure it was never played." },
+    { "id": "d_rosa_up", "pair": ["f_rosa_alibi", "f_ashby_saw_rosa"], "variants": ["B"], "suspect": "rosa", "result": "Rosa says she never left the band room before a quarter to two — Ashby passed her on the dressing-room stair at twenty past one, arms full of green folders." },
+    { "id": "d_birthday", "pair": ["f_screen", "f_reek_song"], "variants": ["B"], "suspect": "rosa", "result": "A birthday card to Tobias from the second desk, and his favourite song on every stand: the swap was a birthday surprise from the second violins." },
+    { "id": "d_reek_carried", "pair": ["f_reek_alibi", "f_ashby_sent_reek"], "variants": ["C"], "suspect": "reek", "result": "Reek says he never touched the music — but Ashby sent him to carry the folders down at half past one." },
+    { "id": "d_bucket", "pair": ["f_screen", "f_rosa_saw_reek"], "variants": ["C"], "suspect": "reek", "result": "The real overture hung soaked over the screen, and Reek came out of the music store with soaked sleeves and green folders: he dropped the parts in water and fetched look-alikes." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_borrowed", "text": "To hide a borrowed melody from its composer" },
+      { "id": "m_birthday", "text": "To give a friend a birthday surprise" },
+      { "id": "m_bucket", "text": "To cover up a dropped armful of music" },
+      { "id": "m_spite", "text": "To make the conductor a laughing-stock" }
+    ],
+    "methods": [
+      { "id": "x_hid_drawer", "text": "Hid the overture in the dressing-table drawer and swapped in the song" },
+      { "id": "x_brought_up", "text": "Brought the song up ready in green folders and swapped them over" },
+      { "id": "x_lookalike", "text": "Fetched look-alike folders from the music store and hid the wet originals" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "ashby", "motive": "m_borrowed", "method": "x_hid_drawer", "weight": 1,
+      "proof": ["d_ashby_out", "d_borrowed", "f_drawer"],
+      "confession": "Eight bars of the Linden Waltz, my dear Detective, turned upside down and taken at a gallop. No one in London would notice. Except the man who wrote them, sitting in the stage box. A lodger's lament seemed a small price for my reputation."
+    },
+    {
+      "id": "B", "culprit": "rosa", "motive": "m_birthday", "method": "x_brought_up", "weight": 1,
+      "proof": ["d_rosa_up", "d_birthday", "f_screen"],
+      "confession": "He sings it in the flies every night, Detective, badly, and thinks no one hears. On his birthday the whole band played it for him. You should have seen his face over the rail. I would do it again, ribbon and all."
+    },
+    {
+      "id": "C", "culprit": "reek", "motive": "m_bucket", "method": "x_lookalike", "weight": 1,
+      "proof": ["d_reek_carried", "d_bucket", "f_screen"],
+      "confession": "Foot went on the stair, guv, and the 'ole armful went in the fire bucket. Couldn't read the names to find more. So I took the green ones from the store and 'ung the wet ones to dry. Green's green, I thought. Turns out it ain't."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Herr Brandt sat in the stage box — and Ashby's overture borrows eight bars of his waltz.", "cards": ["f_brandt"] },
+      { "text": "At half past one Ashby slipped into the dressing room; Reek saw him leave, humming.", "cards": ["f_reek_saw_ashby", "d_ashby_out"] },
+      { "text": "He hid the overture in the drawer with Brandt's waltz and filled the folders with the comic song.", "cards": ["f_drawer", "d_borrowed"] }
+    ],
+    "B": [
+      { "text": "It was Reek's birthday, and 'The Lodger's Lament' is his song.", "cards": ["f_reek_song"] },
+      { "text": "At twenty past one Rosa came up the stair with green folders and pink ribbon.", "cards": ["f_ashby_saw_rosa", "d_rosa_up"] },
+      { "text": "She swapped them over and left the second desk's birthday card behind the screen.", "cards": ["f_screen", "d_birthday"] }
+    ],
+    "C": [
+      { "text": "At half past one Ashby sent Reek to carry the folders down to the pit.", "cards": ["f_ashby_sent_reek", "d_reek_carried"] },
+      { "text": "He tripped, and the overture went into the fire bucket.", "cards": ["f_stool"] },
+      { "text": "He hung the wet parts over the screen and fetched green look-alikes from the music store.", "cards": ["f_screen", "f_rosa_saw_reek", "d_bucket"] }
+    ]
+  },
+  "hattieOpener": "The wrong music at the right moment, my dear, is how most of my favourite evenings began."
+}

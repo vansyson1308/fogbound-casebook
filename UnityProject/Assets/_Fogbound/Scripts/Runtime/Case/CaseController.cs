@@ -368,6 +368,8 @@ namespace Fogbound.Runtime
             var score = result.Score?.Total ?? State.Score;
             try
             {
+                // Write the closed case first: achievements read VariantsSolved from the save (the save is debounced).
+                if (!IsDaily) await Flush();
                 if (IsDaily)
                 {
                     var dr = BuildDailyResult(solved, score);
@@ -376,7 +378,8 @@ namespace Fogbound.Runtime
                     await _ctx.Save.Update(d => Progression.RewardDaily(d, dateKey, dr));
                     _ctx.Services.Analytics.Event("daily_complete", new Dictionary<string, object>
                     {
-                        ["number"] = Daily.Number, ["miniId"] = Data.Id, ["solved"] = solved, ["score"] = score,
+                        ["number"] = Daily.Number, ["date"] = Daily.Date, ["miniId"] = Data.Id, ["solved"] = solved, ["score"] = score,
+                        ["offline"] = Application.internetReachability == NetworkReachability.NotReachable,
                         ["questions"] = dr.Q, ["hints"] = dr.Hints, ["seconds"] = dr.Seconds,
                     });
                     await SubmitDaily(dr);

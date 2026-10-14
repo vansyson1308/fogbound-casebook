@@ -1,0 +1,357 @@
+{
+  "schema": 2,
+  "id": "m20_escapement",
+  "chapter": 0,
+  "order": 20,
+  "title": "The Jammed Escapement",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "APPRENTICE'S PRIZE PIECE STOPS DEAD ON EXAMINATION MORNING",
+    "summary": "On Friday 7 November 1890 the examination piece Miss Lottie Harrow had built for the Horological Institute stopped dead under its glass dome at Harrow & Niece, three hours before she was due to present it.",
+    "briefing": [
+      "A lever escapement, Detective — Miss Lottie's examination piece. Six months of work. It was ticking at eight. At nine it was jammed solid.",
+      "In that hour three people had the run of the workshop: Miss Lottie herself, upstairs dressing; Mrs Pymm with the morning coals; and Mr Silas Crane, sat by the stove waiting for Mr Harrow.",
+      "The examination is at noon in Clerkenwell. Miss Lottie is not crying. She would like that noted."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "workshop",
+      "title": "The Workshop, Harrow & Niece",
+      "art": "scene_c01_workshop",
+      "ambience": "amb_workshop_tick",
+      "hotspots": [
+        { "id": "h_belljar", "kind": "evidence", "fact": "f_piece", "shape": { "x": 0.195, "y": 0.29, "w": 0.06, "h": 0.14 } },
+        { "id": "h_bench", "kind": "evidence", "fact": "f_bench", "shape": { "x": 0.8, "y": 0.56, "w": 0.12, "h": 0.09 } },
+        { "id": "h_rug", "kind": "evidence", "fact": "f_rug", "shape": { "x": 0.28, "y": 0.4, "w": 0.14, "h": 0.4 } },
+        { "id": "h_window", "kind": "flavour", "text": "Snow on the sill and fog over the rooftops. A poor morning for a journey to Clerkenwell with a delicate parcel.", "shape": { "x": 0.0, "y": 0.0, "w": 0.16, "h": 0.35 } },
+        { "id": "h_stove", "kind": "flavour", "text": "The workshop stove, roaring. Mr Crane was given the warmest seat in the house, and has the look of a man who expects it.", "shape": { "x": 0.43, "y": 0.3, "w": 0.08, "h": 0.3 } },
+        { "id": "h_cat_stool", "kind": "inkwell", "text": "Inkwell is asleep on the bench stool. His own escapement runs perfectly: eat, sleep, repeat.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.74, "y": 0.78, "w": 0.1, "h": 0.12 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "lottie",
+      "name": "Charlotte \"Lottie\" Harrow",
+      "age": 22,
+      "role": "niece and apprentice clockmaker; lives upstairs",
+      "portrait": "char_c01_lottie",
+      "personality": "Bright, quick, proud, impatient at being called 'girl'. Would rather fail on her own terms than be failed by a fool.",
+      "speechStyle": "Short sharp sentences. Technical words about clocks (escapement, pallet, escape wheel). Never gushes.",
+      "coverStory": {
+        "A": "LIE: You left the piece ticking at eight and went up to dress, and did not come down until nine, when you found it dead. (In truth the November examiner is Mr Grigg, who has never passed a woman; at half past eight you came down in your wrapper and laid a single bristle across the pallet, so the piece would be 'sabotaged' and you could sit in the spring under Mr Ames.)",
+        "B": "TRUE: You left the piece ticking at eight and went up to dress, and did not come down until nine, when you found it dead. Last night you said aloud that it wanted one more drop of oil.",
+        "C": "TRUE: You left the piece ticking at eight and went up to dress, and did not come down until nine, when you found it dead. Last night you said aloud that it wanted one more drop of oil."
+      },
+      "tells": { "A": "You look at the letter on your bench whenever the examination is mentioned." },
+      "deflectTopics": ["the examiner", "the spring sitting"],
+      "fallbackLines": [
+        "That's not a question. That's a noise.",
+        "Ask me about the escapement. I know about the escapement.",
+        "I have an examination at noon. Possibly. Be quick."
+      ],
+      "breakLine": {
+        "A": "Grigg has failed every woman who ever sat for him. 'Small hands', he writes. I'd rather lose a term than hand him six months of work to sneer at. One bristle. One flick and it runs.",
+        "B": "Fine. I dread the examiner. Grigg. He failed the last woman who sat for 'small hands'. There. That's all.",
+        "C": "Fine. I dread the examiner. Grigg. He failed the last woman who sat for 'small hands'. There. That's all."
+      }
+    },
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper to Mr Harrow for twenty years",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout. Dotes on Miss Lottie. Believes any machine can be helped along with a little oil and a prayer. Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir' and 'Miss Lottie'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "TRUE: You let Mr Crane in at a quarter past eight, did the workshop coals at twenty past and went back to the kitchen. You never touched Miss Lottie's dome.",
+        "B": "LIE: You let Mr Crane in at a quarter past eight, did the workshop coals at twenty past and went back to the kitchen. You never touched Miss Lottie's dome. (In truth Miss Lottie said last night it wanted one more drop of oil; at twenty past eight you lifted the dome and gave it a good dose from the kitchen's sewing-machine can, and it stopped.)",
+        "C": "TRUE: You let Mr Crane in at a quarter past eight, did the workshop coals at twenty past and went back to the kitchen. You never touched Miss Lottie's dome. When you brought Mr Crane his tea at a quarter to nine he had the dome off and was polishing it with his yellow chamois, 'as a kindness'."
+      },
+      "tells": { "B": "You wipe your fingers on your apron whenever oil is mentioned." },
+      "deflectTopics": ["the sewing machine", "Miss Lottie's examination"],
+      "fallbackLines": [
+        "Oh, sir, I really couldn't say.",
+        "The Lord sees all things, sir, and I see the coals.",
+        "I don't understand the clockwork, sir. I just keep it dusted."
+      ],
+      "breakLine": {
+        "A": "I lay my hand on her glass every morning and pray over it, sir. Every morning this week. Is that a sin?",
+        "B": "She said it wanted one more drop, sir! She said it out loud! I only wanted to help her along. The mangle loves that oil.",
+        "C": "I lay my hand on her glass every morning and pray over it, sir. Every morning this week. Is that a sin?"
+      }
+    },
+    {
+      "id": "crane",
+      "name": "Silas Crane",
+      "age": 54,
+      "role": "moneylender and pawnbroker of Holborn",
+      "portrait": "char_c01_crane",
+      "personality": "Oily-polite, calls everyone 'my friend'. Polishes everything he touches with a yellow chamois. Fond of his nephew, and of winning. Turns cold and precise when cornered.",
+      "speechStyle": "Smooth, slightly florid. Rounds every answer off with reassurance. Drops the warmth entirely when angry.",
+      "coverStory": {
+        "A": "TRUE: Mrs Pymm sat you by the stove at a quarter past eight and you read your paper; you never laid a finger on the young lady's dome. At half past eight Miss Lottie came down in her wrapper, put her loupe in her eye, bent over the dome a minute and went back up without a word.",
+        "B": "TRUE: Mrs Pymm sat you by the stove at a quarter past eight and you read your paper; you never laid a finger on the young lady's dome. At twenty past eight, doing the coals, Mrs Pymm lifted the dome with a little oil can in her hand, humming a hymn.",
+        "C": "LIE: Mrs Pymm sat you by the stove at a quarter past eight and you read your paper; you never laid a finger on the young lady's dome. (In truth your nephew Barnaby sits the same examination for the same prize; at twenty to nine you lifted the dome 'to admire it' and wound a shred snipped from your chamois into the escape wheel.)"
+      },
+      "tells": { "C": "You fold and refold your chamois whenever the escapement is mentioned." },
+      "deflectTopics": ["your nephew's work", "your chamois"],
+      "fallbackLines": [
+        "I really couldn't say, my friend.",
+        "Ask me something sensible, Detective.",
+        "In my line one hears a great deal of nonsense. That was some of it."
+      ],
+      "breakLine": {
+        "A": "Very well, my friend — Barnaby's piece was made by a better man than Barnaby. By me. I was apprenticed once, before money.",
+        "B": "Very well, my friend — Barnaby's piece was made by a better man than Barnaby. By me. I was apprenticed once, before money.",
+        "C": "One small shred, my friend, and Barnaby has the prize and a future. The young lady has an uncle and a shop. She can sit again in the spring. Barnaby has only me."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "Miss Lottie's examination piece, a lever escapement, was ticking under its glass dome on the workshop bench at eight this morning. At nine it was jammed solid. The examination is at noon.",
+      "cardText": "Lottie's exam piece ticking at 8; jammed solid at 9. Exam at noon.",
+      "clueTokens": ["8", "9"]
+    },
+    {
+      "id": "f_piece", "type": "evidence", "source": "h_belljar", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "Under the glass dome: the escapement, jammed. A single fine bristle lies exactly across the pallet — placed, not fallen. Nothing is bent or broken; one flick and it would run.",
+        "B": "Under the glass dome: the escapement, gummed solid with thick yellow oil that smells of the sewing machine. A clockmaker oils with a pin's head; this was poured.",
+        "C": "Under the glass dome: the escapement, jammed. A shred of yellow chamois leather has been wound into the escape wheel."
+      },
+      "variantCardText": {
+        "A": "Escapement jammed by one bristle laid exactly across the pallet; nothing broken.",
+        "B": "Escapement gummed with thick sewing-machine oil — poured, not dabbed.",
+        "C": "Escapement jammed by a shred of yellow chamois wound into the wheel."
+      },
+      "clueTokensByVariant": { "A": ["bristle|sợi lông"], "B": ["sewing|khâu"], "C": ["chamois|sơn dương"] }
+    },
+    {
+      "id": "f_bench", "type": "evidence", "source": "h_bench", "variants": "all", "required": ["A", "B"],
+      "variantText": {
+        "A": "On Lottie's bench, a letter from the Horological Institute: 'Examiner for November: Mr J. Grigg.' Beneath it, in her pencil: 'NOT HIM. Spring sitting — Mr Ames.'",
+        "B": "On Lottie's bench, out of place among the fine oilers: a squat sewing-machine oil can from the kitchen, its spout still wet.",
+        "C": "Lottie's bench: oilers, screwdrivers and a tray of tiny screws, all in order."
+      },
+      "variantCardText": {
+        "A": "Institute letter: 'Examiner: Mr J. Grigg.' In Lottie's pencil: 'NOT HIM. Spring sitting.'",
+        "B": "On Lottie's bench: the kitchen's sewing-machine oil can, spout still wet.",
+        "C": "Lottie's bench: tools all in order."
+      },
+      "clueTokensByVariant": { "A": ["Grigg"], "B": ["sewing|khâu"], "C": [] }
+    },
+    {
+      "id": "f_rug", "type": "evidence", "source": "h_rug", "variants": "all",
+      "variantText": {
+        "A": "Over the chair by the stove: Mr Crane's grey travelling rug. Folded in it, his yellow polishing chamois, whole and clean.",
+        "B": "Over the chair by the stove: Mr Crane's grey travelling rug. Folded in it, his yellow polishing chamois, whole and clean.",
+        "C": "Over the chair by the stove: Mr Crane's grey travelling rug. Folded in it, his yellow polishing chamois — one corner freshly snipped away."
+      },
+      "variantCardText": {
+        "A": "Crane's travelling rug; his yellow chamois inside, whole.",
+        "B": "Crane's travelling rug; his yellow chamois inside, whole.",
+        "C": "Crane's travelling rug; his yellow chamois has a corner freshly snipped."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["snipped|cắt"] }
+    },
+    {
+      "id": "f_lottie_alibi", "type": "testimony", "source": "lottie", "variants": "all", "required": ["A"],
+      "text": "I left it ticking at eight and went up to dress. I didn't come down till nine. Then I found it dead.",
+      "cardText": "Lottie: upstairs dressing from 8 till 9.",
+      "clueTokens": ["8"]
+    },
+    {
+      "id": "f_lottie_oil", "type": "testimony", "source": "lottie", "variants": "all", "required": ["B"],
+      "text": "Last night I said, out loud like a fool, 'one more drop of oil on the pallets and it's perfect'. Then I ran out of time.",
+      "cardText": "Lottie said aloud last night it wanted 'one more drop of oil'.",
+      "clueTokens": ["oil|dầu"]
+    },
+    {
+      "id": "f_pymm_alibi", "type": "testimony", "source": "pymm", "variants": "all", "required": ["B"],
+      "text": "I let Mr Crane in at a quarter past eight, sir, did the workshop coals at twenty past and went back to my kitchen. I never touched Miss Lottie's dome. I wouldn't know how.",
+      "cardText": "Pymm: did the coals at 8:20; never touched the dome.",
+      "clueTokens": ["8:20"]
+    },
+    {
+      "id": "f_crane_alibi", "type": "testimony", "source": "crane", "variants": "all", "required": ["C"],
+      "text": "Mrs Pymm sat me by the stove at a quarter past eight, my friend, and I read my paper. I never laid a finger on the young lady's dome.",
+      "cardText": "Crane: by the stove from 8:15, reading; never touched the dome.",
+      "clueTokens": ["8:15"]
+    },
+    {
+      "id": "f_crane_nephew", "type": "testimony", "source": "crane", "variants": "all", "required": ["C"],
+      "text": "My nephew Barnaby sits the very same examination, my friend. There is a prize for the best piece, I believe. A fine boy. I wish them both luck.",
+      "cardText": "Crane's nephew Barnaby sits the same exam, for the same prize.",
+      "clueTokens": ["Barnaby"]
+    },
+    {
+      "id": "f_crane_saw_lottie", "type": "testimony", "source": "crane", "variants": ["A"], "required": ["A"],
+      "text": "At half past eight the young lady came down in her wrapper, my friend, put her loupe in her eye, bent over the dome a minute, and went back up without a word to me.",
+      "cardText": "Crane: at 8:30 Lottie came down in her wrapper and bent over the dome.",
+      "clueTokens": ["8:30"]
+    },
+    {
+      "id": "f_crane_saw_pymm", "type": "testimony", "source": "crane", "variants": ["B"], "required": ["B"],
+      "text": "At twenty past eight, doing the coals, Mrs Pymm lifted the young lady's dome with a little oil can in her hand, my friend, humming a hymn.",
+      "cardText": "Crane: at 8:20 Pymm lifted the dome with an oil can in her hand.",
+      "clueTokens": ["8:20"]
+    },
+    {
+      "id": "f_pymm_saw_crane", "type": "testimony", "source": "pymm", "variants": ["C"], "required": ["C"],
+      "text": "When I brought Mr Crane his tea at a quarter to nine, sir, he had Miss Lottie's dome off and was polishing it with his yellow chamois. 'As a kindness', he said.",
+      "cardText": "Pymm: at 8:45 Crane had the dome off, polishing it with his chamois.",
+      "clueTokens": ["8:45"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_lo_where", "suspect": "lottie", "label": "Where were you from eight to nine?",
+      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ở đâu", "sáng nay"],
+      "answer": { "all": "I left it ticking at eight and went up to dress. I didn't come down till nine. Then I found it dead." },
+      "reveals": ["f_lottie_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_lo_piece", "suspect": "lottie", "label": "About the examination piece",
+      "aliases": ["the piece", "escapement", "your work", "exam piece", "bộ hồi", "tác phẩm dự thi"],
+      "answer": { "all": "Lever escapement. Six months. Every pallet hand-polished. Last night I said, out loud like a fool, 'one more drop of oil on the pallets and it's perfect'. Then I ran out of time." },
+      "reveals": ["f_lottie_oil"],
+      "requires": []
+    },
+    {
+      "id": "t_lo_exam", "suspect": "lottie", "label": "About the examination",
+      "aliases": ["the examination", "the exam", "examiner", "the institute", "kỳ thi", "giám khảo"],
+      "answer": { "all": "Noon, Clerkenwell. The Institute. If there's anything left to show them." },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_py_where", "suspect": "pymm", "label": "Where were you from eight to nine?",
+      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ở đâu", "sáng nay"],
+      "answer": { "all": "I let Mr Crane in at a quarter past eight, sir, did the workshop coals at twenty past and went back to my kitchen. I never touched Miss Lottie's dome. I wouldn't know how." },
+      "reveals": ["f_pymm_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_py_odd", "suspect": "pymm", "label": "Notice anything odd this morning?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Odd, sir? No. A quiet morning, thank the Lord.",
+        "B": "Odd, sir? No. A quiet morning, thank the Lord.",
+        "C": "When I brought Mr Crane his tea at a quarter to nine, sir, he had Miss Lottie's dome off and was polishing it with his yellow chamois. 'As a kindness', he said."
+      },
+      "reveals": { "A": [], "B": [], "C": ["f_pymm_saw_crane"] },
+      "requires": []
+    },
+    {
+      "id": "t_cr_where", "suspect": "crane", "label": "Where were you from eight to nine?",
+      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ở đâu", "sáng nay"],
+      "answer": { "all": "Mrs Pymm sat me by the stove at a quarter past eight, my friend, and I read my paper. I never laid a finger on the young lady's dome." },
+      "reveals": ["f_crane_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_cr_odd", "suspect": "crane", "label": "Notice anything odd this morning?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "At half past eight the young lady came down in her wrapper, my friend, put her loupe in her eye, bent over the dome a minute, and went back up without a word to me.",
+        "B": "At twenty past eight, doing the coals, Mrs Pymm lifted the young lady's dome with a little oil can in her hand, my friend, humming a hymn.",
+        "C": "Nothing, my friend. A warm stove and a dull newspaper."
+      },
+      "reveals": { "A": ["f_crane_saw_lottie"], "B": ["f_crane_saw_pymm"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_cr_exam", "suspect": "crane", "label": "About the examination",
+      "aliases": ["the examination", "the exam", "examiner", "the institute", "kỳ thi", "giám khảo"],
+      "answer": { "all": "My nephew Barnaby sits the very same examination, my friend. There is a prize for the best piece, I believe. A fine boy. I wish them both luck." },
+      "reveals": ["f_crane_nephew"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_lo_bristle", "suspect": "lottie", "card": "f_piece", "variants": ["A"], "pressure": 1, "reaction": "A bristle. Brushes moult. Workshops are dusty.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_lo_letter", "suspect": "lottie", "card": "f_bench", "variants": ["A"], "pressure": 1, "reaction": "That's my letter. Put it down.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_lo_seen", "suspect": "lottie", "card": "f_crane_saw_lottie", "variants": ["A"], "pressure": 1, "reaction": "I came down for my loupe. Mr Crane watches everyone like they're collateral.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_lo_down", "suspect": "lottie", "card": "d_lottie_down", "variants": ["A"], "pressure": 1, "reaction": "Grigg writes 'small hands' on every woman's paper. Small hands. On an escapement.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_lo_oilcan_hint", "suspect": "lottie", "card": "f_bench", "variants": ["B"], "pressure": 0, "reaction": "That's the kitchen can. For the mangle. Who brought the mangle oil to my bench?", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_lo_chamois_hint", "suspect": "lottie", "card": "f_piece", "variants": ["C"], "pressure": 0, "reaction": "Yellow chamois. I use silk. Only one man in this house polishes everything with chamois.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_oil", "suspect": "pymm", "card": "f_piece", "variants": ["B"], "pressure": 1, "reaction": "Oil's oil, isn't it, sir? Oh dear. Oh dear, isn't it?", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_can", "suspect": "pymm", "card": "f_bench", "variants": ["B"], "pressure": 1, "reaction": "I must have set it down doing the coals, sir. My hands are full of things all morning.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_seen", "suspect": "pymm", "card": "f_crane_saw_pymm", "variants": ["B"], "pressure": 1, "reaction": "Mr Crane should mind his newspaper, sir.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_dome", "suspect": "pymm", "card": "d_pymm_dome", "variants": ["B"], "pressure": 1, "reaction": "She said it wanted one more drop, sir. She said it out loud.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_letter_hint", "suspect": "pymm", "card": "f_bench", "variants": ["A"], "pressure": 0, "reaction": "Mr Grigg? Miss Lottie read that name at breakfast, sir, and threw her toast at the wall.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_nephew", "suspect": "crane", "card": "f_crane_nephew", "variants": ["A", "B"], "pressure": 1, "reaction": "Barnaby's piece is entirely his own work, my friend. Entirely. More or less.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_shred", "suspect": "crane", "card": "f_piece", "variants": ["C"], "pressure": 1, "reaction": "Chamois sheds, my friend. Like a cat.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_snipped", "suspect": "crane", "card": "f_rug", "variants": ["C"], "pressure": 1, "reaction": "I trim my chamois when it frays. A tidy man is not a guilty one.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_seen", "suspect": "crane", "card": "f_pymm_saw_crane", "variants": ["C"], "pressure": 1, "reaction": "I was polishing the glass. As a kindness. Mrs Pymm has never understood kindness.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_dome", "suspect": "crane", "card": "d_crane_dome", "variants": ["C"], "pressure": 1, "reaction": "Barnaby has only me, my friend. The young lady has an uncle and a shop.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_lottie_down", "pair": ["f_lottie_alibi", "f_crane_saw_lottie"], "variants": ["A"], "suspect": "lottie", "result": "Lottie says she stayed upstairs from eight to nine — Crane saw her come down at half past and bend over the dome." },
+    { "id": "d_not_him", "pair": ["f_piece", "f_bench"], "variants": ["A"], "suspect": "lottie", "result": "One bristle laid exactly across the pallet by a clockmaker's hand, nothing broken — and 'NOT HIM' pencilled beside the examiner's name: Lottie stopped her own piece to wait for a fairer examiner." },
+    { "id": "d_pymm_dome", "pair": ["f_pymm_alibi", "f_crane_saw_pymm"], "variants": ["B"], "suspect": "pymm", "result": "Mrs Pymm says she never touched the dome — Crane saw her lift it at twenty past eight with an oil can in her hand." },
+    { "id": "d_kitchen_oil", "pair": ["f_bench", "f_lottie_oil"], "variants": ["B"], "suspect": "pymm", "result": "Lottie wished aloud for 'one more drop of oil', and the kitchen's sewing-machine can stands wet on her bench: the housekeeper gave it a kind, heavy dose." },
+    { "id": "d_crane_dome", "pair": ["f_crane_alibi", "f_pymm_saw_crane"], "variants": ["C"], "suspect": "crane", "result": "Crane says he never touched the dome — Mrs Pymm found him with it off at a quarter to nine, chamois in hand." },
+    { "id": "d_chamois", "pair": ["f_piece", "f_rug"], "variants": ["C"], "suspect": "crane", "result": "A shred of yellow chamois in the escape wheel, and Crane's chamois missing a freshly snipped corner: the jam came from his pocket." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_examiner", "text": "To wait for a fairer examiner" },
+      { "id": "m_kindness", "text": "To give it the drop of oil it seemed to need" },
+      { "id": "m_nephew", "text": "To win the prize for a nephew" },
+      { "id": "m_keep_home", "text": "To stop her leaving for a post elsewhere" }
+    ],
+    "methods": [
+      { "id": "x_bristle", "text": "Laid a single bristle across the pallet" },
+      { "id": "x_machine_oil", "text": "Poured in oil from the kitchen's sewing-machine can" },
+      { "id": "x_chamois", "text": "Wound a shred of chamois into the escape wheel" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "lottie", "motive": "m_examiner", "method": "x_bristle", "weight": 1,
+      "proof": ["d_lottie_down", "d_not_him", "f_bench"],
+      "confession": "Grigg has never passed a woman. 'Small hands', he writes, as if an escapement wanted a navvy. So I laid one bristle across the pallet. 'Sabotaged' sits in the spring, under Mr Ames. 'Failed' sits nowhere. One flick and it runs."
+    },
+    {
+      "id": "B", "culprit": "pymm", "motive": "m_kindness", "method": "x_machine_oil", "weight": 1,
+      "proof": ["d_pymm_dome", "d_kitchen_oil", "f_piece"],
+      "confession": "She said it wanted one more drop, sir, and her so tired, and the exam today. The mangle loves that oil. I gave it a good drink and it went quite still and I thought, Lord forgive me, I've killed it. So I said nothing. I'm sorry, Miss Lottie. I'm so sorry."
+    },
+    {
+      "id": "C", "culprit": "crane", "motive": "m_nephew", "method": "x_chamois", "weight": 1,
+      "proof": ["d_crane_dome", "d_chamois", "f_piece"],
+      "confession": "One small shred, my friend, and Barnaby has the prize, the Institute's notice and a future. The young lady has an uncle and a shop. She can sit again in the spring. Barnaby has only me."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "The November examiner was Mr Grigg, who has never passed a woman.", "cards": ["f_bench"] },
+      { "text": "At half past eight Lottie came down in her wrapper — Crane saw her at the dome.", "cards": ["f_crane_saw_lottie", "d_lottie_down"] },
+      { "text": "She laid one bristle across the pallet, so she could sit in the spring under a fairer man.", "cards": ["f_piece", "d_not_him"] }
+    ],
+    "B": [
+      { "text": "Last night Lottie said aloud the piece wanted one more drop of oil.", "cards": ["f_lottie_oil"] },
+      { "text": "At twenty past eight, doing the coals, Mrs Pymm lifted the dome with the kitchen's oil can.", "cards": ["f_crane_saw_pymm", "d_pymm_dome"] },
+      { "text": "She poured, the escapement gummed solid, and she left the can on the bench.", "cards": ["f_piece", "f_bench", "d_kitchen_oil"] }
+    ],
+    "C": [
+      { "text": "Crane's nephew Barnaby sits the same examination for the same prize.", "cards": ["f_crane_nephew"] },
+      { "text": "At a quarter to nine Mrs Pymm found him with the dome off, 'polishing'.", "cards": ["f_pymm_saw_crane", "d_crane_dome"] },
+      { "text": "He wound a shred snipped from his chamois into the escape wheel.", "cards": ["f_piece", "f_rug", "d_chamois"] }
+    ]
+  },
+  "hattieOpener": "Every clock stops for a reason, my dear. Most of them have names."
+}

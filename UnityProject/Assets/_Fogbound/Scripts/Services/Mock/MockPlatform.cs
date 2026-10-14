@@ -18,6 +18,21 @@ namespace Fogbound.Services
         public void Stop() { }
     }
 
+    /// <summary>Editor/test stand-in for Steam / Game Center / Play Games achievements: records and logs unlocks.</summary>
+    public sealed class MockPlatformAchievements : IPlatformAchievements
+    {
+        private readonly List<string> _unlocked = new List<string>();
+
+        public IReadOnlyList<string> Unlocked => _unlocked;
+
+        public void Unlock(string achievementId)
+        {
+            if (_unlocked.Contains(achievementId)) return;
+            _unlocked.Add(achievementId);
+            Debug.Log($"[achievements] unlocked {achievementId} ({Core.Achievements.PlatformIds(achievementId).steam})");
+        }
+    }
+
     /// <summary>Logs shares to the console; images are written to the temporary cache so they can be inspected.</summary>
     public sealed class MockShare : IShare
     {

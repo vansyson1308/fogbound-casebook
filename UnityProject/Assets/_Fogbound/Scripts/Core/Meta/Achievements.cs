@@ -27,6 +27,17 @@ namespace Fogbound.Core
         /// <summary>Display order; names/descriptions are "ui.ach.&lt;id&gt;" / "ui.ach.&lt;id&gt;.desc".</summary>
         public static readonly IReadOnlyList<string> All = new[] { FirstCase, NoHintSolve, UnderPar, FullCasebook, Streak7, AllInkwells, Questions100 };
 
+        /// <summary>"Full Casebook" for one case: every variant of it solved. Id: full_casebook_&lt;caseId&gt;.</summary>
+        public static string FullCasebookFor(string caseId) => FullCasebook + "_" + caseId;
+
+        /// <summary>Every achievement id for the shipped story cases (global list + one Full Casebook per case).</summary>
+        public static IReadOnlyList<string> AllFor(ContentFacts content) =>
+            All.Concat(content.VariantsByCase.Keys.OrderBy(k => k, System.StringComparer.Ordinal).Select(FullCasebookFor)).ToArray();
+
+        /// <summary>Store ids: Steam API name, Game Center id, Play Games resource name (docs/ACHIEVEMENTS.md).</summary>
+        public static (string steam, string gameCenter, string playGames) PlatformIds(string id) =>
+            ("ACH_" + id.ToUpperInvariant(), "fogbound.ach." + id, "achievement_" + id);
+
         /// <summary>Ids newly earned by <paramref name="save"/> (not yet in <see cref="SaveData.Achievements"/>).</summary>
         public static IReadOnlyList<string> Earned(SaveData save, ContentFacts content, string todayKey)
         {
@@ -43,6 +54,8 @@ namespace Fogbound.Core
             Check(UnderPar, solved.Any(kv => content.ParByCase.TryGetValue(kv.Key, out var par) && kv.Value.Questions < par));
             Check(FullCasebook, save.Cases.Any(kv =>
                 content.VariantsByCase.TryGetValue(kv.Key, out var n) && n > 0 && kv.Value.VariantsSolved.Distinct().Count() >= n));
+            foreach (var kv in content.VariantsByCase)
+                Check(FullCasebookFor(kv.Key), kv.Value > 0 && save.Cases.TryGetValue(kv.Key, out var cp) && cp.VariantsSolved.Distinct().Count() >= kv.Value);
             Check(Streak7, DailyStats.Summarise(save.Daily, todayKey).MaxStreak >= StreakTarget);
             Check(AllInkwells, content.InkwellTotal > 0 && save.InkwellsFound.Distinct().Count() >= content.InkwellTotal);
             Check(Questions100, save.FreeQuestions >= FreeQuestionTarget);

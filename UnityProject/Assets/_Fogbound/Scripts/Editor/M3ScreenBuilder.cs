@@ -259,7 +259,9 @@ namespace Fogbound.EditorTools
             var lDetail = ui.Text("Detail", lRow.transform, TextRole.Card, PaletteToken.Fog, 28, TextAlignmentOptions.MidlineLeft, "2/3 variants · score 86", "library detail");
             UiFactory.Anchor(lDetail.rectTransform, 0.22f, 0.08f, 0.72f, 0.48f);
             var read = ui.Button("Read", lRow.transform, "ui.study.read", 100, TextRole.Body, 32, PaletteToken.Gaslight);
-            UiFactory.Anchor((RectTransform)read.transform, 0.75f, 0.2f, 0.98f, 0.8f);
+            UiFactory.Anchor((RectTransform)read.transform, 0.75f, 0.52f, 0.98f, 0.92f);
+            var shareCase = ui.Button("Share", lRow.transform, "ui.study.share", 100, TextRole.Body, 30, PaletteToken.Mist);
+            UiFactory.Anchor((RectTransform)shareCase.transform, 0.75f, 0.08f, 0.98f, 0.48f);
             lRow.gameObject.SetActive(false);
 
             var (reader, readerCard) = ui.Modal("Reader", root, new Vector2(0.04f, 0.06f), new Vector2(0.96f, 0.94f), new Vector2(0.15f, 0.04f), new Vector2(0.85f, 0.96f));

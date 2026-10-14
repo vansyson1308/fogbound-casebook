@@ -1,0 +1,304 @@
+{
+  "schema": 2,
+  "id": "m15_tin",
+  "chapter": 0,
+  "order": 15,
+  "title": "The Coal-Fund Tin",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "PARISH COAL-FUND TIN VANISHES FROM CLOCKMAKER'S COUNTER",
+    "summary": "On Tuesday 28 October 1890 the parish coal-fund tin, heavy with a fortnight's pennies, vanished from the counter of Harrow & Niece, 14 Fetter Lane, an hour before the curate called for it.",
+    "briefing": [
+      "A collecting tin, Detective. Pennies for the poor's winter coal. Somebody has helped themselves to the lot.",
+      "Mr Harrow and Miss Lottie were at the Clerkenwell sale-rooms all morning. That leaves Mrs Pymm, the housekeeper, and Mr Silas Crane, who sat in the shop from ten waiting for Mr Harrow.",
+      "The curate is a mild young man. He has asked, very mildly, for a name."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "shop",
+      "title": "The Shop, Harrow & Niece",
+      "art": "scene_c01_shop",
+      "ambience": "amb_shop_clocks",
+      "hotspots": [
+        { "id": "h_changebox", "kind": "evidence", "fact": "f_counter", "shape": { "x": 0.258, "y": 0.545, "w": 0.066, "h": 0.05 } },
+        { "id": "h_desk", "kind": "evidence", "fact": "f_desk", "shape": { "x": 0.8, "y": 0.57, "w": 0.14, "h": 0.08 } },
+        { "id": "h_hatboxes", "kind": "evidence", "fact": "f_hatboxes", "shape": { "x": 0.947, "y": 0.45, "w": 0.053, "h": 0.4 } },
+        { "id": "h_longcase", "kind": "flavour", "text": "The longcase clock, Mr Harrow's pride. It saw everything this morning and, being a clock, says only what time it is.", "shape": { "x": 0.13, "y": 0.02, "w": 0.125, "h": 0.82 } },
+        { "id": "h_window", "kind": "flavour", "text": "Frost on the glass, fog in the street. A good morning for wanting coal.", "shape": { "x": 0.79, "y": 0.0, "w": 0.15, "h": 0.44 } },
+        { "id": "h_cat_chair", "kind": "inkwell", "text": "Inkwell is curled on the clerk's chair. He has given nothing to the coal fund either.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.735, "y": 0.7, "w": 0.12, "h": 0.09 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper to Mr Harrow for twenty years",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout. Proud of keeping a decent house on very little. Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir' and 'the master'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "LIE: You let Mr Crane in at ten, took him a cup of tea at twenty to eleven, and otherwise stayed in the kitchen at the master's pie until the curate rang at eleven. (In truth at twenty past ten the coalman would not leave the coal without cash; the housekeeping purse was empty till Saturday, so you counted three and fourpence in coppers out of the coal-fund tin at the door, then hid the light tin behind the hatboxes until you could fill it again.)",
+        "B": "TRUE: You let Mr Crane in at ten, took him a cup of tea at twenty to eleven, and otherwise stayed in the kitchen at the master's pie until the curate rang at eleven. When you brought the tea, Mr Crane was at the counter, weighing the tin in his hand like a pawned watch.",
+        "C": "TRUE: You let Mr Crane in at ten, took him a cup of tea at twenty to eleven, and otherwise stayed in the kitchen at the master's pie until the curate rang at eleven. When Mr Crane put his coin in the tin at ten it rang like a little bell, and he went white as chalk."
+      },
+      "tells": { "A": "You twist your apron whenever the coalman is mentioned." },
+      "deflectTopics": ["the housekeeping purse", "the hatboxes"],
+      "fallbackLines": [
+        "Oh, sir, I really couldn't say.",
+        "The Lord gives and the Lord takes away, sir. I just keep house.",
+        "I was at the master's pie, sir. Pastry waits for no one."
+      ],
+      "breakLine": {
+        "A": "He'd have carted the coal away, sir, and the master's fingers stiff as twigs at the bench! I'll put back every penny Saturday. The Lord knows I meant to.",
+        "B": "It's my burial money, sir! Twenty years of sixpences in a tin, so the parish needn't bury me. I hid it in the hatboxes so nobody'd think me proud.",
+        "C": "It's my burial money, sir! Twenty years of sixpences in a tin, so the parish needn't bury me. I hid it in the hatboxes so nobody'd think me proud."
+      }
+    },
+    {
+      "id": "crane",
+      "name": "Silas Crane",
+      "age": 54,
+      "role": "moneylender and pawnbroker of Holborn",
+      "portrait": "char_c01_crane",
+      "personality": "Oily-polite, calls everyone 'my friend'. Knows the price of everything to the farthing. Craves respectability. Turns cold and precise when cornered.",
+      "speechStyle": "Smooth, slightly florid. Rounds every answer off with reassurance. Drops the warmth entirely when angry.",
+      "coverStory": {
+        "A": "TRUE: You put a sixpence in the tin as you came in at ten, then read the paper by the window and never went near the counter again. At twenty past ten you heard the coalman at the door and a great many pennies being counted out in the passage.",
+        "B": "LIE: You put a sixpence in the tin as you came in at ten, then read the paper by the window and never went near the counter again. (In truth at twenty to eleven you slipped the tin into your greatcoat to hand in to the vicar under your own name — you are standing for the parish vestry — and drafted your note of compliments at the writing desk.)",
+        "C": "LIE: You put a sixpence in the tin as you came in at ten, then read the paper by the window and never went near the counter again. (In truth the coin you dropped in at ten was a half-sovereign mistaken for a sixpence; you tested a coin on your pocket sovereign scale at the counter, then took the whole tin away to fish your gold out at leisure.)"
+      },
+      "tells": { "B": "You straighten your cravat whenever the vicar is mentioned.", "C": "You pat your waistcoat pocket whenever coins are mentioned." },
+      "deflectTopics": ["your interest rates", "the coin you gave"],
+      "fallbackLines": [
+        "I really couldn't say, my friend.",
+        "Ask me something sensible, Detective.",
+        "In my line one hears a great deal of nonsense. That was some of it."
+      ],
+      "breakLine": {
+        "A": "Very well, my friend — the lead shilling was mine. A customer passed it to me; I passed it to the poor. Business is a chain.",
+        "B": "Two pounds four and six, my friend, handed in by Silas Crane of Holborn. The vestry would have seen a benefactor. Is it so terrible to want to be seen?",
+        "C": "Ten shillings in gold, my friend, in a tin for pennies! I am generous, not a fool. I would have put back every copper but my own."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "The parish coal-fund tin stood on the shop counter from Sunday. At ten this morning it was there, heavy with pennies; at eleven, when the curate called to collect it, it was gone.",
+      "cardText": "Coal-fund tin on the counter at 10; gone when the curate called at 11.",
+      "clueTokens": ["10", "11"]
+    },
+    {
+      "id": "f_counter", "type": "evidence", "source": "h_changebox", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "Beside the change box, a clean ring in the dust where the tin stood — and on the counter, a black thumbprint of coal dust.",
+        "B": "Beside the change box, a clean ring in the dust where the tin stood. Nothing else.",
+        "C": "Beside the change box, a clean ring in the dust where the tin stood — and next to it a pocket sovereign scale, the kind pawnbrokers carry, its little brass pan still tipped."
+      },
+      "variantCardText": {
+        "A": "A ring in the dust where the tin stood, and a thumbprint of coal dust.",
+        "B": "A ring in the dust where the tin stood. Nothing else.",
+        "C": "By the tin's ring in the dust: a pawnbroker's pocket sovereign scale, pan tipped."
+      },
+      "clueTokensByVariant": { "A": ["coal|than"], "B": [], "C": ["scale|cân"] }
+    },
+    {
+      "id": "f_desk", "type": "evidence", "source": "h_desk", "variants": "all", "required": ["A", "B"],
+      "variantText": {
+        "A": "On the writing desk, today's docket from the coal merchant: 'Received 3s 4d, in coppers. Grubb & Son.'",
+        "B": "On the writing desk, the blotter. Held to the mirror it reads, in a florid hand: 'With the compliments of S. Crane, Holborn — for the Coal Fund.'",
+        "C": "On the writing desk: letters waiting for the post and a stick of sealing wax. Nothing of note."
+      },
+      "variantCardText": {
+        "A": "Coal merchant's docket, today: 'Received 3s 4d, in coppers.'",
+        "B": "Blotter, in mirror-writing: 'With the compliments of S. Crane — for the Coal Fund.'",
+        "C": "Writing desk: letters for the post. Nothing of note."
+      },
+      "clueTokensByVariant": { "A": ["3s 4d"], "B": ["Crane"], "C": [] }
+    },
+    {
+      "id": "f_hatboxes", "type": "evidence", "source": "h_hatboxes", "variants": "all",
+      "variantText": {
+        "A": "Behind the hatboxes: the coal-fund tin itself, its paper seal slit and only a few coppers left inside — among them a bad shilling of lead, with tooth-marks.",
+        "B": "Behind the hatboxes: a painted tin with a slot — but it is not the coal fund's. Its label reads 'A.P. — for a decent burial'.",
+        "C": "Behind the hatboxes: a painted tin with a slot — but it is not the coal fund's. Its label reads 'A.P. — for a decent burial'."
+      },
+      "variantCardText": {
+        "A": "Behind the hatboxes: the coal-fund tin, seal slit, nearly empty — and a lead shilling.",
+        "B": "Behind the hatboxes: Mrs Pymm's own tin, 'A.P. — for a decent burial'.",
+        "C": "Behind the hatboxes: Mrs Pymm's own tin, 'A.P. — for a decent burial'."
+      },
+      "clueTokensByVariant": { "A": ["shilling"], "B": ["A.P."], "C": ["A.P."] }
+    },
+    {
+      "id": "f_pymm_alibi", "type": "testimony", "source": "pymm", "variants": "all", "required": ["A"],
+      "text": "I let Mr Crane in at ten, sir, and took him a cup of tea at twenty to eleven. Otherwise I was in the kitchen at the master's pie till the curate rang.",
+      "cardText": "Pymm: let Crane in at 10, took him tea at 10:40; otherwise in the kitchen till 11.",
+      "clueTokens": ["10:40"]
+    },
+    {
+      "id": "f_crane_alibi", "type": "testimony", "source": "crane", "variants": "all", "required": ["B", "C"],
+      "text": "I put a sixpence in the tin as I came in at ten, my friend, then read the paper by the window. I never went near the counter again.",
+      "cardText": "Crane: put a sixpence in at 10; read by the window, never near the counter again.",
+      "clueTokens": ["sixpence|sáu xu"]
+    },
+    {
+      "id": "f_crane_vestry", "type": "testimony", "source": "crane", "variants": "all", "required": ["B"],
+      "text": "A noble cause, my friend. I am standing for the parish vestry next month, and one must be seen to give.",
+      "cardText": "Crane is standing for the parish vestry: 'one must be seen to give'.",
+      "clueTokens": ["vestry|giáo xứ"]
+    },
+    {
+      "id": "f_crane_heard_coal", "type": "testimony", "source": "crane", "variants": ["A"], "required": ["A"],
+      "text": "At twenty past ten the coalman hammered at the door, my friend, and somebody counted a great many pennies out to him in the passage. One hears a penny.",
+      "cardText": "Crane heard pennies counted out to the coalman at 10:20.",
+      "clueTokens": ["10:20"]
+    },
+    {
+      "id": "f_pymm_saw_crane", "type": "testimony", "source": "pymm", "variants": ["B"], "required": ["B"],
+      "text": "When I brought Mr Crane his tea at twenty to eleven, sir, he was at the counter, weighing the tin in his hand like a pawned watch.",
+      "cardText": "Pymm saw Crane at the counter at 10:40, weighing the tin.",
+      "clueTokens": ["10:40"]
+    },
+    {
+      "id": "f_pymm_saw_coin", "type": "testimony", "source": "pymm", "variants": ["C"], "required": ["C"],
+      "text": "When Mr Crane put his coin in at ten, sir, it rang like a little bell — gold rings so — and he went white as chalk.",
+      "cardText": "Pymm: Crane's coin rang like gold at 10, and he went white.",
+      "clueTokens": ["gold|vàng"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_py_where", "suspect": "pymm", "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "the kitchen", "ở đâu", "sáng nay"],
+      "answer": { "all": "I let Mr Crane in at ten, sir, and took him a cup of tea at twenty to eleven. Otherwise I was in the kitchen at the master's pie till the curate rang." },
+      "reveals": ["f_pymm_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_py_odd", "suspect": "pymm", "label": "Notice anything odd this morning?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Odd, sir? No. A quiet morning, thank the Lord. Very quiet.",
+        "B": "When I brought Mr Crane his tea at twenty to eleven, sir, he was at the counter, weighing the tin in his hand like a pawned watch.",
+        "C": "When Mr Crane put his coin in at ten, sir, it rang like a little bell — gold rings so — and he went white as chalk."
+      },
+      "reveals": { "A": [], "B": ["f_pymm_saw_crane"], "C": ["f_pymm_saw_coin"] },
+      "requires": []
+    },
+    {
+      "id": "t_py_fund", "suspect": "pymm", "label": "About the coal fund",
+      "aliases": ["coal fund", "the tin", "charity", "the curate", "quỹ than", "cái hộp"],
+      "answer": { "all": "Pennies for the poor's winter coal, sir. The master lets the parish stand the tin on our counter every autumn. It was heavy as a brick on Monday." },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_cr_where", "suspect": "crane", "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "by the window", "ở đâu", "sáng nay"],
+      "answer": { "all": "I put a sixpence in the tin as I came in at ten, my friend, then read the paper by the window. I never went near the counter again." },
+      "reveals": ["f_crane_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_cr_odd", "suspect": "crane", "label": "Notice anything odd this morning?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "At twenty past ten the coalman hammered at the door, my friend, and somebody counted a great many pennies out to him in the passage. One hears a penny.",
+        "B": "Nothing, my friend. A dull morning and a duller newspaper.",
+        "C": "Nothing, my friend. A dull morning and a duller newspaper."
+      },
+      "reveals": { "A": ["f_crane_heard_coal"], "B": [], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_cr_fund", "suspect": "crane", "label": "About the coal fund",
+      "aliases": ["coal fund", "the tin", "charity", "the curate", "quỹ than", "cái hộp"],
+      "answer": { "all": "A noble cause, my friend. I am standing for the parish vestry next month, and one must be seen to give." },
+      "reveals": ["f_crane_vestry"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_py_docket", "suspect": "pymm", "card": "f_desk", "variants": ["A"], "pressure": 1, "reaction": "The coalman's docket? The master's bills are the master's business, sir.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_heard", "suspect": "pymm", "card": "f_crane_heard_coal", "variants": ["A"], "pressure": 1, "reaction": "Pennies? Mr Crane hears money in his sleep, sir.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_tin", "suspect": "pymm", "card": "f_hatboxes", "variants": ["A"], "pressure": 1, "reaction": "Behind the hatboxes? Oh — oh, sir. The Lord sees where we put things.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_door", "suspect": "pymm", "card": "d_pymm_door", "variants": ["A"], "pressure": 1, "reaction": "He'd have carted the coal away, sir. And the master's fingers stiff as twigs at the bench.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_burial", "suspect": "pymm", "card": "f_hatboxes", "variants": ["B", "C"], "pressure": 1, "reaction": "That's mine, sir! That's private! A woman may keep a tin.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_blotter_hint", "suspect": "pymm", "card": "f_desk", "variants": ["B"], "pressure": 0, "reaction": "Compliments of S. Crane? He sat at that desk a good while, sir, writing something very pleased with itself.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_scale_hint", "suspect": "pymm", "card": "f_counter", "variants": ["C"], "pressure": 0, "reaction": "That little scale is Mr Crane's, sir. He weighs every coin the master pays him.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_lead", "suspect": "crane", "card": "f_hatboxes", "variants": ["A"], "pressure": 1, "reaction": "A lead shilling? Tsk. Somebody has been unkind to charity, my friend.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_coal_hint", "suspect": "crane", "card": "f_desk", "variants": ["A"], "pressure": 0, "reaction": "Three and fourpence in coppers, my friend. I said one hears a penny. That was a great many pennies.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_blotter", "suspect": "crane", "card": "f_desk", "variants": ["B"], "pressure": 1, "reaction": "A man may write his compliments, my friend. It is not yet a crime to be polite.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_seen", "suspect": "crane", "card": "f_pymm_saw_crane", "variants": ["B"], "pressure": 1, "reaction": "I was admiring the paintwork. A pawnbroker cannot help weighing things.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_counter", "suspect": "crane", "card": "d_crane_counter", "variants": ["B"], "pressure": 1, "reaction": "The vestry would have seen a benefactor, my friend. Is it so terrible to want to be seen?", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_scale", "suspect": "crane", "card": "f_counter", "variants": ["C"], "pressure": 1, "reaction": "My scale? I must have set it down. A pawnbroker sets down scales everywhere, my friend.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_rang", "suspect": "crane", "card": "f_pymm_saw_coin", "variants": ["C"], "pressure": 1, "reaction": "Mrs Pymm has a musical ear for a housekeeper.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_gold", "suspect": "crane", "card": "d_crane_gold", "variants": ["C"], "pressure": 1, "reaction": "Ten shillings in gold, my friend, in a tin for pennies. I am generous, not a fool.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_pymm_door", "pair": ["f_pymm_alibi", "f_crane_heard_coal"], "variants": ["A"], "suspect": "pymm", "result": "Mrs Pymm says she never left the kitchen — yet at twenty past ten someone counted pennies out to the coalman at the door, and only the housekeeper pays the coalman." },
+    { "id": "d_coal_paid", "pair": ["f_desk", "f_hatboxes"], "variants": ["A"], "suspect": "pymm", "result": "The coal bill was paid this morning in coppers, and the coal-fund tin sits nearly empty behind the hatboxes: the coalman was paid out of the tin, by the one who pays the coalman." },
+    { "id": "d_crane_counter", "pair": ["f_crane_alibi", "f_pymm_saw_crane"], "variants": ["B"], "suspect": "crane", "result": "Crane swears he never went near the counter after ten — Mrs Pymm found him there at twenty to eleven, weighing the tin in his hand." },
+    { "id": "d_compliments", "pair": ["f_desk", "f_crane_vestry"], "variants": ["B"], "suspect": "crane", "result": "A note of 'compliments of S. Crane' for the coal fund, from a man standing for the vestry: he meant to hand the poor's pennies in as his own gift." },
+    { "id": "d_crane_gold", "pair": ["f_crane_alibi", "f_pymm_saw_coin"], "variants": ["C"], "suspect": "crane", "result": "Crane says he gave a sixpence — but his coin rang like gold, and he went white. He dropped a gold coin in by mistake." },
+    { "id": "d_scale", "pair": ["f_counter", "f_pymm_saw_coin"], "variants": ["C"], "suspect": "crane", "result": "A gold coin lost in the tin, and a pawnbroker's sovereign scale left by the empty ring: the tin went where the scale came from." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_coal", "text": "To pay the coalman at the door" },
+      { "id": "m_vestry", "text": "To hand the collection in as his own gift" },
+      { "id": "m_gold", "text": "To recover a gold coin dropped in by mistake" },
+      { "id": "m_spite", "text": "To spite the curate" }
+    ],
+    "methods": [
+      { "id": "x_paid_hid", "text": "Paid the coalman out of it and hid it behind the hatboxes" },
+      { "id": "x_coat_note", "text": "Pocketed it and wrote a note to present it as a gift" },
+      { "id": "x_scale_took", "text": "Weighed a coin on a sovereign scale, then took the whole tin" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "pymm", "motive": "m_coal", "method": "x_paid_hid", "weight": 1,
+      "proof": ["d_pymm_door", "d_coal_paid", "f_desk"],
+      "confession": "Three and fourpence, sir, and the purse empty till Saturday. He'd have carted the coal away and the master working in a cold shop. I counted it out of the tin and I've been praying ever since. Every penny goes back Saturday."
+    },
+    {
+      "id": "B", "culprit": "crane", "motive": "m_vestry", "method": "x_coat_note", "weight": 1,
+      "proof": ["d_crane_counter", "d_compliments", "f_desk"],
+      "confession": "Two pounds four and six, my friend, handed to the vicar by Silas Crane of Holborn. A moneylender is never asked onto a vestry. A benefactor is. I would have doubled it, in time. Probably."
+    },
+    {
+      "id": "C", "culprit": "crane", "motive": "m_gold", "method": "x_scale_took", "weight": 1,
+      "proof": ["d_crane_gold", "d_scale", "f_counter"],
+      "confession": "A half-sovereign, my friend, the size of a sixpence in a dim shop. I heard it ring and my heart stopped. I weighed what was in my pocket, and it was the sixpence. So I took the tin. Every copper would have gone back. Every copper but mine."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "At twenty past ten the coalman would not leave the coal without cash, and the housekeeping purse was empty.", "cards": ["f_crane_heard_coal", "d_pymm_door"] },
+      { "text": "Mrs Pymm counted three and fourpence in coppers out of the coal-fund tin at the door.", "cards": ["f_desk"] },
+      { "text": "Then she hid the light tin behind the hatboxes, meaning to fill it again on Saturday.", "cards": ["f_hatboxes", "d_coal_paid"] }
+    ],
+    "B": [
+      { "text": "Mr Crane is standing for the parish vestry, and one must be seen to give.", "cards": ["f_crane_vestry"] },
+      { "text": "At twenty to eleven Mrs Pymm found him at the counter, weighing the tin.", "cards": ["f_pymm_saw_crane", "d_crane_counter"] },
+      { "text": "He pocketed it and wrote the vicar a note: 'with the compliments of S. Crane'.", "cards": ["f_desk", "d_compliments"] }
+    ],
+    "C": [
+      { "text": "At ten Mr Crane dropped a coin in the tin — and it rang like gold.", "cards": ["f_pymm_saw_coin", "d_crane_gold"] },
+      { "text": "He tested the coin left in his pocket on his sovereign scale: it was the sixpence.", "cards": ["f_counter"] },
+      { "text": "So he took the whole tin to fish his half-sovereign out at leisure, and left the scale behind.", "cards": ["d_scale"] }
+    ]
+  },
+  "hattieOpener": "Charity tins are like consciences, my dear. Everyone notices when they go light."
+}

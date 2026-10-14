@@ -116,7 +116,17 @@ namespace Fogbound.Tests.EditMode
             CollectionAssert.AreEqual(new[] { EditorPaths.BootScene }, scenes);
         }
 
-        [TestCase("Assets/_Fogbound/Art/Scenes/scene_c01_shop.png", TextureImporterFormat.ASTC_6x6, true)]
+        [TestCase("Assets/_Fogbound/Art/Scenes/scene_c01_shop.png")]
+        [TestCase("Assets/_Fogbound/Art/Chars/char_c01_lottie_neutral.png")]
+        public void Should_ImportCompressed_When_AndroidIsActive(string path)
+        {
+            // Guards the silent fallback seen in M4: an override that Unity can't honour leaves the texture RGBA32.
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android) Assert.Ignore("Android not active");
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            Assert.AreNotEqual(TextureFormat.RGBA32, tex.format, path + " imported uncompressed");
+        }
+
+        [TestCase("Assets/_Fogbound/Art/Scenes/scene_c01_shop.png", TextureImporterFormat.ASTC_6x6, false)]
         [TestCase("Assets/_Fogbound/Art/Chars/char_c01_lottie_neutral.png", TextureImporterFormat.ASTC_6x6, false)]
         [TestCase("Assets/_Fogbound/Art/Evidence/ev_c01_cup.png", TextureImporterFormat.ASTC_4x4, false)]
         [TestCase("Assets/_Fogbound/Art/Brand/logo_wordmark.png", TextureImporterFormat.ASTC_4x4, false)]

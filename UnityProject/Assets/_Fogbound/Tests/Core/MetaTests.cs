@@ -58,7 +58,7 @@ namespace Fogbound.Tests.Core
             CollectionAssert.AreEquivalent(new[]
             {
                 Achievements.FirstCase, Achievements.NoHintSolve, Achievements.UnderPar, Achievements.FullCasebook,
-                Achievements.AllInkwells, Achievements.Questions100,
+                Achievements.FullCasebookFor("c01"), Achievements.AllInkwells, Achievements.Questions100,
             }, earned);
             var granted = Achievements.Grant(s, earned);
             Assert.IsEmpty(Achievements.Earned(granted, Content, "2026-11-10"));
