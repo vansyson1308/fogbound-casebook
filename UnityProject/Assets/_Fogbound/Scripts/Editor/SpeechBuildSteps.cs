@@ -53,13 +53,20 @@ namespace Fogbound.EditorTools
         }
     }
 
-    public sealed class SpeechIosStep : IPostprocessBuildWithReport
+    public sealed class SpeechIosStep : IPreprocessBuildWithReport, IPostprocessBuildWithReport
     {
         // DECISION: English usage strings for now; Vietnamese InfoPlist.strings land with store prep (M4).
         public const string SpeechUsage = "Fogbound turns your spoken questions into text so suspects can answer them.";
         public const string MicUsage = "The microphone is used only while you hold the mic button to ask a question.";
 
         public int callbackOrder => 10;
+
+        /// <summary>Unity refuses an iOS build that uses Microphone without this Player Setting.</summary>
+        public void OnPreprocessBuild(BuildReport report)
+        {
+            if (report.summary.platform == UnityEditor.BuildTarget.iOS && string.IsNullOrEmpty(UnityEditor.PlayerSettings.iOS.microphoneUsageDescription))
+                UnityEditor.PlayerSettings.iOS.microphoneUsageDescription = MicUsage;
+        }
 
         public void OnPostprocessBuild(BuildReport report)
         {
