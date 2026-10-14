@@ -13,7 +13,12 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 MODEL_PRIMARY = "claude-haiku-5-5"
 MODEL_FALLBACK = "gpt-6-luna"
-MAX_TOKENS = "160"
+# Room for adaptive thinking plus a <=45-word JSON reply; thinking tokens count toward this cap.
+MAX_TOKENS = "1024"
+# Haiku 5.5 thinks adaptively by default. "low" effort keeps replies fast; set THINKING = "disabled" if the eval's
+# p95 latency is over budget (accepted at effort low/medium/high).
+THINKING = "adaptive"
+EFFORT = "low"
 DAILY_BUDGET_USD = "8"
 CALLS_PER_12_MIN = "30"
 CALLS_PER_HOUR = "60"
