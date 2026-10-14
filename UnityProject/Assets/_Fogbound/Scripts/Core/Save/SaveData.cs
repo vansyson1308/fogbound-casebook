@@ -87,6 +87,8 @@ namespace Fogbound.Core
         public string Lang { get; init; } = "en";
         public bool Hunches { get; init; } = true;
         public bool AccessibleFont { get; init; }
+        /// <summary>The player accepted that typed/spoken questions go to our server and a third-party model.</summary>
+        public bool AiConsent { get; init; }
     }
 
     public sealed class SaveFormatException : Exception

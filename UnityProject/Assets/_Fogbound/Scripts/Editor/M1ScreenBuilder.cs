@@ -575,6 +575,27 @@ namespace Fogbound.EditorTools
             var picker = Picker(ui, root);
             var toast = ToastStrip(ui, safe, TopBar + 10);
 
+            // Consent sheet (Design Bible §2.9) — shown once, before the first call to a remote actor.
+            var (consent, consentCard) = ui.Modal("Consent", root, new Vector2(0.05f, 0.2f), new Vector2(0.95f, 0.8f), new Vector2(0.22f, 0.08f), new Vector2(0.78f, 0.92f));
+            var cTitle = ui.Label("Title", consentCard, "ui.consent.title", TextRole.Title, PaletteToken.Ink, 54);
+            UiFactory.Anchor(cTitle.rectTransform, 0.05f, 0.8f, 0.95f, 0.96f);
+            cTitle.enableAutoSizing = true;
+            cTitle.fontSizeMin = 30;
+            cTitle.fontSizeMax = 54;
+            var cBody = ui.Label("Body", consentCard, "ui.consent.body", TextRole.Body, PaletteToken.Ink, 36, TextAlignmentOptions.TopLeft);
+            UiFactory.Anchor(cBody.rectTransform, 0.07f, 0.24f, 0.93f, 0.78f);
+            cBody.enableAutoSizing = true;
+            cBody.fontSizeMin = 20;
+            cBody.fontSizeMax = 36;
+            var cButtons = UiFactory.Anchor(UiFactory.Rect("Buttons", consentCard), 0.06f, 0.04f, 0.94f, 0.2f);
+            UiFactory.Row(cButtons, 20);
+            var decline = ui.Button("Decline", cButtons, "ui.consent.decline", 120, TextRole.Body, 32, PaletteToken.Mist);
+            var agree = ui.Button("Agree", cButtons, "ui.consent.agree", 120, TextRole.Body, 34, PaletteToken.Gaslight);
+            consent.SetActive(false);
+            UiFactory.SetRef(screen, "consentPanel", consent);
+            UiFactory.SetRef(screen, "consentAgree", agree);
+            UiFactory.SetRef(screen, "consentDecline", decline);
+
             UiFactory.SetRef(screen, "portrait", portraitView);
             UiFactory.SetRef(screen, "suspectName", name);
             UiFactory.SetRef(screen, "role", role);

@@ -26,6 +26,14 @@ namespace Fogbound.Services
         public bool overrideEditorProfile;
         public ServicesProfile editorProfile = ServicesProfile.Mock;
         public bool logAnalytics = true;
+
+        [Header("Live AI (Editor)")]
+        [Tooltip("Use the proxy actor in the Editor instead of the scripted mock.")]
+        public bool useLiveAi;
+        [Tooltip("e.g. http://localhost:8787 (wrangler dev) or the deployed Worker URL. Not a secret.")]
+        public string proxyUrl = "";
+        [Tooltip("Dev bearer accepted by /v1/session in ENV=dev only. Never ship it.")]
+        public string devToken = "";
         public List<Entry> remoteConfig = new List<Entry>();
     }
 

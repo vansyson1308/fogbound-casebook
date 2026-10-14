@@ -33,6 +33,13 @@ namespace Fogbound.Core
 
             return new SuspectAsk
             {
+                Name = suspect.Name,
+                Age = suspect.Age,
+                Role = suspect.Role,
+                Personality = suspect.Personality,
+                SpeechStyle = suspect.SpeechStyle,
+                CaseSummaryPublic = c.Public.Summary,
+                FallbackLines = suspect.FallbackLines,
                 CaseId = c.Id,
                 Variant = v,
                 SuspectId = suspectId,

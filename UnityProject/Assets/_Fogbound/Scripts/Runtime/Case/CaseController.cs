@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Fogbound.Runtime
 {
-    public enum AskMode { Suggested, Free, Voice }
+    public enum AskMode { Suggested, Free, Voice, Intent }
 
     /// <summary>
     /// The open story case: wraps the Core <see cref="CaseSession"/> (which owns every rule), persists progress,
@@ -24,6 +24,7 @@ namespace Fogbound.Runtime
         private readonly GameContext _ctx;
         private readonly List<string> _tutorialShown;
         private readonly HashSet<string> _funnel = new HashSet<string>();
+        private readonly ReplyCache _replies = new ReplyCache();
         private int _saveVersion;
         private bool _disposed;
 
@@ -96,25 +97,38 @@ namespace Fogbound.Runtime
         }
 
         /// <summary>
-        /// Free text: intent match first (offline), otherwise the actor with a 12 s timeout; failures cost nothing.
+        /// Free text (Design Bible §2.3): local intent match → reply cache → live actor (12 s timeout). A remote actor
+        /// needs consent first: when <paramref name="ensureConsent"/> declines, nothing is sent or charged and the
+        /// result still has NeedsActor set. Actor failures cost nothing (silence line + chips-only spell).
         /// <paramref name="minDelaySeconds"/> keeps the typing indicator up for a natural beat.
         /// </summary>
-        public async Awaitable<TurnResult> AskFree(string suspect, string line, AskMode mode, float minDelaySeconds, CancellationToken ct)
+        public async Awaitable<TurnResult> AskFree(string suspect, string line, AskMode mode, float minDelaySeconds, CancellationToken ct,
+            Func<Awaitable<bool>> ensureConsent = null)
         {
             var first = Session.AskFree(suspect, line, _ctx.Loc.Lang);
             if (!first.Ok) return first;
             if (!first.NeedsActor)
             {
-                Question(suspect, mode);
+                Question(suspect, AskMode.Intent);
                 return first;
+            }
+
+            var analytics = _ctx.Services.Analytics;
+            if (_replies.TryGet(first.Ask, out var cached))
+            {
+                var fromCache = Session.ApplyActorReply(first.Ask, cached);
+                Question(suspect, mode);
+                analytics.Event("ai_reply", new Dictionary<string, object> { ["latencyMs"] = 0, ["source"] = "cache", ["rejectedFacts"] = 0 });
+                return fromCache;
             }
 
             var ai = _ctx.Services.Ai;
             if (!ai.Enabled || !_ctx.Services.Config.Get("ai_enabled", true))
             {
-                _ctx.Services.Analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "disabled" });
+                analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "disabled" });
                 return Session.ActorFailed(suspect, line);
             }
+            if (ai is IRemoteActor && ensureConsent != null && !await ensureConsent()) return first;
 
             var clock = Stopwatch.StartNew();
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -127,24 +141,30 @@ namespace Fogbound.Runtime
                 ct.ThrowIfCancellationRequested();
                 var result = Session.ApplyActorReply(first.Ask, reply);
                 Question(suspect, mode);
+                if (result.Validated != null && !result.Validated.UsedFallback) _replies.Put(first.Ask, reply);
                 var rejected = result.Validated?.RejectedFacts.Count ?? 0;
-                _ctx.Services.Analytics.Event("ai_reply", new Dictionary<string, object>
+                analytics.Event("ai_reply", new Dictionary<string, object>
                 {
-                    ["latencyMs"] = (int)clock.ElapsedMilliseconds, ["rejectedFacts"] = rejected,
+                    ["latencyMs"] = (int)clock.ElapsedMilliseconds, ["source"] = "model", ["rejectedFacts"] = rejected,
                     ["topicOverride"] = result.Source == TurnSource.ActorTopic, ["filtered"] = result.Validated?.UsedFallback ?? false,
                 });
-                if (rejected > 0) _ctx.Services.Analytics.Event("ai_fact_rejected", new Dictionary<string, object> { ["count"] = rejected });
+                if (rejected > 0) analytics.Event("ai_fact_rejected", new Dictionary<string, object> { ["count"] = rejected });
                 return result;
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
-                _ctx.Services.Analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "timeout" });
+                analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "timeout" });
+                return Session.ActorFailed(suspect, line);
+            }
+            catch (ActorUnavailableException e)
+            {
+                analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = e.Reason });
                 return Session.ActorFailed(suspect, line);
             }
             catch (Exception e) when (!(e is OperationCanceledException))
             {
                 UnityEngine.Debug.LogWarning($"[ai] actor failed: {e.Message}");
-                _ctx.Services.Analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = e.GetType().Name });
+                analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = e.GetType().Name });
                 return Session.ActorFailed(suspect, line);
             }
         }
@@ -186,9 +206,12 @@ namespace Fogbound.Runtime
             _ctx.Services.Analytics.Event("funnel_" + Data.Id, new Dictionary<string, object> { ["step"] = step });
         }
 
-        public void ReportReply(string suspect, string text)
+        /// <summary>"Report this reply": analytics + POST /v1/report when the actor is remote.</summary>
+        public void ReportReply(string suspect, string text, int turn)
         {
-            _ctx.Services.Analytics.Event("ai_reply_reported", new Dictionary<string, object> { ["caseId"] = Data.Id, ["suspect"] = suspect, ["chars"] = text?.Length ?? 0 });
+            _ctx.Services.Analytics.Event("ai_reply_reported", new Dictionary<string, object> { ["caseId"] = Data.Id, ["suspect"] = suspect, ["turn"] = turn });
+            if (_ctx.Services.Ai is IRemoteActor remote)
+                _ = remote.Report(new ReplyReport(Data.Id, suspect, turn, "player_report", text ?? ""), CancellationToken.None);
         }
 
         // ---------- persistence ----------
@@ -233,7 +256,7 @@ namespace Fogbound.Runtime
 
         private void Question(string suspect, AskMode mode)
         {
-            var m = mode == AskMode.Suggested ? "suggested" : mode == AskMode.Voice ? "voice" : "free";
+            var m = mode switch { AskMode.Suggested => "suggested", AskMode.Voice => "voice", AskMode.Intent => "intent", _ => "free" };
             Funnel("first_question");
             _ctx.Services.Analytics.Event("question_asked", new Dictionary<string, object> { ["caseId"] = Data.Id, ["suspect"] = suspect, ["mode"] = m });
         }

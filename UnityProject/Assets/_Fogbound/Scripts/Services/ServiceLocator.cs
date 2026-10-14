@@ -18,6 +18,8 @@ namespace Fogbound.Services
         private const string PlayerIdPref = "fogbound.playerId";
 
         [SerializeField] private ServicesProfile playerProfile = ServicesProfile.Ugs;
+        [Tooltip("Deployed Fogbound proxy (Cloudflare Worker) for device builds. Empty = scripted mock actor.")]
+        [SerializeField] private string proxyUrl = "";
         [SerializeField] private DevConfig? devConfig;
 
         private static ServiceSet? _current;
@@ -38,6 +40,8 @@ namespace Fogbound.Services
 
         /// <summary>The profile device builds use (Editor ignores it).</summary>
         public ServicesProfile PlayerProfile => playerProfile;
+
+        public string ProxyUrl => proxyUrl;
 
         /// <summary>Mock in the Editor (unless DevConfig overrides it), Steam on STEAM builds, otherwise the configured player profile.</summary>
         public ServicesProfile ResolveProfile()
@@ -60,7 +64,20 @@ namespace Fogbound.Services
                 // profile runs on the mocks so builds boot; the warning makes the fallback visible.
                 Debug.LogWarning($"[services] profile {profile} not implemented yet; using Mock services.");
             }
-            return BuildMock(resolveCase);
+            var set = BuildMock(resolveCase);
+            var actor = LiveActor(set.Player.Id);
+            return actor != null ? set with { Ai = actor } : set;
+        }
+
+        /// <summary>The proxy actor when one is configured (DevConfig in the Editor, proxyUrl in builds), else null.</summary>
+        private IAiActor? LiveActor(string deviceId)
+        {
+#if UNITY_EDITOR
+            if (devConfig == null || !devConfig.useLiveAi || string.IsNullOrEmpty(devConfig.proxyUrl)) return null;
+            return new ProxyAiActor(devConfig.proxyUrl, deviceId, devConfig.devToken);
+#else
+            return string.IsNullOrEmpty(proxyUrl) ? null : new ProxyAiActor(proxyUrl, deviceId);
+#endif
         }
 
         private ServiceSet BuildMock(Func<string, CaseData?> resolveCase)

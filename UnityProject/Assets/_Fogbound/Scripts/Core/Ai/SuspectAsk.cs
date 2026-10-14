@@ -14,6 +14,15 @@ namespace Fogbound.Core
 
     public sealed record SuspectAsk
     {
+        // Persona (public character sheet — never the culprit's true account).
+        public string Name { get; init; } = "";
+        public int Age { get; init; }
+        public string Role { get; init; } = "";
+        public string Personality { get; init; } = "";
+        public string SpeechStyle { get; init; } = "";
+        public string CaseSummaryPublic { get; init; } = "";
+        public IReadOnlyList<string> FallbackLines { get; init; } = Array.Empty<string>();
+
         public string CaseId { get; init; } = "";
         public string Variant { get; init; } = "";
         public string SuspectId { get; init; } = "";

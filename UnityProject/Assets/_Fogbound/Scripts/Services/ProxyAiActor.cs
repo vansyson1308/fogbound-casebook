@@ -1,0 +1,134 @@
+#nullable enable
+using System;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using Fogbound.Core;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace Fogbound.Services
+{
+    /// <summary>
+    /// The live actor: POST /v1/turn on the Fogbound proxy (Cloudflare Worker), which holds the model keys and pins the
+    /// model. Short-lived bearer tokens from /v1/session; 12 s timeout; one retry on 429/5xx; a proxy fallback reply
+    /// (source = fallback) is surfaced as <see cref="ActorUnavailableException"/> so the player is not charged.
+    /// </summary>
+    public sealed class ProxyAiActor : IAiActor, IRemoteActor
+    {
+        public const int TimeoutSeconds = 12;
+        private const int RetryDelayMs = 600;
+
+        private static readonly JsonSerializerSettings Json = new JsonSerializerSettings
+        {
+            ContractResolver = new DefaultContractResolver { NamingStrategy = new CamelCaseNamingStrategy() },
+            NullValueHandling = NullValueHandling.Ignore,
+        };
+
+        private readonly string _baseUrl;
+        private readonly string _deviceId;
+        private readonly string _devToken;
+        private readonly string _sessionId = Guid.NewGuid().ToString("N");
+        private string? _token;
+        private long _tokenExpiresMs;
+
+        public ProxyAiActor(string baseUrl, string deviceId, string devToken = "")
+        {
+            _baseUrl = (baseUrl ?? "").TrimEnd('/');
+            _deviceId = deviceId;
+            _devToken = devToken ?? "";
+        }
+
+        public bool Enabled => _baseUrl.Length > 0;
+
+        public async Task<SuspectReply> Ask(SuspectAsk req, CancellationToken ct)
+        {
+            if (!Enabled) throw new ActorUnavailableException("disabled");
+            var body = JObject.FromObject(req, JsonSerializer.Create(Json));
+            body["sessionId"] = _sessionId;
+            for (var attempt = 0; ; attempt++)
+            {
+                await EnsureToken(ct);
+                var (code, text) = await Post("/v1/turn", body.ToString(Formatting.None), _token, ct);
+                if (code == 200) return Parse(text);
+                if (code == 401 && attempt == 0)
+                {
+                    _token = null;
+                    continue;
+                }
+                if ((code == 429 || code >= 500) && attempt == 0)
+                {
+                    await Task.Delay(RetryDelayMs, ct);
+                    continue;
+                }
+                throw new ActorUnavailableException(code == 0 ? "network" : $"http_{code}");
+            }
+        }
+
+        public async Task Report(ReplyReport report, CancellationToken ct)
+        {
+            if (!Enabled) return;
+            await EnsureToken(ct);
+            var body = JObject.FromObject(report, JsonSerializer.Create(Json));
+            body["sessionId"] = _sessionId;
+            var (code, _) = await Post("/v1/report", body.ToString(Formatting.None), _token, ct);
+            if (code != 200) Debug.LogWarning($"[ai] report failed: {code}");
+        }
+
+        /// <summary>Proxy response → reply; a proxy fallback (source = fallback) becomes ActorUnavailableException.</summary>
+        public static SuspectReply Parse(string text)
+        {
+            JObject o;
+            try
+            {
+                o = JObject.Parse(text);
+            }
+            catch (JsonException e)
+            {
+                throw new ActorUnavailableException("bad_json", e);
+            }
+            if ((string?)o["source"] == "fallback") throw new ActorUnavailableException((string?)o["reason"] ?? "fallback");
+            return new SuspectReply
+            {
+                Reply = (string?)o["reply"] ?? "",
+                Facts = o["facts"]?.ToObject<string[]>() ?? Array.Empty<string>(),
+                TopicId = (string?)o["topicId"] ?? SuspectReply.NoTopic,
+                Mood = (string?)o["mood"] ?? Moods.Neutral,
+                Intent = (string?)o["intent"] ?? ReplyIntents.Question,
+            };
+        }
+
+        private async Task EnsureToken(CancellationToken ct)
+        {
+            var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            if (_token != null && _tokenExpiresMs - now > 60_000) return;
+            var auth = _devToken.Length > 0 ? _devToken : null;
+            var (code, text) = await Post("/v1/session", new JObject { ["deviceId"] = _deviceId }.ToString(Formatting.None), auth, ct);
+            if (code != 200) throw new ActorUnavailableException(code == 0 ? "network" : $"session_{code}");
+            var o = JObject.Parse(text);
+            _token = (string?)o["token"] ?? throw new ActorUnavailableException("session_token");
+            _tokenExpiresMs = (long?)o["expiresAt"] ?? now + 10 * 60_000;
+        }
+
+        /// <summary>Returns (status, body); status 0 means no response (offline, DNS, timeout).</summary>
+        private async Task<(long code, string body)> Post(string path, string json, string? bearer, CancellationToken ct)
+        {
+            using var req = new UnityWebRequest(_baseUrl + path, UnityWebRequest.kHttpVerbPOST)
+            {
+                uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json)),
+                downloadHandler = new DownloadHandlerBuffer(),
+                timeout = TimeoutSeconds,
+            };
+            req.SetRequestHeader("Content-Type", "application/json");
+            if (bearer != null) req.SetRequestHeader("Authorization", "Bearer " + bearer);
+            using (ct.Register(req.Abort))
+                await req.SendWebRequest();
+            ct.ThrowIfCancellationRequested();
+            var code = req.result == UnityWebRequest.Result.ConnectionError ? 0 : req.responseCode;
+            return (code, req.downloadHandler?.text ?? "");
+        }
+    }
+}

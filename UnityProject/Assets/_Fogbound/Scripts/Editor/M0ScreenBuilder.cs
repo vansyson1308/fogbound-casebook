@@ -150,7 +150,7 @@ namespace Fogbound.EditorTools
 
         private static void SettingsColumn(UiFactory ui, RectTransform column, bool stacked)
         {
-            var v = UiFactory.Column(column, stacked ? 18 : 14);
+            var v = UiFactory.Column(column, stacked ? 12 : 10);
             v.childAlignment = TextAnchor.UpperCenter;
 
             var header = UiFactory.Rect("Header", column);
@@ -169,6 +169,7 @@ namespace Fogbound.EditorTools
             Group(ui, column, stacked, SettingsRules.ReduceMotion, "ui.settings.reduceMotion", OnOff());
             Group(ui, column, stacked, SettingsRules.Hunches, "ui.settings.hunches", OnOff());
             Group(ui, column, stacked, SettingsRules.AccessibleFont, "ui.settings.accessibleFont", OnOff());
+            Group(ui, column, stacked, SettingsRules.AiReplies, "ui.settings.aiReplies", OnOff());
             Group(ui, column, stacked, SettingsRules.Lang, "ui.settings.language", ("en", "ui.settings.lang.en"), ("vi", "ui.settings.lang.vi"));
         }
 

@@ -42,6 +42,13 @@ namespace Fogbound.Runtime
         [SerializeField] private CardPicker picker;
         [SerializeField] private Toast toast;
 
+        [Header("Consent (before the first AI call)")]
+        [SerializeField] private GameObject consentPanel;
+        [SerializeField] private Button consentAgree;
+        [SerializeField] private Button consentDecline;
+
+        private AwaitableCompletionSource<bool> _consent;
+
         private CaseController _case;
         private string _suspect;
         private bool _busy;
@@ -66,6 +73,9 @@ namespace Fogbound.Runtime
             mic.gameObject.SetActive(Context.Services.Speech.Available);
             typing.SetActive(false);
             picker.Hide();
+            consentPanel.SetActive(false);
+            consentAgree.onClick.AddListener(() => AnswerConsent(true));
+            consentDecline.onClick.AddListener(() => AnswerConsent(false));
             _case.Changed += OnCaseEvent;
         }
 
@@ -113,8 +123,14 @@ namespace Fogbound.Runtime
             try
             {
                 var delay = UnityEngine.Random.Range(0.6f, 1.2f);
-                var r = await _case.AskFree(_suspect, line, AskMode.Free, delay, destroyCancellationToken);
-                if (r.Ok && r.AnswerKey == CaseSession.SilenceKey)
+                var r = await _case.AskFree(_suspect, line, AskMode.Free, delay, destroyCancellationToken, EnsureConsent);
+                if (r.Ok && r.NeedsActor)
+                {
+                    // Consent declined: nothing was sent or charged; keep the line for a chip or a later try.
+                    input.text = line;
+                    toast.Show(Context.Loc.Ui("ui.consent.declined"), 4f);
+                }
+                else if (r.Ok && r.AnswerKey == CaseSession.SilenceKey)
                 {
                     _fogUntil = Time.unscaledTime + FogSeconds;
                     toast.Show(Context.Loc.Ui("ui.suspect.fog"), 4f);
@@ -136,6 +152,33 @@ namespace Fogbound.Runtime
             }
             Refresh(rebuildLog: true);
         }
+
+        /// <summary>
+        /// Shows the one-time consent sheet (Design Bible §2.9): typed/spoken questions go to our server and a
+        /// third-party model; only the text is sent; nothing is stored with the player's identity.
+        /// </summary>
+        public async Awaitable<bool> EnsureConsent()
+        {
+            if (Context.Settings.AiConsent) return true;
+            typing.SetActive(false);
+            _consent = new AwaitableCompletionSource<bool>();
+            consentPanel.SetActive(true);
+            consentPanel.transform.SetAsLastSibling();
+            var agreed = await _consent.Awaitable;
+            if (agreed) await Context.UpdateSettings(st => st with { AiConsent = true });
+            typing.SetActive(agreed);
+            return agreed;
+        }
+
+        public void AnswerConsent(bool agree)
+        {
+            consentPanel.SetActive(false);
+            var pending = _consent;
+            _consent = null;
+            pending?.TrySetResult(agree);
+        }
+
+        public bool ConsentShowing => consentPanel.activeSelf;
 
         private void OpenPicker()
         {
@@ -204,8 +247,10 @@ namespace Fogbound.Runtime
         {
             UiList.Clear(logContent, questionTemplate.gameObject, answerTemplate.gameObject, typing);
             var data = _case.Data;
+            var turn = 0;
             foreach (var e in _case.State.TranscriptOf(_suspect))
             {
+                var turnIndex = turn++;
                 var q = QuestionText(e);
                 if (q != null)
                 {
@@ -220,7 +265,7 @@ namespace Fogbound.Runtime
                 report.gameObject.SetActive(isAi);
                 report.onClick.AddListener(() =>
                 {
-                    _case.ReportReply(_suspect, answer);
+                    _case.ReportReply(_suspect, answer, turnIndex);
                     toast.Show(Context.Loc.Ui("ui.suspect.reported"));
                 });
                 var share = aLine.Find("Share").GetComponent<Button>();
@@ -263,6 +308,11 @@ namespace Fogbound.Runtime
 
         public override bool OnBack()
         {
+            if (consentPanel.activeSelf)
+            {
+                AnswerConsent(false);
+                return true;
+            }
             if (picker.IsOpen)
             {
                 picker.Hide();
