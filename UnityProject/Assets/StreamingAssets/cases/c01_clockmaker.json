@@ -1,0 +1,1878 @@
+{
+  "schema": 2,
+  "id": "c01_clockmaker",
+  "chapter": 1,
+  "order": 1,
+  "title": "The Clockmaker's Last Hour",
+  "free": true,
+  "par": 22,
+  "difficulty": 1,
+  "maxAttempts": 3,
+  "tutorial": true,
+  "public": {
+    "headline": "CLOCKMAKER FOUND DEAD AMONG STOPPED CLOCKS",
+    "summary": "Edwin Harrow, 61, clockmaker of Harrow & Niece, 14 Fetter Lane, found dead at his workbench at 7 a.m. on Wednesday 12 November 1890 by his housekeeper.",
+    "victimPortrait": "portrait_c01_edwin",
+    "briefing": [
+      "Every clock in the place stopped at twenty to ten, Detective. Like they died with him.",
+      "Surgeon says it was laudanum — enough to drop a horse.",
+      "Three people had reason to be near him. Your turn."
+    ]
+  },
+  "reports": [
+    "f_tod_window",
+    "f_cause",
+    "f_found"
+  ],
+  "scenes": [
+    {
+      "id": "shop",
+      "title": "The Shop, Fetter Lane",
+      "art": "scene_c01_shop",
+      "ambience": "amb_clocks_rain",
+      "hotspots": [
+        {
+          "id": "h_clocks",
+          "kind": "evidence",
+          "fact": "f_clocks_stopped",
+          "shape": {
+            "x": 0.05,
+            "y": 0.08,
+            "w": 0.35,
+            "h": 0.4
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_longcase",
+          "kind": "evidence",
+          "fact": "f_clock_smudge",
+          "shape": {
+            "x": 0.42,
+            "y": 0.1,
+            "w": 0.12,
+            "h": 0.6
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_counter_ledger",
+          "kind": "evidence",
+          "fact": "f_ledger_torn",
+          "shape": {
+            "x": 0.3,
+            "y": 0.62,
+            "w": 0.18,
+            "h": 0.14
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_desk_letter",
+          "kind": "evidence",
+          "fact": "f_crane_letter",
+          "shape": {
+            "x": 0.52,
+            "y": 0.64,
+            "w": 0.14,
+            "h": 0.12
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_window",
+          "kind": "arc",
+          "fact": "f_arc_match",
+          "shape": {
+            "x": 0.78,
+            "y": 0.3,
+            "w": 0.16,
+            "h": 0.14
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_door",
+          "kind": "flavour",
+          "text": "Locked. Only Mr Harrow, Miss Lottie and Mrs Pymm have keys.",
+          "shape": {
+            "x": 0.86,
+            "y": 0.45,
+            "w": 0.12,
+            "h": 0.4
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_cat_shop",
+          "kind": "inkwell",
+          "text": "Inkwell is asleep on a hatbox. He does not care who did it.",
+          "overlay": "char_inkwell_sleep",
+          "shape": {
+            "x": 0.66,
+            "y": 0.78,
+            "w": 0.08,
+            "h": 0.1
+          },
+          "placeholder": true
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "title": "The Workshop",
+      "art": "scene_c01_workshop",
+      "ambience": "amb_workshop_tick",
+      "hotspots": [
+        {
+          "id": "h_cup",
+          "kind": "evidence",
+          "fact": "f_cocoa_cup",
+          "shape": {
+            "x": 0.18,
+            "y": 0.5,
+            "w": 0.08,
+            "h": 0.08
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_basket",
+          "kind": "evidence",
+          "fact": "f_bottle",
+          "shape": {
+            "x": 0.1,
+            "y": 0.78,
+            "w": 0.1,
+            "h": 0.14
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_grate",
+          "kind": "evidence",
+          "fact": "f_grate_fragment",
+          "shape": {
+            "x": 0.56,
+            "y": 0.62,
+            "w": 0.12,
+            "h": 0.14
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_floor",
+          "kind": "evidence",
+          "fact": "f_floor_item",
+          "overlayByVariant": {
+            "A": "ev_c01_cab_ticket_256",
+            "B": "ev_c01_glove_256",
+            "C": "ev_c01_patten_print_256"
+          },
+          "shape": {
+            "x": 0.28,
+            "y": 0.8,
+            "w": 0.1,
+            "h": 0.1
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_lottie_bench",
+          "kind": "evidence",
+          "fact": "f_beeswax_block",
+          "shape": {
+            "x": 0.78,
+            "y": 0.52,
+            "w": 0.18,
+            "h": 0.14
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_stove",
+          "kind": "evidence",
+          "fact": "f_cocoa_pot",
+          "shape": {
+            "x": 0.5,
+            "y": 0.4,
+            "w": 0.12,
+            "h": 0.18
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_tallow",
+          "kind": "evidence",
+          "fact": "f_tallow_candle",
+          "shape": {
+            "x": 0.84,
+            "y": 0.2,
+            "w": 0.1,
+            "h": 0.1
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_yard_door",
+          "kind": "evidence",
+          "fact": "f_yard_unbolted",
+          "shape": {
+            "x": 0.64,
+            "y": 0.1,
+            "w": 0.12,
+            "h": 0.46
+          },
+          "placeholder": true
+        },
+        {
+          "id": "h_cat_work",
+          "kind": "inkwell",
+          "text": "Inkwell peeks out of the coal scuttle, sooty and unrepentant.",
+          "overlay": "char_inkwell_peek",
+          "shape": {
+            "x": 0.4,
+            "y": 0.84,
+            "w": 0.08,
+            "h": 0.1
+          },
+          "placeholder": true
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "lottie",
+      "name": "Charlotte \"Lottie\" Harrow",
+      "age": 22,
+      "role": "niece and apprentice clockmaker; lives upstairs",
+      "portrait": "char_c01_lottie",
+      "personality": "Bright, quick, proud, impatient at being called 'girl'. Loyal to her uncle but resentful of being overlooked.",
+      "speechStyle": "Short sharp sentences. Technical words about clocks (escapement, mainspring, pendulum). Never gushes.",
+      "coverStory": {
+        "A": "TRUE: Evening class at the Birkbeck Institute until ten, home at a quarter past, straight to bed. Heard Uncle laughing with a man in the workshop near eleven — a late customer, you supposed.",
+        "B": "LIE: Evening class at the Birkbeck Institute until ten, home at a quarter past, straight to bed. You slept straight through and heard nothing. (In truth you found the sale paper, poured your laudanum into the cocoa, burned the page, stopped the clocks at 9:40 and unbolted the yard door.)",
+        "C": "TRUE: Evening class at the Birkbeck Institute until ten, home at a quarter past, straight to bed. Near eleven you heard pattens clacking in the yard."
+      },
+      "tells": {
+        "B": "You go very still and over-precise about clock mechanisms whenever the time of death or the stopped clocks come up."
+      },
+      "deflectTopics": [
+        "what you do in the evenings (until pressed twice)",
+        "your private income"
+      ],
+      "fallbackLines": [
+        "I've work to finish, Detective. Ask me something that matters.",
+        "That's not a question. That's noise.",
+        "I don't see what that has to do with my uncle."
+      ],
+      "breakLine": {
+        "A": "Fine! I sell my own designs to Voss's jeweller under a man's name. Uncle never knew. That is my only secret, and it is not a crime.",
+        "B": "Twenty pounds. I built half the clocks in that window and he priced my whole life at twenty pounds.",
+        "C": "Fine! I sell my own designs to Voss's jeweller under a man's name. Uncle never knew. That is my only secret, and it is not a crime."
+      }
+    },
+    {
+      "id": "crane",
+      "name": "Silas Crane",
+      "age": 54,
+      "role": "moneylender and pawnbroker of Holborn",
+      "portrait": "char_c01_crane",
+      "personality": "Oily-polite, calls everyone 'my friend', takes snuff, turns cold and precise when cornered.",
+      "speechStyle": "Smooth, slightly florid. Rounds every answer off with reassurance. Drops the warmth entirely when angry.",
+      "coverStory": {
+        "A": "LIE: You argued with Harrow at eight about money, then drank at the Crown & Anchor until ten and went home to bed alone. (In truth you took a cab to Fleet Street at 10:52, Harrow let you in by the yard, you dosed the cocoa, burned the ledger page about your pledged watches, stopped the clocks at 9:40 and left by the yard.)",
+        "B": "TRUE: You argued with Harrow at eight about money — he had sold up to Voss and laughed that his niece would get a pittance. You drank at the Crown & Anchor until ten and went home to bed alone.",
+        "C": "TRUE: You argued with Harrow at eight about money. He told you stock was vanishing from his shop and he would 'deal with it in his own house'. You drank at the Crown & Anchor until ten and went home to bed alone."
+      },
+      "tells": {
+        "A": "You tug your watch-chain whenever times are mentioned, and take snuff to buy yourself a moment."
+      },
+      "deflectTopics": [
+        "your other clients",
+        "the Bow Street police"
+      ],
+      "fallbackLines": [
+        "I'll not answer that, my friend.",
+        "Ask me something sensible, Detective.",
+        "A man in my line hears a great deal of nonsense. That was some of it."
+      ],
+      "breakLine": {
+        "A": "He was going to Bow Street in the morning. Thirty years I've built my name, my friend. Thirty years — and one cup of cocoa.",
+        "B": "Very well. I lent to half of Fetter Lane and I'm not ashamed of it. Harrow owed me forty pounds and now I shall never see it.",
+        "C": "Very well. I lent to half of Fetter Lane and I'm not ashamed of it. Harrow owed me forty pounds and now I shall never see it."
+      }
+    },
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper to Mr Harrow for twenty years",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout; wears pattens (iron-ringed overshoes). Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir' and 'the poor master'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "TRUE: You made the master's cocoa at nine and left it on the stove for him to warm later, bolted the yard door, and went home to your son Tommy in Clerkenwell by a quarter to ten.",
+        "B": "TRUE: You made the master's cocoa at nine and left it on the stove, bolted the yard door, and went home to your Tommy in Clerkenwell by a quarter to ten. Earlier you brushed Miss Lottie's grey gloves before she went to class — both of them.",
+        "C": "LIE: You made the master's cocoa at nine, bolted the yard door and went home to your Tommy in Clerkenwell by a quarter to ten. (In truth you came back about half past ten 'for your shawl', warmed the cocoa with laudanum bought for Tommy's nerves, burned the ledger page listing the missing watches, stopped the clocks at 9:40 and left by the yard with a tallow candle.)"
+      },
+      "tells": {
+        "C": "You fuss with your pattens and change the subject to Tommy whenever the yard or the time after ten comes up."
+      },
+      "deflectTopics": [
+        "your son's debts in detail",
+        "the master's private papers"
+      ],
+      "fallbackLines": [
+        "Oh, sir, I'm sure I don't know.",
+        "The Lord sees all, Detective, and I've nothing to add to that.",
+        "I only kept his house, sir. I never asked questions."
+      ],
+      "breakLine": {
+        "A": "My Tommy owes men who break fingers, sir. There — now you know. But I never touched the master, as God is my witness.",
+        "B": "My Tommy owes men who break fingers, sir. There — now you know. But I never touched the master, as God is my witness.",
+        "C": "Twenty years I kept that house. My Tommy owed men who break fingers. I only meant him to sleep while I put the book right… I never meant for him not to wake."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_tod_window",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "The police surgeon puts death between ten and midnight.",
+      "cardText": "Time of death: 10 pm – midnight (police surgeon).",
+      "clueTokens": [
+        "10",
+        "midnight"
+      ]
+    },
+    {
+      "id": "f_cause",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "A large dose of laudanum. Enough to drop a horse.",
+      "cardText": "Cause: a large dose of laudanum.",
+      "clueTokens": [
+        "laudanum"
+      ]
+    },
+    {
+      "id": "f_found",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "Found at seven this morning by Mrs Pymm, slumped at his bench.",
+      "cardText": "Found 7:00 am by Mrs. Pymm.",
+      "clueTokens": [
+        "7"
+      ]
+    },
+    {
+      "id": "f_clocks_stopped",
+      "type": "evidence",
+      "source": "h_clocks",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c01_clocks",
+      "text": "Every clock in the shop reads twenty to ten. The pendulums were held still by hand — not one has run down.",
+      "cardText": "Every clock stopped at 9:40 — pendulums held still, not run down.",
+      "clueTokens": [
+        "9:40"
+      ]
+    },
+    {
+      "id": "f_clock_smudge",
+      "type": "evidence",
+      "source": "h_longcase",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c01_smudge_snuff",
+        "B": "ev_c01_smudge_beeswax",
+        "C": "ev_c01_smudge_tallow"
+      },
+      "variantText": {
+        "A": "On the pendulum glass of the long-case clock: a smear of brown snuff.",
+        "B": "On the pendulum glass of the long-case clock: fine brass filings and a smear of beeswax.",
+        "C": "On the pendulum glass of the long-case clock: a greasy smear of tallow and soot."
+      },
+      "variantCardText": {
+        "A": "Smear of brown snuff on the pendulum glass.",
+        "B": "Brass filings and beeswax on the pendulum glass.",
+        "C": "Greasy tallow and soot on the pendulum glass."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "snuff"
+        ],
+        "B": [
+          "brass",
+          "beeswax"
+        ],
+        "C": [
+          "tallow"
+        ]
+      }
+    },
+    {
+      "id": "f_ledger_torn",
+      "type": "evidence",
+      "source": "h_counter_ledger",
+      "variants": "all",
+      "icon": "ev_c01_ledger",
+      "text": "The stock ledger. The November page has been torn out cleanly.",
+      "cardText": "Stock ledger — the November page has been torn out.",
+      "clueTokens": [
+        "November"
+      ]
+    },
+    {
+      "id": "f_crane_letter",
+      "type": "evidence",
+      "source": "h_desk_letter",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "icon": "ev_c01_letter",
+      "text": "A letter from S. Crane demanding forty pounds by Friday. The paper is stained with snuff.",
+      "cardText": "Letter from S. Crane demanding £40, stained with snuff.",
+      "clueTokens": [
+        "Crane",
+        "snuff"
+      ]
+    },
+    {
+      "id": "f_arc_match",
+      "type": "evidence",
+      "source": "h_window",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "Two burnt matches laid on the sill in a neat cross. Odd. Not Harrow's habit, Mrs Pymm says.",
+      "cardText": "Two burnt matches laid in a cross on the windowsill.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_cocoa_cup",
+      "type": "evidence",
+      "source": "h_cup",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c01_cup",
+      "text": "Cold cocoa. A bitter smell, and brown sediment at the bottom of the cup.",
+      "cardText": "Cocoa cup: bitter smell, brown sediment.",
+      "clueTokens": [
+        "cocoa"
+      ]
+    },
+    {
+      "id": "f_bottle",
+      "type": "evidence",
+      "source": "h_basket",
+      "variants": "all",
+      "icon": "ev_c01_bottle",
+      "text": "An empty laudanum bottle in the wastebasket. The chemist's label has been torn off.",
+      "cardText": "Empty laudanum bottle, chemist's label torn off.",
+      "clueTokens": [
+        "laudanum"
+      ]
+    },
+    {
+      "id": "f_grate_fragment",
+      "type": "evidence",
+      "source": "h_grate",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c01_fragment",
+      "variantText": {
+        "A": "A charred scrap of ledger in the grate: '…watches pledged by S. Crane, Nos. 31 & 32 — on the Bow Street STOLEN list…'",
+        "B": "A charred scrap of paper in the grate: '…Voss & Sons to purchase the premises, possession 1 December… my niece to receive twenty pounds…'",
+        "C": "A charred scrap of ledger in the grate: '…missing from stock: silver hunter No. 18, gold half-hunter No. 22 — ask Mrs P…'"
+      },
+      "variantCardText": {
+        "A": "Burnt ledger scrap: Crane's pledged watches are on the Bow Street stolen list.",
+        "B": "Burnt paper: the shop is sold to Voss & Sons; Lottie gets twenty pounds.",
+        "C": "Burnt ledger scrap: watches missing from stock — 'ask Mrs P'."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "Crane",
+          "Bow Street"
+        ],
+        "B": [
+          "Voss",
+          "twenty pounds"
+        ],
+        "C": [
+          "missing",
+          "Mrs P"
+        ]
+      }
+    },
+    {
+      "id": "f_floor_item",
+      "type": "evidence",
+      "source": "h_floor",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c01_cab_ticket",
+        "B": "ev_c01_glove",
+        "C": "ev_c01_patten_print"
+      },
+      "variantText": {
+        "A": "Under the chair: a hansom cab ticket, No. 4417, stamped 10:52 pm, Fleet Street.",
+        "B": "Under the chair: a lady's grey kid glove, initials L.H., stained with cocoa.",
+        "C": "By the stove: a muddy ring-shaped print — the mark of an iron patten."
+      },
+      "variantCardText": {
+        "A": "Cab ticket No. 4417, stamped 10:52 pm, Fleet Street.",
+        "B": "Lady's grey glove, initials L.H., cocoa-stained.",
+        "C": "Muddy ring-shaped patten print by the stove."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "10:52",
+          "Fleet Street"
+        ],
+        "B": [
+          "L.H.",
+          "cocoa"
+        ],
+        "C": [
+          "patten"
+        ]
+      }
+    },
+    {
+      "id": "f_beeswax_block",
+      "type": "evidence",
+      "source": "h_lottie_bench",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c01_beeswax_block",
+      "text": "Lottie's bench: brass filings everywhere and a block of polishing beeswax.",
+      "cardText": "Lottie's bench: brass filings and polishing beeswax.",
+      "clueTokens": [
+        "brass",
+        "beeswax"
+      ]
+    },
+    {
+      "id": "f_cocoa_pot",
+      "type": "evidence",
+      "source": "h_stove",
+      "variants": "all",
+      "icon": "ev_c01_cocoa_pot",
+      "text": "The cocoa pot. Someone warmed it after Mrs Pymm left — the hob is still sooty.",
+      "cardText": "The cocoa pot was warmed later — hob still sooty.",
+      "clueTokens": [
+        "warmed"
+      ]
+    },
+    {
+      "id": "f_tallow_candle",
+      "type": "evidence",
+      "source": "h_tallow",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c01_tallow_candle",
+      "text": "A tallow candle stub on the scullery shelf — the cheap kind for the kitchen. The house uses oil lamps.",
+      "cardText": "Tallow candle stub — kitchen kind; the house uses oil lamps.",
+      "clueTokens": [
+        "tallow"
+      ]
+    },
+    {
+      "id": "f_yard_unbolted",
+      "type": "evidence",
+      "source": "h_yard_door",
+      "variants": "all",
+      "icon": "ev_c01_yard_door",
+      "text": "The yard door is unbolted — from the inside.",
+      "cardText": "Yard door unbolted from inside.",
+      "clueTokens": [
+        "unbolted"
+      ]
+    },
+    {
+      "id": "f_lottie_alibi",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": "all",
+      "text": "Class at the Birkbeck until ten, home at a quarter past, bed.",
+      "cardText": "Lottie: Birkbeck class till 10, home 10:15, bed.",
+      "clueTokens": [
+        "10:15"
+      ]
+    },
+    {
+      "id": "f_lottie_heard_man",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "I heard Uncle laughing with a man in the workshop near eleven. A late customer, I thought.",
+      "cardText": "Lottie heard Harrow laughing with a man near 11 pm.",
+      "clueTokens": [
+        "11",
+        "man"
+      ]
+    },
+    {
+      "id": "f_lottie_heard_pattens",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "Near eleven I heard pattens clacking in the yard. I thought it was Mrs Pymm come back for something.",
+      "cardText": "Lottie heard pattens in the yard near 11 pm.",
+      "clueTokens": [
+        "11",
+        "pattens"
+      ]
+    },
+    {
+      "id": "f_lottie_designs",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": "all",
+      "herring": true,
+      "text": "I sell my own designs to a jeweller, under a man's name. Uncle didn't know.",
+      "cardText": "Lottie secretly sells her designs under a man's name.",
+      "clueTokens": [
+        "designs"
+      ]
+    },
+    {
+      "id": "f_lottie_bottle_full",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "text": "Not mine. Mine's upstairs, nearly full — go and look.",
+      "cardText": "Lottie's own laudanum bottle is upstairs, nearly full.",
+      "clueTokens": [
+        "full"
+      ]
+    },
+    {
+      "id": "f_lottie_bottle_missing",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": [
+        "B"
+      ],
+      "text": "I… must have mislaid mine.",
+      "cardText": "Lottie cannot produce her own laudanum bottle.",
+      "clueTokens": [
+        "bottle"
+      ]
+    },
+    {
+      "id": "f_lottie_glove_claim",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "I left that glove there days ago.",
+      "cardText": "Lottie claims the glove was dropped days ago.",
+      "clueTokens": [
+        "days ago"
+      ]
+    },
+    {
+      "id": "f_lottie_knew_sale",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": [
+        "B"
+      ],
+      "text": "Twenty pounds. After everything.",
+      "cardText": "Lottie knew about the sale and the twenty pounds.",
+      "clueTokens": [
+        "twenty"
+      ]
+    },
+    {
+      "id": "f_crane_alibi",
+      "type": "testimony",
+      "source": "crane",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "Crown & Anchor till ten, then home to bed, my friend.",
+      "cardText": "Crane: Crown & Anchor till 10, then home to bed.",
+      "clueTokens": [
+        "10",
+        "home"
+      ]
+    },
+    {
+      "id": "f_crane_quarrel",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "text": "Mr Crane! Shouting 'You'll not ruin me, Harrow!' at eight o'clock.",
+      "cardText": "Crane quarrelled loudly with Harrow at 8 pm.",
+      "clueTokens": [
+        "8",
+        "Crane"
+      ]
+    },
+    {
+      "id": "f_crane_went_out",
+      "type": "testimony",
+      "source": "crane",
+      "variants": [
+        "A"
+      ],
+      "text": "I… took a turn in a cab after ten. To clear my head. Nothing more.",
+      "cardText": "Crane admits he 'took a turn in a cab' after ten.",
+      "clueTokens": [
+        "cab"
+      ]
+    },
+    {
+      "id": "f_sale_offer",
+      "type": "testimony",
+      "source": "crane",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "He'd sold up to Voss & Sons and laughed that his niece would get a pittance.",
+      "cardText": "Crane: Harrow had sold the shop to Voss; Lottie would get a pittance.",
+      "clueTokens": [
+        "Voss"
+      ]
+    },
+    {
+      "id": "f_stock_missing",
+      "type": "testimony",
+      "source": "crane",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "He told me stock was vanishing from his shop and he'd 'deal with it in his own house'.",
+      "cardText": "Crane: Harrow said stock was vanishing; he'd 'deal with it in his own house'.",
+      "clueTokens": [
+        "vanishing",
+        "own house"
+      ]
+    },
+    {
+      "id": "f_bowstreet",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "And a constable from Bow Street came on Monday, asking about stolen watches.",
+      "cardText": "A Bow Street constable asked Harrow about stolen watches on Monday.",
+      "clueTokens": [
+        "Bow Street",
+        "stolen"
+      ]
+    },
+    {
+      "id": "f_pymm_alibi",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "Cocoa at nine, bolted the yard door, home to my Tommy by a quarter to ten.",
+      "cardText": "Pymm: cocoa at 9, bolted yard door, home in Clerkenwell by 9:45.",
+      "clueTokens": [
+        "9:45",
+        "Clerkenwell"
+      ]
+    },
+    {
+      "id": "f_pymm_son",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "herring": true,
+      "text": "Just my Tommy. He's a good boy, only he's fallen in with card-players.",
+      "cardText": "Pymm's son Tommy has gambling debts.",
+      "clueTokens": [
+        "Tommy"
+      ]
+    },
+    {
+      "id": "f_pymm_gloves",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "I brushed Miss Lottie's grey gloves before she went to class — both of them.",
+      "cardText": "Pymm brushed both of Lottie's grey gloves before class.",
+      "clueTokens": [
+        "both"
+      ]
+    },
+    {
+      "id": "f_pymm_pattens",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": [
+        "C"
+      ],
+      "text": "Plenty of women wear pattens, sir!",
+      "cardText": "Pymm does not deny the pattens are hers — 'plenty of women wear them'.",
+      "clueTokens": [
+        "pattens"
+      ]
+    },
+    {
+      "id": "f_pymm_denies_watches",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": [
+        "C"
+      ],
+      "text": "I don't know anything about watches!",
+      "cardText": "Pymm denies knowing about the missing watches.",
+      "clueTokens": [
+        "watches"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_lottie_alibi",
+      "suspect": "lottie",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "what did you do yesterday evening",
+        "ở đâu",
+        "tối qua"
+      ],
+      "answer": {
+        "A": "Class at the Birkbeck till ten, home a quarter past, bed. I heard Uncle laughing with a man in the workshop near eleven. A late customer, I thought.",
+        "B": "Class at the Birkbeck till ten, home a quarter past, bed. I slept straight through. Heard nothing.",
+        "C": "Class at the Birkbeck till ten, home a quarter past, bed. Near eleven I heard pattens clacking in the yard — Mrs Pymm back for something, I thought."
+      },
+      "reveals": {
+        "A": [
+          "f_lottie_alibi",
+          "f_lottie_heard_man"
+        ],
+        "B": [
+          "f_lottie_alibi"
+        ],
+        "C": [
+          "f_lottie_alibi",
+          "f_lottie_heard_pattens"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_lottie_harrow",
+      "suspect": "lottie",
+      "label": "Tell me about Mr Harrow.",
+      "aliases": [
+        "about your uncle",
+        "what was he like",
+        "tell me about edwin",
+        "about mr harrow"
+      ],
+      "answer": {
+        "all": "The best escapement man in London and the worst judge of people. He trusted everyone with a kind word and a bad debt."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_lottie_enemies",
+      "suspect": "lottie",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm"
+      ],
+      "answer": {
+        "all": "Half of Fetter Lane owed him money and the other half he owed. Ask the moneylender. Ask anyone."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_lottie_clocks",
+      "suspect": "lottie",
+      "label": "About the stopped clocks",
+      "aliases": [
+        "clocks",
+        "stopped",
+        "twenty to ten",
+        "9:40",
+        "pendulum"
+      ],
+      "answer": {
+        "all": "Thirty-one clocks don't stop at the same minute by themselves. Someone held every pendulum. Someone who knew which side to touch."
+      },
+      "reveals": [],
+      "requires": [
+        "f_clocks_stopped"
+      ]
+    },
+    {
+      "id": "t_lottie_future",
+      "suspect": "lottie",
+      "label": "About the shop's future",
+      "aliases": [
+        "sell the shop",
+        "voss",
+        "future of the shop",
+        "selling",
+        "the sale"
+      ],
+      "answer": {
+        "A": "Uncle had an offer from Voss & Sons. He'd never sell. He said so every week.",
+        "B": "He'd never sell. He said so every week.",
+        "C": "Uncle had an offer from Voss & Sons. He'd never sell. He said so every week."
+      },
+      "reveals": [],
+      "requiresAny": [
+        "f_grate_fragment",
+        "f_sale_offer"
+      ]
+    },
+    {
+      "id": "t_lottie_evenings",
+      "suspect": "lottie",
+      "label": "What do you do in the evenings?",
+      "aliases": [
+        "evenings",
+        "what do you do at night",
+        "after class",
+        "where do you go"
+      ],
+      "answer": {
+        "all": "Classes. Reading. Is that a crime now?"
+      },
+      "repeatAnswer": {
+        "all": "…Fine. I sell my own designs to a jeweller, under a man's name. Uncle didn't know. It is not a crime either."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_lottie_designs"
+      ],
+      "requires": [
+        "f_lottie_alibi"
+      ]
+    },
+    {
+      "id": "t_crane_alibi",
+      "suspect": "crane",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "what did you do yesterday evening",
+        "ở đâu",
+        "tối qua"
+      ],
+      "answer": {
+        "all": "Crown & Anchor till ten, then home to bed, my friend. A dull evening. The best kind."
+      },
+      "reveals": [
+        "f_crane_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_crane_harrow",
+      "suspect": "crane",
+      "label": "Tell me about Mr Harrow.",
+      "aliases": [
+        "about harrow",
+        "what was he like",
+        "tell me about edwin",
+        "your relationship"
+      ],
+      "answer": {
+        "all": "A craftsman, my friend. Craftsmen are poor at sums. I was helping him with his sums."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_crane_enemies",
+      "suspect": "crane",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead"
+      ],
+      "answer": {
+        "all": "A man who owes money has creditors, not enemies. I am a creditor. I prefer my debtors alive."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_crane_quarrel",
+      "suspect": "crane",
+      "label": "About the quarrel at eight",
+      "aliases": [
+        "quarrel",
+        "argument",
+        "shouting",
+        "ruin me",
+        "eight o'clock",
+        "you'll not ruin me"
+      ],
+      "answer": {
+        "A": "A business matter. He was… ungrateful. Voices were raised. Mine, mostly.",
+        "B": "He'd sold up to Voss & Sons and laughed that his niece would get a pittance. I told him it was a shabby trick. Voices were raised.",
+        "C": "He told me stock was vanishing from his shop and he'd 'deal with it in his own house'. I told him to deal with my forty pounds first."
+      },
+      "reveals": {
+        "A": [],
+        "B": [
+          "f_sale_offer"
+        ],
+        "C": [
+          "f_stock_missing"
+        ]
+      },
+      "requires": [
+        "f_crane_quarrel"
+      ]
+    },
+    {
+      "id": "t_crane_letter",
+      "suspect": "crane",
+      "label": "About your letter",
+      "aliases": [
+        "letter",
+        "forty pounds",
+        "£40",
+        "the debt",
+        "money he owed"
+      ],
+      "answer": {
+        "all": "Forty pounds, overdue since Michaelmas. A letter is not a crime, my friend. It is good manners."
+      },
+      "reveals": [],
+      "requires": [
+        "f_crane_letter"
+      ]
+    },
+    {
+      "id": "t_crane_clocks",
+      "suspect": "crane",
+      "label": "About the stopped clocks",
+      "aliases": [
+        "clocks",
+        "stopped",
+        "twenty to ten",
+        "9:40"
+      ],
+      "answer": {
+        "all": "Twenty to ten? Then he died while I was at the Crown & Anchor with a dozen witnesses. How very convenient — for me."
+      },
+      "reveals": [],
+      "requires": [
+        "f_clocks_stopped"
+      ]
+    },
+    {
+      "id": "t_pymm_alibi",
+      "suspect": "pymm",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "what did you do yesterday evening",
+        "ở đâu",
+        "tối qua"
+      ],
+      "answer": {
+        "A": "Made the master's cocoa at nine and left it on the stove, bolted the yard door, and home to my Tommy in Clerkenwell by a quarter to ten.",
+        "B": "Made the master's cocoa at nine and left it on the stove, bolted the yard door, and home to my Tommy by a quarter to ten. Oh — and I brushed Miss Lottie's grey gloves before she went to class. Both of them, sir.",
+        "C": "Made the master's cocoa at nine and left it on the stove, bolted the yard door, and home to my Tommy in Clerkenwell by a quarter to ten. The neighbours saw me in, sir."
+      },
+      "reveals": {
+        "A": [
+          "f_pymm_alibi"
+        ],
+        "B": [
+          "f_pymm_alibi",
+          "f_pymm_gloves"
+        ],
+        "C": [
+          "f_pymm_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_pymm_harrow",
+      "suspect": "pymm",
+      "label": "Tell me about Mr Harrow.",
+      "aliases": [
+        "about the master",
+        "what was he like",
+        "tell me about edwin",
+        "about mr harrow"
+      ],
+      "answer": {
+        "all": "Twenty years, sir. A kind man, a careless one. He'd give his last shilling away and forget he'd done it."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_pymm_enemies",
+      "suspect": "pymm",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone threaten him"
+      ],
+      "answer": {
+        "A": "Mr Crane! Shouting 'You'll not ruin me, Harrow!' at eight o'clock. And a constable from Bow Street came on Monday, asking about stolen watches.",
+        "B": "Mr Crane! Shouting 'You'll not ruin me, Harrow!' at eight o'clock. I heard it from the scullery.",
+        "C": "Mr Crane! Shouting 'You'll not ruin me, Harrow!' at eight o'clock. I heard it from the scullery."
+      },
+      "reveals": {
+        "A": [
+          "f_crane_quarrel",
+          "f_bowstreet"
+        ],
+        "B": [
+          "f_crane_quarrel"
+        ],
+        "C": [
+          "f_crane_quarrel"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_pymm_family",
+      "suspect": "pymm",
+      "label": "Tell me about your family",
+      "aliases": [
+        "family",
+        "your son",
+        "tommy",
+        "children",
+        "husband"
+      ],
+      "answer": {
+        "all": "Just my Tommy, sir. He's a good boy, only he's fallen in with card-players."
+      },
+      "reveals": [
+        "f_pymm_son"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_pymm_cocoa",
+      "suspect": "pymm",
+      "label": "About the cocoa",
+      "aliases": [
+        "cocoa",
+        "the cup",
+        "his drink",
+        "what did he drink"
+      ],
+      "answer": {
+        "all": "Every night at nine, sir, and he'd warm it himself when he was ready. Bitter, he liked it. No sugar."
+      },
+      "reveals": [],
+      "requires": [
+        "f_cocoa_cup"
+      ]
+    },
+    {
+      "id": "t_pymm_yard",
+      "suspect": "pymm",
+      "label": "About the yard door",
+      "aliases": [
+        "yard door",
+        "bolted",
+        "unbolted",
+        "back door"
+      ],
+      "answer": {
+        "all": "I bolted it myself, sir, same as every night. If it's open now, someone opened it from inside."
+      },
+      "reveals": [],
+      "requires": [
+        "f_yard_unbolted"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_crane_cab",
+      "suspect": "crane",
+      "card": "f_floor_item",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "That ticket… anyone might drop a cab ticket, my friend! Very well — I took a turn in a cab after ten. To clear my head. Nothing more.",
+      "mood": "nervous",
+      "reveals": [
+        "f_crane_went_out"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_crane_smudge",
+      "suspect": "crane",
+      "card": "f_clock_smudge",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Half of London takes snuff, my friend. Shall you arrest half of London?",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_crane_alibi_false",
+      "suspect": "crane",
+      "card": "d_crane_alibi_false",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "…You have been thorough, Detective. I shall say nothing more without my solicitor.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_crane_letter_herring",
+      "suspect": "crane",
+      "card": "f_crane_letter",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "A letter asking for my own money. If that is evidence, every tradesman in Holborn is a murderer.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_crane_quarrel_herring",
+      "suspect": "crane",
+      "card": "f_crane_quarrel",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Yes, I shouted. Men shout about money. Then I went and drank about it, as men do.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_crane_ledger_herring",
+      "suspect": "crane",
+      "card": "f_ledger_torn",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "His ledger? I never touched his ledger. I had my own, and his name is in it in red.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_lottie_bottle_full",
+      "suspect": "lottie",
+      "card": "f_bottle",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "Not mine. Mine's upstairs, nearly full — go and look.",
+      "mood": "neutral",
+      "reveals": [
+        "f_lottie_bottle_full"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_lottie_bottle_missing",
+      "suspect": "lottie",
+      "card": "f_bottle",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "I… must have mislaid mine.",
+      "mood": "nervous",
+      "reveals": [
+        "f_lottie_bottle_missing"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_lottie_glove",
+      "suspect": "lottie",
+      "card": "f_floor_item",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "I left that glove there days ago. I'm always dropping things in the workshop.",
+      "mood": "nervous",
+      "reveals": [
+        "f_lottie_glove_claim"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_lottie_fragment",
+      "suspect": "lottie",
+      "card": "f_grate_fragment",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Twenty pounds. After everything.",
+      "mood": "angry",
+      "reveals": [
+        "f_lottie_knew_sale"
+      ],
+      "unlocksTopics": [
+        "t_lottie_future"
+      ]
+    },
+    {
+      "id": "x_lottie_designs",
+      "suspect": "lottie",
+      "card": "f_beeswax_block",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "That's my bench. Those are my filings. And — fine — the designs I polish there are mine too, sold under a man's name. Uncle didn't know.",
+      "mood": "angry",
+      "reveals": [
+        "f_lottie_designs"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_lottie_glove_lie",
+      "suspect": "lottie",
+      "card": "d_glove_lie",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Mrs Pymm brushes everything. She'd brush the cat if it stood still.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_lottie_smudge_herring",
+      "suspect": "lottie",
+      "card": "f_clock_smudge",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "I know what's on that pendulum. I clean those clocks. That wasn't there yesterday.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_pymm_patten",
+      "suspect": "pymm",
+      "card": "f_floor_item",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Plenty of women wear pattens, sir!",
+      "mood": "nervous",
+      "reveals": [
+        "f_pymm_pattens"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_pymm_fragment",
+      "suspect": "pymm",
+      "card": "f_grate_fragment",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "I don't know anything about watches! I only dust them, sir, I never — I don't know anything about watches.",
+      "mood": "nervous",
+      "reveals": [
+        "f_pymm_denies_watches"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_pymm_heard_pattens",
+      "suspect": "pymm",
+      "card": "f_lottie_heard_pattens",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "She must have dreamt it. Young girls dream.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_pymm_son_herring",
+      "suspect": "pymm",
+      "card": "f_pymm_son",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "My Tommy has nothing to do with this house! He's never set foot in it!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_pymm_bottle_herring",
+      "suspect": "pymm",
+      "card": "f_bottle",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "The master kept a bottle for his back, sir. I never touched it. I'd not know a dose from a drop.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_pymm_cocoa_herring",
+      "suspect": "pymm",
+      "card": "f_cocoa_pot",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "I made it, sir, same as always. What was put in it after, I can't say. I was in Clerkenwell.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_time_faked",
+      "pair": [
+        "f_clocks_stopped",
+        "f_tod_window"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "tutorial": true,
+      "result": "The clocks were stopped by hand. He died after ten — an alibi for twenty to ten means nothing."
+    },
+    {
+      "id": "d_crane_alibi_false",
+      "pair": [
+        "f_crane_alibi",
+        "f_floor_item"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "crane",
+      "result": "Crane says he went home at ten, but he took a cab to Fleet Street at 10:52."
+    },
+    {
+      "id": "d_snuff_clock",
+      "pair": [
+        "f_clock_smudge",
+        "f_crane_letter"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "crane",
+      "result": "Whoever stopped the clocks takes snuff — like Crane."
+    },
+    {
+      "id": "d_crane_motive",
+      "pair": [
+        "f_grate_fragment",
+        "f_bowstreet"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "crane",
+      "result": "Harrow knew Crane's pledged watches were stolen goods — and Bow Street was already asking."
+    },
+    {
+      "id": "d_glove_lie",
+      "pair": [
+        "f_lottie_glove_claim",
+        "f_pymm_gloves"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "lottie",
+      "result": "Lottie had both gloves when she left for class — she lost one here after she came home."
+    },
+    {
+      "id": "d_beeswax_clock",
+      "pair": [
+        "f_clock_smudge",
+        "f_beeswax_block"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "lottie",
+      "result": "Brass filings and beeswax on the pendulum — from Lottie's bench."
+    },
+    {
+      "id": "d_lottie_motive",
+      "pair": [
+        "f_grate_fragment",
+        "f_sale_offer"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "lottie",
+      "result": "The shop was sold. Lottie's whole life would be worth twenty pounds."
+    },
+    {
+      "id": "d_pymm_returned",
+      "pair": [
+        "f_pymm_alibi",
+        "f_lottie_heard_pattens"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "pymm",
+      "result": "Mrs Pymm says she was in Clerkenwell, but her pattens were in the yard at eleven."
+    },
+    {
+      "id": "d_tallow_clock",
+      "pair": [
+        "f_clock_smudge",
+        "f_tallow_candle"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "pymm",
+      "result": "Tallow on the pendulum — from the kitchen candle only Mrs Pymm uses."
+    },
+    {
+      "id": "d_pymm_motive",
+      "pair": [
+        "f_grate_fragment",
+        "f_stock_missing"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "pymm",
+      "result": "Harrow had found the missing watches in his ledger — and suspected Mrs P."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m_exposure",
+        "text": "To stop Harrow reporting him to the police"
+      },
+      {
+        "id": "m_inheritance",
+        "text": "To stop the sale and keep the shop"
+      },
+      {
+        "id": "m_theft",
+        "text": "To hide stealing from the shop"
+      },
+      {
+        "id": "m_debt",
+        "text": "To escape an unpaid debt"
+      }
+    ],
+    "methods": [
+      {
+        "id": "x_laudanum_cocoa",
+        "text": "Laudanum in his cocoa"
+      },
+      {
+        "id": "x_blow",
+        "text": "A blow to the head"
+      },
+      {
+        "id": "x_gas",
+        "text": "Gas left on while he slept"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "crane",
+      "motive": "m_exposure",
+      "method": "x_laudanum_cocoa",
+      "weight": 1,
+      "proof": [
+        "f_floor_item",
+        "d_crane_alibi_false",
+        "d_snuff_clock",
+        "f_lottie_heard_man",
+        "f_grate_fragment",
+        "d_crane_motive"
+      ],
+      "confession": "He was going to Bow Street in the morning. Thirty years I've built my name, my friend. Thirty years — and one cup of cocoa."
+    },
+    {
+      "id": "B",
+      "culprit": "lottie",
+      "motive": "m_inheritance",
+      "method": "x_laudanum_cocoa",
+      "weight": 1,
+      "proof": [
+        "f_floor_item",
+        "d_glove_lie",
+        "d_beeswax_clock",
+        "f_lottie_bottle_missing",
+        "f_grate_fragment",
+        "d_lottie_motive"
+      ],
+      "confession": "Twenty pounds. I built half the clocks in that window. He was going to sell my whole life to Voss and call it kindness."
+    },
+    {
+      "id": "C",
+      "culprit": "pymm",
+      "motive": "m_theft",
+      "method": "x_laudanum_cocoa",
+      "weight": 1,
+      "proof": [
+        "f_floor_item",
+        "d_pymm_returned",
+        "d_tallow_clock",
+        "f_lottie_heard_pattens",
+        "f_grate_fragment",
+        "d_pymm_motive"
+      ],
+      "confession": "Twenty years I kept that house. My Tommy owed men who break fingers. I only meant him to sleep while I put the book right… I never meant for him not to wake."
+    }
+  ],
+  "reveal": {
+    "A": [
+      {
+        "text": "Crane left the Crown & Anchor at ten and took a hansom to Fleet Street at 10:52.",
+        "cards": [
+          "f_floor_item",
+          "d_crane_alibi_false"
+        ]
+      },
+      {
+        "text": "Harrow let him in by the yard — Lottie heard them laughing near eleven.",
+        "cards": [
+          "f_lottie_heard_man",
+          "f_yard_unbolted"
+        ]
+      },
+      {
+        "text": "As Harrow warmed his cocoa, Crane poured in the laudanum.",
+        "cards": [
+          "f_cocoa_pot",
+          "f_cocoa_cup"
+        ]
+      },
+      {
+        "text": "He burned the ledger page that named his pledged watches as stolen goods.",
+        "cards": [
+          "f_grate_fragment",
+          "d_crane_motive"
+        ]
+      },
+      {
+        "text": "Then he stopped every clock at 9:40 — the hour he had a dozen witnesses — leaving snuff on the glass.",
+        "cards": [
+          "f_clocks_stopped",
+          "d_snuff_clock"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "text": "Lottie came home at 10:15 and found the signed sale paper on the desk: the shop sold, twenty pounds for her.",
+        "cards": [
+          "f_lottie_alibi",
+          "d_lottie_motive"
+        ]
+      },
+      {
+        "text": "She took her own laudanum bottle down and poured it into the cocoa pot.",
+        "cards": [
+          "f_lottie_bottle_missing",
+          "f_cocoa_pot"
+        ]
+      },
+      {
+        "text": "She burned the sale page and stopped the clocks at 9:40, when she was still in class — leaving beeswax from her bench on the glass.",
+        "cards": [
+          "f_grate_fragment",
+          "d_beeswax_clock"
+        ]
+      },
+      {
+        "text": "She unbolted the yard door to suggest an intruder — and dropped a glove she had been wearing that evening.",
+        "cards": [
+          "f_yard_unbolted",
+          "d_glove_lie"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "text": "Mrs Pymm went home at 9:45, as the neighbours saw — and came back about half past ten.",
+        "cards": [
+          "f_pymm_alibi",
+          "d_pymm_returned"
+        ]
+      },
+      {
+        "text": "She warmed the cocoa for Harrow with laudanum bought for her son's nerves.",
+        "cards": [
+          "f_cocoa_pot",
+          "f_pymm_son"
+        ]
+      },
+      {
+        "text": "She took the ledger page listing the missing watches — the page that said 'ask Mrs P' — and burned it.",
+        "cards": [
+          "f_grate_fragment",
+          "d_pymm_motive"
+        ]
+      },
+      {
+        "text": "She stopped the clocks at 9:40, when she was seen in Clerkenwell, by the light of a kitchen tallow candle.",
+        "cards": [
+          "f_clocks_stopped",
+          "d_tallow_clock"
+        ]
+      },
+      {
+        "text": "And left by the yard in her pattens — which Lottie heard at eleven.",
+        "cards": [
+          "f_lottie_heard_pattens",
+          "f_floor_item"
+        ]
+      }
+    ]
+  },
+  "hattieOpener": "It was the clocks that lied first, and the people second.",
+  "tutorialBeats": [
+    {
+      "id": "tb_scene",
+      "when": "case_open",
+      "text": "Tap anything that looks out of place.",
+      "point": "h_clocks"
+    },
+    {
+      "id": "tb_talk",
+      "when": "cards>=3",
+      "text": "Let's talk to Mrs. Pymm. Try a suggested question — or ask your own.",
+      "point": "suspect:pymm"
+    },
+    {
+      "id": "tb_free",
+      "when": "first_suspect_open",
+      "placeholder": "Did Mr Harrow seem worried lately?"
+    },
+    {
+      "id": "tb_board",
+      "when": "has:f_clocks_stopped,f_tod_window",
+      "text": "Two of these cards disagree. Pin one onto the other.",
+      "point": "tab:board",
+      "milestoneOnDeduction": "d_time_faked"
+    },
+    {
+      "id": "tb_accuse",
+      "when": "any_culprit_deduction",
+      "text": "You have enough to accuse. Or keep digging — fewer questions, better rank.",
+      "point": "accuse"
+    }
+  ]
+}

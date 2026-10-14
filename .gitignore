@@ -1,0 +1,55 @@
+# ---- Unity (inside UnityProject/) ----
+UnityProject/[Ll]ibrary/
+UnityProject/[Tt]emp/
+UnityProject/[Oo]bj/
+UnityProject/[Bb]uild/
+UnityProject/[Bb]uilds/
+UnityProject/[Ll]ogs/
+UnityProject/[Uu]ser[Ss]ettings/
+UnityProject/[Mm]emoryCaptures/
+UnityProject/[Rr]ecordings/
+UnityProject/Assets/AddressableAssetsData/*/*.bin*
+UnityProject/Assets/StreamingAssets/aa/
+UnityProject/ServerData/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/*.pidb.meta
+UnityProject/*.pdb.meta
+UnityProject/*.mdb.meta
+UnityProject/sysinfo.txt
+UnityProject/crashlytics-build.properties
+UnityProject/.vs/
+UnityProject/.idea/
+UnityProject/.vsconfig
+UnityProject/.gradle/
+UnityProject/Assets/Plugins/Editor/JetBrains*
+UnityProject/ExportedObj/
+UnityProject/.consulo/
+*.apk *.aab *.ipa *.unitypackage *.app
+Results/
+Logs/
+
+# ---- art source (WebP masters live in the sibling ../assets folder or art_source/, not in the Unity project) ----
+art_source/**/*.webp
+art_source/**/*.png
+!art_source/manifest.json
+
+# ---- proxy ----
+proxy/node_modules/
+proxy/.wrangler/
+proxy/.dev.vars
+proxy/dist/
+
+# ---- tools ----
+tools/bin/
+tools/obj/
+__pycache__/
+*.pyc
+.venv/
+
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.claude/settings.local.json

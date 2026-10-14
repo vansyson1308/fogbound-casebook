@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "unity-official": {
+      "type": "stdio",
+      "command": "C:\\Users\\MSI\\.unity\\relay\\relay_win.exe",
+      "args": ["--mcp"]
+    },
+    "unity-mcp": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}

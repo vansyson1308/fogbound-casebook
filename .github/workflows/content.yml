@@ -1,0 +1,35 @@
+name: content
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install jsonschema
+      - run: python tools/validate_cases.py --strings content/strings
+      - run: |
+          python - <<'PY'
+          import json, glob, jsonschema
+          s = json.load(open('content/schema/case.schema.json'))
+          for p in glob.glob('content/cases/*.json') + glob.glob('content/minis/*.json'):
+              jsonschema.Draft202012Validator(s).validate(json.load(open(p, encoding='utf-8'))); print('schema ok', p)
+          PY
+  core:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('UnityProject/Assets/_Fogbound/Scripts/Core/**/*.cs') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet test tools/core.csproj
+  # Unity EditMode/PlayMode via GameCI: add UNITY_LICENSE/UNITY_EMAIL/UNITY_PASSWORD secrets, then uncomment (docs/research/02-unity-stack.md §9).
+  # unity-tests:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #       with: { lfs: true }
+  #     - uses: game-ci/unity-test-runner@v4
+  #       env: { UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}, UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}, UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }} }
+  #       with: { projectPath: UnityProject, unityVersion: 6000.3.26f1, testMode: EditMode }

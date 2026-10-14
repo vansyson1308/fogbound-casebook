@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SuspectReply",
+  "type": "object",
+  "properties": {
+    "reply":   { "type": "string", "maxLength": 320 },
+    "facts":   { "type": "array", "items": { "type": "string" }, "maxItems": 3 },
+    "topicId": { "type": "string" },
+    "mood":    { "type": "string", "enum": ["neutral", "nervous", "angry"] },
+    "intent":  { "type": "string", "enum": ["question", "offtopic", "rude"] }
+  },
+  "required": ["reply", "facts", "topicId", "mood", "intent"],
+  "additionalProperties": false
+}

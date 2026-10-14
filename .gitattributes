@@ -1,0 +1,43 @@
+# Unity YAML: text, no diff noise, use UnityYAMLMerge when configured (git config merge.unityyamlmerge.driver)
+*.unity       text eol=lf -diff merge=unityyamlmerge
+*.prefab      text eol=lf -diff merge=unityyamlmerge
+*.asset       text eol=lf -diff merge=unityyamlmerge
+*.mat         text eol=lf -diff merge=unityyamlmerge
+*.anim        text eol=lf -diff merge=unityyamlmerge
+*.controller  text eol=lf -diff merge=unityyamlmerge
+*.overrideController text eol=lf -diff merge=unityyamlmerge
+*.physicsMaterial2D text eol=lf -diff merge=unityyamlmerge
+*.meta        text eol=lf -diff merge=unityyamlmerge
+*.spriteatlas text eol=lf -diff
+*.spriteatlasv2 text eol=lf -diff
+*.shadergraph text eol=lf -diff
+*.asmdef      text eol=lf
+*.cs          text eol=lf diff=csharp
+*.json        text eol=lf
+*.md          text eol=lf
+*.py          text eol=lf
+*.ts          text eol=lf
+
+# Binary via Git LFS
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.psd  filter=lfs diff=lfs merge=lfs -text
+*.tga  filter=lfs diff=lfs merge=lfs -text
+*.exr  filter=lfs diff=lfs merge=lfs -text
+*.ttf  filter=lfs diff=lfs merge=lfs -text
+*.otf  filter=lfs diff=lfs merge=lfs -text
+*.wav  filter=lfs diff=lfs merge=lfs -text
+*.mp3  filter=lfs diff=lfs merge=lfs -text
+*.ogg  filter=lfs diff=lfs merge=lfs -text
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.fbx  filter=lfs diff=lfs merge=lfs -text
+*.dll  filter=lfs diff=lfs merge=lfs -text
+*.so   filter=lfs diff=lfs merge=lfs -text
+*.a    filter=lfs diff=lfs merge=lfs -text
+*.aar  filter=lfs diff=lfs merge=lfs -text
+*.jar  filter=lfs diff=lfs merge=lfs -text
+*.zip  filter=lfs diff=lfs merge=lfs -text
+LightingData.asset filter=lfs diff=lfs merge=lfs -text
+*.cubemap filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fogbound.game/schema/case.schema.json",
+  "title": "Fogbound Casebook — Case (schema 2)",
+  "type": "object",
+  "required": ["schema", "id", "chapter", "order", "title", "free", "par", "difficulty", "public", "reports", "scenes", "suspects", "facts", "topics", "triggers", "deductions", "accusation", "variants", "reveal"],
+  "additionalProperties": true,
+  "$defs": {
+    "variants": { "oneOf": [ { "const": "all" }, { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]$" }, "minItems": 1 } ] },
+    "perVariant": { "type": "object", "patternProperties": { "^([A-Z]|all)$": { "type": "string" } }, "additionalProperties": false },
+    "perVariantList": { "oneOf": [ { "type": "array", "items": { "type": "string" } }, { "type": "object", "patternProperties": { "^([A-Z]|all)$": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false } ] },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "mood": { "type": "string", "enum": ["neutral", "nervous", "angry", "broken"] },
+    "shape": { "type": "object", "required": ["x", "y", "w", "h"], "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 }, "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } } }
+  },
+  "properties": {
+    "schema": { "const": 2 },
+    "id": { "$ref": "#/$defs/id" },
+    "chapter": { "type": "integer", "minimum": 0 },
+    "order": { "type": "integer", "minimum": 0 },
+    "title": { "type": "string", "minLength": 1 },
+    "free": { "type": "boolean" },
+    "par": { "type": "integer", "minimum": 1 },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "maxAttempts": { "type": "integer", "minimum": 1, "default": 3 },
+    "tutorial": { "type": "boolean" },
+    "daily": { "type": "boolean", "description": "true for Morning Edition minis: 1 scene, 2–3 suspects, par ≤ 12, no AI" },
+    "public": { "type": "object", "required": ["headline", "summary", "briefing"], "properties": { "headline": { "type": "string" }, "summary": { "type": "string" }, "victimPortrait": { "type": "string" }, "briefing": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 4 } } },
+    "reports": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+    "scenes": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "object", "required": ["id", "art", "hotspots"], "properties": {
+      "id": { "$ref": "#/$defs/id" }, "title": { "type": "string" }, "art": { "type": "string" }, "ambience": { "type": "string" },
+      "hotspots": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "shape"], "properties": {
+        "id": { "$ref": "#/$defs/id" }, "kind": { "enum": ["evidence", "flavour", "inkwell", "arc"] }, "fact": { "$ref": "#/$defs/id" }, "text": { "type": "string" },
+        "overlay": { "type": "string" }, "overlayByVariant": { "$ref": "#/$defs/perVariant" }, "shape": { "$ref": "#/$defs/shape" }, "placeholder": { "type": "boolean" } } } } } } },
+    "suspects": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "object", "required": ["id", "name", "age", "role", "portrait", "personality", "speechStyle", "coverStory", "fallbackLines"], "properties": {
+      "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "age": { "type": "integer" }, "role": { "type": "string" }, "portrait": { "type": "string" },
+      "personality": { "type": "string" }, "speechStyle": { "type": "string" },
+      "coverStory": { "$ref": "#/$defs/perVariant", "description": "Prefix TRUE:/LIE: for authors; the engine strips the prefix and the LLM never sees which is which" },
+      "tells": { "$ref": "#/$defs/perVariant" }, "deflectTopics": { "type": "array", "items": { "type": "string" } },
+      "fallbackLines": { "type": "array", "items": { "type": "string" }, "minItems": 2 }, "breakLine": { "$ref": "#/$defs/perVariant" } } } },
+    "facts": { "type": "array", "items": { "type": "object", "required": ["id", "type", "source"], "properties": {
+      "id": { "$ref": "#/$defs/id" }, "type": { "enum": ["evidence", "testimony", "report"] }, "source": { "type": "string" },
+      "variants": { "$ref": "#/$defs/variants" }, "required": { "oneOf": [ { "type": "boolean" }, { "type": "array", "items": { "type": "string" } } ] },
+      "herring": { "type": "boolean" }, "arc": { "type": "boolean" }, "icon": { "type": "string" }, "iconByVariant": { "$ref": "#/$defs/perVariant" },
+      "text": { "type": "string" }, "variantText": { "$ref": "#/$defs/perVariant" }, "cardText": { "type": "string" }, "variantCardText": { "$ref": "#/$defs/perVariant" },
+      "clueTokens": { "type": "array", "items": { "type": "string" } }, "clueTokensByVariant": { "type": "object" } },
+      "anyOf": [ { "required": ["text", "cardText"] }, { "required": ["variantText", "variantCardText"] } ] } },
+    "topics": { "type": "array", "items": { "type": "object", "required": ["id", "suspect", "label", "answer"], "properties": {
+      "id": { "$ref": "#/$defs/id" }, "suspect": { "$ref": "#/$defs/id" }, "label": { "type": "string" },
+      "aliases": { "type": "array", "items": { "type": "string" }, "description": "lower-case keywords/phrases (any language) for the local intent matcher" },
+      "answer": { "$ref": "#/$defs/perVariant" }, "repeatAnswer": { "$ref": "#/$defs/perVariant" },
+      "reveals": { "$ref": "#/$defs/perVariantList" }, "revealsOnRepeat": { "$ref": "#/$defs/perVariantList" },
+      "requires": { "type": "array", "items": { "$ref": "#/$defs/id" } }, "requiresAny": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+      "variants": { "$ref": "#/$defs/variants" } } } },
+    "triggers": { "type": "array", "items": { "type": "object", "required": ["id", "suspect", "card", "reaction", "mood"], "properties": {
+      "id": { "$ref": "#/$defs/id" }, "suspect": { "$ref": "#/$defs/id" }, "card": { "$ref": "#/$defs/id" }, "variants": { "$ref": "#/$defs/variants" },
+      "pressure": { "type": "integer", "minimum": 0, "maximum": 3, "default": 1 }, "reaction": { "type": "string" }, "mood": { "$ref": "#/$defs/mood" },
+      "reveals": { "type": "array", "items": { "$ref": "#/$defs/id" } }, "unlocksTopics": { "type": "array", "items": { "$ref": "#/$defs/id" } } } } },
+    "deductions": { "type": "array", "items": { "type": "object", "required": ["id", "pair", "result"], "properties": {
+      "id": { "$ref": "#/$defs/id" }, "pair": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 2, "maxItems": 2 },
+      "variants": { "$ref": "#/$defs/variants" }, "suspect": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/id" } ] }, "result": { "type": "string" }, "tutorial": { "type": "boolean" } } } },
+    "accusation": { "type": "object", "required": ["motives", "methods"], "properties": {
+      "motives": { "type": "array", "minItems": 3, "items": { "type": "object", "required": ["id", "text"] } },
+      "methods": { "type": "array", "minItems": 3, "items": { "type": "object", "required": ["id", "text"] } } } },
+    "variants": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "culprit", "motive", "method", "proof", "confession"], "properties": {
+      "id": { "type": "string", "pattern": "^[A-Z]$" }, "culprit": { "$ref": "#/$defs/id" }, "motive": { "$ref": "#/$defs/id" }, "method": { "$ref": "#/$defs/id" },
+      "proof": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 2 }, "weight": { "type": "number" }, "confession": { "type": "string" } } } },
+    "reveal": { "type": "object", "patternProperties": { "^[A-Z]$": { "type": "array", "items": { "type": "object", "required": ["text"], "properties": { "text": { "type": "string" }, "cards": { "type": "array", "items": { "$ref": "#/$defs/id" } } } } } } },
+    "hattieOpener": { "type": "string" },
+    "tutorialBeats": { "type": "array" }
+  }
+}

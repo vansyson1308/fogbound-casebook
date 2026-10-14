@@ -1,0 +1,35 @@
+# M1 — Engine + Case 1 playable with mock AI (no live LLM yet)
+
+Read CLAUDE.md and Design Bible v2 §2 (all), §4, §5. Build the full single-case loop for `c01_clockmaker` using the **Mock** actor only. All three variants must be solvable with chips, triggers and the Board. Work screen by screen; after each screen: compile, console clean, both orientations, commit.
+
+## Core (Fogbound.Core) — write tests first for each rule
+- `CaseSession` — the engine. State: variant, known cards (ordered), per-suspect Patience (8) and Pressure (0–3), locked suspects, unlocked topics, asked-topic counts, deductions made, hints used, questions asked (counter vs par), tea used, attempts used, Gully rescues, starred cards. Events: `CardAdded`, `TopicUnlocked`, `PatienceChanged`, `PressureChanged`, `SuspectBroke`, `DeductionMade`, `DeductionFailed`, `HintGiven`, `AccusationResult`. Everything serialises into `SaveData.cases[caseId]`.
+  - `AskTopic(suspect, topicId)` → scripted answer (variant-aware; `repeatAnswer`/`revealsOnRepeat` on 2nd ask), reveals facts, costs 1 Patience, increments questions.
+  - `AskFree(suspect, line)` → `IntentMatcher.Match(line, unlockedTopics)` (normalise: lowercase, strip punctuation/diacritics-insensitive compare for VI, alias substring or token-overlap ≥ 0.6) → if hit, same as `AskTopic` with `source = intentMatch`; else returns `NeedsActor` and the caller invokes `IAiActor`; `ApplyActorReply(reply)` validates (facts ⊆ revealable, `topicId` → scripted override, safety filter, clamp) then reveals and costs Patience 1 (2 if intent ≠ question).
+  - `Present(suspect, cardId)` → trigger match for this variant → reaction, mood, `pressure` delta, reveals, unlocksTopics; at Pressure 3 → `SuspectBroke` with `breakLine[variant]` + a `report` card `r_<suspect>_broken`. No trigger → generic deflection (from `fallbackLines`), costs 1 Patience, no Pressure.
+  - `Link(cardA, cardB)` → deduction for this variant (unordered pair) → `deduction` card; invalid → `DeductionFailed`; 3 consecutive failures → `HintOffer`.
+  - `UseTea(suspect)` once per case → Patience = 4. Patience 0 → locked; if a `required` fact for this variant from that suspect is still unknown → Gully rescue report card (−10).
+  - `Hint(tier)` per GDD §5.6 using `UnlockGraph` to find the next unfound required card / unasked unlocked topic / unmade deduction with both cards known. `Hunch` (Hattie's inner voice): true when an unmade deduction has both cards known; UI decides when to show it.
+  - `Accuse(who, motive, method, proofA, proofB)` → **bundle** check against the variant: `who==culprit && motive && method && both proofs ∈ variant.proof`. Score per GDD §5.5 (culprit 50, motive 15, method 15, proof 10 each, −2 per question over par (floor 0), −5 per hint, −10 per rescue, −15 per failed attempt). Wrong bundle → `AccusationResult{ correct:false, feedback: { suspectAndProof: holds|doesNotHold, motiveAndMethod: holds|doesNotHold }, attemptsLeft }` — never say which slot. After `maxAttempts` → Unsolved (score capped 20), full reveal.
+  - `Rank(score)`; `ShareText(...)` for story and daily per Design Bible §2.6.
+- `ReplyValidator`, `SafetyFilter` (block-list EN/VI + modern-word regex + URL), `IntentMatcher`, `HintEngine`, `Scoring` as separate classes with tests.
+- Tests: for each variant A/B/C a **playthrough test** that uses only `AskTopic`/`Present`/`Link` on the `UnlockGraph` order and ends in a correct accusation with ≥ 80 score; bundle-feedback tests; Pressure-break tests; Patience/rescue tests; intent matcher tests incl. Vietnamese aliases.
+
+## Runtime screens (uGUI, prefabs under Prefabs/Screens; presenters bind Core events)
+1. **CaseSelectScreen** — chapter map (`scene_map_ch1`) with a door button for Case 1 (others locked). Shows solved stamp/rank badge.
+2. **BriefingScreen** — newspaper masthead (`ui_masthead_gazette`), headline, engraving (`portrait_c01_edwin`), summary; then Gully portrait + 3 lines (tap to advance); "Take the case".
+3. **CaseScreen** shell — top bar (back, title, `🗨 14 / 22`, Hattie hint button, menu), bottom tabs Scene/Suspects/Casebook/Board, floating Accuse button (brass; glows when any deduction with `suspect == culprit` exists for the current variant OR a suspect broke). Landscape = two columns per GDD §15.2.
+4. **SceneTab** — panorama (1536×1024) in a `RawImage`/Sprite inside a scroll view: portrait → vertical fill + horizontal drag + pinch (EnhancedTouch, inertia); landscape → fit whole. Hotspot overlay buttons from JSON normalised rects; variant overlays at `h_floor`; `inkwell` hotspots show cat sprite; sparkle after 45 s idle; close-up panel (icon, text, "Add to Casebook"); "Clues found 5/7"; "List clues" accessibility button. **Editor tool**: `Fogbound/Hotspot Placement` — in Play mode drag a rect on the scene, prints JSON `{x,y,w,h}` to console + clipboard; use it to replace every `placeholder: true` hotspot in `content/cases/c01_clockmaker.json` (do this; then set `placeholder` false and re-run the validator).
+5. **SuspectsTab → SuspectScreen** — portrait (Sprite Library per suspect: neutral/nervous/angry/broken, 150 ms crossfade), name/role, Patience teacups (SVG icons rasterised), Pressure cracks (0–3) on the frame, transcript log styled as stenographer record (Special Elite, "Q."/"A."), chips row (unlocked topics; already-asked dimmed), input row: TMP_InputField (140 chars) + mic button (hidden when `ISpeech.Available` false) + "Show card" + Send. Mock actor replies with a typing indicator 600–1200 ms. "📜 Share this exchange" and "⚑ Report" on each A. bubble (report → `IAnalytics` + stub). Mrs Pell's tea button (once).
+6. **CasebookTab** — cards grouped by type and by suspect, search field (card text, suspect, numbers), star toggle, new-card pulse. Card visuals use `ui_card_frame_*` 9-sliced.
+7. **BoardTab** — corkboard tile, cards as pins; tap A then B (or drag) → red string; valid → gold `deduction` card + stamp SFX stub; invalid → Hattie line; Hunch bubble after 90 s when `Hunch` true and setting on.
+8. **AccusationScreen** — 4 steps (who / why / how / proof ×2) with wax-seal confirm; result sheet with categorised feedback and attempts left.
+9. **VerdictScreen** — Gully arrests; culprit portrait `broken` + confession; "How it happened" storyboard from `reveal[variant]` with card thumbnails; Hattie's write-up (opener + generated 1-paragraph summary from the reveal steps, scripted); score breakdown; rank badge; Share (text via `IShare`); "Reopen with a different culprit" sets next variant.
+10. **Tutorial** beats from `tutorialBeats` (Case 1 only): Hattie bubbles + pointer arrows; fire `IAnalytics.Milestone("tutorial_complete")` on `d_time_faked`.
+11. **Analytics events** from GDD §19.1 wired through `IAnalytics` at every point listed.
+
+## Exit criteria
+- PlayMode test `Case1_Playthrough_AllVariants` drives the real screens through the mock actor to a correct verdict for A, B and C.
+- Validator green with no `placeholder` warnings.
+- 6 screenshots (Scene, Suspect, Board, Accusation, Verdict in portrait; Suspect in landscape).
+- Commits per screen. Summary ≤ 10 lines + a list of any `// DECISION:` comments.

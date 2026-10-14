@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Builds and tests Fogbound.Core OUTSIDE Unity (seconds instead of an Editor boot).
+    Mirrors the asmdef: Core must not reference UnityEngine. Pure NUnit tests live in
+    UnityProject/Assets/_Fogbound/Tests/Core (asmdef Fogbound.Tests.Core referencing only Fogbound.Core + nunit).
+    Usage: dotnet test tools/core.csproj
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>Fogbound</RootNamespace>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../UnityProject/Assets/_Fogbound/Scripts/Core/**/*.cs" />
+    <Compile Include="../UnityProject/Assets/_Fogbound/Tests/Core/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+  </ItemGroup>
+</Project>

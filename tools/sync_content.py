@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""
+Copy canonical content into the Unity project.
+  content/cases/<free cases>.json   → UnityProject/Assets/StreamingAssets/cases/
+  content/minis/*.json              → UnityProject/Assets/StreamingAssets/minis/
+  content/strings/<lang>/*.json     → UnityProject/Assets/_Fogbound/Localization/Source/<lang>/   (imported by an Editor script into String Tables)
+  content/prompts/*                 → UnityProject/Assets/StreamingAssets/prompts/  (the proxy also bundles them)
+Paid cases (free: false) go to UnityProject/Assets/_Fogbound/Content/Packs/<packId>/ for Addressables.
+Runs the validator first and aborts on failure.
+"""
+import json, os, shutil, subprocess, sys, glob
+
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+up = os.path.join(root, "UnityProject", "Assets")
+if subprocess.call([sys.executable, os.path.join(root, "tools", "validate_cases.py"), "--strings", os.path.join(root, "content", "strings")]) != 0:
+    print("validator failed; nothing synced"); sys.exit(1)
+
+def put(src, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst); print("→", os.path.relpath(dst, root))
+
+for p in glob.glob(os.path.join(root, "content", "cases", "*.json")):
+    c = json.load(open(p, encoding="utf-8"))
+    if c.get("free", False):
+        put(p, os.path.join(up, "StreamingAssets", "cases", os.path.basename(p)))
+    else:
+        put(p, os.path.join(up, "_Fogbound", "Content", "Packs", f"chapter{c['chapter']}", os.path.basename(p)))
+for p in glob.glob(os.path.join(root, "content", "minis", "*.json")):
+    put(p, os.path.join(up, "StreamingAssets", "minis", os.path.basename(p)))
+for lang in os.listdir(os.path.join(root, "content", "strings")):
+    for p in glob.glob(os.path.join(root, "content", "strings", lang, "*.json")):
+        put(p, os.path.join(up, "_Fogbound", "Localization", "Source", lang, os.path.basename(p)))
+for p in glob.glob(os.path.join(root, "content", "prompts", "*")):
+    put(p, os.path.join(up, "StreamingAssets", "prompts", os.path.basename(p)))
+put(os.path.join(root, "content", "schema", "case.schema.json"), os.path.join(up, "StreamingAssets", "schema", "case.schema.json"))
+print("synced")
