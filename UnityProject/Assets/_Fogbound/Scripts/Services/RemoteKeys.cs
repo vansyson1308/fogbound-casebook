@@ -39,6 +39,10 @@ namespace Fogbound.Services
         public const string SeasonalSale = "seasonal_sale";
         public const string SeasonalSaleDefault = "";
 
+        /// <summary>QA only: list packs whose cases are still on stand-in art ("artPending"). Off in production.</summary>
+        public const string ShowArtPending = "show_art_pending";
+        public const bool ShowArtPendingDefault = false;
+
         /// <summary>Remote root for content pack bundles (Addressables).</summary>
         public const string CdnBase = "cdn_base";
 

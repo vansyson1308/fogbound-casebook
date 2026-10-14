@@ -32,9 +32,16 @@ namespace Fogbound.Core
 
         public static StoreProduct? Find(string id) => Products.FirstOrDefault(p => p.Id == id);
 
-        /// <summary>Whether a product may be offered now: seasonal products only during their sale (or when owned).</summary>
-        public static bool Listed(StoreProduct p, string? seasonalSale, bool owned) =>
-            !p.Seasonal || owned || (!string.IsNullOrEmpty(seasonalSale) && seasonalSale == p.Grant);
+        /// <summary>
+        /// Whether a product may be offered now: seasonal products only during their sale (or when owned); a pack still
+        /// on stand-in art (<paramref name="artPending"/>) is never sold, though owners keep it.
+        /// </summary>
+        public static bool Listed(StoreProduct p, string? seasonalSale, bool owned, bool artPending = false)
+        {
+            if (owned) return true;
+            if (artPending) return false;
+            return !p.Seasonal || (!string.IsNullOrEmpty(seasonalSale) && seasonalSale == p.Grant);
+        }
 
         /// <summary>The product that unlocks a pack (null for free content).</summary>
         public static StoreProduct? ForPack(string packId) => Products.FirstOrDefault(p => p.Kind == ProductKind.Pack && p.Grant == packId);

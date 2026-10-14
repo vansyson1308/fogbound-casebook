@@ -91,6 +91,8 @@ namespace Fogbound.Services
                 Analytics = analytics,
                 Notify = new LocalNotify(),
                 Player = new UgsPlayer(set.Player.Id, set.Player.Lang),
+                // Game Center / Play Games on device; the mock keeps recording in the Editor.
+                Achievements = MobileAchievements.ForCurrentPlatform() ?? set.Achievements,
             };
             // Speech's cloud fallback reads stt_cloud from the fetched config.
             return ugs with { Speech = SpeechFactory.Create(ugs.Config, ugs.Ai as ITranscriber) };

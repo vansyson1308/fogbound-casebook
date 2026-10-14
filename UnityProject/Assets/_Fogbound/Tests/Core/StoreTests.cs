@@ -75,5 +75,15 @@ namespace Fogbound.Tests.Core
             Assert.IsTrue(StoreCatalog.Listed(xmas, "", owned: true), "owners keep it after the sale");
             Assert.IsTrue(StoreCatalog.Listed(StoreCatalog.Find("pack1_lamplighter")!, "", owned: false));
         }
+
+        [Test]
+        public void Should_HidePack_When_ArtPendingAndNotOwned()
+        {
+            var pack1 = StoreCatalog.Find("pack1_lamplighter")!;
+            Assert.IsFalse(StoreCatalog.Listed(pack1, "", owned: false, artPending: true), "stand-in art is never sold");
+            Assert.IsTrue(StoreCatalog.Listed(pack1, "", owned: true, artPending: true), "owners keep it");
+            var xmas = StoreCatalog.Find("seasonal_xmas")!;
+            Assert.IsFalse(StoreCatalog.Listed(xmas, StoreCatalog.Xmas, owned: false, artPending: true), "even during its sale");
+        }
     }
 }

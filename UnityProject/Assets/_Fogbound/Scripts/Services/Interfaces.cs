@@ -83,7 +83,7 @@ namespace Fogbound.Services
 
     public sealed record Entry(int Rank, string PlayerName, int Score, bool Assisted);
 
-    /// <summary>Platform achievements (Steam now; Game Center / Play Games later). Ids are the game's own.</summary>
+    /// <summary>Platform achievements (Steam, Game Center, Play Games; mock in the Editor). Ids are the game's own.</summary>
     public interface IPlatformAchievements { void Unlock(string achievementId); }
 
     /// <summary>The services one build uses, picked by <see cref="ServiceLocator"/>.</summary>

@@ -38,6 +38,10 @@ namespace Fogbound.Runtime
         public Sfx Sfx { get; set; } = Sfx.Silent;
         public SettingsData Settings => Save.Current.Settings;
 
+        /// <summary>A pack still on stand-in art is hidden from sale and the case list (QA can show it via Remote Config).</summary>
+        public bool ArtPending(string pack) =>
+            Cases.PackArtPending(pack) && !Services.Config.Get(Fogbound.Services.RemoteKeys.ShowArtPending, Fogbound.Services.RemoteKeys.ShowArtPendingDefault);
+
         /// <summary>UTC clock (tests pin it to a date).</summary>
         public Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
 

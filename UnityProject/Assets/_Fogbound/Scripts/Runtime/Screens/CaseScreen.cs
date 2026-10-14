@@ -32,6 +32,7 @@ namespace Fogbound.Runtime
         [SerializeField] private SpeechBubble hattie;
         [SerializeField] private Toast toast;
         [SerializeField] private RectTransform pointer;
+        [SerializeField] private CardDetailView cardDetail;
 
         private CaseController _case;
         private int _hintTier;
@@ -43,6 +44,7 @@ namespace Fogbound.Runtime
         public Toast ToastView => toast;
         public SceneTab SceneTab => sceneTab;
         public BoardTab BoardTab => boardTab;
+        public CardDetailView CardDetail => cardDetail;
 
         protected override void OnBound()
         {
@@ -61,6 +63,7 @@ namespace Fogbound.Runtime
             suspectsTab.Bind(this, Context);
             casebookTab.Bind(this, Context);
             boardTab.Bind(this, Context);
+            cardDetail.Bind(this, Context);
             _case.Changed += OnCaseEvent;
             hattie.Hide();
             pointer.gameObject.SetActive(false);
@@ -103,21 +106,26 @@ namespace Fogbound.Runtime
             if (tab == CaseTab.Casebook) casebookTab.Refresh();
             if (tab == CaseTab.Board) boardTab.Refresh();
             if (tab == CaseTab.Suspects) suspectsTab.Refresh();
+            FollowTab(tab);
             CheckTutorial(suspectOpened: _case.State.Transcript.Count > 0);
         }
 
-        public void OpenSuspect(string suspectId, int turn = -1)
+        public SuspectScreen OpenSuspect(string suspectId, int turn = -1)
         {
             var screen = Router.Push(Context.Screens.suspect);
             screen.Open(suspectId);
             if (turn >= 0) screen.ShowTurn(turn);
+            return screen;
         }
+
+        public void ShowCardDetail(string cardId) => cardDetail.Open(cardId);
 
         // ---------- hints ----------
 
         /// <summary>Hattie: tier 1 nudge → "Tell me more" tier 2 pointer → tier 3 reveal.</summary>
         public void ShowHint(int tier)
         {
+            DismissBeat();
             _hintTier = tier;
             var h = _case.Hint(tier);
             if (h.Error == CommandError.HintsExhausted)
@@ -137,6 +145,7 @@ namespace Fogbound.Runtime
             }
             var more = tier < 3 && h.Kind != HintKind.Done ? Context.Loc.Ui("ui.hint.more") : null;
             hattie.Show(face, line, Context.Loc.Ui("ui.hint.thanks"), null, more, () => ShowHint(_hintTier + 1));
+            toast.Restack();
         }
 
         private string HintLine(HintResult h)
@@ -210,22 +219,49 @@ namespace Fogbound.Runtime
 
         // ---------- tutorial ----------
 
-        /// <summary>Shows the next due tutorial beat (Case 1), with a pointer at its target.</summary>
+        /// <summary>
+        /// Shows the next due tutorial beat (Case 1), with a pointer at its target. An open beat closes by itself once
+        /// the player has followed it (TutorialRules.Done).
+        /// </summary>
         public void CheckTutorial(bool suspectOpened)
         {
-            if (_case == null || !_case.Data.Tutorial || hattie.IsOpen) return;
-            var beat = TutorialRules.Next(_case.Data, _case.State, _case.TutorialShown, new TutorialContext(true, suspectOpened));
+            if (_case == null || !_case.Data.Tutorial) return;
+            var ctx = new TutorialContext(true, suspectOpened);
+            var active = ActiveBeat;
+            if (active != null && TutorialRules.Done(_case.Data, _case.State, active, ctx)) DismissBeat();
+            if (hattie.IsOpen) return;
+            var beat = TutorialRules.Next(_case.Data, _case.State, _case.TutorialShown, ctx);
             if (beat == null || beat.Text == null) return;
             if (_activeBeat == beat.Id) return;
             _activeBeat = beat.Id;
             var text = Context.Loc.Get(_case.Data.Id, StringKeys.TutorialText(beat.Id), beat.Text);
             PointAt(beat.Point);
-            hattie.Show(Context.Art.Get("char_hattie_smile"), text, Context.Loc.Ui("ui.tutorial.ok"), () =>
-            {
-                _case.MarkTutorialShown(beat.Id);
-                _activeBeat = null;
-                pointer.gameObject.SetActive(false);
-            });
+            hattie.Show(Context.Art.Get("char_hattie_smile"), text, Context.Loc.Ui("ui.tutorial.ok"), DismissBeat);
+            toast.Restack();
+        }
+
+        private TutorialBeat ActiveBeat => _activeBeat == null ? null : _case.Data.TutorialBeats.FirstOrDefault(b => b.Id == _activeBeat);
+
+        /// <summary>A beat about one tab (scene hotspot, suspect) closes when the player goes elsewhere; others re-point.</summary>
+        private void FollowTab(CaseTab tab)
+        {
+            var beat = ActiveBeat;
+            if (beat == null) return;
+            var zone = TutorialRules.Zone(_case.Data, beat);
+            var here = zone == TutorialZone.Anywhere
+                || (zone == TutorialZone.Scene && tab == CaseTab.Scene)
+                || (zone == TutorialZone.Suspects && tab == CaseTab.Suspects);
+            if (here) PointAt(beat.Point);
+            else DismissBeat();
+        }
+
+        private void DismissBeat()
+        {
+            if (_activeBeat == null) return;
+            _case.MarkTutorialShown(_activeBeat);
+            _activeBeat = null;
+            pointer.gameObject.SetActive(false);
+            hattie.Hide();
         }
 
         private void PointAt(string targetId)
@@ -250,9 +286,15 @@ namespace Fogbound.Runtime
 
         public override bool OnBack()
         {
+            if (cardDetail.IsOpen)
+            {
+                cardDetail.Hide();
+                return true;
+            }
             if (hattie.IsOpen)
             {
-                hattie.Hide();
+                if (_activeBeat != null) DismissBeat();
+                else hattie.Hide();
                 return true;
             }
             Leave();

@@ -76,6 +76,43 @@ namespace Fogbound.EditorTools
         [MenuItem("Fogbound/Build/iOS (Xcode project)", priority = 92)]
         public static void BuildIOS() => Build(BuildTarget.iOS, Path.Combine(BuildsRoot, "iOS"));
 
+        // ---------- pack bundles (CDN), one command per platform ----------
+
+        [MenuItem("Fogbound/Content/Build Pack Bundles/Android", priority = 41)]
+        public static void BuildPacksAndroid() => BuildPacks(BuildTarget.Android);
+
+        [MenuItem("Fogbound/Content/Build Pack Bundles/iOS", priority = 42)]
+        public static void BuildPacksIOS() => BuildPacks(BuildTarget.iOS);
+
+        [MenuItem("Fogbound/Content/Build Pack Bundles/Windows", priority = 43)]
+        public static void BuildPacksWindows() => BuildPacks(BuildTarget.StandaloneWindows64);
+
+        /// <summary>
+        /// Builds the remote pack bundles + catalog for one platform into UnityProject/ServerData/&lt;BuildTarget&gt;/
+        /// (upload per tools/publish_pack.md). Addressables only builds for the active target, so this switches to it
+        /// and, inside the Editor, back to the previous target afterwards.
+        /// </summary>
+        public static void BuildPacks(BuildTarget target)
+        {
+            var previous = EditorUserBuildSettings.activeBuildTarget;
+            if (previous != target && !EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(target), target))
+                Fail($"could not switch to {target} (is its build module installed?)");
+            try
+            {
+                PackBuilder.BuildGroups();
+                AddressableAssetSettings.BuildPlayerContent(out var result);
+                if (!string.IsNullOrEmpty(result.Error)) Fail($"{target} pack build failed: " + result.Error);
+                var dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ServerData", target.ToString()));
+                var files = Directory.Exists(dir) ? Directory.GetFiles(dir) : Array.Empty<string>();
+                Debug.Log($"[packs] {target}: {files.Length} file(s), {files.Sum(f => new FileInfo(f).Length) / 1024} KB in {dir}");
+            }
+            finally
+            {
+                if (!Application.isBatchMode && previous != target)
+                    EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(previous), previous);
+            }
+        }
+
         /// <summary>major.minor from ProjectSettings + git commit count, e.g. 1.0.312; the count is the Android versionCode.</summary>
         public static (string version, int code) Version()
         {

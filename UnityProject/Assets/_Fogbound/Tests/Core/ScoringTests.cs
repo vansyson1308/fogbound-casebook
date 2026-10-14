@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Fogbound.Core;
 using NUnit.Framework;
 
@@ -89,6 +90,50 @@ namespace Fogbound.Tests.Core
             Assert.AreEqual("tb_board", TutorialRules.Next(c, s.State, shown, ctx)!.Id, "has:f_clocks_stopped,f_tod_window");
             shown.Add("tb_board");
             Assert.AreEqual("tb_free", TutorialRules.Next(c, s.State, shown, ctx with { SuspectOpened = true })!.Id);
+        }
+
+        [Test]
+        public void Should_FinishBeat_When_PlayerFollowsIt()
+        {
+            var c = Clockmaker;
+            var s = CaseSession.Start(c, "A");
+            var ctx = new TutorialContext(true, false);
+            TutorialBeat Beat(string id) => c.TutorialBeats.First(b => b.Id == id);
+
+            Assert.IsFalse(TutorialRules.Done(c, s.State, Beat("tb_scene"), ctx));
+            s.Collect("h_clocks");
+            Assert.IsTrue(TutorialRules.Done(c, s.State, Beat("tb_scene"), ctx), "any hotspot tapped");
+
+            Assert.IsFalse(TutorialRules.Done(c, s.State, Beat("tb_talk"), ctx));
+            Assert.IsTrue(TutorialRules.Done(c, s.State, Beat("tb_talk"), ctx with { SuspectOpened = true }), "suspect opened");
+
+            Assert.IsFalse(TutorialRules.Done(c, s.State, Beat("tb_board"), ctx));
+            Play.Execute(s, SolutionPlanner.Plan(c, "A", new[] { "d_time_faked" }));
+            Assert.IsTrue(TutorialRules.Done(c, s.State, Beat("tb_board"), ctx), "milestone deduction made");
+            Assert.IsFalse(TutorialRules.Done(c, s.State, Beat("tb_accuse"), ctx), "accuse stays until the case ends");
+        }
+
+        [Test]
+        public void Should_SkipBeat_When_AlreadyFollowed()
+        {
+            var c = Clockmaker;
+            var s = CaseSession.Start(c, "A");
+            s.Collect("h_clocks");
+            s.Collect("h_cup");
+            s.Collect("h_grate");
+            var next = TutorialRules.Next(c, s.State, new List<string>(), new TutorialContext(true, true));
+            Assert.AreNotEqual("tb_scene", next?.Id, "hotspot already tapped");
+            Assert.AreNotEqual("tb_talk", next?.Id, "suspect already opened");
+        }
+
+        [TestCase("tb_scene", TutorialZone.Scene)]
+        [TestCase("tb_talk", TutorialZone.Suspects)]
+        [TestCase("tb_board", TutorialZone.Anywhere)]
+        [TestCase("tb_accuse", TutorialZone.Anywhere)]
+        public void Should_MapBeatToZone_When_PointingAtTarget(string beat, TutorialZone zone)
+        {
+            var c = Clockmaker;
+            Assert.AreEqual(zone, TutorialRules.Zone(c, c.TutorialBeats.First(b => b.Id == beat)));
         }
 
         [Test]

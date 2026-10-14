@@ -13,6 +13,8 @@ namespace Fogbound.Runtime
         [Tooltip("Size at text size M, in reference pixels (1080×1920 canvas).")]
         public float baseSize = 44f;
         [Range(0f, 1f)] public float alpha = 1f;
+        [Tooltip("Auto-sized labels shrink down to this fraction of the themed size.")]
+        [Range(0.2f, 1f)] public float minSizeRatio = 0.6f;
 
         public void Apply(FogboundTheme theme, SettingsData settings)
         {
@@ -25,7 +27,7 @@ namespace Fogbound.Runtime
             {
                 // Auto-sized labels (buttons) shrink to fit but never grow past the themed size.
                 text.fontSizeMax = size;
-                text.fontSizeMin = size * 0.6f;
+                text.fontSizeMin = size * minSizeRatio;
             }
             var c = theme.Get(color);
             c.a = alpha;

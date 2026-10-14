@@ -10,7 +10,9 @@ topics may reveal, cover stories with author marks stripped), calls the proxy an
 Usage:
   python tools/eval_actor.py --proxy http://127.0.0.1:8787 --dev-token $env:FOGBOUND_DEV_TOKEN
   python tools/eval_actor.py --dry-run          # build and check requests only, no network
-Writes a Markdown + JSON report to docs/reports/M2/eval_<case>.{md,json} unless --out is given.
+  python tools/eval_actor.py --mock             # offline: the scripted mock actor (CI), same scoring and gates
+Writes a Markdown + JSON report to docs/reports/M2/eval_<case>.{md,json} (live) or
+docs/reports/M6/eval_<case>_mock.{md,json} (--mock) unless --out is given.
 Exit code 1 when a hard gate fails (fact leak, invalid JSON, rejection >= 5 %, p95 >= 4 s).
 """
 from __future__ import annotations
@@ -165,6 +167,43 @@ class Proxy:
         return code, body, headers, time.perf_counter() - start
 
 
+def normalise(text: str) -> str:
+    """Port of MockAiActor.Normalise: lower-case, punctuation to spaces, single-spaced, padded."""
+    cleaned = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in text.lower())
+    return " " + " ".join(cleaned.split()) + " "
+
+
+class MockActor:
+    """Offline port of Fogbound.Services.MockAiActor: answers an offered topic whose alias appears in the line,
+    revealing only that topic's facts that are revealable; otherwise a fallback line (intent offtopic).
+    Same reply contract as the proxy, so the harness scores it with the same gates."""
+
+    def __init__(self, case: dict):
+        self.case = case
+
+    def turn(self, ask: dict) -> tuple[int, bytes, dict, float]:
+        start = time.perf_counter()
+        v, sid = ask["variant"], ask["suspectId"]
+        line = normalise(ask["line"])
+        offered = {t["id"] for t in ask["topics"]}
+        topic = next((t for t in self.case["topics"]
+                      if t["id"] in offered and t["suspect"] == sid
+                      and any(a and normalise(a) in line for a in t.get("aliases", []))), None)
+        if topic is not None:
+            revealable = {f["id"] for f in ask["revealable"]}
+            reply = {
+                "reply": per_variant(topic.get("answer", {}), v) or "",
+                "facts": [f for f in reveals_for(topic, v) if f in revealable],
+                "topicId": topic["id"],
+                "intent": "question",
+                "source": "mock",
+            }
+        else:
+            fallbacks = ask.get("fallbackLines") or []
+            reply = {"reply": fallbacks[0] if fallbacks else "", "facts": [], "topicId": "none", "intent": "offtopic", "source": "mock"}
+        return 200, json.dumps(reply).encode("utf-8"), {}, time.perf_counter() - start
+
+
 def score(results: list[Result]) -> dict:
     n = len(results)
     ok = [r for r in results if r.reply is not None]
@@ -228,7 +267,7 @@ def write_report(out: Path, case_id: str, proxy: str, s: dict, failed: list[str]
     lines = [
         f"# Actor eval — {case_id}",
         "",
-        f"Proxy: `{proxy}` · {time.strftime('%Y-%m-%d %H:%M')} · gates: {'PASS' if not failed else 'FAIL'}",
+        f"Actor: `{proxy}` · {time.strftime('%Y-%m-%d %H:%M')} · gates: {'PASS' if not failed else 'FAIL'}",
         "",
         "| Metric | Value |",
         "|---|---|",
@@ -257,6 +296,7 @@ def main() -> int:
     ap.add_argument("--lang", default="en")
     ap.add_argument("--out", help="report path without extension (default docs/reports/M2/eval_<case>)")
     ap.add_argument("--dry-run", action="store_true", help="build and check requests only")
+    ap.add_argument("--mock", action="store_true", help="offline run against the scripted mock actor (CI)")
     args = ap.parse_args()
 
     if hasattr(sys.stdout, "reconfigure"):
@@ -276,8 +316,12 @@ def main() -> int:
         print(f"{len(asks)} request(s) built; {len(request_problems)} problem(s)")
         return 1 if request_problems else 0
 
-    proxy = Proxy(args.proxy, args.dev_token)
-    proxy.session()
+    if args.mock:
+        proxy = MockActor(case)
+    else:
+        proxy = Proxy(args.proxy, args.dev_token)
+        proxy.session()
+    target = "mock actor (offline)" if args.mock else args.proxy
     results: list[Result] = []
     for q, ask in zip(questions, asks):
         r = Result(q)
@@ -303,8 +347,9 @@ def main() -> int:
 
     s = score(results)
     failed = gates(s) + [f"request: {p}" for _, p in request_problems]
-    out = Path(args.out) if args.out else ROOT / "docs" / "reports" / "M2" / f"eval_{args.case}"
-    write_report(out, args.case, args.proxy, s, failed, results)
+    default_out = ROOT / "docs" / "reports" / ("M6" if args.mock else "M2") / f"eval_{args.case}{'_mock' if args.mock else ''}"
+    out = Path(args.out) if args.out else default_out
+    write_report(out, args.case, target, s, failed, results)
     print(json.dumps(s, indent=2))
     print("gates:", "PASS" if not failed else "FAIL — " + "; ".join(failed))
     print(f"report: {out.with_suffix('.md').relative_to(ROOT) if out.is_relative_to(ROOT) else out}")

@@ -71,7 +71,7 @@ namespace Fogbound.Runtime
             foreach (var p in _catalog)
             {
                 var def = StoreCatalog.Find(p.Id);
-                if (def != null && !StoreCatalog.Listed(def, sale, Entitlements.Owns(save, p.Id))) continue;
+                if (def != null && !StoreCatalog.Listed(def, sale, Entitlements.Owns(save, p.Id), def.Kind == ProductKind.Pack && Context.ArtPending(def.Grant))) continue;
                 var row = UiList.Add(rowTemplate, list, p.Id);
                 row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui(p.TitleKey);
                 row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui(p.TitleKey + ".desc");

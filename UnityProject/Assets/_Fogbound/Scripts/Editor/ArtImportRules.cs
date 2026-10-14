@@ -12,6 +12,14 @@ namespace Fogbound.EditorTools
         public const int MaxSize = 2048;
         public const int CardFrameBorder = 96;
 
+        /// <summary>9-slice borders of the generated chrome (tools/make_ui_chrome.py).</summary>
+        public static readonly System.Collections.Generic.Dictionary<string, int> ChromeBorders = new System.Collections.Generic.Dictionary<string, int>
+        {
+            { "ui_btn_brass.png", 40 },
+            { "ui_btn_paper.png", 40 },
+            { "ui_panel_frame.png", 56 },
+        };
+
         public static bool Applies(string path) =>
             path.StartsWith(EditorPaths.ArtRoot + "/") && path.EndsWith(".png", System.StringComparison.OrdinalIgnoreCase);
 
@@ -62,6 +70,7 @@ namespace Fogbound.EditorTools
             ti.SetTextureSettings(settings);
             // Card frames are drawn 9-sliced at any card size.
             if (System.IO.Path.GetFileName(assetPath).StartsWith("ui_card_frame_")) ti.spriteBorder = new Vector4(CardFrameBorder, CardFrameBorder, CardFrameBorder, CardFrameBorder);
+            if (ChromeBorders.TryGetValue(System.IO.Path.GetFileName(assetPath), out var chrome)) ti.spriteBorder = new Vector4(chrome, chrome, chrome, chrome);
 
             if (Atlased(assetPath))
             {

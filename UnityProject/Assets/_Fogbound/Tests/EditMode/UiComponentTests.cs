@@ -76,6 +76,38 @@ namespace Fogbound.Tests.EditMode
         }
 
         [Test]
+        public void Should_StackToastAboveBubble_When_TheyShareABand()
+        {
+            // Container 0..1000; bubble 100..500.
+            Assert.AreEqual(0f, Toast.Shift(700, 850, 100, 500, 1000, 0), "clear above: no move");
+            Assert.AreEqual(500f + Toast.Gap - 400f, Toast.Shift(400, 550, 100, 500, 1000, 0), 1e-3, "overlap: bottom sits a gap above the bubble");
+            Assert.AreEqual(300f - Toast.Gap - 550f, Toast.Shift(400, 550, 300, 900, 1000, 0), 1e-3, "no room above: goes below");
+        }
+
+        [Test]
+        public void Should_KeepTitleOnOneLine_When_TitleIsLong()
+        {
+            var theme = ProjectAssets.Theme;
+            Assume.That(theme != null && theme.title != null, "theme");
+            _root = new GameObject("canvas", typeof(Canvas));
+            var label = new GameObject("title", typeof(RectTransform));
+            label.transform.SetParent(_root.transform, false);
+            ((RectTransform)label.transform).sizeDelta = new Vector2(420, 120);
+            var tmp = label.AddComponent<TextMeshProUGUI>();
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.overflowMode = TextOverflowModes.Ellipsis;
+            tmp.enableAutoSizing = true;
+            var themed = label.AddComponent<ThemedText>();
+            themed.role = TextRole.Title;
+            themed.baseSize = 48;
+            themed.Apply(theme, new SettingsData { Lang = "vi" });
+            tmp.text = "Những Ngọn Đèn Khí Cuối Cùng Của Người Thắp Đèn";
+            tmp.ForceMeshUpdate(true, true);
+            Assert.AreEqual(1, tmp.textInfo.lineCount, "single line");
+            Assert.GreaterOrEqual(tmp.fontSize, 48 * themed.minSizeRatio - 0.01f);
+        }
+
+        [Test]
         public void Should_SwapFontAndScale_When_SettingsChange()
         {
             var theme = ScriptableObject.CreateInstance<FogboundTheme>();

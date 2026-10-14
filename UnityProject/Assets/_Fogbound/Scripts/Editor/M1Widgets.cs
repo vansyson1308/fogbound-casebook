@@ -167,9 +167,7 @@ namespace Fogbound.EditorTools
             var panel = ui.Image("HattieBubble", parent, UiFactory.Sprite(Ui("ui_paper_tile")), PaletteToken.Parchment);
             panel.type = Image.Type.Tiled;
             panel.raycastTarget = true;
-            var outline = panel.gameObject.AddComponent<Outline>();
-            outline.effectColor = ui.Theme.brass;
-            outline.effectDistance = new Vector2(4, -4);
+            ui.Frame(panel.transform);
             UiFactory.Adaptive(panel, new Vector2(0.03f, 0f), new Vector2(0.97f, 0f), new Vector2(0.25f, 0f), new Vector2(0.75f, 0f));
             var rt = panel.rectTransform;
             var a = panel.GetComponent<AdaptiveRect>();
@@ -199,11 +197,7 @@ namespace Fogbound.EditorTools
         /// <summary>A parchment button whose caption is set at runtime.</summary>
         public static Button DynButton(UiFactory ui, Transform parent, string name, PaletteToken bg, out TMP_Text label, float height = 110, float fontSize = 34)
         {
-            var img = ui.Image(name, parent, null, bg, 1f);
-            img.raycastTarget = true;
-            var outline = img.gameObject.AddComponent<Outline>();
-            outline.effectColor = ui.Theme.brass;
-            outline.effectDistance = new Vector2(3, -3);
+            var img = ui.ButtonPlate(name, parent, bg);
             var b = img.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             UiFactory.Size(b, height);

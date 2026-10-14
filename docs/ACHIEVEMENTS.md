@@ -1,7 +1,7 @@
 # Achievements — local list and store mapping
 
 The game unlocks achievements locally (`Fogbound.Core.Achievements`, saved in `SaveData.Achievements` the moment they
-are earned) and forwards each unlock to the platform (`IPlatformAchievements`: Steam now; Game Center / Play Games when
+are earned) and forwards each unlock to the platform (`IPlatformAchievements`: Steam, Game Center, Play Games — `Services/Platform/MobileAchievements.cs`; when
 their SDKs are added). Store ids follow `Achievements.PlatformIds(id)`; create them with exactly these ids.
 
 | Game id | Name (EN) | Condition | Steam API name | Game Center id | Play Games resource |
@@ -23,7 +23,17 @@ stores when the pack ships.
 Notes
 - Game Center ids need the app's bundle-id prefix if the owner prefers (`com.<team>.fogbound.ach.<id>`); change
   `Achievements.PlatformIds` and this table together.
-- Play Games assigns opaque ids (`CgkI…`); after creating each achievement, map resource name → id in the Play Games
-  plugin's resources file.
+- Play Games assigns opaque ids (`CgkI…`). The game resolves them at runtime from the resource names
+  `achievement_<id>` in `res/values/games-ids.xml`, so no code changes are needed. Owner setup (Android):
+  1. Play Console → Play Games Services → create the game, the achievements above, and download the resources XML.
+  2. Save it as `UnityProject/Assets/Plugins/Android/FogboundGames.androidlib/res/values/games-ids.xml` (an
+     `.androidlib` folder with an `AndroidManifest.xml` holding
+     `<meta-data android:name="com.google.android.gms.games.APP_ID" android:value="@string/app_id"/>`).
+  3. Player Settings → Publishing → Custom Main Gradle Template, add
+     `implementation 'com.google.android.gms:play-services-games-v2:20.1.2'`.
+  Until then `PlayGamesAchievements` logs "Play Games unavailable" once and keeps achievements local.
+- iOS: Game Center goes through a small GameKit bridge (`Plugins/iOS/FogboundGameKit.mm`; Unity's Social API is
+  deprecated). The iOS build adds GameKit.framework and the Game Center capability (`GameCenterIosStep`); the owner
+  creates the ids in App Store Connect. A declined sign-in keeps achievements local.
 - Steam: Steamworks partner site → Stats & Achievements → add each API name, upload icons (achieved/unachieved), publish.
 - Verified in the Editor: `MockPlatformAchievements` logs `[achievements] unlocked <id> (<steam name>)` (PlayMode `M5FlowTests`).

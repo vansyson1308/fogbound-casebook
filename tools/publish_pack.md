@@ -17,8 +17,17 @@ app. One group per pack: `Pack_<pack>` (Pack Together, LZ4), label `pack:<pack>`
 4. Unity: Fogbound → Content → Build Pack Groups (creates/refreshes `Pack_<pack>`).
 
 ## 2. Build the bundles
-- Unity: Fogbound → Build → (any platform) builds Addressables first; or Window → Asset Management → Addressables →
-  Groups → Build → New Build → Default Build Script, once per target (Android, iOS, StandaloneWindows64).
+One command per platform (each switches the active target, builds the pack groups + remote catalog, and switches
+back inside the Editor):
+- Unity menu: Fogbound → Content → Build Pack Bundles → Android / iOS / Windows.
+- Headless (Editor closed), from the repo root in PowerShell:
+  ```powershell
+  $U = "C:\Program Files\Unity\Hub\Editor\6000.3.25f1\Editor\Unity.exe"
+  & $U -batchmode -nographics -projectPath UnityProject -buildTarget Android -executeMethod Fogbound.EditorTools.BuildScripts.BuildPacksAndroid -quit -logFile Logs\packs-android.log
+  & $U -batchmode -nographics -projectPath UnityProject -buildTarget iOS -executeMethod Fogbound.EditorTools.BuildScripts.BuildPacksIOS -quit -logFile Logs\packs-ios.log
+  & $U -batchmode -nographics -projectPath UnityProject -buildTarget Win64 -executeMethod Fogbound.EditorTools.BuildScripts.BuildPacksWindows -quit -logFile Logs\packs-windows.log
+  ```
+- Player builds (Fogbound → Build → …) also build Addressables for their target first.
 - Output: `UnityProject/ServerData/<BuildTarget>/` — the pack bundles plus `catalog_*.json/.hash` (remote catalog).
 
 ## 3. Upload (owner: CDN account)
@@ -28,6 +37,8 @@ app. One group per pack: `Pack_<pack>` (Pack Together, LZ4), label `pack:<pack>`
 3. Set Remote Config `cdn_base` to the bucket URL (no trailing slash). Clients read it at boot.
 
 ## 4. Sell it
+- A pack whose cases carry `"artPending": true` (stand-in art, `docs/ART_REQUESTS.md`) is hidden from the shop and the
+  case list. When the art lands, remove the flag from every case of the pack and re-run `tools/sync_content.py`.
 - iOS/Android: create the non-consumable product (`pack1_lamplighter`, …) in App Store Connect / Play Console with the
   same id as `Fogbound.Core.StoreCatalog`; prices come from the store.
 - Steam: create the DLC, put its AppID in `Fogbound.Services.SteamIds.DlcByPack`.

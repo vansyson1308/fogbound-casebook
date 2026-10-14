@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using System.Threading;
 using Fogbound.Core;
@@ -10,7 +11,8 @@ using UnityEngine.Networking;
 namespace Fogbound.Runtime
 {
     /// <param name="Pack">Content pack id for paid cases (loaded from Addressables once installed); null for free cases.</param>
-    public sealed record CaseIndexEntry(string Id, int Chapter, int Order, bool Free, int Par, string Path, string Pack = null)
+    /// <param name="ArtPending">The case still uses stand-in art (docs/ART_REQUESTS.md): its pack is not sold yet.</param>
+    public sealed record CaseIndexEntry(string Id, int Chapter, int Order, bool Free, int Par, string Path, string Pack = null, bool ArtPending = false)
     {
         public bool InPack => !string.IsNullOrEmpty(Pack);
     }
@@ -35,6 +37,9 @@ namespace Fogbound.Runtime
 
         /// <summary>Morning Edition minis shipped in this build.</summary>
         public IReadOnlyList<CaseIndexEntry> Minis => _minis;
+
+        /// <summary>A pack with any case still on stand-in art.</summary>
+        public bool PackArtPending(string pack) => _index.Any(e => e.Pack == pack && e.ArtPending);
 
         /// <summary>Synchronous lookup of an already-loaded case (the mock actor uses it).</summary>
         public CaseData Find(string caseId) => caseId != null && _cache.TryGetValue(caseId, out var c) ? c : null;
@@ -63,7 +68,8 @@ namespace Fogbound.Runtime
                 var path = (string)e["path"];
                 var pack = (string)e["pack"];
                 if (string.IsNullOrEmpty(path) && string.IsNullOrEmpty(pack)) continue;
-                into.Add(new CaseIndexEntry((string)e["id"], (int)e["chapter"], (int)e["order"], (bool)e["free"], (int)e["par"], path, pack));
+                into.Add(new CaseIndexEntry((string)e["id"], (int)e["chapter"], (int)e["order"], (bool)e["free"], (int)e["par"], path, pack,
+                    (bool?)e["artPending"] ?? false));
             }
             into.Sort((a, b) => a.Chapter != b.Chapter ? a.Chapter.CompareTo(b.Chapter) : a.Order != b.Order ? a.Order.CompareTo(b.Order) : string.CompareOrdinal(a.Id, b.Id));
         }

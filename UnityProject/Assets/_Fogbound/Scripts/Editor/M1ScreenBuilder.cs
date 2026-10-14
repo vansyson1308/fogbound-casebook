@@ -191,9 +191,12 @@ namespace Fogbound.EditorTools
             var back = ui.Button("Back", bar.transform, "ui.case.back", TopBar - 20, TextRole.Body, 34);
             UiFactory.Size(back, TopBar - 20, 0, 180);
             var title = ui.Text("Title", bar.transform, TextRole.Title, PaletteToken.Parchment, 48, TextAlignmentOptions.MidlineLeft, "The Clockmaker's Last Hour", "case title");
+            // One line, never broken mid-word: shrink to half size, then ellipsis (QC M6: "Clockmaker' / s").
+            title.textWrappingMode = TextWrappingModes.NoWrap;
+            title.overflowMode = TextOverflowModes.Ellipsis;
             title.enableAutoSizing = true;
-            title.fontSizeMin = 24;
-            title.fontSizeMax = 48;
+            title.GetComponent<ThemedText>().minSizeRatio = 0.5f;
+            title.GetComponent<ThemedText>().Apply(ui.Theme, new Fogbound.Core.SettingsData());
             UiFactory.Size(title, -1, 1, 0);
             var questions = ui.Text("Questions", bar.transform, TextRole.Card, PaletteToken.Gaslight, 30, TextAlignmentOptions.Center, "Questions 0 / 22", "question counter");
             questions.enableAutoSizing = true;
@@ -260,6 +263,7 @@ namespace Fogbound.EditorTools
 
             var hattie = Bubble(ui, safe, "char_hattie_smile", TabBar + 20);
             var toast = ToastStrip(ui, safe, TopBar + 140); // below the scene bar / board help line
+            toast.avoid = hattie.panel.GetComponent<RectTransform>(); // toasts stack above tutorials, never in their band
             var pointer = ui.Image("Pointer", safe, UiFactory.Sprite(Ui("ui_pin")));
             pointer.preserveAspect = true;
             pointer.rectTransform.sizeDelta = new Vector2(110, 110);
@@ -282,8 +286,72 @@ namespace Fogbound.EditorTools
             UiFactory.SetRef(screen, "hattie", hattie);
             UiFactory.SetRef(screen, "toast", toast);
             UiFactory.SetRef(screen, "pointer", pointer.rectTransform);
+            UiFactory.SetRef(screen, "cardDetail", CardDetailModal(ui, root));
             Watch(root);
             return root.gameObject;
+        }
+
+        /// <summary>Casebook card detail: big card left/top, source + linked deductions, star, Show to… suspects.</summary>
+        private static CardDetailView CardDetailModal(UiFactory ui, RectTransform root)
+        {
+            var (modal, card) = ui.Modal("CardDetail", root, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.9f), new Vector2(0.14f, 0.06f), new Vector2(0.86f, 0.94f));
+            var view = modal.AddComponent<CardDetailView>();
+            view.panel = modal;
+
+            var tileHolder = UiFactory.Rect("CardHolder", card);
+            UiFactory.Adaptive(tileHolder, new Vector2(0.22f, 0.56f), new Vector2(0.78f, 0.97f), new Vector2(0.03f, 0.2f), new Vector2(0.36f, 0.95f));
+            var tile = CardTile(ui, tileHolder, "Card");
+            UiFactory.Stretch((RectTransform)tile.transform);
+            tile.transform.Find("Pin").gameObject.SetActive(false);
+            tile.text.GetComponent<ThemedText>().baseSize = 34;
+
+            var info = UiFactory.Rect("Info", card);
+            UiFactory.Adaptive(info, new Vector2(0.06f, 0.27f), new Vector2(0.94f, 0.55f), new Vector2(0.4f, 0.32f), new Vector2(0.96f, 0.95f));
+            var source = ui.Text("Source", info, TextRole.BodyItalic, PaletteToken.Fog, 36, TextAlignmentOptions.TopLeft, "Found at the scene: The workshop", "card source");
+            UiFactory.Anchor(source.rectTransform, 0, 0.55f, 1, 1);
+            var linked = ui.Text("Linked", info, TextRole.Body, PaletteToken.Ink, 34, TextAlignmentOptions.TopLeft, "Used in your deductions:", "linked deductions");
+            UiFactory.Anchor(linked.rectTransform, 0, 0, 1, 0.52f);
+            foreach (var t in new[] { source, linked })
+            {
+                t.enableAutoSizing = true;
+                t.GetComponent<ThemedText>().minSizeRatio = 0.6f;
+                t.overflowMode = TextOverflowModes.Ellipsis;
+            }
+
+            var showGroup = UiFactory.Rect("ShowTo", card);
+            UiFactory.Adaptive(showGroup, new Vector2(0.04f, 0.14f), new Vector2(0.96f, 0.26f), new Vector2(0.4f, 0.17f), new Vector2(0.96f, 0.3f));
+            var showLabel = ui.Label("Label", showGroup, "ui.card.showTo", TextRole.Body, PaletteToken.Ink, 32, TextAlignmentOptions.MidlineLeft);
+            UiFactory.Anchor(showLabel.rectTransform, 0, 0, 0.24f, 1);
+            showLabel.enableAutoSizing = true;
+            var (scroll, content) = ui.Scroll("Suspects", showGroup, false, 12, 4);
+            UiFactory.Anchor((RectTransform)scroll.transform, 0.25f, 0, 1, 1);
+            // Chips grow to their name (like the suggested-question chips) instead of shrinking long names.
+            var template = DynButton(ui, content, "SuspectTemplate", PaletteToken.Mist, out var templateLabel, 100, 30);
+            template.GetComponent<LayoutElement>().minWidth = 160;
+            templateLabel.enableAutoSizing = false;
+            var fit = template.gameObject.AddComponent<HorizontalLayoutGroup>();
+            fit.padding = new RectOffset(24, 24, 10, 10);
+            fit.childControlWidth = true;
+            fit.childControlHeight = true;
+            template.gameObject.SetActive(false);
+
+            var buttons = UiFactory.Rect("Buttons", card);
+            UiFactory.Adaptive(buttons, new Vector2(0.06f, 0.025f), new Vector2(0.94f, 0.12f), new Vector2(0.4f, 0.04f), new Vector2(0.96f, 0.15f));
+            UiFactory.Row(buttons, 20);
+            var star = DynButton(ui, buttons, "Star", PaletteToken.Parchment, out var starLabel, 110, 34);
+            var close = ui.Button("Close", buttons, "ui.common.close", 110, TextRole.Body, 34, PaletteToken.Gaslight);
+
+            view.card = tile;
+            view.source = source;
+            view.linked = linked;
+            view.star = star;
+            view.starLabel = starLabel;
+            view.close = close;
+            view.showToGroup = showGroup.gameObject;
+            view.showTo = content;
+            view.suspectTemplate = template;
+            modal.SetActive(false);
+            return view;
         }
 
         private static SceneTab BuildSceneTab(UiFactory ui, RectTransform panel)
@@ -493,8 +561,12 @@ namespace Fogbound.EditorTools
             // Portrait column
             var portraitPanel = UiFactory.Rect("PortraitPanel", safe);
             UiFactory.Adaptive(portraitPanel, new Vector2(0, 0.6f), new Vector2(1, 1), new Vector2(0, 0), new Vector2(0.38f, 1), new Vector4(0, 0, 0, TopBar));
-            var frame = ui.Image("Frame", portraitPanel, null, PaletteToken.Fog, 1f);
+            // Transparent portraits sit on parchment with a soft ink vignette and a card edge (no flat colour box).
+            var frame = ui.Image("Frame", portraitPanel, UiFactory.Sprite(Ui("ui_paper_tile")), PaletteToken.Parchment, 1f);
+            frame.type = Image.Type.Tiled;
             UiFactory.Adaptive(frame, new Vector2(0.03f, 0.22f), new Vector2(0.45f, 1f), new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.98f));
+            var vignette = ui.Image("Vignette", frame.transform, UiFactory.Sprite(Ui("ui_vignette_radial")), PaletteToken.Ink, 0.55f);
+            UiFactory.Stretch(vignette.rectTransform);
             var portraitView = frame.gameObject.AddComponent<PortraitView>();
             var back2 = ui.Image("Back", frame.transform);
             back2.preserveAspect = true;
@@ -504,15 +576,22 @@ namespace Fogbound.EditorTools
             UiFactory.Stretch(front.rectTransform);
             portraitView.front = front;
             portraitView.back = back2;
+            var edge = ui.Image("Edge", frame.transform, UiFactory.Sprite(Ui("ui_card_frame_testimony")));
+            edge.type = Image.Type.Sliced;
+            edge.fillCenter = false; // frame only: the card's parchment centre would hide the portrait
+            edge.pixelsPerUnitMultiplier = 2f; // thinner card edge at portrait size
+            UiFactory.Stretch(edge.rectTransform);
             var cracks = new Object[3];
             for (var i = 0; i < 3; i++)
             {
                 var crack = ui.Image("Crack" + i, frame.transform, null, PaletteToken.Oxblood);
                 var crt = crack.rectTransform;
                 crt.anchorMin = crt.anchorMax = new Vector2(1, 1);
-                crt.sizeDelta = new Vector2(16, 120);
-                crt.anchoredPosition = new Vector2(-30 - i * 34, -70);
-                crt.localRotation = Quaternion.Euler(0, 0, 18 - i * 14);
+                // Hairline cracks fanning from the top-right corner of the glass, one per Pressure point.
+                crt.sizeDelta = new Vector2(6, 150 + i * 30);
+                crt.pivot = new Vector2(0.5f, 1f);
+                crt.anchoredPosition = new Vector2(-18 - i * 10, -14);
+                crt.localRotation = Quaternion.Euler(0, 0, -20 - i * 22);
                 cracks[i] = crack;
             }
             var role = ui.Text("Role", portraitPanel, TextRole.BodyItalic, PaletteToken.Ink, 34, TextAlignmentOptions.TopLeft, "niece and apprentice", "suspect role");
@@ -530,7 +609,8 @@ namespace Fogbound.EditorTools
             cupTemplate.preserveAspect = true;
             cupTemplate.rectTransform.sizeDelta = new Vector2(58, 58);
             cupTemplate.gameObject.SetActive(false);
-            var tea = ui.Button("Tea", portraitPanel, "ui.suspect.tea", 100, TextRole.Body, 32, PaletteToken.Moss, PaletteToken.Parchment);
+            // Ink on mist: parchment on moss was 4.2:1, under the 4.5:1 body-text floor.
+            var tea = ui.Button("Tea", portraitPanel, "ui.suspect.tea", 100, TextRole.Body, 32, PaletteToken.Mist, PaletteToken.Ink);
             UiFactory.Adaptive(tea, new Vector2(0.48f, 0.22f), new Vector2(0.97f, 0.4f), new Vector2(0.06f, 0.02f), new Vector2(0.94f, 0.12f));
 
             // Chat column
@@ -678,6 +758,15 @@ namespace Fogbound.EditorTools
             var prev = ui.Button("Previous", footer, "ui.case.back", 130, TextRole.Body, 36, PaletteToken.Mist);
             var next = ui.Button("Next", footer, "ui.common.next", 130, TextRole.Body, 36, PaletteToken.Gaslight);
             var seal = ui.Button("Seal", footer, "ui.accuse.seal", 130, TextRole.Title, 40, PaletteToken.Oxblood, PaletteToken.Parchment);
+            var wax = ui.Image("Wax", seal.transform, UiFactory.Sprite(Ui("ui_wax_seal")));
+            wax.preserveAspect = true;
+            var waxRt = wax.rectTransform;
+            waxRt.anchorMin = new Vector2(0, 0.5f);
+            waxRt.anchorMax = new Vector2(0, 0.5f);
+            waxRt.pivot = new Vector2(0.5f, 0.5f);
+            waxRt.sizeDelta = new Vector2(140, 140);
+            waxRt.anchoredPosition = new Vector2(30, 0);
+            seal.transform.Find("Label").GetComponent<RectTransform>().offsetMin = new Vector2(110, 4);
 
             var (result, resultCard) = ui.Modal("Result", root, new Vector2(0.06f, 0.25f), new Vector2(0.94f, 0.75f), new Vector2(0.25f, 0.15f), new Vector2(0.75f, 0.85f));
             var rTitle = ui.Text("Title", resultCard, TextRole.Title, PaletteToken.Oxblood, 56, TextAlignmentOptions.Center, "Gully shakes his head.", "result title");

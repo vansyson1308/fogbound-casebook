@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Fogbound.Runtime
 {
     /// <summary>
-    /// Every card by type, searchable (text, suspect, numbers), with stars; new cards pulse once. A search also lists
+    /// Every card by type, searchable (text, suspect, numbers), with stars; new cards pulse once; tap opens the detail. A search also lists
     /// matching lines from every suspect's transcript (Design Bible §2.4); tapping one opens that suspect at the line.
     /// DECISION: no separate "Pin this line" — facts a reply reveals are already filed as testimony cards by the engine.
     /// </summary>
@@ -56,7 +56,7 @@ namespace Fogbound.Runtime
                 foreach (var info in cards)
                 {
                     var view = UiList.Add(cardTemplate, content, info.Id);
-                    view.Bind(info, _ctx, c.Data.Id, c.State.Starred.Contains(info.Id), newOnes.Contains(info.Id), null, id => c.ToggleStar(id));
+                    view.Bind(info, _ctx, c.Data.Id, c.State.Starred.Contains(info.Id), newOnes.Contains(info.Id), _screen.ShowCardDetail, id => c.ToggleStar(id));
                     shown++;
                 }
             }

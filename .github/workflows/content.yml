@@ -9,6 +9,12 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install jsonschema
       - run: python tools/validate_cases.py --strings content/strings
+      # Actor eval harness, offline against the scripted mock actor (live runs need the deployed proxy).
+      - run: |
+          for q in content/eval/*.questions.jsonl; do
+            c=$(basename "$q" .questions.jsonl)
+            python tools/eval_actor.py --mock --case "$c" --out "$RUNNER_TEMP/eval_${c}_mock"
+          done
       - run: |
           python - <<'PY'
           import json, glob, jsonschema

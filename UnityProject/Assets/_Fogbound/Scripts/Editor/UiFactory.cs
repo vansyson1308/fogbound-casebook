@@ -28,6 +28,36 @@ namespace Fogbound.EditorTools
         /// <summary>44 pt on the smallest supported layout (landscape phone ≈ 0.4 pt per reference unit).</summary>
         public const float MinTouchHeight = 110f;
 
+        public static string UiArt(string name) => EditorPaths.ArtRoot + "/UI/" + name + ".png";
+
+        /// <summary>
+        /// Design Bible §15.3 chrome (sprites from tools/make_ui_chrome.py): primary actions (gaslight) are brass
+        /// plates with an ink edge; every other button is paper grain with an ink edge, tinted by its palette token.
+        /// </summary>
+        public Image ButtonPlate(string name, Transform parent, PaletteToken background, float alpha = 1f)
+        {
+            Image img;
+            if (background == PaletteToken.Gaslight)
+            {
+                img = Image(name, parent, Sprite(UiArt("ui_btn_brass")));
+                img.color = new Color(1, 1, 1, alpha);
+            }
+            else img = Image(name, parent, Sprite(UiArt("ui_btn_paper")), background, alpha);
+            img.type = UnityEngine.UI.Image.Type.Sliced;
+            img.raycastTarget = true;
+            return img;
+        }
+
+        /// <summary>Ink rule + brass hairline laid over a panel (transparent centre, never catches touches).</summary>
+        public Image Frame(Transform parent)
+        {
+            var frame = Image("Frame", parent, Sprite(UiArt("ui_panel_frame")));
+            frame.type = UnityEngine.UI.Image.Type.Sliced;
+            Stretch(frame.rectTransform);
+            frame.raycastTarget = false;
+            return frame;
+        }
+
         public static RectTransform Rect(string name, Transform parent)
         {
             var go = new GameObject(name, typeof(RectTransform)) { layer = 5 };
@@ -115,11 +145,7 @@ namespace Fogbound.EditorTools
         public Button Button(string name, Transform parent, string key, float height, TextRole role, float fontSize,
             PaletteToken background = PaletteToken.Parchment, PaletteToken foreground = PaletteToken.Ink, float bgAlpha = 0.94f)
         {
-            var bg = Image(name, parent, null, background, bgAlpha);
-            bg.raycastTarget = true;
-            var outline = bg.gameObject.AddComponent<Outline>();
-            outline.effectColor = Theme.brass;
-            outline.effectDistance = new Vector2(3, -3);
+            var bg = ButtonPlate(name, parent, background, bgAlpha);
             var button = bg.gameObject.AddComponent<Button>();
             button.targetGraphic = bg;
             var colors = button.colors;
@@ -162,7 +188,9 @@ namespace Fogbound.EditorTools
         public Button IconButton(string name, Transform parent, Sprite icon, string captionKey, float size,
             PaletteToken iconColor = PaletteToken.Ink, PaletteToken? background = null)
         {
-            var bg = Image(name, parent, null, background ?? PaletteToken.Parchment, background.HasValue ? 1f : 0f);
+            var bg = background.HasValue
+                ? ButtonPlate(name, parent, background.Value)
+                : Image(name, parent, null, PaletteToken.Parchment, 0f);
             bg.raycastTarget = true;
             var button = bg.gameObject.AddComponent<Button>();
             button.targetGraphic = bg;
@@ -228,8 +256,7 @@ namespace Fogbound.EditorTools
         /// <summary>TMP input field with a placeholder (localized key, or dynamic when key is null).</summary>
         public TMP_InputField Input(string name, Transform parent, string placeholderKey, float size)
         {
-            var bg = Image(name, parent, null, PaletteToken.Parchment);
-            bg.raycastTarget = true;
+            var bg = ButtonPlate(name, parent, PaletteToken.Parchment);
             var field = bg.gameObject.AddComponent<TMP_InputField>();
             var area = Stretch(Rect("Text Area", bg.transform));
             area.offsetMin = new Vector2(20, 8);
@@ -268,9 +295,7 @@ namespace Fogbound.EditorTools
             adaptive.landscapeMin = landscapeMin;
             adaptive.landscapeMax = landscapeMax;
             adaptive.Apply(false);
-            var outline = card.gameObject.AddComponent<Outline>();
-            outline.effectColor = Theme.brass;
-            outline.effectDistance = new Vector2(4, -4);
+            Frame(card.transform);
             return (dim.gameObject, card.rectTransform);
         }
 
