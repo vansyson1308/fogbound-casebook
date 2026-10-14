@@ -52,7 +52,7 @@ namespace Fogbound.Tests.Core
             var smudge = c.Fact("f_clock_smudge")!;
             StringAssert.Contains("snuff", smudge.CardFor("A"));
             StringAssert.Contains("beeswax", smudge.CardFor("B"));
-            CollectionAssert.AreEqual(new[] { "snuff" }, smudge.TokensFor("A").ToArray());
+            CollectionAssert.AreEqual(new[] { "snuff|thuốc hít" }, smudge.TokensFor("A").ToArray(), "EN token with its VI alternative");
             Assert.AreEqual("ev_c01_smudge_tallow", smudge.IconFor("C"));
             Assert.IsTrue(smudge.Required.Contains("A"));
 
