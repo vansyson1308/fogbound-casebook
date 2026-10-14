@@ -9,6 +9,9 @@ compatibility_flags = ["nodejs_compat"]
 #   DEEPGRAM_API_KEY    cloud STT fallback (optional)
 #   SESSION_SECRET      HMAC key for short-lived session tokens
 #   DEV_TOKEN           static bearer accepted by /v1/session in dev only (remove in prod)
+#   ADMIN_TOKEN         bearer for GET /v1/reports (reported-replies review export)
+#   APPLE_ISSUER_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY, APPLE_BUNDLE_ID   App Store Server API (receipt verification)
+#   GOOGLE_SERVICE_ACCOUNT (JSON), GOOGLE_PACKAGE                      Play Developer API (receipt verification)
 
 [vars]
 MODEL_PRIMARY = "claude-haiku-5-5"

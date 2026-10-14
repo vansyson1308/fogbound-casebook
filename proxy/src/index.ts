@@ -6,6 +6,8 @@
  *   POST /v1/turn     SuspectAsk (Design Bible §5.5)        → SuspectReply (strict JSON)
  *   POST /v1/stt      audio/wav|webm body, ?lang=vi-VN       → { text }                  (cloud STT fallback)
  *   POST /v1/report   { sessionId, turn, reason, reply }     → { ok }
+ *   POST /v1/iap/verify { store, productId, receipt, transactionId } → { valid, productId, reason? }
+ *   GET  /v1/reports?since=<ms>&limit=<n>  (Authorization: Bearer <ADMIN_TOKEN>) → reported replies for review
  *   GET  /healthz
  *
  * Guarantees (Design Bible §2.9, §5.6): provider keys never leave the Worker; per-device token bucket (Durable
@@ -17,6 +19,7 @@
 import { askClaude } from "./anthropic.ts";
 import { askOpenAI } from "./openai.ts";
 import { buildSystem, cacheMaterial, fallbackReply, sanitizeAsk, validateReply } from "./turn.ts";
+import { listReports, parseVerify, verifyPurchase } from "./store.ts";
 import type { SuspectReply } from "./types.ts";
 
 export interface Env {
@@ -37,6 +40,14 @@ export interface Env {
   CALLS_PER_HOUR: string;
   ENV: string;
   AI_GATEWAY_BASE: string;
+  /** Bearer for GET /v1/reports (moderation review export). Unset = export disabled. */
+  ADMIN_TOKEN?: string;
+  APPLE_ISSUER_ID?: string;
+  APPLE_KEY_ID?: string;
+  APPLE_PRIVATE_KEY?: string;
+  APPLE_BUNDLE_ID?: string;
+  GOOGLE_SERVICE_ACCOUNT?: string;
+  GOOGLE_PACKAGE?: string;
 }
 
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}): Response =>
@@ -155,6 +166,12 @@ export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     if (req.method === "GET" && url.pathname === "/healthz") return json({ ok: true, model: env.MODEL_PRIMARY, env: env.ENV });
+    if (req.method === "GET" && url.pathname === "/v1/reports") {
+      if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "unauthorized" }, 401);
+      const since = Number(url.searchParams.get("since") ?? "0") || 0;
+      const limit = Math.min(1000, Math.max(1, Number(url.searchParams.get("limit") ?? "200") || 200));
+      return json({ reports: await listReports(env.KV, since, limit) });
+    }
     if (req.method !== "POST") return json({ error: "method" }, 405);
 
     if (url.pathname === "/v1/session") {
@@ -182,6 +199,17 @@ export default {
       };
       await env.KV.put(`report:${Date.now()}:${report.device}`, JSON.stringify(report), { expirationTtl: 90 * 86400 });
       return json({ ok: true });
+    }
+
+    if (url.pathname === "/v1/iap/verify") {
+      const v = parseVerify(await req.json().catch(() => null));
+      if (!v) return json({ valid: false, productId: "", reason: "bad_request" }, 400);
+      const result = await verifyPurchase(v, {
+        env: env.ENV,
+        appleIssuerId: env.APPLE_ISSUER_ID, appleKeyId: env.APPLE_KEY_ID, applePrivateKey: env.APPLE_PRIVATE_KEY, appleBundleId: env.APPLE_BUNDLE_ID,
+        googleServiceAccount: env.GOOGLE_SERVICE_ACCOUNT, googlePackage: env.GOOGLE_PACKAGE,
+      }, env.KV, await hmac(env.SESSION_SECRET, deviceId));
+      return json(result);
     }
 
     if (url.pathname === "/v1/stt") {
