@@ -1,0 +1,580 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: m10_lantern Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: m10_lantern
+  m_TableCollectionNameGuidString: 447db0682d22bd549a4b9bfda167c89d
+  m_Entries:
+  - m_Id: 737050624
+    m_Key: case.m10_lantern.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799360
+    m_Key: case.m10_lantern.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799361
+    m_Key: case.m10_lantern.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799362
+    m_Key: case.m10_lantern.briefing.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799363
+    m_Key: case.m10_lantern.briefing.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799364
+    m_Key: case.m10_lantern.briefing.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799365
+    m_Key: case.m10_lantern.hattieOpener
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799366
+    m_Key: scene.lark_stairs.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799367
+    m_Key: hotspot.lark_stairs.h_bridge.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799368
+    m_Key: hotspot.lark_stairs.h_barge.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799369
+    m_Key: hotspot.lark_stairs.h_cat_steps.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799370
+    m_Key: suspect.reek.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799371
+    m_Key: suspect.reek.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799372
+    m_Key: suspect.reek.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799373
+    m_Key: suspect.reek.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799374
+    m_Key: suspect.reek.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799375
+    m_Key: suspect.reek.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799376
+    m_Key: suspect.reek.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799377
+    m_Key: suspect.reek.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799378
+    m_Key: suspect.ashby.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799379
+    m_Key: suspect.ashby.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799380
+    m_Key: suspect.ashby.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799381
+    m_Key: suspect.ashby.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799382
+    m_Key: suspect.ashby.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799383
+    m_Key: suspect.ashby.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799384
+    m_Key: suspect.ashby.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799385
+    m_Key: suspect.ashby.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799386
+    m_Key: suspect.rosa.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799387
+    m_Key: suspect.rosa.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799388
+    m_Key: suspect.rosa.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799389
+    m_Key: suspect.rosa.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799390
+    m_Key: suspect.rosa.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799391
+    m_Key: suspect.rosa.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799392
+    m_Key: suspect.rosa.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799393
+    m_Key: suspect.rosa.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799394
+    m_Key: fact.f_report.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799395
+    m_Key: fact.f_report.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799396
+    m_Key: fact.f_store.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799397
+    m_Key: fact.f_store.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799398
+    m_Key: fact.f_store.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799399
+    m_Key: fact.f_store.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799400
+    m_Key: fact.f_store.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799401
+    m_Key: fact.f_store.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799402
+    m_Key: fact.f_tip.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799403
+    m_Key: fact.f_tip.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799404
+    m_Key: fact.f_lantern.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799405
+    m_Key: fact.f_lantern.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799406
+    m_Key: fact.f_lantern.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799407
+    m_Key: fact.f_lantern.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799408
+    m_Key: fact.f_lantern.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799409
+    m_Key: fact.f_lantern.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799410
+    m_Key: fact.f_door.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799411
+    m_Key: fact.f_door.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799412
+    m_Key: fact.f_door.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799413
+    m_Key: fact.f_door.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799414
+    m_Key: fact.f_door.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799415
+    m_Key: fact.f_door.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799416
+    m_Key: fact.f_oilcan.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799417
+    m_Key: fact.f_oilcan.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799418
+    m_Key: fact.f_oilcan.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799419
+    m_Key: fact.f_oilcan.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799420
+    m_Key: fact.f_oilcan.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799421
+    m_Key: fact.f_oilcan.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799422
+    m_Key: fact.f_reek_alibi.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799423
+    m_Key: fact.f_reek_alibi.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799424
+    m_Key: fact.f_ashby_alibi.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799425
+    m_Key: fact.f_ashby_alibi.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799426
+    m_Key: fact.f_rosa_alibi.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799427
+    m_Key: fact.f_rosa_alibi.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799428
+    m_Key: fact.f_ashby_operetta.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799429
+    m_Key: fact.f_ashby_operetta.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799430
+    m_Key: fact.f_coggins.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799431
+    m_Key: fact.f_coggins.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799432
+    m_Key: fact.f_rosa_saw_reek.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799433
+    m_Key: fact.f_rosa_saw_reek.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799434
+    m_Key: fact.f_reek_green_fire.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799435
+    m_Key: fact.f_reek_green_fire.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799436
+    m_Key: fact.f_ashby_saw_rosa.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799437
+    m_Key: fact.f_ashby_saw_rosa.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799438
+    m_Key: topic.t_re_where.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799439
+    m_Key: topic.t_re_where.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799440
+    m_Key: topic.t_re_odd.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799441
+    m_Key: topic.t_re_odd.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799442
+    m_Key: topic.t_re_odd.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799443
+    m_Key: topic.t_re_odd.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799444
+    m_Key: topic.t_as_where.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799445
+    m_Key: topic.t_as_where.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799446
+    m_Key: topic.t_as_work.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799447
+    m_Key: topic.t_as_work.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799448
+    m_Key: topic.t_as_odd.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799449
+    m_Key: topic.t_as_odd.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799450
+    m_Key: topic.t_as_odd.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799451
+    m_Key: topic.t_as_odd.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799452
+    m_Key: topic.t_ro_where.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799453
+    m_Key: topic.t_ro_where.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799454
+    m_Key: topic.t_ro_odd.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799455
+    m_Key: topic.t_ro_odd.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799456
+    m_Key: topic.t_ro_odd.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799457
+    m_Key: topic.t_ro_odd.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799458
+    m_Key: topic.t_ro_watchman.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799459
+    m_Key: topic.t_ro_watchman.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799460
+    m_Key: trigger.x_re_door.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799461
+    m_Key: trigger.x_re_seen.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799462
+    m_Key: trigger.x_re_lied.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799463
+    m_Key: trigger.x_re_tip_hint.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799464
+    m_Key: trigger.x_as_tip.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799465
+    m_Key: trigger.x_as_fire.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799466
+    m_Key: trigger.x_as_green.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799467
+    m_Key: trigger.x_as_can_hint.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799468
+    m_Key: trigger.x_ro_door_hint.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799469
+    m_Key: trigger.x_ro_can.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799470
+    m_Key: trigger.x_ro_seen.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799471
+    m_Key: trigger.x_ro_lied.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799472
+    m_Key: deduction.d_reek_lied.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799473
+    m_Key: deduction.d_reek_timer.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799474
+    m_Key: deduction.d_tip.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799475
+    m_Key: deduction.d_green_fire.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799476
+    m_Key: deduction.d_rosa_lied.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799477
+    m_Key: deduction.d_doctored.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799478
+    m_Key: motive.m_bet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799479
+    m_Key: motive.m_publicity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799480
+    m_Key: motive.m_scare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799481
+    m_Key: motive.m_smuggle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799482
+    m_Key: method.x_timer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799483
+    m_Key: method.x_boy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799484
+    m_Key: method.x_oil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799485
+    m_Key: variant.A.confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799486
+    m_Key: variant.B.confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799487
+    m_Key: variant.C.confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799488
+    m_Key: reveal.A.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774799489
+    m_Key: reveal.A.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993664
+    m_Key: reveal.A.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993665
+    m_Key: reveal.B.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993666
+    m_Key: reveal.B.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993667
+    m_Key: reveal.B.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993668
+    m_Key: reveal.C.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993669
+    m_Key: reveal.C.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778993670
+    m_Key: reveal.C.2
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 590144502262137764
+  references:
+    version: 2
+    RefIds:
+    - rid: 590144502262137764
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1791995221900

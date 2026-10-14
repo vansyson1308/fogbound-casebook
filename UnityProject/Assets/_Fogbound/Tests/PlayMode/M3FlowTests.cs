@@ -112,16 +112,19 @@ namespace Fogbound.Tests.PlayMode
             Assert.AreEqual(Progression.DailyShillings, save.Shillings);
             Assert.IsTrue(_analytics.Recent.Any(e => e.Name == "daily_complete"));
             yield return Until(() => edition.NotifyShowing);
-            yield return Capture("MorningEdition_results_portrait_390x844.jpg", 390, 844);
+            yield return Capture("MorningEdition_notify_portrait_390x844.jpg", 390, 844);
 
             Click(Find<Button>(edition, "Yes"));
             yield return Until(() => _notify.Scheduled.ContainsKey(Reminders.EditionOut));
+            yield return Capture("MorningEdition_results_portrait_390x844.jpg", 390, 844);
+            yield return Capture("MorningEdition_results_landscape_1920x1080.jpg", 1920, 1080);
             Assert.IsTrue(_boot.Context.Save.Current.Notify.Enabled);
 
             Click(Find<Button>(edition, "Share"));
             yield return null;
-            var grid = Find<TMP_Text>(edition, "Grid").text;
+            var grid = ShareText.Daily(r.Number, TimeSpan.FromSeconds(r.Seconds), 1, r.Clues, r.CluesTotal, r.Deductions, r.DeductionsTotal, r.Solved, r.Hints);
             StringAssert.Contains("⚖️✅", grid);
+            Assert.AreEqual(3, Find<RectTransform>(edition, "Grid").GetComponentsInChildren<RectTransform>(false).Count(t => t.parent.name == "Grid"), "three icon rows on screen");
             foreach (var s in daily.Data.Suspects) StringAssert.DoesNotContain(s.Name, grid, "no names in the share grid");
             Assert.IsTrue(_analytics.Recent.Any(e => e.Name == "share" && Equals(e.Props["type"], "daily_grid")));
             Assert.IsNotEmpty(edition.GetComponentsInChildren<Transform>(false).Where(t => t.name.StartsWith("rank_")), "leaderboard lists the submission");

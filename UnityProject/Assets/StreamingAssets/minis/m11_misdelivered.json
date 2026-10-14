@@ -1,0 +1,378 @@
+{
+  "schema": 2,
+  "id": "m11_misdelivered",
+  "chapter": 0,
+  "order": 11,
+  "title": "The Misdelivered Telegram",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "PREMIÈRE STALLS GO ASTRAY — CLUBMAN'S TELEGRAM GOES WRONG",
+    "summary": "On Thursday 6 November 1890, two stalls reserved for Mr Pelham at the sold-out première of 'The Nightingale's Wager' at the Gilded Lark were collected by someone else. His telegram, it seems, went wrong.",
+    "briefing": [
+      "Mr Pelham of the Ravensgate had two stalls waiting at the Gilded Lark tonight, Detective. Someone else walked off with them.",
+      "The box office wired him at four. Three people could have got at that telegram: young Ned Prentice on the key, Lady Clara Fenwick, and Major Dunmore.",
+      "It all went through this little office on Ravensgate Street. Start at the counter."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "telegraph_office",
+      "title": "The Telegraph Office, Ravensgate Street",
+      "art": "scene_c03_telegraph",
+      "ambience": "amb_telegraph_tick",
+      "hotspots": [
+        { "id": "h_tape", "kind": "evidence", "fact": "f_tape", "shape": { "x": 0.34, "y": 0.69, "w": 0.12, "h": 0.14 } },
+        { "id": "h_slips", "kind": "evidence", "fact": "f_slips", "shape": { "x": 0.245, "y": 0.455, "w": 0.1, "h": 0.05 } },
+        { "id": "h_returns", "kind": "evidence", "fact": "f_returns", "shape": { "x": 0.92, "y": 0.54, "w": 0.068, "h": 0.1 } },
+        { "id": "h_coat", "kind": "evidence", "fact": "f_coat", "shape": { "x": 0.7, "y": 0.12, "w": 0.085, "h": 0.43 } },
+        { "id": "h_ink", "kind": "flavour", "text": "The duty clerk's desk: pens, ink, and the office stamps in a locked drawer.", "shape": { "x": 0.845, "y": 0.51, "w": 0.075, "h": 0.135 } },
+        { "id": "h_clock", "kind": "flavour", "text": "The office clock. Prentice swears it has never been a minute wrong.", "shape": { "x": 0.47, "y": 0.02, "w": 0.12, "h": 0.18 } },
+        { "id": "h_cat_stool", "kind": "inkwell", "text": "Inkwell sits on the clerk's stool, as if waiting to send an urgent wire. STOP. FISH. STOP.", "overlay": "char_inkwell_sit", "shape": { "x": 0.67, "y": 0.56, "w": 0.08, "h": 0.12 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "prentice",
+      "name": "Ned Prentice",
+      "age": 19,
+      "role": "clerk at the Ravensgate Street telegraph office, covering the day shift alone",
+      "portrait": "char_c03_prentice",
+      "personality": "Quick, eager to please, proud of his speed on the telegraph key. Sweet on a housemaid called Polly. Goes pale and talks too fast when frightened.",
+      "speechStyle": "'Sir' in every sentence, a touch of London in the vowels, telegraph habits ('received', 'all in order', 'stop'). Rushes when nervous.",
+      "coverStory": {
+        "A": "LIE: You were the only clerk on duty, four till eight, and nothing out of the ordinary happened. (In truth you struck out 'Ravensgate Club' on Mr Pelham's delivery slip, stamped it 'TO BE CALLED FOR' with the office stamp from your drawer, kept the wire, and collected the stalls to take Polly to the première.)",
+        "B": "TRUE: You were the only clerk on duty, four till eight. At half past five a footman in plum livery with silver buttons called for Mr Pelham's wire, saying he was Mr Pelham's man.",
+        "C": "TRUE: You were the only clerk on duty, four till eight. Pelham's wire went out with Tom the messenger at 4:20 and came back signed. Nothing unusual at the counter."
+      },
+      "tells": { "A": "You go red and glance at your coat on its hook whenever the theatre is mentioned." },
+      "deflectTopics": ["what other people's wires say", "your wages"],
+      "fallbackLines": [
+        "Begging your pardon, sir — could you send that again?",
+        "I only send the wires, sir. All in order.",
+        "I'd best not say, sir. The Postmaster's very strict."
+      ],
+      "breakLine": {
+        "A": "She's been asking for weeks, sir. Weeks! And a clerk's wage don't run to stalls. I only changed one line.",
+        "B": "Alright! I read the wires sometimes, sir — everybody does — but I never sent one wrong. Not ever.",
+        "C": "Alright! I read the wires sometimes, sir — everybody does — but I never sent one wrong. Not ever."
+      }
+    },
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "wife of Lord Percival Fenwick; amateur botanist",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. A skilled amateur botanist. Keeps her promises as carefully as her roses. Turns icy the moment her dignity is touched.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "TRUE: You took tea with Lady Ormsby at the Langham until six and knew nothing of Mr Pelham's telegram. You have a box at the Gilded Lark for Thursday.",
+        "B": "LIE: You took tea with Lady Ormsby at the Langham until six and knew nothing of Mr Pelham's telegram. (In truth you heard of Pelham's stalls at the club, and sent your footman in the Fenwick plum livery to call for the wire as 'Mr Pelham's man', because you had promised Lady Ormsby a seat at the sold-out première.)",
+        "C": "TRUE: You took tea with Lady Ormsby at the Langham until six and knew nothing of Mr Pelham's telegram. The Major's monocle is the only polished thing about him."
+      },
+      "tells": { "B": "You smooth your gloves whenever servants or the première are mentioned." },
+      "deflectTopics": ["your family", "your household money"],
+      "fallbackLines": [
+        "I don't believe that is a question, Detective.",
+        "One does not prune a rose by shouting at it. Try again.",
+        "You will forgive me if I decline to answer that."
+      ],
+      "breakLine": {
+        "A": "Very well. I wired my bookmaker this morning under my maid's name — the first snowdrop at Kew. Ladies are not supposed to bet. That is all.",
+        "B": "One does not break a promise to Lady Ormsby, Detective. One sends whoever is required.",
+        "C": "Very well. I wired my bookmaker this morning under my maid's name — the first snowdrop at Kew. Ladies are not supposed to bet. That is all."
+      }
+    },
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "Ravensgate member, retired Indian Army; deep in card debts",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle and a great deal of pride. A gambler who always believes his luck is about to turn. Blusters when cornered.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "TRUE: You spent the afternoon at the Ravensgate and never laid eyes on Pelham's wire. Lady Clara's footmen wear plum and silver — you see 'em a mile off.",
+        "B": "TRUE: You spent the afternoon at the Ravensgate and never laid eyes on Pelham's wire. Lady Clara's footmen wear plum and silver — you see 'em a mile off.",
+        "C": "LIE: You spent the afternoon at the Ravensgate and never laid eyes on Pelham's wire. (In truth you met the messenger boy on the club steps at 4:20, signed 'H. D. — for Mr Pelham', tipped him sixpence, and took the stalls yourself to sell to the touts.)"
+      },
+      "tells": { "C": "You screw your monocle in tighter whenever the club steps are mentioned." },
+      "deflectTopics": ["your army pension", "the club Committee"],
+      "fallbackLines": [
+        "Can't say, old chap. Can't say.",
+        "Dash it, Detective, ask me something sensible, what?",
+        "Pass. As we say at the table."
+      ],
+      "breakLine": {
+        "A": "Dash it — very well! I owe my tailor and half the club. But I never touched Pelham's wire, old chap.",
+        "B": "Dash it — very well! I owe my tailor and half the club. But I never touched Pelham's wire, old chap.",
+        "C": "Three guineas a stall from the touts, Detective. Six guineas for one signature on the steps. A soldier knows an opportunity, what?"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "The box office says Mr Pelham's two stalls were collected at ten to seven. When Mr Pelham arrived at seven, his seats were gone.",
+      "cardText": "Pelham's première stalls were collected by someone else at 6:50 pm.",
+      "clueTokens": ["6:50"]
+    },
+    {
+      "id": "f_tape", "type": "evidence", "source": "h_tape", "variants": "all", "required": true,
+      "text": "The incoming tape, 4:10 pm: 'PELHAM RAVENSGATE CLUB — TWO STALLS TONIGHT RESERVED YOUR NAME COLLECT BY SEVEN — GILDED LARK BOX OFFICE'.",
+      "cardText": "Tape, 4:10 pm: two stalls reserved for Pelham at the Gilded Lark; collect by 7.",
+      "clueTokens": ["4:10", "Gilded Lark"]
+    },
+    {
+      "id": "f_slips", "type": "evidence", "source": "h_slips", "variants": "all", "required": ["A", "C"],
+      "variantText": {
+        "A": "The afternoon's delivery slips. On Pelham's, 'Ravensgate Club' has been struck out, and over it, the office's own stamp: 'TO BE CALLED FOR'.",
+        "B": "The afternoon's delivery slips. Pelham's is marked 'called for at counter, 5:30 pm, by bearer — Mr Pelham's man'.",
+        "C": "The afternoon's delivery slips. Pelham's went out with Tom the messenger at 4:20 and came back signed: 'H. D. — for Mr Pelham'."
+      },
+      "variantCardText": {
+        "A": "Pelham's slip: address struck out, re-stamped 'TO BE CALLED FOR' with the office stamp.",
+        "B": "Pelham's slip: called for at the counter at 5:30 by 'Mr Pelham's man'.",
+        "C": "Pelham's slip: delivered 4:20, signed 'H. D. — for Mr Pelham'."
+      },
+      "clueTokensByVariant": { "A": ["stamp|con dấu"], "B": ["5:30"], "C": ["4:20", "H. D."] }
+    },
+    {
+      "id": "f_returns", "type": "evidence", "source": "h_returns", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "The messengers' return notes in the rack. All routine: delivered, signed, delivered.",
+        "B": "The messengers' return notes in the rack. All routine: delivered, signed, delivered.",
+        "C": "Tom the messenger's return note: 'Gent on club steps took Mr P's wire, said he'd see him get it. Gave me 6d. Big gent, eyeglass.'"
+      },
+      "variantCardText": {
+        "A": "Messengers' return notes: all routine.",
+        "B": "Messengers' return notes: all routine.",
+        "C": "Messenger's note: a big gent with an eyeglass took Pelham's wire on the club steps."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["eyeglass|kính một mắt"] }
+    },
+    {
+      "id": "f_coat", "type": "evidence", "source": "h_coat", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "Prentice's coat on its hook. In the pocket, a note in a round, careful hand: 'Gilded Lark tonight? You PROMISED! — Polly'.",
+        "B": "Prentice's coat on its hook. In the pocket: a penny whistle and half a sausage roll.",
+        "C": "Prentice's coat on its hook. In the pocket: a penny whistle and half a sausage roll."
+      },
+      "variantCardText": {
+        "A": "Prentice's coat: a note — 'Gilded Lark tonight? You PROMISED! — Polly'.",
+        "B": "Prentice's coat: a penny whistle and half a sausage roll.",
+        "C": "Prentice's coat: a penny whistle and half a sausage roll."
+      },
+      "clueTokensByVariant": { "A": ["Polly", "Gilded Lark"], "B": [], "C": [] }
+    },
+    {
+      "id": "f_prentice_alone", "type": "testimony", "source": "prentice", "variants": "all", "required": ["A"],
+      "text": "Just me, sir, on my own, four till eight. Mr Hobbs had his teeth seen to. Stamps and all are in my drawer.",
+      "cardText": "Prentice was the only clerk on duty, 4 to 8 pm; the stamps are in his drawer.",
+      "clueTokens": ["4", "8"]
+    },
+    {
+      "id": "f_clara_alibi", "type": "testimony", "source": "clara", "variants": "all",
+      "text": "Taking tea with Lady Ormsby at the Langham until six. I knew nothing of Mr Pelham's telegram.",
+      "cardText": "Clara: at tea with Lady Ormsby until 6; knew nothing of the telegram.",
+      "clueTokens": ["6"]
+    },
+    {
+      "id": "f_clara_livery", "type": "testimony", "source": "dunmore", "variants": "all", "required": ["B"],
+      "text": "Lady Clara's footmen wear plum and silver, old chap. You see 'em coming a mile off.",
+      "cardText": "Dunmore: Lady Clara's footmen wear plum livery with silver.",
+      "clueTokens": ["plum|mận"]
+    },
+    {
+      "id": "f_dunmore_denies", "type": "testimony", "source": "dunmore", "variants": "all", "required": ["C"],
+      "text": "At the Ravensgate all afternoon. Never laid eyes on Pelham's wire, what?",
+      "cardText": "Dunmore: at the club all afternoon; never saw Pelham's wire.",
+      "clueTokens": ["Pelham"]
+    },
+    {
+      "id": "f_clara_on_major", "type": "testimony", "source": "clara", "variants": "all", "required": ["C"],
+      "text": "The Major? Monocle, moustache and manners — in descending order of polish.",
+      "cardText": "Clara: the Major always wears a monocle.",
+      "clueTokens": ["monocle|kính một mắt"]
+    },
+    {
+      "id": "f_prentice_footman", "type": "testimony", "source": "prentice", "variants": ["B"], "required": ["B"],
+      "text": "A footman called for Mr Pelham's wire at half past five, sir — said he was Mr Pelham's man. Plum livery, silver buttons. Very grand.",
+      "cardText": "Prentice: a footman in plum livery called for Pelham's wire at 5:30.",
+      "clueTokens": ["5:30", "plum|mận"]
+    },
+    {
+      "id": "f_clara_promised", "type": "testimony", "source": "clara", "variants": ["B"], "required": ["B"],
+      "text": "Sold out for weeks. I had promised Lady Ormsby a seat, and one does not break promises to Lady Ormsby.",
+      "cardText": "Clara had promised Lady Ormsby a seat at the sold-out première.",
+      "clueTokens": ["Ormsby"]
+    },
+    {
+      "id": "f_dunmore_touts", "type": "testimony", "source": "dunmore", "variants": ["C"],
+      "text": "The touts get three guineas a stall on a première night, I'm told.",
+      "cardText": "Dunmore: touts pay 3 guineas a stall on a première night.",
+      "clueTokens": ["3"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_pr_duty", "suspect": "prentice", "label": "Who was on duty this afternoon?",
+      "aliases": ["on duty", "who was working", "other clerks", "alone", "ai trực", "trực ca"],
+      "answer": { "all": "Just me, sir, on my own, four till eight. Mr Hobbs had his teeth seen to. Stamps and all are in my drawer, sir — all in order." },
+      "reveals": ["f_prentice_alone"],
+      "requires": []
+    },
+    {
+      "id": "t_pr_counter", "suspect": "prentice", "label": "Who came to the counter?",
+      "aliases": ["who came in", "customers", "the counter", "visitors", "ai đến quầy", "khách"],
+      "answer": {
+        "A": "Nobody special, sir. Quiet as church all afternoon.",
+        "B": "A footman at half past five, sir — called for Mr Pelham's wire, said he was Mr Pelham's man. Plum livery, silver buttons. Very grand.",
+        "C": "Nobody special, sir. Pelham's wire went out with Tom at twenty past four, regular."
+      },
+      "reveals": { "A": [], "B": ["f_prentice_footman"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_pr_evening", "suspect": "prentice", "label": "Any plans for tonight?",
+      "aliases": ["tonight", "plans", "after work", "this evening", "tối nay", "kế hoạch"],
+      "answer": {
+        "A": "Plans? No, sir. Just — home. Mum's. Definitely Mum's.",
+        "B": "Tea at Mum's, sir, then bed. Glamorous, I know.",
+        "C": "Tea at Mum's, sir, then bed. Glamorous, I know."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_cl_where", "suspect": "clara", "label": "Where were you this afternoon?",
+      "aliases": ["where were you", "this afternoon", "alibi", "what were you doing", "ở đâu", "chiều nay"],
+      "answer": { "all": "Taking tea with Lady Ormsby at the Langham until six. She talked about her nephews — all of them, like a seed catalogue. I knew nothing of Mr Pelham's telegram." },
+      "reveals": ["f_clara_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_cl_premiere", "suspect": "clara", "label": "About the Gilded Lark première",
+      "aliases": ["premiere", "première", "gilded lark", "theatre", "stalls", "buổi công diễn", "nhà hát"],
+      "answer": {
+        "A": "I have a box on Thursday. Première nights are for people who need to be seen.",
+        "B": "Sold out for weeks. I had promised Lady Ormsby a seat, and one does not break promises to Lady Ormsby.",
+        "C": "I have a box on Thursday. Première nights are for people who need to be seen."
+      },
+      "reveals": { "A": [], "B": ["f_clara_promised"], "C": [] },
+      "requires": ["f_tape"]
+    },
+    {
+      "id": "t_cl_major", "suspect": "clara", "label": "What do you make of the Major?",
+      "aliases": ["the major", "dunmore", "what about him", "thiếu tá", "ông ấy"],
+      "answer": { "all": "The Major? Monocle, moustache and manners — in descending order of polish." },
+      "reveals": ["f_clara_on_major"],
+      "requires": []
+    },
+    {
+      "id": "t_du_wire", "suspect": "dunmore", "label": "Did you see Pelham's telegram?",
+      "aliases": ["pelham's telegram", "the wire", "telegram", "where were you", "bức điện", "điện tín"],
+      "answer": {
+        "A": "At the Ravensgate all afternoon, old chap. Never laid eyes on Pelham's wire, what?",
+        "B": "At the Ravensgate all afternoon, old chap. Never laid eyes on Pelham's wire, what?",
+        "C": "At the Ravensgate all afternoon, old chap. Never laid eyes on Pelham's wire, what? Dash it, why would I?"
+      },
+      "reveals": ["f_dunmore_denies"],
+      "requires": []
+    },
+    {
+      "id": "t_du_premiere", "suspect": "dunmore", "label": "About the Gilded Lark première",
+      "aliases": ["premiere", "première", "gilded lark", "theatre", "stalls", "buổi công diễn", "nhà hát"],
+      "answer": {
+        "A": "Fiddlers? Not my line, old chap. Give me a regimental band.",
+        "B": "Fiddlers? Not my line, old chap. Give me a regimental band.",
+        "C": "Fiddlers? Not my line. Though the touts get three guineas a stall on a première night, I'm told."
+      },
+      "reveals": { "A": [], "B": [], "C": ["f_dunmore_touts"] },
+      "requires": ["f_tape"]
+    },
+    {
+      "id": "t_du_clara", "suspect": "dunmore", "label": "What do you make of Lady Clara?",
+      "aliases": ["lady clara", "clara", "fenwick", "what about her", "phu nhân clara", "bà ấy"],
+      "answer": { "all": "Formidable woman. Her footmen wear plum and silver, old chap — you see 'em coming a mile off." },
+      "reveals": ["f_clara_livery"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_pr_slip", "suspect": "prentice", "card": "f_slips", "variants": ["A"], "pressure": 1, "reaction": "Clerks correct addresses all day, sir! It's — it's the job.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_coat", "suspect": "prentice", "card": "f_coat", "variants": ["A"], "pressure": 1, "reaction": "That's private, sir! That's from — that's nobody's business.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_readdressed", "suspect": "prentice", "card": "d_prentice_readdressed", "variants": ["A"], "pressure": 1, "reaction": "She's been asking for weeks, sir. Weeks. And a clerk's wage don't run to stalls.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_returns_hint", "suspect": "prentice", "card": "f_returns", "variants": ["C"], "pressure": 0, "reaction": "An eyeglass, Tom says? There's only one gent at the Ravensgate with a glass in his eye, sir.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_footman", "suspect": "clara", "card": "f_prentice_footman", "variants": ["B"], "pressure": 1, "reaction": "Half of Mayfair dresses its footmen in plum, Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_promise", "suspect": "clara", "card": "f_clara_promised", "variants": ["B"], "pressure": 1, "reaction": "A promise is a seed, Detective. One tends it.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_livery", "suspect": "clara", "card": "d_livery", "variants": ["B"], "pressure": 1, "reaction": "Very well. My footman ran an errand. I did not ask which.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_slip_hint", "suspect": "dunmore", "card": "f_slips", "variants": ["A"], "pressure": 0, "reaction": "Re-stamped? Only the clerk has the stamps, old chap. Locked in his drawer, what?", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_slip", "suspect": "dunmore", "card": "f_slips", "variants": ["C"], "pressure": 1, "reaction": "H. D.? Could be anybody, old chap. Harry Dobbs. Hector Dalrymple.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_returns", "suspect": "dunmore", "card": "f_returns", "variants": ["C"], "pressure": 1, "reaction": "Messenger boys see eyeglasses everywhere, what? Impertinent pups.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_du_signed", "suspect": "dunmore", "card": "d_signed", "variants": ["C"], "pressure": 1, "reaction": "A man may take a wire for a friend on the steps without informing Scotland Yard!", "mood": "angry", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_prentice_readdressed", "pair": ["f_slips", "f_prentice_alone"], "variants": ["A"], "suspect": "prentice", "result": "The slip was re-stamped with the office's own stamp — and Prentice, alone on duty, keeps the stamps in his drawer." },
+    { "id": "d_polly", "pair": ["f_coat", "f_tape"], "variants": ["A"], "suspect": "prentice", "result": "Polly expects to be taken to the Gilded Lark tonight — and the only Gilded Lark stalls in this office went astray." },
+    { "id": "d_livery", "pair": ["f_prentice_footman", "f_clara_livery"], "variants": ["B"], "suspect": "clara", "result": "'Mr Pelham's man' wore plum and silver — the Fenwick livery. Lady Clara's footman called for the wire." },
+    { "id": "d_promise", "pair": ["f_clara_promised", "f_tape"], "variants": ["B"], "suspect": "clara", "result": "Lady Clara had promised seats at a sold-out première — and Pelham's two stalls were the only ones going." },
+    { "id": "d_signed", "pair": ["f_slips", "f_dunmore_denies"], "variants": ["C"], "suspect": "dunmore", "result": "The Major 'never laid eyes on' Pelham's wire — yet it was signed for 'H. D. — for Mr Pelham'." },
+    { "id": "d_eyeglass", "pair": ["f_returns", "f_clara_on_major"], "variants": ["C"], "suspect": "dunmore", "result": "A big gentleman with an eyeglass took the wire on the club steps — the Major and his monocle." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_sweetheart", "text": "To take a sweetheart to the theatre" },
+      { "id": "m_promise", "text": "To keep a promise of première seats" },
+      { "id": "m_resell", "text": "To sell the stalls to a ticket tout" },
+      { "id": "m_prank", "text": "To play a joke on Mr Pelham" }
+    ],
+    "methods": [
+      { "id": "x_readdressed", "text": "Re-stamped the wire 'to be called for'" },
+      { "id": "x_servant", "text": "Sent a servant to call for the wire in Pelham's name" },
+      { "id": "x_steps", "text": "Took the wire from the messenger on the club steps" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "prentice", "motive": "m_sweetheart", "method": "x_readdressed", "weight": 1,
+      "proof": ["d_prentice_readdressed", "d_polly", "f_slips"],
+      "confession": "One line struck out, sir, and one stamp. 'To be called for.' And then I called for it. Polly cried at the second act. Best night of my life — till now."
+    },
+    {
+      "id": "B", "culprit": "clara", "motive": "m_promise", "method": "x_servant", "weight": 1,
+      "proof": ["d_livery", "d_promise", "f_prentice_footman"],
+      "confession": "I had promised Lady Ormsby a seat, Detective. Mr Pelham had two, and a great many evenings ahead of him. I simply sent James."
+    },
+    {
+      "id": "C", "culprit": "dunmore", "motive": "m_resell", "method": "x_steps", "weight": 1,
+      "proof": ["d_signed", "d_eyeglass", "f_returns"],
+      "confession": "The boy was on the steps with Pelham's wire, practically holding it out to me. Three guineas a stall from the touts, Detective. A soldier knows an opportunity, what?"
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "The box office wire came in at 4:10, while Ned Prentice was alone at the key with the office stamps.", "cards": ["f_tape", "f_prentice_alone"] },
+      { "text": "He struck out the Ravensgate and stamped Pelham's slip 'TO BE CALLED FOR'.", "cards": ["f_slips", "d_prentice_readdressed"] },
+      { "text": "Then he called for it himself — Polly had been promised the Gilded Lark.", "cards": ["f_coat", "d_polly"] }
+    ],
+    "B": [
+      { "text": "Lady Clara had promised Lady Ormsby a seat at the sold-out première.", "cards": ["f_clara_promised", "d_promise"] },
+      { "text": "At half past five a footman in the Fenwick plum and silver called for Pelham's wire as 'Mr Pelham's man'.", "cards": ["f_prentice_footman", "d_livery"] },
+      { "text": "With the wire in hand, the stalls were collected at ten to seven.", "cards": ["f_report"] }
+    ],
+    "C": [
+      { "text": "At 4:20 Tom the messenger reached the Ravensgate steps with Pelham's wire.", "cards": ["f_slips"] },
+      { "text": "A big gentleman with an eyeglass took it, signed 'H. D. — for Mr Pelham' and tipped the boy sixpence.", "cards": ["f_returns", "d_eyeglass"] },
+      { "text": "The Major collected the stalls for the touts — after swearing he never saw the wire.", "cards": ["f_dunmore_touts", "d_signed"] }
+    ]
+  },
+  "hattieOpener": "A telegram is only ever as honest as the hand that carries it."
+}

@@ -1,0 +1,561 @@
+{
+  "schema": 2,
+  "id": "m05_iou",
+  "chapter": 0,
+  "order": 5,
+  "title": "The Forged IOU",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "MAJOR CRIES FORGERY OVER RAVENSGATE CARD POT",
+    "summary": "After Thursday's whist at the Ravensgate Club, the winner found in the pot an IOU for twenty pounds signed 'H. Dunmore'. Major Hugh Dunmore swears he never wrote it. The Committee would like the matter settled quietly.",
+    "briefing": [
+      "Twenty pounds on a scrap of paper, Detective, and the Major's name at the bottom.",
+      "He says it isn't his hand. Mr Kite, who won the pot, says it's that or a duel.",
+      "Three people were near that card table last night. One of them can write like the Major."
+    ]
+  },
+  "reports": [
+    "f_m05_report"
+  ],
+  "scenes": [
+    {
+      "id": "club",
+      "title": "The Smoking Room, Ravensgate Club",
+      "art": "scene_c03_club",
+      "ambience": "amb_club_fire",
+      "hotspots": [
+        {
+          "id": "h_salver",
+          "kind": "evidence",
+          "fact": "f_m05_iou",
+          "shape": { "x": 0.19, "y": 0.735, "w": 0.16, "h": 0.06 }
+        },
+        {
+          "id": "h_grate",
+          "kind": "evidence",
+          "fact": "f_m05_grate",
+          "shape": { "x": 0.38, "y": 0.54, "w": 0.15, "h": 0.1 }
+        },
+        {
+          "id": "h_glass",
+          "kind": "evidence",
+          "fact": "f_m05_glass",
+          "shape": { "x": 0.34, "y": 0.685, "w": 0.056, "h": 0.065 }
+        },
+        {
+          "id": "h_cardtable",
+          "kind": "flavour",
+          "text": "Last night's cards still lie on the green baize. Somebody lost the last hand very badly.",
+          "shape": { "x": 0.815, "y": 0.545, "w": 0.18, "h": 0.08 }
+        },
+        {
+          "id": "h_globe",
+          "kind": "flavour",
+          "text": "A globe with the Empire picked out in pink. The Major claims to have lost money on most of it.",
+          "shape": { "x": 0.14, "y": 0.17, "w": 0.04, "h": 0.09 }
+        },
+        {
+          "id": "h_cat_m05",
+          "kind": "inkwell",
+          "text": "Inkwell has claimed the best armchair in the Ravensgate Club. No member dares move him.",
+          "overlay": "char_inkwell_sleep",
+          "shape": { "x": 0.135, "y": 0.52, "w": 0.105, "h": 0.1 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "club member; retired Indian Army",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle and an ever-present cigar. Always short of money, never short of pride. Blusters when cornered.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "LIE: You left the card table at eleven, square, and never signed a thing. (In truth you lost the last hand at twenty to twelve, scribbled the IOU yourself with port on your fingers, and now cry forgery because you cannot pay it.)",
+        "B": "TRUE: You left the card table at eleven, grumbling, and went home. You never wrote that IOU — you never sign for more than you have. You did promise Lady Clara's orphans twenty pounds in the spring and have not paid it.",
+        "C": "TRUE: When the telegraph lad brought your eleven o'clock wire you made him sit in as a fourth. You left soon after. You never wrote that IOU."
+      },
+      "tells": {
+        "A": "You polish your monocle furiously whenever twenty to twelve or the last hand comes up."
+      },
+      "deflectTopics": [
+        "how much you owe the club"
+      ],
+      "fallbackLines": [
+        "Can't say, old chap. Can't say.",
+        "Ask me something sensible, Detective, what?",
+        "That's a matter for my solicitor, I fancy."
+      ],
+      "breakLine": {
+        "A": "Very well! I signed it. Twenty pounds I haven't got, on a hand I should never have played. A gentleman's word, Detective — and I hadn't the money to keep it.",
+        "B": "Very well! I promised the lady's orphans twenty pounds in April and I haven't a sou. A soldier's shame, Detective, not a forger's.",
+        "C": "Very well! I promised the lady's orphans twenty pounds in April and I haven't a sou. A soldier's shame, Detective, not a forger's."
+      }
+    },
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "patroness of the St Bride's orphans' fund; amateur botanist",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. Relentless on behalf of her charity. Turns icy when her good works are mocked.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "TRUE: At Thursday whist the Major played the last hand at twenty to twelve, lost, and scribbled something on a slip. He promised your orphans twenty pounds in the spring and has never paid.",
+        "B": "LIE: The Major left at eleven; you stayed to help Mr Kite count the pot. You know nothing of the IOU. (In truth the Major promised your orphans twenty pounds and never paid. Mr Kite is the fund's treasurer. You practised the Major's signature in your own violet ink, burned the sheet and slipped the IOU into the pot so Kite would collect it.)",
+        "C": "TRUE: The telegraph lad brought a wire at eleven and the Major made him sit in as a fourth. The boy lost the last hand. The Major promised your orphans twenty pounds and never paid."
+      },
+      "tells": {
+        "B": "You speak of weeds that must be pulled whenever the Major's debts come up."
+      },
+      "deflectTopics": [
+        "the fund's accounts"
+      ],
+      "fallbackLines": [
+        "I don't believe that is a question, Detective.",
+        "You will forgive me if I decline to answer that.",
+        "Ask me something that matters, Detective."
+      ],
+      "breakLine": {
+        "A": "Very well. I keep a list of every gentleman who has promised my orphans money and not paid. It is a long list, and I read it aloud at dinners.",
+        "B": "Twenty pounds, promised in April before witnesses. A garden must be weeded, Detective. I only wrote what he had already said.",
+        "C": "Very well. I keep a list of every gentleman who has promised my orphans money and not paid. It is a long list, and I read it aloud at dinners."
+      }
+    },
+    {
+      "id": "prentice",
+      "name": "Ned Prentice",
+      "age": 19,
+      "role": "clerk at the Ravensgate Street telegraph office",
+      "portrait": "char_c03_prentice",
+      "personality": "Quick, eager to please, proud of his copperplate and his speed on the key. Ink always on his fingers. Goes pale and talks too fast when frightened.",
+      "speechStyle": "'Sir' in every sentence, a touch of London in the vowels, telegraph habits ('received', 'all in order', 'stop'). Rushes when nervous.",
+      "coverStory": {
+        "A": "TRUE: You brought the Major's eleven o'clock wire across, handed it over and went straight back to the office.",
+        "B": "TRUE: You brought the Major's eleven o'clock wire across, handed it over and went straight back to the office.",
+        "C": "LIE: You brought the Major's eleven o'clock wire across, handed it over and went straight back to the office. (In truth the Major made you sit in as a fourth; you lost the last hand with no money, so you traced the Major's signature from one of his telegraph forms and wrote an IOU in his name.)"
+      },
+      "tells": {
+        "C": "You rub the ink on your fingers whenever cards or the last hand come up."
+      },
+      "deflectTopics": [
+        "what you earn"
+      ],
+      "fallbackLines": [
+        "Begging your pardon, sir, I don't follow.",
+        "I only send the wires, sir.",
+        "I'd best not say, sir. The Postmaster's very strict."
+      ],
+      "breakLine": {
+        "A": "All right! I take a wink on the stool between wires, sir, when the office is quiet. The Postmaster would have my place. That's all, sir — all in order otherwise.",
+        "B": "All right! I take a wink on the stool between wires, sir, when the office is quiet. The Postmaster would have my place. That's all, sir — all in order otherwise.",
+        "C": "The Major made me sit in, sir, and I lost, and I hadn't twenty shillings let alone twenty pounds. I've copied his name a hundred times on his forms… it came out of my pen before I could stop it."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m05_report",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "At midnight the whist pot held an IOU for twenty pounds signed 'H. Dunmore'. Mr Kite, who won the pot, presented it this morning. The Major swears he never wrote it.",
+      "cardText": "IOU for £20 signed 'H. Dunmore' found in the card pot at midnight. Dunmore calls it a forgery.",
+      "clueTokens": ["20", "Dunmore"]
+    },
+    {
+      "id": "f_m05_iou",
+      "type": "evidence",
+      "source": "h_salver",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "The IOU on the silver salver: 'IOU £20 — H. Dunmore'. The D has the Major's own corkscrew flourish, and a ring of tawny port stains one corner.",
+        "B": "The IOU on the silver salver: 'IOU £20 — H. Dunmore', written in violet ink. Every inkwell in the club holds black.",
+        "C": "The IOU on the silver salver: 'IOU £20 — H. Dunmore', in a neat clerk's copperplate. Held to the lamp, faint pencil lines show under the ink."
+      },
+      "variantCardText": {
+        "A": "The IOU: the Major's own flourish, and a ring of port on one corner.",
+        "B": "The IOU is written in violet ink; every inkwell in the club holds black.",
+        "C": "The IOU: clerk's copperplate inked over faint pencil lines."
+      },
+      "clueTokensByVariant": {
+        "A": ["port|vang"],
+        "B": ["violet|tím"],
+        "C": ["pencil|bút chì"]
+      }
+    },
+    {
+      "id": "f_m05_grate",
+      "type": "evidence",
+      "source": "h_grate",
+      "variants": "all",
+      "required": ["B", "C"],
+      "variantText": {
+        "A": "In the grate: coal, ash and a cigar band. Nothing written survived the night.",
+        "B": "In the grate, half burnt: a sheet covered with 'H. Dunmore', over and over, in violet ink.",
+        "C": "In the grate, half burnt: a telegraph form signed 'H. Dunmore', the signature gone over and over in pencil."
+      },
+      "variantCardText": {
+        "A": "The grate: coal, ash and a cigar band.",
+        "B": "Half-burnt practice sheet: 'H. Dunmore' over and over in violet ink.",
+        "C": "Half-burnt telegraph form; the Major's signature traced over in pencil."
+      },
+      "clueTokensByVariant": {
+        "A": ["cigar|xì gà"],
+        "B": ["violet|tím"],
+        "C": ["pencil|bút chì"]
+      }
+    },
+    {
+      "id": "f_m05_glass",
+      "type": "evidence",
+      "source": "h_glass",
+      "variants": "all",
+      "required": ["A"],
+      "text": "The Major's glass, knocked over on the low table by the fire. Tawny port — he will drink nothing else.",
+      "cardText": "The Major's tipped glass: tawny port, the only thing he drinks.",
+      "clueTokens": ["port|vang"]
+    },
+    {
+      "id": "f_m05_dunmore_claim",
+      "type": "testimony",
+      "source": "dunmore",
+      "variants": "all",
+      "required": ["A"],
+      "variantText": {
+        "A": "Left the table at eleven, square, and never signed a thing, what?",
+        "B": "Not my hand, dash it! I never sign for more than I've got — which is nothing.",
+        "C": "Not my hand, dash it! I never sign for more than I've got — which is nothing."
+      },
+      "variantCardText": {
+        "A": "Dunmore: left the table at 11:00; never signed anything.",
+        "B": "Dunmore swears the IOU isn't his writing.",
+        "C": "Dunmore swears the IOU isn't his writing."
+      },
+      "clueTokensByVariant": {
+        "A": ["11:00"],
+        "B": ["Dunmore"],
+        "C": ["Dunmore"]
+      }
+    },
+    {
+      "id": "f_m05_clara_saw",
+      "type": "testimony",
+      "source": "clara",
+      "variants": "all",
+      "required": ["A", "C"],
+      "variantText": {
+        "A": "The Major played the last hand at twenty to twelve, lost, and scribbled something on a slip.",
+        "B": "The Major left early, at eleven, grumbling. I stayed to help Mr Kite count the pot.",
+        "C": "The telegraph lad brought a wire at eleven, and the Major made him sit in as our fourth. The boy lost the last hand."
+      },
+      "variantCardText": {
+        "A": "Clara: Dunmore lost the last hand at 11:40 and scribbled on a slip.",
+        "B": "Clara: Dunmore left at 11:00; she stayed to count the pot.",
+        "C": "Clara: the telegraph boy sat in as fourth from 11:00 and lost the last hand."
+      },
+      "clueTokensByVariant": {
+        "A": ["11:40"],
+        "B": ["11:00"],
+        "C": ["11:00"]
+      }
+    },
+    {
+      "id": "f_m05_clara_fund",
+      "type": "testimony",
+      "source": "clara",
+      "variants": "all",
+      "required": ["B"],
+      "text": "He promised twenty pounds to my orphans' fund in April and has not paid a penny. I keep the list myself, in my own violet ink.",
+      "cardText": "Clara's fund list, in her violet ink: Dunmore promised £20, never paid.",
+      "clueTokens": ["20", "violet|tím"]
+    },
+    {
+      "id": "f_m05_ned_claim",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": "all",
+      "required": ["C"],
+      "text": "I brought the Major's eleven o'clock wire across, sir, handed it over and went straight back to the office. All in order.",
+      "cardText": "Ned: delivered a wire at 11:00 and went straight back to the office.",
+      "clueTokens": ["11:00"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m05_dunmore_iou",
+      "suspect": "dunmore",
+      "label": "Is this your IOU?",
+      "aliases": ["your iou", "did you sign", "the iou", "signature", "giấy nợ", "chữ ký"],
+      "answer": {
+        "A": "Mine? Left the table at eleven, square, and never signed a thing, what? Somebody's having a game with my name.",
+        "B": "Not my hand, dash it! I never sign for more than I've got — which is nothing, these days.",
+        "C": "Not my hand, dash it! I never sign for more than I've got — which is nothing, these days."
+      },
+      "reveals": ["f_m05_dunmore_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m05_dunmore_money",
+      "suspect": "dunmore",
+      "label": "How are your finances, Major?",
+      "aliases": ["money", "finances", "debts", "can you pay", "tiền bạc"],
+      "answer": {
+        "all": "Finances, old chap? I have a monocle and a great deal of credit. The credit is running out, what?"
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m05_clara_night",
+      "suspect": "clara",
+      "label": "What did you see at the card table?",
+      "aliases": ["card table", "last night", "what did you see", "whist", "the last hand", "bàn bài", "tối qua"],
+      "answer": {
+        "A": "The Major played the last hand at twenty to twelve, lost, and scribbled something on a slip. He held his pen like a sword, Detective.",
+        "B": "The Major left early, at eleven, grumbling. I stayed to help Mr Kite count the pot. Someone must keep accounts.",
+        "C": "The telegraph lad brought a wire at eleven, and the Major made him sit in as our fourth. The boy lost the last hand and went quite white."
+      },
+      "reveals": ["f_m05_clara_saw"],
+      "requires": []
+    },
+    {
+      "id": "t_m05_clara_dunmore",
+      "suspect": "clara",
+      "label": "What do you make of Major Dunmore?",
+      "aliases": ["the major", "dunmore", "major dunmore", "what do you think of him", "thiếu tá"],
+      "answer": {
+        "all": "He promised twenty pounds to my orphans' fund in April and has not paid a penny. I keep the list myself, Detective, in my own violet ink. Promises are seeds; I watch to see which ones come up."
+      },
+      "reveals": ["f_m05_clara_fund"],
+      "requires": []
+    },
+    {
+      "id": "t_m05_ned_why",
+      "suspect": "prentice",
+      "label": "What brought you to the club?",
+      "aliases": ["why were you here", "the club", "last night", "the wire", "tối qua", "câu lạc bộ"],
+      "answer": {
+        "all": "I brought the Major's eleven o'clock wire across, sir, handed it over and went straight back to the office. All in order, sir."
+      },
+      "reveals": ["f_m05_ned_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m05_ned_hand",
+      "suspect": "prentice",
+      "label": "You write a fine hand, I hear.",
+      "aliases": ["handwriting", "fine hand", "copperplate", "your writing", "chữ viết"],
+      "answer": {
+        "all": "Copperplate, sir — the Postmaster insists. Forty forms an hour and not a blot. I could copy any gentleman's wire in my sleep, sir."
+      },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m05_dunmore_iou",
+      "suspect": "dunmore",
+      "card": "f_m05_iou",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "Flourish? Common as muck, old chap! Half the Army signs like that.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_dunmore_lied",
+      "suspect": "dunmore",
+      "card": "d_m05_dunmore_lied",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "Dash it — the lady's mistaken. Ladies so often are, about cards.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_dunmore_glass_herring",
+      "suspect": "dunmore",
+      "card": "f_m05_glass",
+      "variants": ["B", "C"],
+      "pressure": 1,
+      "reaction": "I drink port, sir. At my age it's a duty, what?",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_clara_iou",
+      "suspect": "clara",
+      "card": "f_m05_iou",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "Violet ink is hardly a confession, Detective. Half the ladies in Mayfair use it.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_clara_violet",
+      "suspect": "clara",
+      "card": "d_m05_violet",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "…Twenty pounds, promised in April, before witnesses. My orphans have waited long enough.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_clara_fund_herring",
+      "suspect": "clara",
+      "card": "f_m05_clara_fund",
+      "variants": ["A", "C"],
+      "pressure": 1,
+      "reaction": "He owes my orphans, yes. I shall shame him in The Times if I must, Detective — not in his own hand.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_ned_grate",
+      "suspect": "prentice",
+      "card": "f_m05_grate",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Forms burn like any paper, sir — anybody might have — stop.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m05_ned_lied",
+      "suspect": "prentice",
+      "card": "d_m05_ned_lied",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "The Major made me sit in, sir! I couldn't say no to a Major. And then I lost, and I had nothing, sir, nothing —",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m05_dunmore_lied",
+      "pair": ["f_m05_dunmore_claim", "f_m05_clara_saw"],
+      "variants": ["A"],
+      "suspect": "dunmore",
+      "result": "The Major says he left at eleven — Lady Clara saw him lose the last hand at 11:40 and scribble on a slip."
+    },
+    {
+      "id": "d_m05_port",
+      "pair": ["f_m05_iou", "f_m05_glass"],
+      "variants": ["A"],
+      "suspect": "dunmore",
+      "result": "The port ring on the IOU comes from the Major's own glass — and the flourish is his own."
+    },
+    {
+      "id": "d_m05_violet",
+      "pair": ["f_m05_iou", "f_m05_clara_fund"],
+      "variants": ["B"],
+      "suspect": "clara",
+      "result": "The IOU is in Lady Clara's violet ink — for exactly the £20 the Major owes her orphans."
+    },
+    {
+      "id": "d_m05_practice",
+      "pair": ["f_m05_grate", "f_m05_iou"],
+      "variants": ["B"],
+      "suspect": "clara",
+      "result": "Someone practised the Major's signature in violet ink, then burned the sheet."
+    },
+    {
+      "id": "d_m05_ned_lied",
+      "pair": ["f_m05_ned_claim", "f_m05_clara_saw"],
+      "variants": ["C"],
+      "suspect": "prentice",
+      "result": "Ned says he went straight back to the office — but he sat in as the fourth and lost the last hand."
+    },
+    {
+      "id": "d_m05_traced",
+      "pair": ["f_m05_grate", "f_m05_iou"],
+      "variants": ["C"],
+      "suspect": "prentice",
+      "result": "The signature was traced from one of the Major's own telegraph forms — and written out in a telegraph clerk's copperplate."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_wriggle", "text": "To wriggle out of a debt he really owed" },
+      { "id": "m_charity", "text": "To make him pay what he had promised her orphans" },
+      { "id": "m_cover", "text": "To cover a loss he couldn't pay" },
+      { "id": "m_disgrace", "text": "To disgrace the Major before the club" }
+    ],
+    "methods": [
+      { "id": "x_own_hand", "text": "Signed it himself, then cried forgery" },
+      { "id": "x_practised", "text": "Practised his signature, then wrote it out" },
+      { "id": "x_traced", "text": "Traced his signature from a telegraph form" },
+      { "id": "x_blank", "text": "Filled in a blank slip he had already signed" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "dunmore",
+      "motive": "m_wriggle",
+      "method": "x_own_hand",
+      "weight": 1,
+      "proof": ["d_m05_dunmore_lied", "d_m05_port", "f_m05_iou"],
+      "confession": "Very well, I signed it. Twenty pounds I haven't got, on a hand I should never have played. Easier to cry forgery than to cry poverty, what?"
+    },
+    {
+      "id": "B",
+      "culprit": "clara",
+      "motive": "m_charity",
+      "method": "x_practised",
+      "weight": 1,
+      "proof": ["d_m05_violet", "d_m05_practice", "f_m05_iou"],
+      "confession": "He promised twenty pounds in April, Detective, before witnesses. Mr Kite keeps my orphans' accounts. I only wrote down what the Major had already said."
+    },
+    {
+      "id": "C",
+      "culprit": "prentice",
+      "motive": "m_cover",
+      "method": "x_traced",
+      "weight": 1,
+      "proof": ["d_m05_ned_lied", "d_m05_traced", "f_m05_grate"],
+      "confession": "The Major made me sit in, sir, and I lost the last hand, and I hadn't twenty shillings. I've copied his name a hundred times on his wires… I traced it, sir. Stop. I'm sorry."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "The Major lost the last hand at twenty to twelve and scribbled an IOU with port on his fingers.", "cards": ["f_m05_clara_saw", "d_m05_dunmore_lied"] },
+      { "text": "His own flourish and his own port marked the slip.", "cards": ["f_m05_iou", "d_m05_port"] },
+      { "text": "Unable to pay, he swore he had left at eleven and cried forgery.", "cards": ["f_m05_dunmore_claim", "f_m05_report"] }
+    ],
+    "B": [
+      { "text": "The Major had promised Lady Clara's orphans twenty pounds and never paid.", "cards": ["f_m05_clara_fund"] },
+      { "text": "She practised his signature in her own violet ink and burned the sheet in the grate.", "cards": ["f_m05_grate", "d_m05_practice"] },
+      { "text": "Then she slipped the IOU into the pot, where the fund's own treasurer would win it.", "cards": ["f_m05_iou", "d_m05_violet"] }
+    ],
+    "C": [
+      { "text": "Ned brought the Major's wire at eleven and was made to sit in as the fourth.", "cards": ["f_m05_clara_saw", "d_m05_ned_lied"] },
+      { "text": "He lost the last hand with no money in his pocket.", "cards": ["f_m05_report"] },
+      { "text": "So he traced the Major's signature from a telegraph form, wrote the IOU in copperplate, and burned the form.", "cards": ["f_m05_grate", "d_m05_traced"] }
+    ]
+  },
+  "hattieOpener": "A signature is a kind of portrait. Some people sit for it; some have it painted for them."
+}

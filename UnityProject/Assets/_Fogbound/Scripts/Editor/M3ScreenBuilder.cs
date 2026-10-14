@@ -34,7 +34,7 @@ namespace Fogbound.EditorTools
             var (_, back, _) = Header(ui, safe, "ui.me.title");
 
             var (scroll, content) = ui.Scroll("Page", safe, true, 18, 36);
-            UiFactory.Adaptive(scroll, Vector2.zero, Vector2.one, new Vector2(0.15f, 0), new Vector2(0.85f, 1), new Vector4(0, 0, -140, 0));
+            UiFactory.Adaptive(scroll, Vector2.zero, Vector2.one, new Vector2(0.15f, 0), new Vector2(0.85f, 1), new Vector4(0, 0, 0, 140));
             var mast = ui.Image("Masthead", content, UiFactory.Sprite(Ui("ui_masthead_gazette")));
             mast.preserveAspect = true;
             UiFactory.Size(mast, 200);
@@ -51,8 +51,20 @@ namespace Fogbound.EditorTools
             var results = UiFactory.Rect("Results", content);
             UiFactory.Column(results, 16);
             var resultLine = ui.Text("ResultLine", results, TextRole.Body, PaletteToken.Ink, 38, TextAlignmentOptions.Center, "Solved · score 92 · 9 questions · 4:52", "result line");
-            var grid = ui.Text("Grid", results, TextRole.Card, PaletteToken.Ink, 44, TextAlignmentOptions.Center, "🕯️ Fogbound #014 · 4:52 · 🔥7\n🔎🔎🔎🔎⬜\n🧩🧩⬜\n⚖️✅", "share grid");
-            UiFactory.Size(grid, 280);
+            var gridHeader = ui.Text("GridHeader", results, TextRole.Card, PaletteToken.Ink, 40, TextAlignmentOptions.Center, "Fogbound No. 014 · 4:52 · streak 7", "grid header");
+            UiFactory.Size(gridHeader, 60);
+            var gridRows = UiFactory.Rect("Grid", results);
+            UiFactory.Column(gridRows, 8).childAlignment = TextAnchor.UpperCenter;
+            var gRow = UiFactory.Rect("RowTemplate", gridRows);
+            UiFactory.Size(gRow, 64);
+            var grl = UiFactory.Row(gRow, 8);
+            grl.childForceExpandWidth = false;
+            grl.childAlignment = TextAnchor.MiddleCenter;
+            var gIcon = ui.Image("IconTemplate", gRow, UiFactory.Sprite(Ui("ui_icon_magnifier")), PaletteToken.Ink);
+            gIcon.preserveAspect = true;
+            UiFactory.Size(gIcon, 64, 0, 64);
+            gIcon.gameObject.SetActive(false);
+            gRow.gameObject.SetActive(false);
             var shareRow = UiFactory.Rect("ShareRow", results);
             UiFactory.Size(shareRow, 120);
             UiFactory.Row(shareRow, 20);
@@ -133,7 +145,10 @@ namespace Fogbound.EditorTools
             UiFactory.SetRef(screen, "playLabel", playLabel);
             UiFactory.SetRef(screen, "results", results.gameObject);
             UiFactory.SetRef(screen, "resultLine", resultLine);
-            UiFactory.SetRef(screen, "grid", grid);
+            UiFactory.SetRef(screen, "gridHeader", gridHeader);
+            UiFactory.SetRef(screen, "gridRows", gridRows);
+            UiFactory.SetRef(screen, "gridRowTemplate", gRow);
+            UiFactory.SetRef(screen, "gridIconTemplate", gIcon);
             UiFactory.SetRef(screen, "share", share);
             UiFactory.SetRef(screen, "shareImage", shareImage);
             UiFactory.SetRefs(screen, "statValues", statValues);

@@ -1,0 +1,623 @@
+{
+  "schema": 2,
+  "id": "m03_rosin",
+  "chapter": 0,
+  "order": 3,
+  "title": "The Rosin Thief",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "ROSIN STOLEN BEFORE GILDED LARK MATINEE",
+    "summary": "Miss Rosa Delacroix, second violin of the Gilded Lark Theatre, reports her cake of rosin taken from her violin case between noon and one o'clock. Without it, her bow will barely sound. The matinee begins at two.",
+    "briefing": [
+      "A lump of tree-gum, Detective. That's what rosin is. Fiddlers rub it on their bows.",
+      "No rosin, no squeak — and Miss Delacroix says no squeak, no matinee.",
+      "Three of them about the place at luncheon. Curtain's at two."
+    ]
+  },
+  "reports": [
+    "f_m03_report"
+  ],
+  "scenes": [
+    {
+      "id": "dressing",
+      "title": "A Dressing Room, the Gilded Lark",
+      "art": "scene_c02_dressing",
+      "ambience": "amb_dressing_candles",
+      "hotspots": [
+        {
+          "id": "h_case",
+          "kind": "evidence",
+          "fact": "f_m03_case",
+          "shape": { "x": 0.18, "y": 0.43, "w": 0.215, "h": 0.15 }
+        },
+        {
+          "id": "h_rack",
+          "kind": "evidence",
+          "fact": "f_m03_rack",
+          "shape": { "x": 0.37, "y": 0.08, "w": 0.12, "h": 0.34 }
+        },
+        {
+          "id": "h_bouquet",
+          "kind": "evidence",
+          "fact": "f_m03_bouquet",
+          "shape": { "x": 0.49, "y": 0.58, "w": 0.19, "h": 0.17 }
+        },
+        {
+          "id": "h_mirror",
+          "kind": "evidence",
+          "fact": "f_m03_mirror",
+          "shape": { "x": 0.07, "y": 0.02, "w": 0.18, "h": 0.36 }
+        },
+        {
+          "id": "h_trinket",
+          "kind": "evidence",
+          "fact": "f_m03_trinket",
+          "shape": { "x": 0.0, "y": 0.55, "w": 0.07, "h": 0.1 }
+        },
+        {
+          "id": "h_window",
+          "kind": "flavour",
+          "text": "The window is latched from the inside. Nobody reached in from the river side.",
+          "shape": { "x": 0.67, "y": 0.05, "w": 0.13, "h": 0.36 }
+        },
+        {
+          "id": "h_screen",
+          "kind": "flavour",
+          "text": "A painted dressing screen — birds and blossom. Nothing behind it but a draught.",
+          "shape": { "x": 0.49, "y": 0.17, "w": 0.13, "h": 0.4 }
+        },
+        {
+          "id": "h_cat_m03",
+          "kind": "inkwell",
+          "text": "Inkwell has found his way into the theatre and fallen asleep on the velvet. Typical.",
+          "overlay": "char_inkwell_sleep",
+          "shape": { "x": 0.8, "y": 0.78, "w": 0.2, "h": 0.22 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued, gifted, tired of the second desk. Wears green velvet and crimson rouge. Hides hurt behind wit.",
+      "speechStyle": "Dry, cutting one-liners and musical jokes; drops into a soft French phrase (mon Dieu, chérie) when rattled.",
+      "coverStory": {
+        "A": "TRUE: You left your case open at noon and went to luncheon. Coming back early for your music at half past twelve, you saw Reek wheeling the costume rack into the room. At one your rosin was gone.",
+        "B": "TRUE: You left your case open at noon and went to luncheon. At one your rosin was gone. The doorman says Mr Ashby carried the management's flowers up himself at half past twelve.",
+        "C": "LIE: You left your case open at noon, went to luncheon, and at one your rosin was gone. (In truth you have an audition at St James's Hall at two. You wrapped your own rosin in a handkerchief, hid it in your trinket box and cried thief so the matinee would go on without you.)"
+      },
+      "tells": {
+        "C": "You glance at the mirror and the clock whenever two o'clock or your afternoon comes up."
+      },
+      "deflectTopics": [
+        "your plans after the matinee"
+      ],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play second violin. I am used to not being listened to."
+      ],
+      "breakLine": {
+        "A": "Fine! I keep a flask of cognac in my case for the cold. Mr Ashby would fine me a week's wages. There — that is my crime.",
+        "B": "Fine! I keep a flask of cognac in my case for the cold. Mr Ashby would fine me a week's wages. There — that is my crime.",
+        "C": "St James's Hall, at two. A first desk, chérie — a first desk! And the Lark would never have let me go on a matinee day."
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Obsessed with dynamics. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, adagio, pianissimo). Calls the detective 'my dear Detective'. Grows clipped when cornered.",
+      "coverStory": {
+        "A": "TRUE: You were in the pit from noon till one, marking scores in front of the whole brass section.",
+        "B": "LIE: You never set foot in the players' rooms; the call-boy carried the management's flowers up. (In truth you carried them yourself at half past twelve and pocketed Miss Delacroix's rosin, so that her bow would whisper through the adagio as you have always begged.)",
+        "C": "TRUE: You were in the pit from noon till one, marking scores in front of the whole brass section."
+      },
+      "tells": {
+        "B": "You hum the adagio, very softly, whenever the flowers come up."
+      },
+      "deflectTopics": [
+        "your opinion of the second violins"
+      ],
+      "fallbackLines": [
+        "My dear Detective, that question has no tempo at all.",
+        "I conduct an orchestra, not a confessional.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "Very well! I re-mark Miss Delacroix's part in pencil every week — softer, softer — and every week she rubs it out. That is the whole scandal.",
+        "B": "Pianissimo, my dear Detective! Eleven weeks I have begged for a pianissimo. Without rosin she would have had to give me one.",
+        "C": "Very well! I re-mark Miss Delacroix's part in pencil every week — softer, softer — and every week she rubs it out. That is the whole scandal."
+      }
+    },
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Defensive about being thought a thief.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'.",
+      "coverStory": {
+        "A": "LIE: You never set foot in the ladies' dressing room today. (In truth you wheeled the costume rack in at half past twelve and pocketed the rosin: the fly ropes were wet with fog and slipping, and the big drop is in Act Two.)",
+        "B": "TRUE: You wheeled the costume rack in at half past twelve and went straight out again. You touched nothing.",
+        "C": "TRUE: You wheeled the costume rack in at half past twelve and went straight out again. You touched nothing."
+      },
+      "tells": {
+        "A": "You rub your rope-burned palms together whenever the rack or the rosin comes up."
+      },
+      "deflectTopics": [
+        "what you pick up off the floor"
+      ],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "I shift scenery. I don't ask questions.",
+        "Ask someone as was looking."
+      ],
+      "breakLine": {
+        "A": "All right! Ropes was wet as eels and the big drop's in Act Two. A rub of rosin on my palms and they bite. I'd 'ave put it back after.",
+        "B": "All right! I sweep the coins from under the seats after every show and keep 'em. That's salvage, guv, not thieving.",
+        "C": "All right! I sweep the coins from under the seats after every show and keep 'em. That's salvage, guv, not thieving."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m03_report",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "Miss Delacroix left her violin case open on the dressing table at noon and went to luncheon. At one her rosin was gone. The matinee starts at two.",
+      "cardText": "Rosa's rosin vanished from her case between 12:00 and 1:00. Matinee at 2:00.",
+      "clueTokens": ["12:00", "1:00"]
+    },
+    {
+      "id": "f_m03_case",
+      "type": "evidence",
+      "source": "h_case",
+      "variants": "all",
+      "required": ["A", "B"],
+      "text": "Rosa's violin case lies open on the dressing table; the violin is already on its stand in the pit. The little rosin box is empty, its velvet dusted with amber powder.",
+      "cardText": "The rosin box in Rosa's case: empty, dusted with amber powder.",
+      "clueTokens": ["amber|hổ phách"]
+    },
+    {
+      "id": "f_m03_rack",
+      "type": "evidence",
+      "source": "h_rack",
+      "variants": "all",
+      "required": ["A"],
+      "variantText": {
+        "A": "Snagged on the brass rail of the costume rack: tarry hemp fibres from a rope, fresh — and a fleck of amber dust among them.",
+        "B": "The costume rack, wheeled in for the matinee. Nothing caught on it but a stray sequin.",
+        "C": "The costume rack, wheeled in for the matinee. Nothing caught on it but a stray sequin."
+      },
+      "variantCardText": {
+        "A": "Tarry rope fibres and a fleck of amber dust on the costume rack.",
+        "B": "Costume rack: nothing on it but a stray sequin.",
+        "C": "Costume rack: nothing on it but a stray sequin."
+      },
+      "clueTokensByVariant": {
+        "A": ["rope|dây thừng", "amber|hổ phách"],
+        "B": ["sequin|kim sa"],
+        "C": ["sequin|kim sa"]
+      }
+    },
+    {
+      "id": "f_m03_bouquet",
+      "type": "evidence",
+      "source": "h_bouquet",
+      "variants": "all",
+      "required": ["B"],
+      "variantText": {
+        "A": "A bouquet on the floor, carded 'From the Management of the Gilded Lark — with thanks'. Somebody trod on it.",
+        "B": "A bouquet on the floor, carded 'From the Management of the Gilded Lark — with thanks'. Its satin ribbon is dusted with amber powder.",
+        "C": "A bouquet on the floor, carded 'From the Management of the Gilded Lark — with thanks'. Somebody trod on it."
+      },
+      "variantCardText": {
+        "A": "The management's bouquet on the floor, trodden on.",
+        "B": "The management's bouquet; amber dust on its ribbon.",
+        "C": "The management's bouquet on the floor, trodden on."
+      },
+      "clueTokensByVariant": {
+        "A": ["bouquet|bó hoa"],
+        "B": ["amber|hổ phách"],
+        "C": ["bouquet|bó hoa"]
+      }
+    },
+    {
+      "id": "f_m03_mirror",
+      "type": "evidence",
+      "source": "h_mirror",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "Tucked into the mirror frame: the matinee call sheet — 'Strings on stage 1:45 sharp. — J.A.'",
+        "B": "Tucked into the mirror frame: the matinee call sheet — 'Strings on stage 1:45 sharp. — J.A.'",
+        "C": "Tucked into the mirror frame, half hidden: a card — 'St James's Hall. Audition, Saturday, 2 p.m. Miss R. Delacroix.'"
+      },
+      "variantCardText": {
+        "A": "Mirror: matinee call sheet — strings on stage at 1:45.",
+        "B": "Mirror: matinee call sheet — strings on stage at 1:45.",
+        "C": "Mirror: Rosa's audition card — St James's Hall, 2:00 today."
+      },
+      "clueTokensByVariant": {
+        "A": ["1:45"],
+        "B": ["1:45"],
+        "C": ["2:00", "St James"]
+      }
+    },
+    {
+      "id": "f_m03_trinket",
+      "type": "evidence",
+      "source": "h_trinket",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "The brass trinket box: hairpins, a spare tuning peg and a sugared almond.",
+        "B": "The brass trinket box: hairpins, a spare tuning peg and a sugared almond.",
+        "C": "In the brass trinket box, wrapped in a lace handkerchief: a cake of amber rosin with the initials R.D. scratched into it."
+      },
+      "variantCardText": {
+        "A": "Trinket box: hairpins, a tuning peg, a sugared almond.",
+        "B": "Trinket box: hairpins, a tuning peg, a sugared almond.",
+        "C": "Rosa's own rosin, marked R.D., wrapped up in the trinket box."
+      },
+      "clueTokensByVariant": {
+        "A": ["hairpins|kẹp tóc"],
+        "B": ["hairpins|kẹp tóc"],
+        "C": ["R.D."]
+      }
+    },
+    {
+      "id": "f_m03_rosa_who",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "required": ["A", "B"],
+      "variantText": {
+        "A": "I came back early for my music at half past twelve and passed Reek wheeling the costume rack in here.",
+        "B": "The doorman says Mr Ashby carried the management's flowers up himself, at half past twelve. Himself, chérie.",
+        "C": "Ask that stagehand. Reek takes anything that isn't nailed down."
+      },
+      "variantCardText": {
+        "A": "Rosa saw Reek wheel the costume rack in at 12:30.",
+        "B": "Rosa: the doorman saw Ashby carry the flowers up at 12:30.",
+        "C": "Rosa blames Reek: 'he takes anything not nailed down'."
+      },
+      "clueTokensByVariant": {
+        "A": ["12:30", "Reek"],
+        "B": ["12:30", "Ashby"],
+        "C": ["Reek"]
+      }
+    },
+    {
+      "id": "f_m03_ashby_claim",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": "all",
+      "required": ["B"],
+      "variantText": {
+        "A": "From noon till one I was in the pit marking scores, my dear Detective — before the entire brass section.",
+        "B": "I never set foot in the players' rooms, my dear Detective. The call-boy carried the flowers.",
+        "C": "From noon till one I was in the pit marking scores, my dear Detective — before the entire brass section."
+      },
+      "variantCardText": {
+        "A": "Ashby: in the pit 12:00–1:00, marking scores before witnesses.",
+        "B": "Ashby: never entered the room; the call-boy carried the flowers.",
+        "C": "Ashby: in the pit 12:00–1:00, marking scores before witnesses."
+      },
+      "clueTokensByVariant": {
+        "A": ["12:00"],
+        "B": ["never|không"],
+        "C": ["12:00"]
+      }
+    },
+    {
+      "id": "f_m03_reek_claim",
+      "type": "testimony",
+      "source": "reek",
+      "variants": "all",
+      "required": ["A"],
+      "variantText": {
+        "A": "Never set foot in the ladies' room today, guv.",
+        "B": "Wheeled the rack in at 'alf past twelve and straight out again, guv. Didn't touch nothing.",
+        "C": "Wheeled the rack in at 'alf past twelve and straight out again, guv. Didn't touch nothing."
+      },
+      "variantCardText": {
+        "A": "Reek: never entered the dressing room today.",
+        "B": "Reek: wheeled the rack in at 12:30, straight out again.",
+        "C": "Reek: wheeled the rack in at 12:30, straight out again."
+      },
+      "clueTokensByVariant": {
+        "A": ["never|không"],
+        "B": ["12:30"],
+        "C": ["12:30"]
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m03_rosa_who",
+      "suspect": "rosa",
+      "label": "Who came in while you were out?",
+      "aliases": ["who came in", "while you were out", "anyone", "who was here", "ai đã vào", "ai vào"],
+      "answer": {
+        "A": "I came back early for my music at half past twelve and passed Reek wheeling the costume rack in here. He looked at my case the way a gull looks at a pie.",
+        "B": "Nobody I saw. But the doorman says Mr Ashby carried the management's flowers up himself, at half past twelve. Himself, chérie. He has never carried anything heavier than a baton.",
+        "C": "Ask that stagehand. Reek takes anything that isn't nailed down. Mon Dieu, it is obvious."
+      },
+      "reveals": ["f_m03_rosa_who"],
+      "requires": []
+    },
+    {
+      "id": "t_m03_rosa_plans",
+      "suspect": "rosa",
+      "label": "What are your plans this afternoon?",
+      "aliases": ["plans", "this afternoon", "after luncheon", "two o'clock", "chiều nay"],
+      "answer": {
+        "A": "The matinee, then a chop and bed. Thrilling, isn't it?",
+        "B": "The matinee, then a chop and bed. Thrilling, isn't it?",
+        "C": "The matinee, chérie. What else? I live for Mr Ashby's matinees."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m03_ashby_where",
+      "suspect": "ashby",
+      "label": "Where were you from noon till one?",
+      "aliases": ["where were you", "noon", "luncheon", "alibi", "ông ở đâu", "buổi trưa"],
+      "answer": {
+        "A": "In the pit, my dear Detective, marking scores before the entire brass section. They watched me cross out their crescendos with great bitterness.",
+        "B": "I never set foot in the players' rooms, my dear Detective. It is not done. The call-boy carried the flowers.",
+        "C": "In the pit, my dear Detective, marking scores before the entire brass section. They watched me cross out their crescendos with great bitterness."
+      },
+      "reveals": ["f_m03_ashby_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m03_ashby_rosa",
+      "suspect": "ashby",
+      "label": "What do you think of Miss Delacroix's playing?",
+      "aliases": ["her playing", "miss delacroix", "rosa", "is she good", "cô delacroix"],
+      "answer": {
+        "all": "Gifted, my dear Detective — and loud. She saws at the adagio like a carpenter at a plank. Pianissimo, I beg her. Pianissimo! She never hears me."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m03_reek_where",
+      "suspect": "reek",
+      "label": "Were you in this room today?",
+      "aliases": ["were you here", "this room", "the rack", "where were you", "anh có vào", "ở đâu"],
+      "answer": {
+        "A": "Never set foot in the ladies' room today, guv. Not my place.",
+        "B": "Wheeled the rack in at 'alf past twelve and straight out again, guv. Didn't touch nothing.",
+        "C": "Wheeled the rack in at 'alf past twelve and straight out again, guv. Didn't touch nothing."
+      },
+      "reveals": ["f_m03_reek_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m03_reek_work",
+      "suspect": "reek",
+      "label": "What's your work today?",
+      "aliases": ["work", "your job", "ropes", "the drop", "công việc"],
+      "answer": {
+        "all": "Fly ropes, guv. They're wet through with the river fog — slippery as eels — and the big drop's in Act Two. Bad day for it."
+      },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m03_reek_rack",
+      "suspect": "reek",
+      "card": "f_m03_rack",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "Fibres? 'Alf this theatre's made of rope, guv.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_reek_lied",
+      "suspect": "reek",
+      "card": "d_m03_reek_lied",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "All right, I wheeled the rack in. In and out. Don't make me a thief for doing my job.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_reek_rack_herring",
+      "suspect": "reek",
+      "card": "f_m03_rack",
+      "variants": ["B", "C"],
+      "pressure": 1,
+      "reaction": "Wheeled it in and out, guv. Didn't stop to sniff the scent bottles.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_ashby_bouquet",
+      "suspect": "ashby",
+      "card": "f_m03_bouquet",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "The management's flowers. Someone must carry them, my dear Detective.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_ashby_lied",
+      "suspect": "ashby",
+      "card": "d_m03_ashby_lied",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "Very well! I went up. One cannot conduct a pianissimo with a section that saws.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_ashby_case_herring",
+      "suspect": "ashby",
+      "card": "f_m03_case",
+      "variants": ["A", "C"],
+      "pressure": 1,
+      "reaction": "Rosin, my dear Detective, is for the bow. I conduct with a baton.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_rosa_trinket",
+      "suspect": "rosa",
+      "card": "f_m03_trinket",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Mon Dieu — someone put it there to shame me!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m03_rosa_hidden",
+      "suspect": "rosa",
+      "card": "d_m03_hidden",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "…It was only for one afternoon. One!",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m03_reek_lied",
+      "pair": ["f_m03_reek_claim", "f_m03_rosa_who"],
+      "variants": ["A"],
+      "suspect": "reek",
+      "result": "Reek swears he never came in — but Rosa passed him wheeling the rack into this room at 12:30."
+    },
+    {
+      "id": "d_m03_fibres",
+      "pair": ["f_m03_rack", "f_m03_case"],
+      "variants": ["A"],
+      "suspect": "reek",
+      "result": "Rope fibres with rosin dust among them — the rosin left this room in a rope man's hands."
+    },
+    {
+      "id": "d_m03_ashby_lied",
+      "pair": ["f_m03_ashby_claim", "f_m03_rosa_who"],
+      "variants": ["B"],
+      "suspect": "ashby",
+      "result": "Ashby says the call-boy carried the flowers — but the doorman saw him carry them up himself at 12:30."
+    },
+    {
+      "id": "d_m03_ribbon",
+      "pair": ["f_m03_bouquet", "f_m03_case"],
+      "variants": ["B"],
+      "suspect": "ashby",
+      "result": "Rosin dust on the ribbon of the very flowers Ashby carried in."
+    },
+    {
+      "id": "d_m03_hidden",
+      "pair": ["f_m03_trinket", "f_m03_report"],
+      "variants": ["C"],
+      "suspect": "rosa",
+      "result": "The 'stolen' rosin is wrapped up in Rosa's own trinket box."
+    },
+    {
+      "id": "d_m03_audition",
+      "pair": ["f_m03_mirror", "f_m03_report"],
+      "variants": ["C"],
+      "suspect": "rosa",
+      "result": "No rosin, no matinee — and Rosa is free for her audition at St James's Hall at 2:00."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_grip", "text": "To keep a grip on the wet fly ropes" },
+      { "id": "m_soften", "text": "To make her play more softly" },
+      { "id": "m_escape", "text": "To miss the matinee for an audition" },
+      { "id": "m_resell", "text": "To sell it to another player" }
+    ],
+    "methods": [
+      { "id": "x_rack", "text": "Pocketed it while wheeling in the costume rack" },
+      { "id": "x_flowers", "text": "Took it while delivering the flowers" },
+      { "id": "x_hid", "text": "Hid it in her own trinket box" },
+      { "id": "x_window", "text": "Reached in through the window" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "reek",
+      "motive": "m_grip",
+      "method": "x_rack",
+      "weight": 1,
+      "proof": ["d_m03_reek_lied", "d_m03_fibres", "f_m03_rack"],
+      "confession": "Ropes was wet as eels, guv, and the big drop's in Act Two. One slip and there's a backcloth on the chorus. A rub of rosin and my hands bite. I'd 'ave put it back."
+    },
+    {
+      "id": "B",
+      "culprit": "ashby",
+      "motive": "m_soften",
+      "method": "x_flowers",
+      "weight": 1,
+      "proof": ["d_m03_ashby_lied", "d_m03_ribbon", "f_m03_bouquet"],
+      "confession": "Eleven weeks, my dear Detective, I have begged that woman for a pianissimo. Without rosin her bow could only whisper. For one adagio, the Lark would have sounded as I hear it."
+    },
+    {
+      "id": "C",
+      "culprit": "rosa",
+      "motive": "m_escape",
+      "method": "x_hid",
+      "weight": 1,
+      "proof": ["d_m03_hidden", "d_m03_audition", "f_m03_trinket"],
+      "confession": "A first desk at St James's Hall, chérie, auditioning at two — on a matinee day. No rosin, no Rosa. Fifteen years at the second desk teaches a woman to improvise."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "At half past twelve Reek wheeled the costume rack in — Rosa passed him on her way back for her music.", "cards": ["f_m03_rosa_who", "d_m03_reek_lied"] },
+      { "text": "With the fly ropes wet and slipping, he pocketed her rosin to rub on his palms.", "cards": ["f_m03_case", "f_m03_report"] },
+      { "text": "Rope fibres and a fleck of rosin caught on the rack's rail as he wheeled it out.", "cards": ["f_m03_rack", "d_m03_fibres"] }
+    ],
+    "B": [
+      { "text": "At half past twelve Ashby carried the management's flowers up himself — the doorman saw him.", "cards": ["f_m03_rosa_who", "d_m03_ashby_lied"] },
+      { "text": "He slipped Rosa's rosin into his pocket, so her bow would whisper through his adagio.", "cards": ["f_m03_case", "f_m03_report"] },
+      { "text": "The rosin dust on his gloves came off on the bouquet's ribbon.", "cards": ["f_m03_bouquet", "d_m03_ribbon"] }
+    ],
+    "C": [
+      { "text": "Rosa had an audition at St James's Hall at two — the very hour of the matinee.", "cards": ["f_m03_mirror", "d_m03_audition"] },
+      { "text": "At noon she wrapped her own rosin in a handkerchief and hid it in her trinket box.", "cards": ["f_m03_trinket", "d_m03_hidden"] },
+      { "text": "Then she cried thief and pointed at the stagehand, so the Lark would play on without her.", "cards": ["f_m03_rosa_who", "f_m03_report"] }
+    ]
+  },
+  "hattieOpener": "Rosin is only pine sap, boiled and set. It is astonishing what people will do for a little grip."
+}

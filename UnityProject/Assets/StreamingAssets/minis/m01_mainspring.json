@@ -1,0 +1,595 @@
+{
+  "schema": 2,
+  "id": "m01_mainspring",
+  "chapter": 0,
+  "order": 1,
+  "title": "The Missing Mainspring",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "MAINSPRING VANISHES FROM FETTER LANE BENCH",
+    "summary": "A new blued-steel mainspring, ordered for a gentleman's repeater watch, disappeared from the workshop of Harrow & Niece, 14 Fetter Lane, between eight and nine this morning. The customer calls at noon.",
+    "briefing": [
+      "Not a Yard matter, strictly, Detective. Miss Harrow asked for you by name.",
+      "One little coil of steel, two guineas' worth, gone off her bench inside an hour.",
+      "Three people in the house this morning. The customer comes at noon — make it quick."
+    ]
+  },
+  "reports": [
+    "f_m01_missing"
+  ],
+  "scenes": [
+    {
+      "id": "workshop",
+      "title": "The Workshop, Fetter Lane",
+      "art": "scene_c01_workshop",
+      "ambience": "amb_workshop_tick",
+      "hotspots": [
+        {
+          "id": "h_bench",
+          "kind": "evidence",
+          "fact": "f_m01_paper",
+          "shape": { "x": 0.85, "y": 0.58, "w": 0.14, "h": 0.09 }
+        },
+        {
+          "id": "h_basket",
+          "kind": "evidence",
+          "fact": "f_m01_basket",
+          "shape": { "x": 0.49, "y": 0.55, "w": 0.065, "h": 0.13 }
+        },
+        {
+          "id": "h_duster",
+          "kind": "evidence",
+          "fact": "f_m01_duster",
+          "shape": { "x": 0.5, "y": 0.37, "w": 0.04, "h": 0.15 }
+        },
+        {
+          "id": "h_dome",
+          "kind": "flavour",
+          "text": "The customer's repeater waits under its glass dome, silent without its new spring.",
+          "shape": { "x": 0.195, "y": 0.29, "w": 0.06, "h": 0.13 }
+        },
+        {
+          "id": "h_yard",
+          "kind": "flavour",
+          "text": "The yard door stands open to let the stove draw. The frost on the step outside is unbroken — nobody came or went that way this morning.",
+          "shape": { "x": 0.7, "y": 0.04, "w": 0.16, "h": 0.56 }
+        },
+        {
+          "id": "h_cat_m01",
+          "kind": "inkwell",
+          "text": "Inkwell is curled on the stool, guarding nothing in particular.",
+          "overlay": "char_inkwell_sit",
+          "shape": { "x": 0.74, "y": 0.72, "w": 0.11, "h": 0.16 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "lottie",
+      "name": "Charlotte \"Lottie\" Harrow",
+      "age": 22,
+      "role": "apprentice clockmaker; lives upstairs",
+      "portrait": "char_c01_lottie",
+      "personality": "Bright, quick, proud, impatient at being called 'girl'. Hates to be caught in a mistake at her own bench.",
+      "speechStyle": "Short sharp sentences. Technical words about clocks (mainspring, temper, escapement). Never gushes.",
+      "coverStory": {
+        "A": "TRUE: You laid the new mainspring on your bench at eight and went upstairs to dress. You heard the shop bell at a quarter past eight. At nine the spring was gone.",
+        "B": "LIE: You laid the new mainspring on your bench at eight, went upstairs to dress and found it gone at nine. (In truth you wound it too fast at half past seven and it snapped. You hid the pieces under the shavings in the wastebasket, left the empty paper on the bench and cried thief to buy time before the customer came.)",
+        "C": "TRUE: You laid the new mainspring on your bench at eight and went upstairs to dress. About half past eight you heard Mrs Pymm humming a hymn in the workshop below. At nine the spring was gone."
+      },
+      "tells": {
+        "B": "You talk too fast about how springs are wound whenever the wastebasket or half past seven comes up."
+      },
+      "deflectTopics": [
+        "how fast you wind a new spring"
+      ],
+      "fallbackLines": [
+        "I've a repeater to finish by noon, Detective. Ask me something useful.",
+        "That's not a question. That's noise.",
+        "Springs don't walk. Find out who carried it."
+      ],
+      "breakLine": {
+        "A": "Fine! I was upstairs re-drawing an escapement, not dressing. I lose the hour when I draw. That is all.",
+        "B": "It bit. I wound it too fast and it bit, and two guineas went to scrap in my hands. I only wanted till noon to think.",
+        "C": "Fine! I was upstairs re-drawing an escapement, not dressing. I lose the hour when I draw. That is all."
+      }
+    },
+    {
+      "id": "crane",
+      "name": "Silas Crane",
+      "age": 54,
+      "role": "moneylender and pawnbroker of Holborn",
+      "portrait": "char_c01_crane",
+      "personality": "Oily-polite, calls everyone 'my friend', turns cold and precise when cornered. Believes every debt entitles him to something.",
+      "speechStyle": "Smooth, slightly florid. Rounds every answer off with reassurance. Drops the warmth entirely when angry.",
+      "coverStory": {
+        "A": "LIE: You called about the shop's account at a quarter past eight and waited in the shop front like a gentleman. You never entered the workshop. (In truth Mrs Pymm left you waiting in the workshop; you pocketed the spring as 'security' for the eleven pounds owed and wiped your oily fingers on your own calling card.)",
+        "B": "TRUE: You were in Holborn opening your shutters all morning. You called here yesterday afternoon about the eleven pounds owing and left your card.",
+        "C": "TRUE: You were in Holborn opening your shutters all morning. You called here yesterday afternoon about the eleven pounds owing and left your card."
+      },
+      "tells": {
+        "A": "You pat your waistcoat pocket whenever the spring is mentioned."
+      },
+      "deflectTopics": [
+        "your other clients"
+      ],
+      "fallbackLines": [
+        "I'll not answer that, my friend.",
+        "Ask me something sensible, Detective.",
+        "A man in my line hears a great deal of nonsense. That was some of it."
+      ],
+      "breakLine": {
+        "A": "Security, my friend! Eleven pounds owing since Michaelmas. I took a little steel against it. You'd have done the same.",
+        "B": "Very well. I'd have taken that spring as security if I'd thought of it. I did not think of it. More's the pity.",
+        "C": "Very well. I'd have taken that spring as security if I'd thought of it. I did not think of it. More's the pity."
+      }
+    },
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper at Harrow & Niece",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout. Widowed; still grieves her Albert. Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "TRUE: You let Mr Crane in at a quarter past eight. He insisted on waiting in the workshop for Miss Lottie. You went back to your scullery.",
+        "B": "TRUE: It was quiet till half past seven, when you heard a twang from the workshop and Miss Lottie swearing. You stayed in your scullery.",
+        "C": "LIE: You were in your scullery all morning and never dust the workshop. (In truth you dusted Lottie's bench at half past eight, humming, and swept the spring into your duster to mend your late husband Albert's carriage clock.)"
+      },
+      "tells": {
+        "C": "You smooth your apron and start on scripture whenever the duster or the workshop comes up."
+      },
+      "deflectTopics": [
+        "your late husband's clock"
+      ],
+      "fallbackLines": [
+        "Oh, sir, I'm sure I don't know.",
+        "The Lord sees all, Detective, and I've nothing to add to that.",
+        "I only keep the house, sir. I never touch the clocks."
+      ],
+      "breakLine": {
+        "A": "My Albert's clock, sir — I've priced springs, I'll own it. But I'd never take one. Never.",
+        "B": "My Albert's clock, sir — I've priced springs, I'll own it. But I'd never take one. Never.",
+        "C": "Five years that clock's been silent on my mantel, sir. I only meant to borrow the spring and have one copied… I'd have put it back by Friday."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m01_missing",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "Miss Harrow says the new mainspring lay coiled in its paper on her bench at eight. At nine it was gone. The customer collects his repeater at noon.",
+      "cardText": "Lottie: spring on her bench at 8:00, gone by 9:00. Customer due at noon.",
+      "clueTokens": ["8:00", "9:00"]
+    },
+    {
+      "id": "f_m01_paper",
+      "type": "evidence",
+      "source": "h_bench",
+      "variants": "all",
+      "required": true,
+      "text": "Among the brass filings on Lottie's bench: the oiled paper the spring came in, unfolded and empty, with a smear of fresh clock oil.",
+      "cardText": "Empty spring paper on Lottie's bench, smeared with clock oil.",
+      "clueTokens": ["oil|dầu"]
+    },
+    {
+      "id": "f_m01_basket",
+      "type": "evidence",
+      "source": "h_basket",
+      "variants": "all",
+      "required": ["A", "B"],
+      "variantText": {
+        "A": "On top of the shavings in the wastebasket: a calling card — 'S. Crane, Loans & Pledges, Holborn' — with a thumb-smear of fresh clock oil, as if someone wiped his fingers on it.",
+        "B": "Under the shavings in the wastebasket: two curls of blued steel, snapped clean. New steel — the blue hasn't a scratch on it.",
+        "C": "In the wastebasket: a calling card — 'S. Crane, Loans & Pledges, Holborn' — grey with a day's dust and a teacup ring."
+      },
+      "variantCardText": {
+        "A": "Crane's calling card in the basket, smeared with fresh clock oil.",
+        "B": "Two curls of new blued steel, snapped clean, hidden under the shavings.",
+        "C": "Crane's calling card in the basket, grey with a day's dust."
+      },
+      "clueTokensByVariant": {
+        "A": ["Crane", "oil|dầu"],
+        "B": ["snapped|gãy"],
+        "C": ["Crane", "dust|bụi"]
+      }
+    },
+    {
+      "id": "f_m01_duster",
+      "type": "evidence",
+      "source": "h_duster",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "Mrs Pymm's duster, hung on the stove rail to dry. Clean and folded — it hasn't been near a workbench today.",
+        "B": "Mrs Pymm's duster, hung on the stove rail to dry. Clean and folded — it hasn't been near a workbench today.",
+        "C": "Mrs Pymm's duster, hung on the stove rail. It is gritty with brass filings and streaked with clock oil."
+      },
+      "variantCardText": {
+        "A": "Pymm's duster on the stove rail — clean today.",
+        "B": "Pymm's duster on the stove rail — clean today.",
+        "C": "Pymm's duster: gritty with brass filings, streaked with clock oil."
+      },
+      "clueTokensByVariant": {
+        "A": ["clean|sạch"],
+        "B": ["clean|sạch"],
+        "C": ["brass|đồng thau", "oil|dầu"]
+      }
+    },
+    {
+      "id": "f_m01_lottie_upstairs",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "Upstairs dressing from eight till nine. The shop bell rang at a quarter past eight — a caller.",
+        "B": "Upstairs dressing from eight till nine. The house was quiet as a church.",
+        "C": "Upstairs dressing from eight till nine. About half past eight I heard Mrs Pymm humming a hymn — in the workshop, right under my floor."
+      },
+      "variantCardText": {
+        "A": "Lottie: upstairs 8:00–9:00; the shop bell rang at 8:15.",
+        "B": "Lottie: upstairs 8:00–9:00; heard nothing.",
+        "C": "Lottie heard Pymm humming in the workshop at 8:30."
+      },
+      "clueTokensByVariant": {
+        "A": ["8:15"],
+        "B": ["8:00"],
+        "C": ["8:30", "Pymm"]
+      }
+    },
+    {
+      "id": "f_m01_crane_claim",
+      "type": "testimony",
+      "source": "crane",
+      "variants": "all",
+      "required": ["A"],
+      "variantText": {
+        "A": "I called about the account at a quarter past eight, my friend, and waited in the shop front like a gentleman. I never set foot in the workshop.",
+        "B": "In Holborn opening my shutters at eight, my friend. I called here yesterday afternoon and left my card.",
+        "C": "In Holborn opening my shutters at eight, my friend. I called here yesterday afternoon and left my card."
+      },
+      "variantCardText": {
+        "A": "Crane: called at 8:15, waited in the shop front, never entered the workshop.",
+        "B": "Crane: in Holborn all morning; called yesterday and left his card.",
+        "C": "Crane: in Holborn all morning; called yesterday and left his card."
+      },
+      "clueTokensByVariant": {
+        "A": ["8:15"],
+        "B": ["Holborn"],
+        "C": ["Holborn"]
+      }
+    },
+    {
+      "id": "f_m01_crane_debt",
+      "type": "testimony",
+      "source": "crane",
+      "variants": "all",
+      "text": "Eleven pounds owing on the shop's account since Michaelmas, my friend. A man is entitled to a little security, wouldn't you say?",
+      "cardText": "Crane: the shop owes him £11; he wants 'a little security'.",
+      "clueTokens": ["11"]
+    },
+    {
+      "id": "f_m01_pymm_morning",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "I let Mr Crane in at a quarter past eight, sir. He would wait in the workshop for Miss Lottie, though I told him she was dressing. I went back to my scullery.",
+        "B": "Quiet as the grave till half past seven, sir — then such a twang from the workshop, and a word from Miss Lottie I'll not repeat.",
+        "C": "In my scullery all morning, sir, scrubbing. I never dust the workshop — Miss Lottie won't have it."
+      },
+      "variantCardText": {
+        "A": "Pymm left Crane waiting alone in the workshop at 8:15.",
+        "B": "Pymm heard a twang and Lottie swearing in the workshop at 7:30.",
+        "C": "Pymm: in the scullery all morning; never dusts the workshop."
+      },
+      "clueTokensByVariant": {
+        "A": ["8:15", "Crane"],
+        "B": ["7:30"],
+        "C": ["never|không bao giờ"]
+      }
+    },
+    {
+      "id": "f_m01_pymm_clock",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "herring": true,
+      "text": "My Albert's carriage clock hasn't ticked since he passed, sir. A new spring is two guineas — more than I see in a month.",
+      "cardText": "Pymm longs to mend her late Albert's clock; a spring costs two guineas.",
+      "clueTokens": ["Albert"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m01_lottie_morning",
+      "suspect": "lottie",
+      "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "upstairs", "sáng nay", "ở đâu"],
+      "answer": {
+        "A": "Upstairs dressing, eight till nine. The shop bell rang at a quarter past eight — a caller. Mrs Pymm went.",
+        "B": "Upstairs dressing, eight till nine. The house was quiet as a church. Then I came down and it was gone.",
+        "C": "Upstairs dressing, eight till nine. About half past eight I heard Mrs Pymm humming a hymn — in the workshop, right under my floor."
+      },
+      "reveals": ["f_m01_lottie_upstairs"],
+      "requires": []
+    },
+    {
+      "id": "t_m01_lottie_spring",
+      "suspect": "lottie",
+      "label": "Tell me about the spring.",
+      "aliases": ["the spring", "mainspring", "about the spring", "repeater", "customer", "lò xo", "dây cót"],
+      "answer": {
+        "all": "Blued steel, tempered in Coventry, two guineas. You wind a new one slowly or it bites. Mr Quill wants his repeater at noon, and he is not a forgiving man."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m01_crane_morning",
+      "suspect": "crane",
+      "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "when did you call", "sáng nay", "ở đâu"],
+      "answer": {
+        "A": "I called about the account at a quarter past eight, my friend, and waited in the shop front like a gentleman. I never set foot in the workshop. Why should I?",
+        "B": "In Holborn opening my shutters at eight, my friend. I called here yesterday afternoon and left my card. Business keeps hours.",
+        "C": "In Holborn opening my shutters at eight, my friend. I called here yesterday afternoon and left my card. Business keeps hours."
+      },
+      "reveals": ["f_m01_crane_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m01_crane_account",
+      "suspect": "crane",
+      "label": "What business have you with the shop?",
+      "aliases": ["business", "account", "debt", "money", "owe", "khoản nợ", "nợ"],
+      "answer": {
+        "all": "Eleven pounds owing on the shop's account since Michaelmas, my friend. A man is entitled to a little security, wouldn't you say?"
+      },
+      "reveals": ["f_m01_crane_debt"],
+      "requires": []
+    },
+    {
+      "id": "t_m01_pymm_morning",
+      "suspect": "pymm",
+      "label": "What did you see this morning?",
+      "aliases": ["this morning", "what did you see", "what did you hear", "where were you", "sáng nay", "bà thấy gì"],
+      "answer": {
+        "A": "I let Mr Crane in at a quarter past eight, sir. He would wait in the workshop for Miss Lottie, though I told him she was dressing. I went back to my scullery.",
+        "B": "Quiet as the grave till half past seven, sir — then such a twang from the workshop, and a word from Miss Lottie I'll not repeat.",
+        "C": "In my scullery all morning, sir, scrubbing. I never dust the workshop — Miss Lottie won't have it. 'Let every thing be done decently and in order.'"
+      },
+      "reveals": ["f_m01_pymm_morning"],
+      "requires": []
+    },
+    {
+      "id": "t_m01_pymm_family",
+      "suspect": "pymm",
+      "label": "Tell me about your family.",
+      "aliases": ["family", "husband", "albert", "your clock", "gia đình"],
+      "answer": {
+        "all": "Only my Tommy now, sir, and my Albert's carriage clock on the mantel. It hasn't ticked since he passed. A new spring's two guineas — more than I see in a month."
+      },
+      "reveals": ["f_m01_pymm_clock"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m01_crane_card",
+      "suspect": "crane",
+      "card": "f_m01_basket",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "My card? I… may have taken out my handkerchief. Oil gets everywhere in these places, my friend.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_crane_lied",
+      "suspect": "crane",
+      "card": "d_m01_crane_lied",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "Mrs Pymm talks too much. Very well — I stood by the bench a minute. A minute, my friend.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_crane_card_herring",
+      "suspect": "crane",
+      "card": "f_m01_basket",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Yesterday's card, my friend, with yesterday's dust on it. I do my business in daylight.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_crane_debt_herring",
+      "suspect": "crane",
+      "card": "f_m01_crane_debt",
+      "variants": ["B", "C"],
+      "pressure": 1,
+      "reaction": "A debt is not a theft, my friend. If it were, all London would be in gaol.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_lottie_basket",
+      "suspect": "lottie",
+      "card": "f_m01_basket",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "Off-cuts. Old practice springs. I snap them all the time.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_lottie_lied",
+      "suspect": "lottie",
+      "card": "d_m01_lottie_lied",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "Mrs Pymm hears twangs in her sleep. …Don't look at me like that.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_pymm_duster",
+      "suspect": "pymm",
+      "card": "f_m01_duster",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Filings get on everything, sir — they walk about the house on Miss Lottie's boots!",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_pymm_lied",
+      "suspect": "pymm",
+      "card": "d_m01_pymm_lied",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "Humming? Oh — the Lord forgive me, I may have looked in. Only to look, sir.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m01_pymm_clock_herring",
+      "suspect": "pymm",
+      "card": "f_m01_pymm_clock",
+      "variants": ["A", "B"],
+      "pressure": 1,
+      "reaction": "My Albert's clock is my own sorrow, sir. I'd sooner it never ticked than mend it with stolen steel.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m01_crane_lied",
+      "pair": ["f_m01_crane_claim", "f_m01_pymm_morning"],
+      "variants": ["A"],
+      "suspect": "crane",
+      "result": "Crane swears he never entered the workshop — but Mrs Pymm left him waiting there, alone, at 8:15."
+    },
+    {
+      "id": "d_m01_oily_card",
+      "pair": ["f_m01_basket", "f_m01_paper"],
+      "variants": ["A"],
+      "suspect": "crane",
+      "result": "The clock oil on Crane's card matches the oil on the spring's paper. He handled the spring."
+    },
+    {
+      "id": "d_m01_lottie_lied",
+      "pair": ["f_m01_missing", "f_m01_pymm_morning"],
+      "variants": ["B"],
+      "suspect": "lottie",
+      "result": "Lottie says the spring lay whole at 8:00 — but Mrs Pymm heard it snap in the workshop at 7:30."
+    },
+    {
+      "id": "d_m01_snapped",
+      "pair": ["f_m01_basket", "f_m01_paper"],
+      "variants": ["B"],
+      "suspect": null,
+      "result": "No thief took it. The spring snapped, and the pieces were hidden under the shavings beside its empty paper."
+    },
+    {
+      "id": "d_m01_pymm_lied",
+      "pair": ["f_m01_pymm_morning", "f_m01_lottie_upstairs"],
+      "variants": ["C"],
+      "suspect": "pymm",
+      "result": "Mrs Pymm says she never set foot in the workshop — but Lottie heard her humming there at 8:30."
+    },
+    {
+      "id": "d_m01_duster",
+      "pair": ["f_m01_duster", "f_m01_paper"],
+      "variants": ["C"],
+      "suspect": "pymm",
+      "result": "Brass filings and clock oil on Mrs Pymm's duster — she dusted Lottie's bench, right where the spring lay."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_surety", "text": "To hold it against an unpaid debt" },
+      { "id": "m_hide_mistake", "text": "To hide a costly mistake" },
+      { "id": "m_keepsake", "text": "To mend a beloved keepsake" },
+      { "id": "m_resale", "text": "To sell it to another clockmaker" }
+    ],
+    "methods": [
+      { "id": "x_pocketed", "text": "Pocketed it while left alone in the workshop" },
+      { "id": "x_staged", "text": "Broke it, hid the pieces and cried thief" },
+      { "id": "x_duster", "text": "Swept it into a duster while 'tidying'" },
+      { "id": "x_yard", "text": "Slipped in and out by the yard door" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "crane",
+      "motive": "m_surety",
+      "method": "x_pocketed",
+      "weight": 1,
+      "proof": ["d_m01_crane_lied", "d_m01_oily_card", "f_m01_basket"],
+      "confession": "Security, my friend. Eleven pounds owing since Michaelmas, and that spring lying there doing nothing. I'd have given it back when the account was settled."
+    },
+    {
+      "id": "B",
+      "culprit": "lottie",
+      "motive": "m_hide_mistake",
+      "method": "x_staged",
+      "weight": 1,
+      "proof": ["d_m01_lottie_lied", "d_m01_snapped", "f_m01_basket"],
+      "confession": "I wound it too fast and it bit. Two guineas of Coventry steel, snapped in my hands, and Mr Quill due at noon. I only wanted time to get another."
+    },
+    {
+      "id": "C",
+      "culprit": "pymm",
+      "motive": "m_keepsake",
+      "method": "x_duster",
+      "weight": 1,
+      "proof": ["d_m01_pymm_lied", "d_m01_duster", "f_m01_duster"],
+      "confession": "My Albert's clock, sir. Five years silent. I only meant to have the spring copied and put it back by Friday. 'Thou shalt not steal' — I know, sir. I know."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Crane called at 8:15 about the shop's eleven-pound account, and Mrs Pymm left him waiting in the workshop.", "cards": ["f_m01_pymm_morning", "d_m01_crane_lied"] },
+      { "text": "Alone at Lottie's bench, he pocketed the new spring as 'security' for the debt.", "cards": ["f_m01_crane_debt", "f_m01_paper"] },
+      { "text": "Then he wiped his oily fingers on his own calling card and tossed it in the basket.", "cards": ["f_m01_basket", "d_m01_oily_card"] }
+    ],
+    "B": [
+      { "text": "At half past seven Lottie wound the new spring too fast, and it snapped with a twang Mrs Pymm heard from the scullery.", "cards": ["f_m01_pymm_morning", "d_m01_lottie_lied"] },
+      { "text": "She hid the pieces under the shavings and left the empty paper on her bench.", "cards": ["f_m01_basket", "d_m01_snapped"] },
+      { "text": "At nine she cried thief — anything to buy time before Mr Quill came at noon.", "cards": ["f_m01_missing"] }
+    ],
+    "C": [
+      { "text": "At half past eight Mrs Pymm crept into the workshop to dust, humming her hymn — Lottie heard her through the floor.", "cards": ["f_m01_lottie_upstairs", "d_m01_pymm_lied"] },
+      { "text": "She swept the new spring into her duster from Lottie's bench, filings, oil and all.", "cards": ["f_m01_duster", "d_m01_duster"] },
+      { "text": "She meant to have it copied for her late Albert's silent carriage clock, and put it back by Friday.", "cards": ["f_m01_pymm_clock"] }
+    ]
+  },
+  "hattieOpener": "Small things go missing in clockmakers' shops every day. This one had help."
+}

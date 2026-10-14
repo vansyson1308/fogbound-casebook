@@ -1,0 +1,377 @@
+{
+  "schema": 2,
+  "id": "m10_lantern",
+  "chapter": 0,
+  "order": 10,
+  "title": "The Midnight Lantern",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "GHOST LIGHT AT LARK STAIRS — WATERMEN REFUSE TO ROW",
+    "summary": "At midnight on Monday 10 November 1890 the lantern on Lark Stairs, by the Gilded Lark's river door, blazed a ghastly green. The watchman fled, and the watermen swear the stairs are haunted.",
+    "briefing": [
+      "A ghost, Detective. Or so every waterman from here to the bridge believes.",
+      "Somebody from the Gilded Lark rigged that lantern during the show — Tobias Reek the stagehand, Julian Ashby the conductor, or Rosa Delacroix of the second violins.",
+      "Find out who's been playing spook, and I'll get the watermen rowing again."
+    ]
+  },
+  "reports": ["f_report", "f_store", "f_tip"],
+  "scenes": [
+    {
+      "id": "lark_stairs",
+      "title": "Lark Stairs, by the River Door",
+      "art": "scene_c02_stairs",
+      "ambience": "amb_river_fog",
+      "hotspots": [
+        { "id": "h_lantern", "kind": "evidence", "fact": "f_lantern", "shape": { "x": 0.74, "y": 0.11, "w": 0.06, "h": 0.18 } },
+        { "id": "h_door", "kind": "evidence", "fact": "f_door", "shape": { "x": 0.86, "y": 0.18, "w": 0.055, "h": 0.45 } },
+        { "id": "h_bollard", "kind": "evidence", "fact": "f_oilcan", "shape": { "x": 0.72, "y": 0.48, "w": 0.05, "h": 0.21 } },
+        { "id": "h_bridge", "kind": "flavour", "text": "The bridge, where three watermen swear they saw the green light blaze and a pale bride wave. Two of them had been drinking.", "shape": { "x": 0.3, "y": 0.32, "w": 0.225, "h": 0.08 } },
+        { "id": "h_barge", "kind": "flavour", "text": "A barge riding at anchor in the fog. Its skipper says he'll not moor near the Lark again, ghost or no ghost.", "shape": { "x": 0.53, "y": 0.37, "w": 0.17, "h": 0.09 } },
+        { "id": "h_cat_steps", "kind": "inkwell", "text": "Inkwell sits by the river door, unimpressed by ghosts. He has seen worse things in the coal cellar.", "overlay": "char_inkwell_sit", "shape": { "x": 0.8, "y": 0.6, "w": 0.05, "h": 0.09 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Knows every tide and every stair on the river. Takes the stagehands' small bets. Defensive about being thought a thief.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'. Talks about the river like a person.",
+      "coverStory": {
+        "A": "LIE: You were up on the fly floor from curtain-up to curtain-down and never went near the river door. (In truth, in the interval you went out with a candle and a ball of string and rigged the lantern so the string would burn through at midnight and drop a slide of green stage glass in front of the flame — you'd bet the stagehands five shillings the watermen would run from a ghost.)",
+        "B": "TRUE: You were up on the fly floor from curtain-up to curtain-down. On Tuesday Mr Ashby asked you where the green fire is kept, and tonight the lamplighter's boy was flashing a new shilling from 'a gent in a silk hat'.",
+        "C": "TRUE: You were up on the fly floor from curtain-up to curtain-down and never went near the river door."
+      },
+      "tells": { "A": "You rub chalk off your fingers whenever the river door is mentioned." },
+      "deflectTopics": ["where you sleep some nights", "your old mudlark mates"],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "River don't talk, an' neither do I.",
+        "I shift scenery, guv. I don't do riddles."
+      ],
+      "breakLine": {
+        "A": "Five bob, guv. Five bob says the watermen'd run from a ghost. They ran. I won.",
+        "B": "Alright! I kip in the scene dock some nights, guv, when the rent's late. Don't tell the guv'nor. That's all it is.",
+        "C": "Alright! I kip in the scene dock some nights, guv, when the rent's late. Don't tell the guv'nor. That's all it is."
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Hungry for a full house. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, coda, fortissimo). Calls the detective 'my dear Detective'. Grows clipped and quiet when cornered.",
+      "coverStory": {
+        "A": "TRUE: You were on the podium all evening and in your room for the interval. Your ghost operetta 'The Lantern Bride' opens at Christmas.",
+        "B": "LIE: You were on the podium all evening and in your room for the interval, and you know nothing of any ghost. (In truth you took green fire from the property store, paid the lamplighter's boy a shilling to drop it into the lantern at midnight, and sent an anonymous tip to the newspaper on Gilded Lark notepaper — publicity for 'The Lantern Bride'.)",
+        "C": "TRUE: You were on the podium all evening and in your room for the interval. Rosa went out by the river door in the interval 'for air' and came back smelling of lamp oil."
+      },
+      "tells": { "B": "You hum the overture of 'The Lantern Bride' whenever the ghost is mentioned." },
+      "deflectTopics": ["the theatre's takings", "who wrote the second act"],
+      "fallbackLines": [
+        "My dear Detective, that question has no tempo at all.",
+        "I conduct an orchestra, not a séance.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "Very well — the second act of 'The Lantern Bride' is borrowed. Every composer borrows, my dear Detective. That is all.",
+        "B": "A ghost on the front page, my dear Detective, and every seat sold by Christmas. Is that a crime, or a triumph?",
+        "C": "Very well — the second act of 'The Lantern Bride' is borrowed. Every composer borrows, my dear Detective. That is all."
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued and gifted; hides every soft feeling behind wit. Fiercely protective of the young chorus girls. Lives on peppermints.",
+      "speechStyle": "Dry, cutting one-liners and musical jokes. Drops into a soft French phrase (mon Dieu, chérie) when rattled.",
+      "coverStory": {
+        "A": "TRUE: You were in the pit all evening and ate peppermints in the band room in the interval. You saw Reek go out by the river door with a candle and a ball of string.",
+        "B": "TRUE: You were in the pit all evening and ate peppermints in the band room in the interval. You have quarrelled with Coggins the watchman for pestering the chorus girls.",
+        "C": "LIE: You were in the pit all evening and never left the band room in the interval. (In truth you slipped out by the river door and stirred green fire into the watchman's oil can, so that when Coggins topped up the lantern on his midnight rounds it would blaze green and frighten him off for good.)"
+      },
+      "tells": { "C": "You unwrap a peppermint whenever the watchman is mentioned." },
+      "deflectTopics": ["your wages", "what you said to Coggins"],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play second violin. I am used to not being listened to."
+      ],
+      "breakLine": {
+        "A": "Très bien. I told Coggins that if he touches one more chorus girl I will play scales in his ear until he weeps. That is all.",
+        "B": "Très bien. I told Coggins that if he touches one more chorus girl I will play scales in his ear until he weeps. That is all.",
+        "C": "He pesters those girls on the stairs every night, Detective. Now he thinks the stairs are haunted. Good."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "Coggins the watchman lit the stairs lantern at ten; it burned yellow. At midnight, on his rounds, it blazed up ghastly green. He ran, and the watermen won't row past.",
+      "cardText": "Lantern lit at 10, burning yellow; at midnight it blazed green and the watchman fled.",
+      "clueTokens": ["10", "green|xanh"]
+    },
+    {
+      "id": "f_store", "type": "report", "source": "gully", "variants": "all",
+      "variantText": {
+        "A": "The property master reports a slide of green stage glass missing from the store.",
+        "B": "The property master reports a jar of green fire powder missing from the store since Tuesday.",
+        "C": "The property master reports a jar of green fire powder missing from the store since Tuesday."
+      },
+      "variantCardText": {
+        "A": "Property store: a slide of green stage glass is missing.",
+        "B": "Property store: a jar of green fire powder missing since Tuesday.",
+        "C": "Property store: a jar of green fire powder missing since Tuesday."
+      },
+      "clueTokensByVariant": { "A": ["glass|kính"], "B": ["powder|bột"], "C": ["powder|bột"] }
+    },
+    {
+      "id": "f_tip", "type": "report", "source": "gully", "variants": ["B"], "required": ["B"],
+      "text": "The newspaper's night desk got an anonymous note at eleven: 'Watch Lark Stairs at midnight.' It was written on Gilded Lark notepaper, in a flowing hand.",
+      "cardText": "Anonymous tip to the newspaper at 11: 'Watch Lark Stairs at midnight' — on Gilded Lark notepaper.",
+      "clueTokens": ["11", "Gilded Lark"]
+    },
+    {
+      "id": "f_lantern", "type": "evidence", "source": "h_lantern", "variants": "all", "required": ["A", "B"],
+      "variantText": {
+        "A": "Tucked under the lantern's cap: a stub of thick candle and a loop of string burned clean through. A slide of green stage glass has dropped down in front of the lantern glass.",
+        "B": "Inside the lantern: green grit scorched onto the burner, and a twist of paper that held powder, dropped in through the chimney.",
+        "C": "Inside the lantern: the oil itself burned green. A green crust rims the reservoir."
+      },
+      "variantCardText": {
+        "A": "Lantern: candle stub under the cap, a burnt-through string, a green glass slide.",
+        "B": "Lantern: green powder scorched on the burner; a paper twist dropped down the chimney.",
+        "C": "Lantern: a green crust in the oil reservoir — the oil itself burned green."
+      },
+      "clueTokensByVariant": { "A": ["string|dây"], "B": ["powder|bột"], "C": ["oil|dầu"] }
+    },
+    {
+      "id": "f_door", "type": "evidence", "source": "h_door", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "The river door. Chalked among the stagehands' sums: 'T.R. bets 5s the watermen run from a ghost.'",
+        "B": "The river door. Chalked on it: the stagehands' sweeping rota. 'Reek, Reek, Reek.'",
+        "C": "The river door. Chalked on it: the stagehands' sweeping rota. 'Reek, Reek, Reek.'"
+      },
+      "variantCardText": {
+        "A": "Chalked on the river door: 'T.R. bets 5s the watermen run from a ghost.'",
+        "B": "River door: the stagehands' sweeping rota, in chalk.",
+        "C": "River door: the stagehands' sweeping rota, in chalk."
+      },
+      "clueTokensByVariant": { "A": ["T.R.", "5"], "B": [], "C": [] }
+    },
+    {
+      "id": "f_oilcan", "type": "evidence", "source": "h_bollard", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "The watchman's oil can, left by the iron bollard. Clean lamp oil.",
+        "B": "The watchman's oil can, left by the iron bollard. Clean lamp oil.",
+        "C": "The watchman's oil can by the iron bollard. A green film floats on the oil — and a peppermint wrapper is caught under the handle."
+      },
+      "variantCardText": {
+        "A": "Watchman's oil can: clean lamp oil.",
+        "B": "Watchman's oil can: clean lamp oil.",
+        "C": "Watchman's oil can: green film on the oil; a peppermint wrapper under the handle."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["peppermint|bạc hà"] }
+    },
+    {
+      "id": "f_reek_alibi", "type": "testimony", "source": "reek", "variants": "all", "required": ["A"],
+      "text": "Up on the fly floor from curtain-up to curtain-down, guv. Never went near the river door.",
+      "cardText": "Reek: on the fly floor all show; never went near the river door.",
+      "clueTokens": ["Reek"]
+    },
+    {
+      "id": "f_ashby_alibi", "type": "testimony", "source": "ashby", "variants": "all",
+      "text": "On the podium all evening, and in my room for the interval, receiving compliments.",
+      "cardText": "Ashby: on the podium all evening; in his room for the interval.",
+      "clueTokens": ["Ashby"]
+    },
+    {
+      "id": "f_rosa_alibi", "type": "testimony", "source": "rosa", "variants": "all", "required": ["C"],
+      "text": "In the pit all evening, chérie, and in the band room for the interval, eating peppermints. I never left it.",
+      "cardText": "Rosa: in the pit all evening; never left the band room in the interval.",
+      "clueTokens": ["Rosa"]
+    },
+    {
+      "id": "f_ashby_operetta", "type": "testimony", "source": "ashby", "variants": "all", "required": ["B"],
+      "text": "'The Lantern Bride' — my ghost operetta for Christmas. Spectral strings, a chorus of phantoms, and a great deal of green light.",
+      "cardText": "Ashby's ghost operetta 'The Lantern Bride' opens at Christmas.",
+      "clueTokens": ["Lantern Bride"]
+    },
+    {
+      "id": "f_coggins", "type": "testimony", "source": "rosa", "variants": "all", "required": ["C"],
+      "text": "Coggins drinks, and he pesters the chorus girls on the stairs. I have told him so, in two languages.",
+      "cardText": "Rosa has quarrelled with Coggins the watchman over the chorus girls.",
+      "clueTokens": ["Coggins"]
+    },
+    {
+      "id": "f_rosa_saw_reek", "type": "testimony", "source": "rosa", "variants": ["A"], "required": ["A"],
+      "text": "In the interval Reek went out by the river door with a candle and a ball of string. Up to something, that one.",
+      "cardText": "Rosa saw Reek go out the river door in the interval with a candle and string.",
+      "clueTokens": ["string|dây"]
+    },
+    {
+      "id": "f_reek_green_fire", "type": "testimony", "source": "reek", "variants": ["B"], "required": ["B"],
+      "text": "Mr Ashby asked me Tuesday where we keep the green fire — for his new operetta, he said. And tonight the lamplighter's boy's flashing a new shilling. Says a gent in a silk hat give it him.",
+      "cardText": "Reek: Ashby asked Tuesday where the green fire is kept; a gent in a silk hat tipped the lamplighter's boy a shilling.",
+      "clueTokens": ["green fire|lửa xanh", "shilling"]
+    },
+    {
+      "id": "f_ashby_saw_rosa", "type": "testimony", "source": "ashby", "variants": ["C"], "required": ["C"],
+      "text": "Rosa went out by the river door in the interval — 'for air', she said. She came back smelling of lamp oil.",
+      "cardText": "Ashby: Rosa went out the river door in the interval and came back smelling of lamp oil.",
+      "clueTokens": ["oil|dầu"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_re_where", "suspect": "reek", "label": "Where were you during the show?",
+      "aliases": ["where were you", "during the show", "interval", "alibi", "ở đâu", "lúc diễn"],
+      "answer": { "all": "Up on the fly floor from curtain-up to curtain-down, guv. Never went near the river door." },
+      "reveals": ["f_reek_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_re_odd", "suspect": "reek", "label": "Noticed anything odd lately?",
+      "aliases": ["anything odd", "noticed anything", "strange", "green fire", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nah, guv. Same old Lark.",
+        "B": "Mr Ashby asked me Tuesday where we keep the green fire — for his new operetta, he said. And tonight the lamplighter's boy's flashing a new shilling. Says a gent in a silk hat give it him.",
+        "C": "Nah, guv. Same old Lark."
+      },
+      "reveals": { "A": [], "B": ["f_reek_green_fire"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_as_where", "suspect": "ashby", "label": "Where were you during the show?",
+      "aliases": ["where were you", "during the show", "interval", "alibi", "ở đâu", "lúc diễn"],
+      "answer": { "all": "On the podium all evening, my dear Detective, and in my room for the interval, receiving compliments. There were a great many." },
+      "reveals": ["f_ashby_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_as_work", "suspect": "ashby", "label": "What are you working on?",
+      "aliases": ["working on", "new work", "operetta", "lantern bride", "đang soạn", "vở mới"],
+      "answer": { "all": "'The Lantern Bride' — my ghost operetta for Christmas, my dear Detective. Spectral strings, a chorus of phantoms, and a great deal of green light." },
+      "reveals": ["f_ashby_operetta"],
+      "requires": []
+    },
+    {
+      "id": "t_as_odd", "suspect": "ashby", "label": "Noticed anything odd lately?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who went out", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nothing whatever, my dear Detective. I notice only music.",
+        "B": "Nothing whatever, my dear Detective. I notice only music.",
+        "C": "Rosa went out by the river door in the interval — 'for air', she said. She came back smelling of lamp oil. Hardly a perfume."
+      },
+      "reveals": { "A": [], "B": [], "C": ["f_ashby_saw_rosa"] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_where", "suspect": "rosa", "label": "Where were you during the show?",
+      "aliases": ["where were you", "during the show", "interval", "alibi", "ở đâu", "lúc diễn"],
+      "answer": { "all": "In the pit all evening, chérie, and in the band room for the interval, eating peppermints. I never left it." },
+      "reveals": ["f_rosa_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_ro_odd", "suspect": "rosa", "label": "Noticed anything odd lately?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who went out", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "In the interval Reek went out by the river door with a candle and a ball of string. Up to something, that one.",
+        "B": "Nothing, chérie. A second violin sees only the conductor's stick and her own mistakes.",
+        "C": "Nothing, chérie. A second violin sees only the conductor's stick and her own mistakes."
+      },
+      "reveals": { "A": ["f_rosa_saw_reek"], "B": [], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_watchman", "suspect": "rosa", "label": "About Coggins the watchman",
+      "aliases": ["watchman", "coggins", "the watchman", "người gác", "coggins là ai"],
+      "answer": { "all": "Coggins drinks, and he pesters the chorus girls on the stairs. I have told him so, in two languages." },
+      "reveals": ["f_coggins"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_re_door", "suspect": "reek", "card": "f_door", "variants": ["A"], "pressure": 1, "reaction": "Bit o' chalk on a door ain't a crime, guv.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_seen", "suspect": "reek", "card": "f_rosa_saw_reek", "variants": ["A"], "pressure": 1, "reaction": "Candle an' string? A stagehand carries both, guv. Every night.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_lied", "suspect": "reek", "card": "d_reek_lied", "variants": ["A"], "pressure": 1, "reaction": "Five bob, guv. Five bob says they'd run. They ran.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_tip_hint", "suspect": "reek", "card": "f_tip", "variants": ["B"], "pressure": 0, "reaction": "Lark notepaper, guv? Only the guv'nor an' Mr Ashby 'ave the key to that drawer.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_tip", "suspect": "ashby", "card": "f_tip", "variants": ["B"], "pressure": 1, "reaction": "Anyone may borrow the theatre's notepaper, my dear Detective. It is very fine notepaper.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_fire", "suspect": "ashby", "card": "f_reek_green_fire", "variants": ["B"], "pressure": 1, "reaction": "I asked about green fire for an operetta. Composers ask about many things.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_green", "suspect": "ashby", "card": "d_green_fire", "variants": ["B"], "pressure": 1, "reaction": "A shilling for a boy, a pinch of powder, and a front page. My dear Detective, that is the cheapest overture I ever conducted.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_can_hint", "suspect": "ashby", "card": "f_oilcan", "variants": ["C"], "pressure": 0, "reaction": "Peppermint? The second violins live on them, my dear Detective.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_door_hint", "suspect": "rosa", "card": "f_door", "variants": ["A"], "pressure": 0, "reaction": "'T.R.' — Tobias Reek. He would bet on which way a gull will fly.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_can", "suspect": "rosa", "card": "f_oilcan", "variants": ["C"], "pressure": 1, "reaction": "Half the band eats peppermints, chérie. It is the only thing that gets us through Julian's tempos.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_seen", "suspect": "rosa", "card": "f_ashby_saw_rosa", "variants": ["C"], "pressure": 1, "reaction": "I went out for air. The air in that pit is pure Ashby.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_lied", "suspect": "rosa", "card": "d_rosa_lied", "variants": ["C"], "pressure": 1, "reaction": "He pesters those girls every night, Detective. Every night.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_reek_lied", "pair": ["f_reek_alibi", "f_rosa_saw_reek"], "variants": ["A"], "suspect": "reek", "result": "Reek swears he never left the fly floor — Rosa saw him go out by the river door with a candle and string." },
+    { "id": "d_reek_timer", "pair": ["f_lantern", "f_door"], "variants": ["A"], "suspect": "reek", "result": "A candle-and-string timer dropped green glass at midnight — and 'T.R.' bet five shillings the watermen would run from a ghost." },
+    { "id": "d_tip", "pair": ["f_tip", "f_ashby_operetta"], "variants": ["B"], "suspect": "ashby", "result": "The newspaper was tipped off on Gilded Lark notepaper — just in time to launch Ashby's ghost operetta." },
+    { "id": "d_green_fire", "pair": ["f_lantern", "f_reek_green_fire"], "variants": ["B"], "suspect": "ashby", "result": "Green fire was dropped down the chimney — Ashby asked where it was kept, and a gent in a silk hat paid the lamplighter's boy." },
+    { "id": "d_rosa_lied", "pair": ["f_rosa_alibi", "f_ashby_saw_rosa"], "variants": ["C"], "suspect": "rosa", "result": "Rosa says she never left the band room — Ashby saw her go out by the river door and come back smelling of lamp oil." },
+    { "id": "d_doctored", "pair": ["f_oilcan", "f_coggins"], "variants": ["C"], "suspect": "rosa", "result": "Coggins topped up the lantern from his own doctored can — and the only person at war with Coggins eats peppermints all day." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_bet", "text": "To win a bet with the stagehands" },
+      { "id": "m_publicity", "text": "To drum up publicity for a ghost operetta" },
+      { "id": "m_scare", "text": "To frighten off a pestering watchman" },
+      { "id": "m_smuggle", "text": "To signal smugglers on the river" }
+    ],
+    "methods": [
+      { "id": "x_timer", "text": "Rigged a candle and string to drop green glass at midnight" },
+      { "id": "x_boy", "text": "Paid a boy to drop green fire into the lantern" },
+      { "id": "x_oil", "text": "Doctored the watchman's oil with green fire" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "reek", "motive": "m_bet", "method": "x_timer", "weight": 1,
+      "proof": ["d_reek_lied", "d_reek_timer", "f_lantern"],
+      "confession": "Candle burns an inch an hour, guv — any stagehand knows that. String burns through at twelve, green glass drops, an' every waterman on the river rows for 'is life. Five bob. Best five bob I ever won."
+    },
+    {
+      "id": "B", "culprit": "ashby", "motive": "m_publicity", "method": "x_boy", "weight": 1,
+      "proof": ["d_tip", "d_green_fire", "f_tip"],
+      "confession": "A shilling for a boy, a pinch of green fire, and a ghost on the front page, my dear Detective. 'The Lantern Bride' will sell out by Christmas. I call that a triumph, not a crime."
+    },
+    {
+      "id": "C", "culprit": "rosa", "motive": "m_scare", "method": "x_oil", "weight": 1,
+      "proof": ["d_rosa_lied", "d_doctored", "f_oilcan"],
+      "confession": "Coggins pesters those girls on the stairs every night, Detective. A spoonful of green fire in his oil can, and now he thinks the stairs are haunted. Bon. Let him."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Reek bet the stagehands five shillings that the watermen would run from a ghost.", "cards": ["f_door"] },
+      { "text": "In the interval he slipped out by the river door with a candle and a ball of string.", "cards": ["f_rosa_saw_reek", "d_reek_lied"] },
+      { "text": "At midnight the string burned through and a slide of green stage glass dropped in front of the flame.", "cards": ["f_lantern", "d_reek_timer"] }
+    ],
+    "B": [
+      { "text": "Ashby wanted a ghost on the front page for 'The Lantern Bride'.", "cards": ["f_ashby_operetta"] },
+      { "text": "He took green fire from the store and paid the lamplighter's boy a shilling to drop it into the lantern at midnight.", "cards": ["f_reek_green_fire", "d_green_fire"] },
+      { "text": "Then he tipped off the newspaper — on Gilded Lark notepaper.", "cards": ["f_tip", "d_tip"] }
+    ],
+    "C": [
+      { "text": "Rosa had quarrelled with Coggins the watchman over the chorus girls.", "cards": ["f_coggins"] },
+      { "text": "In the interval she slipped out by the river door and stirred green fire into his oil can.", "cards": ["f_ashby_saw_rosa", "d_rosa_lied"] },
+      { "text": "At midnight Coggins topped up the lantern himself — and ran from his own ghost.", "cards": ["f_oilcan", "d_doctored"] }
+    ]
+  },
+  "hattieOpener": "Every ghost I ever met, my dear, had a perfectly ordinary pair of boots."
+}

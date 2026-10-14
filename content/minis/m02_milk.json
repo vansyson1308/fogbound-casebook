@@ -1,0 +1,576 @@
+{
+  "schema": 2,
+  "id": "m02_milk",
+  "chapter": 0,
+  "order": 2,
+  "title": "The Soured Milk",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "DOWAGER TAKEN ILL OVER FETTER LANE TEACUP",
+    "summary": "Mrs Honoria Gorringe, a regular customer of Harrow & Niece, 14 Fetter Lane, took her Saturday tea at the shop counter at eleven. The milk was sour, and she was sick in her cab on the way home. Her son, a magistrate, demands a name.",
+    "briefing": [
+      "Nobody's dying, Detective. The old lady's tucked up with beef tea and a temper.",
+      "But her son sits on the bench at Bow Street, and he wants to know who soured her milk.",
+      "Two women in that shop this morning. One of them knows."
+    ]
+  },
+  "reports": [
+    "f_m02_report"
+  ],
+  "scenes": [
+    {
+      "id": "shop",
+      "title": "The Shop, Fetter Lane",
+      "art": "scene_c01_shop",
+      "ambience": "amb_clocks_rain",
+      "hotspots": [
+        {
+          "id": "h_lamp",
+          "kind": "evidence",
+          "fact": "f_m02_lamp",
+          "shape": { "x": 0.335, "y": 0.39, "w": 0.045, "h": 0.2 }
+        },
+        {
+          "id": "h_tray",
+          "kind": "evidence",
+          "fact": "f_m02_tray",
+          "shape": { "x": 0.255, "y": 0.54, "w": 0.08, "h": 0.07 }
+        },
+        {
+          "id": "h_slot",
+          "kind": "evidence",
+          "fact": "f_m02_door",
+          "shape": { "x": 0.025, "y": 0.57, "w": 0.055, "h": 0.06 }
+        },
+        {
+          "id": "h_desk_letter",
+          "kind": "evidence",
+          "fact": "f_m02_note",
+          "shape": { "x": 0.81, "y": 0.59, "w": 0.135, "h": 0.06 }
+        },
+        {
+          "id": "h_ledger",
+          "kind": "flavour",
+          "text": "The shop ledger: 'Mrs H. Gorringe — tea and winding, Saturdays at eleven.' Underlined twice.",
+          "shape": { "x": 0.375, "y": 0.535, "w": 0.205, "h": 0.065 }
+        },
+        {
+          "id": "h_bell",
+          "kind": "flavour",
+          "text": "The shop bell. It last rang when Mrs Gorringe's cab drove off — rather quickly.",
+          "shape": { "x": 0.015, "y": 0.1, "w": 0.04, "h": 0.09 }
+        },
+        {
+          "id": "h_cat_m02",
+          "kind": "inkwell",
+          "text": "Inkwell sniffed the milk jug this morning and walked away. A wise cat.",
+          "overlay": "char_inkwell_sit",
+          "shape": { "x": 0.0, "y": 0.9, "w": 0.15, "h": 0.1 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper at Harrow & Niece",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout; proud of a well-kept house and sore about her rheumatic knees. Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "LIE: You set Mrs Gorringe's tea tray at a quarter past eight with the fresh morning pint and never had the vinegar out today. (In truth you were polishing the door bell with vinegar at half past ten and splashed a good dash into her milk jug — she had accused you of stealing her sugar tongs, which turned up in her own reticule.)",
+        "B": "TRUE: You set Mrs Gorringe's tea tray by the caddy at a quarter past eight with the fresh morning pint. At half past eight you heard a match struck in the shop; Miss Lottie was the only other soul in the house.",
+        "C": "LIE: You set the tea tray at a quarter past eight with this morning's fresh pint. (In truth the dairyman's horse was lame and no milk came; your knees would not carry you to the dairy in the frost, so you poured Thursday's milk and hoped.)"
+      },
+      "tells": {
+        "A": "You change the subject to the brasses whenever vinegar or Mrs Gorringe comes up.",
+        "C": "You rub your knees and talk about the frost whenever the milkman comes up."
+      },
+      "deflectTopics": [
+        "your knees",
+        "the sugar tongs"
+      ],
+      "fallbackLines": [
+        "Oh, sir, I'm sure I don't know.",
+        "The Lord sees all, Detective, and I've nothing to add to that.",
+        "I only keep the house, sir. I don't keep accounts of every drop."
+      ],
+      "breakLine": {
+        "A": "She called me a thief before the whole shop, sir, over her own sugar tongs! 'Vengeance is mine, saith the Lord' — and I couldn't wait for Him.",
+        "B": "There! I sit down more than I should in the mornings, sir — it's my knees. But I set that tray right, by the caddy, as I always do.",
+        "C": "My knees, sir. The dairy's a mile off and the frost was cruel. I thought one more day wouldn't hurt her… I never meant her to be ill."
+      }
+    },
+    {
+      "id": "lottie",
+      "name": "Charlotte \"Lottie\" Harrow",
+      "age": 22,
+      "role": "apprentice clockmaker; lives upstairs",
+      "portrait": "char_c01_lottie",
+      "personality": "Bright, quick, proud, impatient at being called 'girl'. Over-committed; hates admitting work is late.",
+      "speechStyle": "Short sharp sentences. Technical words about clocks. Never gushes.",
+      "coverStory": {
+        "A": "TRUE: You were in the workshop from eight. At half past ten you came through for a file and saw Mrs Pymm at the door with the vinegar bottle, polishing the bell.",
+        "B": "LIE: You were in the workshop from eight with your own lamp and never lit the counter lamp. (In truth Mrs Gorringe's carriage clock wasn't ready. At half past eight you lit the counter lamp and stood her milk jug against its hot glass, so she'd be poorly and go home before asking for it.)",
+        "C": "TRUE: You were in the workshop from eight. You didn't hear the milkman's cart this morning, and you always hear his cart."
+      },
+      "tells": {
+        "B": "You answer questions about the lamp with questions about the fog."
+      },
+      "deflectTopics": [
+        "how far behind your repairs are"
+      ],
+      "fallbackLines": [
+        "I fix clocks, Detective. I don't pour tea.",
+        "That's not a question. That's noise.",
+        "Ask Mrs Pymm. The kitchen is hers."
+      ],
+      "breakLine": {
+        "A": "Fine! I've three repairs promised for Monday and none of them done. That's my only sin this week, and it isn't milk.",
+        "B": "Her clock's in pieces on my bench. She'd have stood at that counter and told all Fetter Lane we're slow. I only wanted her to go home early.",
+        "C": "Fine! I've three repairs promised for Monday and none of them done. That's my only sin this week, and it isn't milk."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m02_report",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "Mrs Gorringe took her Saturday tea at the counter at eleven. The milk was sour, and she was sick in her cab going home. The doctor says she'll mend.",
+      "cardText": "Mrs Gorringe took tea here at 11:00; the milk was sour and made her sick.",
+      "clueTokens": ["11:00", "sour|chua"]
+    },
+    {
+      "id": "f_m02_lamp",
+      "type": "evidence",
+      "source": "h_lamp",
+      "variants": "all",
+      "required": ["B"],
+      "variantText": {
+        "A": "The counter lamp: cold, wick trimmed, chimney clean. Nobody lit it today.",
+        "B": "The counter lamp: chimney sooted, oil low, the brass still warm. It burned for hours this morning, though the shop was shut till eleven.",
+        "C": "The counter lamp: cold, wick trimmed, chimney clean. Nobody lit it today."
+      },
+      "variantCardText": {
+        "A": "Counter lamp cold and clean — not lit today.",
+        "B": "Counter lamp burned for hours this morning; still warm.",
+        "C": "Counter lamp cold and clean — not lit today."
+      },
+      "clueTokensByVariant": {
+        "A": ["cold|nguội"],
+        "B": ["warm|ấm"],
+        "C": ["cold|nguội"]
+      }
+    },
+    {
+      "id": "f_m02_tray",
+      "type": "evidence",
+      "source": "h_tray",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Where the tea tray stood by the caddy: a dried splash on the counter that smells sharply of malt vinegar.",
+        "B": "Where the tea tray stood: a dried ring of milk — not by the caddy, where Mrs Pymm always sets it, but right against the lamp's brass foot.",
+        "C": "Where the tea tray stood: the milk jug's paper cover, crumpled. Mrs Pymm dates every cover in pencil. This one says 'Thurs.' — and today is Saturday."
+      },
+      "variantCardText": {
+        "A": "Dried splash of malt vinegar where the tea tray stood.",
+        "B": "Milk ring against the lamp's foot — the jug was moved beside it.",
+        "C": "Milk jug cover dated 'Thurs.' — two days old."
+      },
+      "clueTokensByVariant": {
+        "A": ["vinegar|giấm"],
+        "B": ["lamp|đèn"],
+        "C": ["Thurs"]
+      }
+    },
+    {
+      "id": "f_m02_door",
+      "type": "evidence",
+      "source": "h_slot",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "Chalked by the letter slot, the milkman's tally: 'Sat. — 1 pint — 7 a.m.' A fresh pint came this morning.",
+        "B": "Chalked by the letter slot, the milkman's tally: 'Sat. — 1 pint — 7 a.m.' A fresh pint came this morning.",
+        "C": "Pushed through the letter slot and trodden on: 'No milk Sat. — horse lame. Back Mon. — J. Dobbs, dairyman.'"
+      },
+      "variantCardText": {
+        "A": "Milkman's chalk tally: a fresh pint delivered at 7:00 today.",
+        "B": "Milkman's chalk tally: a fresh pint delivered at 7:00 today.",
+        "C": "Dairyman's note: no milk delivered today."
+      },
+      "clueTokensByVariant": {
+        "A": ["7:00"],
+        "B": ["7:00"],
+        "C": ["no milk|không giao sữa"]
+      }
+    },
+    {
+      "id": "f_m02_note",
+      "type": "evidence",
+      "source": "h_desk_letter",
+      "variants": "all",
+      "variantText": {
+        "A": "A note from Mrs Gorringe on the desk: 'Your housekeeper took my silver sugar tongs last Saturday. I shall raise the matter when I call.'",
+        "B": "A note from Mrs Gorringe on the desk: 'My carriage clock was promised for Saturday. If it is not ready, I take my custom to Regent Street.'",
+        "C": "A note from Mrs Gorringe on the desk: 'I shall take tea on Saturday at eleven, as usual. Fresh milk, if you please.'"
+      },
+      "variantCardText": {
+        "A": "Mrs Gorringe's note accuses Pymm of taking her sugar tongs.",
+        "B": "Mrs Gorringe's note: her clock must be ready today, or she leaves.",
+        "C": "Mrs Gorringe's note: tea at 11:00 — 'fresh milk, if you please'."
+      },
+      "clueTokensByVariant": {
+        "A": ["tongs|kẹp"],
+        "B": ["clock|đồng hồ"],
+        "C": ["fresh|tươi"]
+      }
+    },
+    {
+      "id": "f_m02_pymm_tea",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "I set the tray at a quarter past eight with this morning's fresh pint, sir, and kept to my scullery after. I never had the vinegar out today.",
+        "B": "I set the tray at a quarter past eight with this morning's fresh pint, sir, by the caddy where it always goes. At half past eight I heard a match struck in the shop — Miss Lottie, it must have been.",
+        "C": "I set the tray at a quarter past eight with this morning's fresh pint, sir. Fresh as a daisy."
+      },
+      "variantCardText": {
+        "A": "Pymm: tray set at 8:15 with fresh milk; never had the vinegar out today.",
+        "B": "Pymm set the tray by the caddy at 8:15; heard a match struck in the shop at 8:30.",
+        "C": "Pymm: tray set at 8:15 with 'this morning's fresh pint'."
+      },
+      "clueTokensByVariant": {
+        "A": ["vinegar|giấm"],
+        "B": ["8:30"],
+        "C": ["fresh|tươi"]
+      }
+    },
+    {
+      "id": "f_m02_pymm_gorringe",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "variantText": {
+        "A": "Mrs Gorringe? A dear lady, sir. We get on famous.",
+        "B": "Particular, sir. Likes her tea strong and her milk fresh, and says so.",
+        "C": "Particular, sir. Likes her tea strong and her milk fresh, and says so."
+      },
+      "variantCardText": {
+        "A": "Pymm: she and Mrs Gorringe 'get on famous'.",
+        "B": "Pymm: Mrs Gorringe is particular — strong tea, fresh milk.",
+        "C": "Pymm: Mrs Gorringe is particular — strong tea, fresh milk."
+      },
+      "clueTokensByVariant": {
+        "A": ["Gorringe"],
+        "B": ["Gorringe"],
+        "C": ["Gorringe"]
+      }
+    },
+    {
+      "id": "f_m02_lottie_morning",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": "all",
+      "required": ["A", "B"],
+      "variantText": {
+        "A": "In the workshop from eight. At half past ten I came through for a file — Mrs Pymm was at the door with the vinegar bottle, polishing the bell.",
+        "B": "In the workshop from eight, with my own lamp. I never lit the counter lamp — why would I? The shop was shut till eleven.",
+        "C": "In the workshop from eight. I didn't hear the milkman's cart this morning. I always hear his cart."
+      },
+      "variantCardText": {
+        "A": "Lottie saw Pymm with the vinegar bottle at the door at 10:30.",
+        "B": "Lottie: in the workshop from 8:00; never lit the counter lamp.",
+        "C": "Lottie didn't hear the milkman's cart this morning."
+      },
+      "clueTokensByVariant": {
+        "A": ["10:30", "vinegar|giấm"],
+        "B": ["8:00"],
+        "C": ["cart|xe"]
+      }
+    },
+    {
+      "id": "f_m02_lottie_clock",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": "all",
+      "variantText": {
+        "A": "Mrs Gorringe's clock? Cleaned and regulated last week. She has it back already.",
+        "B": "Mrs Gorringe's clock is ready. …Nearly. It's ready when I say it's ready.",
+        "C": "Mrs Gorringe's clock? Cleaned and regulated last week. She has it back already."
+      },
+      "variantCardText": {
+        "A": "Lottie: Mrs Gorringe's clock was finished last week.",
+        "B": "Lottie: Mrs Gorringe's clock is only 'nearly' ready.",
+        "C": "Lottie: Mrs Gorringe's clock was finished last week."
+      },
+      "clueTokensByVariant": {
+        "A": ["last week|tuần trước"],
+        "B": ["nearly|gần"],
+        "C": ["last week|tuần trước"]
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m02_pymm_tea",
+      "suspect": "pymm",
+      "label": "How did you make the tea?",
+      "aliases": ["tea", "the tray", "milk", "jug", "how did you make", "trà", "sữa"],
+      "answer": {
+        "A": "I set the tray at a quarter past eight with this morning's fresh pint, sir, and kept to my scullery after. I never had the vinegar out today, I'm sure.",
+        "B": "I set the tray at a quarter past eight with this morning's fresh pint, sir, by the caddy where it always goes. At half past eight I heard a match struck in the shop — Miss Lottie, it must have been.",
+        "C": "I set the tray at a quarter past eight with this morning's fresh pint, sir. Fresh as a daisy. 'A good name is rather to be chosen than great riches.'"
+      },
+      "reveals": ["f_m02_pymm_tea"],
+      "requires": []
+    },
+    {
+      "id": "t_m02_pymm_gorringe",
+      "suspect": "pymm",
+      "label": "What do you make of Mrs Gorringe?",
+      "aliases": ["mrs gorringe", "gorringe", "the customer", "the old lady", "bà gorringe"],
+      "answer": {
+        "A": "Mrs Gorringe? A dear lady, sir. We get on famous. Famous.",
+        "B": "Particular, sir. Likes her tea strong and her milk fresh, and says so — loudly.",
+        "C": "Particular, sir. Likes her tea strong and her milk fresh, and says so — loudly."
+      },
+      "reveals": ["f_m02_pymm_gorringe"],
+      "requires": []
+    },
+    {
+      "id": "t_m02_lottie_morning",
+      "suspect": "lottie",
+      "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "what did you see", "sáng nay", "ở đâu"],
+      "answer": {
+        "A": "In the workshop from eight. At half past ten I came through for a file — Mrs Pymm was at the door with the vinegar bottle, polishing the bell.",
+        "B": "In the workshop from eight, with my own lamp. I never lit the counter lamp — why would I? The shop was shut till eleven.",
+        "C": "In the workshop from eight. I didn't hear the milkman's cart this morning, now you ask. I always hear his cart."
+      },
+      "reveals": ["f_m02_lottie_morning"],
+      "requires": []
+    },
+    {
+      "id": "t_m02_lottie_clock",
+      "suspect": "lottie",
+      "label": "About Mrs Gorringe's clock",
+      "aliases": ["her clock", "carriage clock", "repair", "is it ready", "đồng hồ của bà ấy"],
+      "answer": {
+        "A": "Cleaned and regulated last week. She has it back already, and she still complains it gains.",
+        "B": "Ready. …Nearly. It's ready when I say it's ready.",
+        "C": "Cleaned and regulated last week. She has it back already, and she still complains it gains."
+      },
+      "reveals": ["f_m02_lottie_clock"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m02_pymm_tray",
+      "suspect": "pymm",
+      "card": "f_m02_tray",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "A splash goes everywhere when you do the brasses, sir! Everywhere!",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_pymm_grudge",
+      "suspect": "pymm",
+      "card": "d_m02_grudge",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "Sugar tongs! They were in her own reticule all along, sir, and she never once said sorry.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_pymm_tray_herring",
+      "suspect": "pymm",
+      "card": "f_m02_tray",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "By the lamp? I never set a jug by a lamp in my life, sir. By the caddy — always by the caddy!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_pymm_door",
+      "suspect": "pymm",
+      "card": "f_m02_door",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "The dairyman's note? I… must have missed it on the mat, sir.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_pymm_no_milk",
+      "suspect": "pymm",
+      "card": "d_m02_no_milk",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "My knees, sir… the dairy's a mile off in the frost. I thought one more day…",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_lottie_lamp",
+      "suspect": "lottie",
+      "card": "f_m02_lamp",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "Lamps burn. Perhaps Mrs Pymm lit it.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_lottie_lie",
+      "suspect": "lottie",
+      "card": "d_m02_lamp_lie",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "Fine — I lit it. The fog was black. That doesn't mean I touched her milk.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m02_lottie_note_herring",
+      "suspect": "lottie",
+      "card": "f_m02_note",
+      "variants": ["A", "C"],
+      "pressure": 1,
+      "reaction": "Whatever Mrs Gorringe writes, Detective, it isn't about my work. My work is finished.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m02_vinegar",
+      "pair": ["f_m02_tray", "f_m02_lottie_morning"],
+      "variants": ["A"],
+      "suspect": "pymm",
+      "result": "Vinegar is splashed where the tea tray stood — and Lottie saw the vinegar bottle in Mrs Pymm's hands at 10:30."
+    },
+    {
+      "id": "d_m02_grudge",
+      "pair": ["f_m02_note", "f_m02_pymm_gorringe"],
+      "variants": ["A"],
+      "suspect": "pymm",
+      "result": "Mrs Gorringe accused Mrs Pymm of theft — yet Pymm says they 'get on famous'. She had a grudge, and hid it."
+    },
+    {
+      "id": "d_m02_lamp_lie",
+      "pair": ["f_m02_lamp", "f_m02_lottie_morning"],
+      "variants": ["B"],
+      "suspect": "lottie",
+      "result": "Lottie says she never lit the counter lamp — but it burned all morning, while she was the only other soul in the house."
+    },
+    {
+      "id": "d_m02_moved",
+      "pair": ["f_m02_tray", "f_m02_pymm_tea"],
+      "variants": ["B"],
+      "suspect": "lottie",
+      "result": "Mrs Pymm set the jug by the caddy; someone moved it against the lamp after a match was struck at 8:30. The warmth turned the milk."
+    },
+    {
+      "id": "d_m02_no_milk",
+      "pair": ["f_m02_door", "f_m02_pymm_tea"],
+      "variants": ["C"],
+      "suspect": "pymm",
+      "result": "Mrs Pymm says she used this morning's fresh pint — but no milk was delivered today."
+    },
+    {
+      "id": "d_m02_thursday",
+      "pair": ["f_m02_tray", "f_m02_door"],
+      "variants": ["C"],
+      "suspect": "pymm",
+      "result": "With no delivery, the jug held Thursday's milk — dated in Mrs Pymm's own pencil."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_grudge", "text": "To pay her back for an insult" },
+      { "id": "m_delay", "text": "To end the visit before she asked for her clock" },
+      { "id": "m_lapse", "text": "To hide that there was no fresh milk" },
+      { "id": "m_rival", "text": "To drive her to a rival shop" }
+    ],
+    "methods": [
+      { "id": "x_vinegar", "text": "Splashed vinegar into the milk" },
+      { "id": "x_lamp", "text": "Stood the jug against a burning lamp" },
+      { "id": "x_stale", "text": "Served two-day-old milk as fresh" },
+      { "id": "x_salt", "text": "Swapped the sugar for salt" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "pymm",
+      "motive": "m_grudge",
+      "method": "x_vinegar",
+      "weight": 1,
+      "proof": ["d_m02_vinegar", "d_m02_grudge", "f_m02_tray"],
+      "confession": "She called me a thief before the whole shop over her own sugar tongs, sir. A dash of vinegar for a dash of shame. The Lord forgive me — I'd do it again."
+    },
+    {
+      "id": "B",
+      "culprit": "lottie",
+      "motive": "m_delay",
+      "method": "x_lamp",
+      "weight": 1,
+      "proof": ["d_m02_lamp_lie", "d_m02_moved", "f_m02_lamp"],
+      "confession": "Her clock's in pieces on my bench. If she'd asked for it, all Fetter Lane would have heard we're slow. A warm jug and a short visit — I never meant her to be properly ill."
+    },
+    {
+      "id": "C",
+      "culprit": "pymm",
+      "motive": "m_lapse",
+      "method": "x_stale",
+      "weight": 1,
+      "proof": ["d_m02_no_milk", "d_m02_thursday", "f_m02_door"],
+      "confession": "No milk came, sir, and my knees wouldn't carry me to the dairy in that frost. Thursday's jug smelt near enough. I was too proud to say we'd none."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Mrs Gorringe had accused Mrs Pymm of stealing her sugar tongs — which turned up in her own reticule.", "cards": ["f_m02_note", "d_m02_grudge"] },
+      { "text": "At half past ten, polishing the door bell with vinegar, Mrs Pymm splashed a good dash into the waiting milk jug.", "cards": ["f_m02_lottie_morning", "d_m02_vinegar"] },
+      { "text": "The splash dried on the counter where the tray stood, and Mrs Gorringe drank the rest at eleven.", "cards": ["f_m02_tray", "f_m02_report"] }
+    ],
+    "B": [
+      { "text": "Mrs Gorringe's clock was not ready, and she had threatened to take her custom elsewhere.", "cards": ["f_m02_note", "f_m02_lottie_clock"] },
+      { "text": "At half past eight Lottie lit the counter lamp and stood the milk jug against its hot glass.", "cards": ["f_m02_lamp", "d_m02_lamp_lie"] },
+      { "text": "By eleven the milk had turned. Mrs Gorringe went home ill — without asking for her clock.", "cards": ["f_m02_tray", "d_m02_moved"] }
+    ],
+    "C": [
+      { "text": "The dairyman's horse was lame; no milk came on Saturday.", "cards": ["f_m02_door", "d_m02_no_milk"] },
+      { "text": "Too proud — and too stiff in the knees — to walk to the dairy, Mrs Pymm poured Thursday's milk instead.", "cards": ["f_m02_tray", "d_m02_thursday"] },
+      { "text": "She called it fresh, and Mrs Gorringe drank it at eleven.", "cards": ["f_m02_pymm_tea", "f_m02_report"] }
+    ]
+  },
+  "hattieOpener": "A cup of tea is a small thing to be wicked over. Most wickedness is."
+}

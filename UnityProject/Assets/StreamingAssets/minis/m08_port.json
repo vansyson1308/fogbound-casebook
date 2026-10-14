@@ -1,0 +1,321 @@
+{
+  "schema": 2,
+  "id": "m08_port",
+  "chapter": 0,
+  "order": 8,
+  "title": "The Spilled Port",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "PORT SPILT ON RAVENSGATE WAGER BOOK — MEMBERS AGHAST",
+    "summary": "At the Ravensgate Club's Ladies' Evening on Saturday 1 November 1890, the newest page of the club's famous wager book was found drowned in port. The secretary asks for discretion.",
+    "briefing": [
+      "Nobody's dead, Detective — just a page of the Ravensgate wager book, drowned in port.",
+      "Only two people went near the fireside table after ten: Lady Clara Fenwick and Major Dunmore.",
+      "The secretary wants it settled before the members start betting on who did it."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "smoking_room",
+      "title": "The Smoking Room, Ravensgate Club",
+      "art": "scene_c03_club",
+      "ambience": "amb_club_fire",
+      "hotspots": [
+        { "id": "h_book", "kind": "evidence", "fact": "f_wager_book", "shape": { "x": 0.13, "y": 0.68, "w": 0.105, "h": 0.075 } },
+        { "id": "h_glass", "kind": "evidence", "fact": "f_tipped_glass", "shape": { "x": 0.34, "y": 0.68, "w": 0.057, "h": 0.07 } },
+        { "id": "h_tray", "kind": "evidence", "fact": "f_tray", "shape": { "x": 0.19, "y": 0.73, "w": 0.155, "h": 0.06 } },
+        { "id": "h_decanter", "kind": "flavour", "text": "The decanter, stopper in. Whoever spoiled the page didn't bother to pour from it.", "shape": { "x": 0.28, "y": 0.585, "w": 0.055, "h": 0.145 } },
+        { "id": "h_fire", "kind": "flavour", "text": "A roaring fire. Whoever spoiled the page could have burned the whole book — and didn't.", "shape": { "x": 0.355, "y": 0.4, "w": 0.2, "h": 0.25 } },
+        { "id": "h_cards", "kind": "flavour", "text": "The card table, abandoned mid-rubber when the cry went up.", "shape": { "x": 0.815, "y": 0.545, "w": 0.17, "h": 0.08 } },
+        { "id": "h_cat_club", "kind": "inkwell", "text": "Inkwell has claimed the best wing chair, like a member of forty years' standing.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.15, "y": 0.52, "w": 0.09, "h": 0.1 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "wife of Lord Percival Fenwick; amateur botanist; guest at the Ladies' Evening",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. A skilled amateur botanist. Turns icy the moment her dignity or her family is touched.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "TRUE: You sat in the window seat all evening. Mrs Tallis arrived at ten and the Major went pink as a prawn. Near half past ten you saw him leave the card table for the fireside table.",
+        "B": "LIE: You sat in the window seat all evening and never went near the fireside table. (In truth, at a quarter past ten you read a wager that you 'would not dare' enter the smoking room, poured your port over the page, and laid a clean tumbler on its side to look like a clumsy accident.)",
+        "C": "TRUE: You sat in the window seat all evening. Mr Pelham was weeping into his brandy at ten over a wager he couldn't possibly win. Near half past ten the Major left the card table for the fireside table."
+      },
+      "tells": { "B": "You close your fan with a snap whenever the wager book is mentioned." },
+      "deflectTopics": ["your family", "your household money"],
+      "fallbackLines": [
+        "I don't believe that is a question, Detective.",
+        "One does not prune a rose by shouting at it. Try again.",
+        "You will forgive me if I decline to answer that."
+      ],
+      "breakLine": {
+        "A": "Very well. I keep a wager in that book myself, under my maid's name — on the first snowdrop at Kew. Ladies are not supposed to bet. That is all.",
+        "B": "'Will not dare.' They wrote that about me in ink and drank to it. I dared, Detective. I poured.",
+        "C": "Very well. I keep a wager in that book myself, under my maid's name — on the first snowdrop at Kew. Ladies are not supposed to bet. That is all."
+      }
+    },
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "Ravensgate member, retired Indian Army",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle and a great deal of pride. A gambler who always believes his luck is about to turn. Blusters when cornered — and is softer-hearted than he lets on.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "LIE: You sat at the card table from ten o'clock and never went near the wager book. (In truth, after the third brandy you had bet Colonel Ashworth five guineas that you would propose to Mrs Tallis before Christmas; when she walked in at ten you went to the fireside table and knocked your own glass across the page.)",
+        "B": "TRUE: You sat at the card table from ten o'clock. About a quarter past you saw Lady Clara cross to the fireside table. You never touched the book.",
+        "C": "LIE: You sat at the card table from ten o'clock and never went near the wager book. (In truth Pelham had bet you two hundred guineas he could walk to Brighton by Sunday — a bet that would ruin him — so at half past ten you tipped the steward's whole tray of glasses over the page.)"
+      },
+      "tells": {
+        "A": "You polish your monocle furiously whenever Mrs Tallis or the book is mentioned.",
+        "C": "You change the subject to Pelham's health whenever the book comes up."
+      },
+      "deflectTopics": ["your army pension", "the club Committee"],
+      "fallbackLines": [
+        "Can't say, old chap. Can't say.",
+        "Dash it, Detective, ask me something sensible, what?",
+        "Pass. As we say at the table."
+      ],
+      "breakLine": {
+        "A": "Five guineas I'd propose by Christmas — written after the third brandy. And then she walked in, Detective. What's a fellow to do?",
+        "B": "Dash it — very well! I owe my tailor and half this club. But I never touched that book, old chap. Never.",
+        "C": "Pelham would have walked himself into an early grave trying, what? Two hundred guineas I'll never miss."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "The steward cleared the fireside table at ten. At half past, the wager book was found open there, its newest page drowned in port.",
+      "cardText": "Table cleared at 10; wager book found soaked in port at 10:30.",
+      "clueTokens": ["10:30"]
+    },
+    {
+      "id": "f_wager_book", "type": "evidence", "source": "h_book", "variants": "all", "required": true, "icon": "ev_c03_ledger",
+      "variantText": {
+        "A": "The club wager book, open at the newest page. The port has soaked right through; one entry can still be read: 'Maj. D— bets Col. A— 5 gns that he proposes to Mrs T— before Christmas.'",
+        "B": "The club wager book, open at the newest page. The port has soaked right through; one entry can still be read: '…bets 10 gns that Lady F— will not dare set foot in the smoking room.'",
+        "C": "The club wager book, open at the newest page. The port has soaked right through; one entry can still be read: 'Mr P— bets Maj. D— 200 gns that he walks to Brighton by Sunday.'"
+      },
+      "variantCardText": {
+        "A": "Wager book: 'Maj. D— bets 5 gns he proposes to Mrs T— before Christmas.'",
+        "B": "Wager book: '…10 gns that Lady F— will not dare enter the smoking room.'",
+        "C": "Wager book: 'Mr P— bets Maj. D— 200 gns he walks to Brighton by Sunday.'"
+      },
+      "clueTokensByVariant": { "A": ["Mrs T|bà T", "5"], "B": ["Lady F|phu nhân F", "10"], "C": ["200", "Brighton"] }
+    },
+    {
+      "id": "f_tipped_glass", "type": "evidence", "source": "h_glass", "variants": "all", "required": ["A", "B"],
+      "variantText": {
+        "A": "The glass lying in the spill is a heavy tumbler etched with the crest of the 14th Bengal Lancers — the Major's own glass, which the steward keeps for him.",
+        "B": "A heavy club tumbler lies in the pool of port — yet inside it is perfectly dry. It never held a drop; it was laid on its side.",
+        "C": "One of three ordinary club glasses lying in the spill, all on their sides."
+      },
+      "variantCardText": {
+        "A": "Glass in the spill: the Major's own Lancers tumbler.",
+        "B": "Glass in the spill: bone dry inside — it never held port.",
+        "C": "3 ordinary club glasses lying in the spill, all on their sides."
+      },
+      "clueTokensByVariant": { "A": ["Lancers|Kỵ thương"], "B": ["dry|khô"], "C": ["3"] }
+    },
+    {
+      "id": "f_tray", "type": "evidence", "source": "h_tray", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "The steward's silver tray, dry, with a note from the secretary: 'Members are reminded — NO WAGERS ON LADIES' EVENING.'",
+        "B": "The steward's silver tray, dry, with a note from the secretary: 'Members are reminded — NO WAGERS ON LADIES' EVENING.'",
+        "C": "The steward's silver tray is swimming in port. Three glasses were tipped off it, straight onto the book."
+      },
+      "variantCardText": {
+        "A": "Steward's tray: dry; a note — 'No wagers on Ladies' Evening.'",
+        "B": "Steward's tray: dry; a note — 'No wagers on Ladies' Evening.'",
+        "C": "Steward's tray swimming in port: 3 glasses tipped off it onto the book."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["3"] }
+    },
+    {
+      "id": "f_dunmore_alibi", "type": "testimony", "source": "dunmore", "variants": "all", "required": ["A", "C"],
+      "text": "At the card table from ten o'clock, old chap. Never went near the blessed book.",
+      "cardText": "Dunmore: at the card table from 10; never went near the book.",
+      "clueTokens": ["10"]
+    },
+    {
+      "id": "f_clara_alibi", "type": "testimony", "source": "clara", "variants": "all", "required": ["B"],
+      "text": "In the window seat, watching the fog. I never went near that table.",
+      "cardText": "Clara: in the window seat all evening; never near the table.",
+      "clueTokens": ["window|cửa sổ"]
+    },
+    {
+      "id": "f_clara_saw_major", "type": "testimony", "source": "clara", "variants": ["A", "C"], "required": ["A", "C"],
+      "text": "The Major left the card table for the fireside table near half past ten.",
+      "cardText": "Clara saw the Major go to the fireside table near 10:30.",
+      "clueTokens": ["10:30"]
+    },
+    {
+      "id": "f_clara_tallis", "type": "testimony", "source": "clara", "variants": ["A"], "required": ["A"],
+      "text": "Mrs Tallis arrived at ten, and the Major went as pink as a prawn.",
+      "cardText": "Clara: Mrs Tallis arrived at 10; the Major went pink as a prawn.",
+      "clueTokens": ["Tallis"]
+    },
+    {
+      "id": "f_clara_pelham", "type": "testimony", "source": "clara", "variants": ["C"], "required": ["C"],
+      "text": "Mr Pelham was weeping into his brandy at ten — some wager he couldn't possibly win, he said.",
+      "cardText": "Clara: Pelham was weeping at 10 over a wager he could never win.",
+      "clueTokens": ["Pelham"]
+    },
+    {
+      "id": "f_dunmore_saw_clara", "type": "testimony", "source": "dunmore", "variants": ["B"], "required": ["B"],
+      "text": "Lady Clara crossed to the fireside table about a quarter past ten, glass in hand.",
+      "cardText": "Dunmore saw Clara at the fireside table at 10:15, glass in hand.",
+      "clueTokens": ["10:15"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_clara_where", "suspect": "clara", "label": "Where were you at half past ten?",
+      "aliases": ["where were you", "half past ten", "alibi", "what were you doing", "ở đâu", "mười giờ rưỡi"],
+      "answer": {
+        "A": "In the window seat, watching the fog grow like moss on a wall. The Major left the card table for the fireside about half past.",
+        "B": "In the window seat, watching the fog. I never went near that table, Detective.",
+        "C": "In the window seat. The Major left the card table for the fireside near half past ten — looking as grim as a frost on the roses."
+      },
+      "reveals": { "A": ["f_clara_alibi", "f_clara_saw_major"], "B": ["f_clara_alibi"], "C": ["f_clara_alibi", "f_clara_saw_major"] },
+      "requires": []
+    },
+    {
+      "id": "t_clara_evening", "suspect": "clara", "label": "Did anything odd happen this evening?",
+      "aliases": ["anything odd", "anything strange", "this evening", "what happened", "chuyện lạ", "tối nay"],
+      "answer": {
+        "A": "Mrs Tallis arrived at ten, and the Major went as pink as a prawn. Otherwise, the usual weeds.",
+        "B": "Nothing whatever. Gentlemen smoked; ladies admired the smoke. Very restful.",
+        "C": "Mr Pelham was weeping into his brandy at ten — some wager he couldn't possibly win, he said. Men plant such foolish seeds."
+      },
+      "reveals": { "A": ["f_clara_tallis"], "B": [], "C": ["f_clara_pelham"] },
+      "requires": []
+    },
+    {
+      "id": "t_clara_book", "suspect": "clara", "label": "About the wager book",
+      "aliases": ["wager book", "the book", "betting book", "wager", "sổ cá cược", "cá cược"],
+      "answer": {
+        "A": "Gentlemen write down their follies and call it tradition. I have never read it.",
+        "B": "A book in which grown men bet on the weather and on women. I'm told it is very old. So are most bad habits.",
+        "C": "Gentlemen write down their follies and call it tradition. I have never read it."
+      },
+      "reveals": [],
+      "requires": ["f_wager_book"]
+    },
+    {
+      "id": "t_dunmore_where", "suspect": "dunmore", "label": "Where were you at half past ten?",
+      "aliases": ["where were you", "half past ten", "alibi", "what were you doing", "ở đâu", "mười giờ rưỡi"],
+      "answer": {
+        "A": "At the card table from ten o'clock, old chap. Never went near the blessed book, what?",
+        "B": "At the card table from ten. Lady Clara crossed to the fireside table about a quarter past, glass in hand. Never went near the book myself.",
+        "C": "At the card table from ten o'clock, old chap. Never went near the blessed book, what?"
+      },
+      "reveals": { "A": ["f_dunmore_alibi"], "B": ["f_dunmore_alibi", "f_dunmore_saw_clara"], "C": ["f_dunmore_alibi"] },
+      "requires": []
+    },
+    {
+      "id": "t_dunmore_wager", "suspect": "dunmore", "label": "About the wager on that page",
+      "aliases": ["your wager", "your bet", "the bet", "guineas", "tiền cược", "vụ cược"],
+      "answer": {
+        "A": "A trifle, old chap. A sporting bet. Can't recall the details — dash it, can't recall at all.",
+        "B": "Never bet on ladies, Detective. Not done. Whoever wrote that wants horsewhipping, what?",
+        "C": "Pelham's a dear fellow and an utter fool. Leave it there, old chap."
+      },
+      "reveals": [],
+      "requires": ["f_wager_book"]
+    },
+    {
+      "id": "t_dunmore_cards", "suspect": "dunmore", "label": "How were the cards tonight?",
+      "aliases": ["cards", "whist", "how was the game", "luck", "ván bài", "đánh bài"],
+      "answer": {
+        "A": "Couldn't keep my mind on 'em, old chap. Distracted. The fire, you know.",
+        "B": "Splendid! Took three rubbers off the Colonel, what?",
+        "C": "Middling. Pelham kept groaning. Put me off my game."
+      },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_dun_glass", "suspect": "dunmore", "card": "f_tipped_glass", "variants": ["A"], "pressure": 1, "reaction": "Dash it, the steward keeps that glass for me — any fool might have borrowed it, what?", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_tallis", "suspect": "dunmore", "card": "f_clara_tallis", "variants": ["A"], "pressure": 1, "reaction": "Mrs Tallis? Splendid woman. Not — dash it — not relevant, old chap.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_left", "suspect": "dunmore", "card": "d_major_left", "variants": ["A", "C"], "pressure": 1, "reaction": "I stretched my legs. A man may stretch his legs in his own club, what?", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_tray", "suspect": "dunmore", "card": "f_tray", "variants": ["C"], "pressure": 1, "reaction": "The steward's tray? Clumsy fellow, that steward. Dash clumsy.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_pelham", "suspect": "dunmore", "card": "f_clara_pelham", "variants": ["C"], "pressure": 1, "reaction": "Pelham's a fool, Detective. But he's my fool.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_dry_hint", "suspect": "dunmore", "card": "f_tipped_glass", "variants": ["B"], "pressure": 0, "reaction": "Dry? Then someone laid it down for show. I spill honestly, old chap.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_book", "suspect": "clara", "card": "f_wager_book", "variants": ["B"], "pressure": 1, "reaction": "'Will not dare.' They wrote that in ink, Detective, and drank to it.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_staged", "suspect": "clara", "card": "d_staged", "variants": ["B"], "pressure": 1, "reaction": "A dry glass proves only that someone has a taste for theatre, Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_lied", "suspect": "clara", "card": "d_clara_lied", "variants": ["B"], "pressure": 1, "reaction": "The Major counts ladies' footsteps more carefully than he counts his cards.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_glass_hint", "suspect": "clara", "card": "f_tipped_glass", "variants": ["A"], "pressure": 0, "reaction": "The Lancers' crest. The steward keeps that glass for the Major — no one else would dare drink from it.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_tray_hint", "suspect": "clara", "card": "f_tray", "variants": ["C"], "pressure": 0, "reaction": "Three glasses at once. That is not clumsiness, Detective. That is a decision.", "mood": "neutral", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_major_left", "pair": ["f_dunmore_alibi", "f_clara_saw_major"], "variants": ["A", "C"], "suspect": "dunmore", "result": "The Major swears he never left the card table — but Lady Clara saw him at the fireside table at half past ten." },
+    { "id": "d_major_glass", "pair": ["f_tipped_glass", "f_dunmore_alibi"], "variants": ["A"], "suspect": "dunmore", "result": "The Major 'never went near the book' — yet his own Lancers tumbler lies in the spill." },
+    { "id": "d_proposal", "pair": ["f_wager_book", "f_clara_tallis"], "variants": ["A"], "suspect": "dunmore", "result": "The Major bet he would propose to Mrs T— by Christmas — and Mrs Tallis walked in at ten." },
+    { "id": "d_staged", "pair": ["f_tipped_glass", "f_report"], "variants": ["B"], "suspect": null, "result": "The tumbler in the spill never held port. The 'accident' was staged — the port was poured on purpose." },
+    { "id": "d_clara_lied", "pair": ["f_clara_alibi", "f_dunmore_saw_clara"], "variants": ["B"], "suspect": "clara", "result": "Lady Clara says she never left the window — but the Major saw her at the fireside table at a quarter past ten, glass in hand." },
+    { "id": "d_tray_tipped", "pair": ["f_tray", "f_tipped_glass"], "variants": ["C"], "suspect": null, "result": "Three glasses off the steward's tray went over the book at once. No stray elbow does that — it was meant." },
+    { "id": "d_sparing_pelham", "pair": ["f_wager_book", "f_clara_pelham"], "variants": ["C"], "suspect": "dunmore", "result": "Pelham's 200-guinea Brighton bet would have ruined him. Only the Major, who stood to win it, would quietly let it drown." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_embarrass", "text": "To hide an embarrassing wager" },
+      { "id": "m_insult", "text": "To erase an insulting wager" },
+      { "id": "m_friend", "text": "To spare a friend a ruinous wager" },
+      { "id": "m_unpaid", "text": "To escape paying a lost wager" }
+    ],
+    "methods": [
+      { "id": "x_knocked_glass", "text": "Knocked a full glass across the page" },
+      { "id": "x_staged", "text": "Poured port over the page and staged an accident" },
+      { "id": "x_tray", "text": "Tipped the steward's tray of glasses over the book" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "dunmore", "motive": "m_embarrass", "method": "x_knocked_glass", "weight": 1,
+      "proof": ["d_major_glass", "d_major_left", "d_proposal"],
+      "confession": "I wrote it after the third brandy, Detective, and then she walked in. One elbow, one glass — what? A man must protect a lady from a fool. Even when the fool is himself."
+    },
+    {
+      "id": "B", "culprit": "clara", "motive": "m_insult", "method": "x_staged", "weight": 1,
+      "proof": ["d_clara_lied", "d_staged", "f_wager_book"],
+      "confession": "'Will not dare.' I dared to pour, Detective. Let them enter that in their book."
+    },
+    {
+      "id": "C", "culprit": "dunmore", "motive": "m_friend", "method": "x_tray", "weight": 1,
+      "proof": ["d_sparing_pelham", "d_tray_tipped", "d_major_left"],
+      "confession": "Pelham would have walked himself into the grave trying, old chap. Two hundred guineas I'll never miss — and a friend I would."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "After the third brandy, Major Dunmore bet that he would propose to Mrs Tallis before Christmas.", "cards": ["f_wager_book"] },
+      { "text": "At ten Mrs Tallis walked in. At half past the Major slipped to the fireside table — Lady Clara saw him go.", "cards": ["f_clara_tallis", "d_major_left"] },
+      { "text": "He knocked his own Lancers tumbler across the page, and the wager drowned.", "cards": ["f_tipped_glass", "d_major_glass"] }
+    ],
+    "B": [
+      { "text": "At a quarter past ten Lady Clara read the newest entry: a wager that she 'would not dare' enter the smoking room.", "cards": ["f_wager_book", "f_dunmore_saw_clara"] },
+      { "text": "She poured her port over the page and laid a clean tumbler on its side, to look like a man's clumsy accident.", "cards": ["f_tipped_glass", "d_staged"] },
+      { "text": "Then she returned to the window as if she had never moved.", "cards": ["d_clara_lied"] }
+    ],
+    "C": [
+      { "text": "Mr Pelham had bet the Major two hundred guineas he could walk to Brighton by Sunday — and was weeping over it by ten.", "cards": ["f_wager_book", "f_clara_pelham"] },
+      { "text": "At half past ten the Major left the card table and tipped the steward's whole tray over the page.", "cards": ["f_tray", "d_tray_tipped"] },
+      { "text": "The only man who could win that bet drowned it — to save his friend.", "cards": ["d_sparing_pelham", "d_major_left"] }
+    ]
+  },
+  "hattieOpener": "Gentlemen will wager on anything. The trick is finding out who wished they hadn't."
+}

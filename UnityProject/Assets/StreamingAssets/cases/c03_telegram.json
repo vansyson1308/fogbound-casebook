@@ -1,0 +1,2075 @@
+{
+  "schema": 2,
+  "id": "c03_telegram",
+  "chapter": 1,
+  "order": 3,
+  "title": "The Midnight Telegram",
+  "free": true,
+  "par": 28,
+  "difficulty": 2,
+  "maxAttempts": 3,
+  "tutorial": false,
+  "public": {
+    "headline": "PEER DIES READING MIDNIGHT TELEGRAM",
+    "summary": "Lord Percival Fenwick, 58, collapsed in the smoking room of the Ravensgate Club, Ravensgate Street, at 11:58 pm on Friday 21 November 1890, moments after reading a telegram.",
+    "victimPortrait": "portrait_c03_fenwick",
+    "briefing": [
+      "Lord Percival Fenwick, Detective. Opened a telegram at two minutes to midnight and dropped dead in his chair.",
+      "Three words: IT IS DONE. Half the club swears it frightened him to death.",
+      "Surgeon says otherwise — foxglove, in his port. Three people had a chance at that glass. Your turn."
+    ]
+  },
+  "reports": [
+    "f_cause",
+    "f_collapse",
+    "f_decanter_fresh",
+    "f_port_test"
+  ],
+  "scenes": [
+    {
+      "id": "club",
+      "title": "The Smoking Room, Ravensgate Club",
+      "art": "scene_c03_club",
+      "ambience": "amb_club_fire",
+      "hotspots": [
+        {
+          "id": "h_salver",
+          "kind": "evidence",
+          "fact": "f_telegram",
+          "shape": {
+            "x": 0.19,
+            "y": 0.735,
+            "w": 0.16,
+            "h": 0.06
+          }
+        },
+        {
+          "id": "h_glass",
+          "kind": "evidence",
+          "fact": "f_port_glass",
+          "shape": {
+            "x": 0.34,
+            "y": 0.685,
+            "w": 0.056,
+            "h": 0.065
+          }
+        },
+        {
+          "id": "h_decanter",
+          "kind": "evidence",
+          "fact": "f_decanter",
+          "shape": {
+            "x": 0.284,
+            "y": 0.585,
+            "w": 0.05,
+            "h": 0.145
+          }
+        },
+        {
+          "id": "h_books",
+          "kind": "evidence",
+          "fact": "f_notebook",
+          "shape": {
+            "x": 0.133,
+            "y": 0.68,
+            "w": 0.1,
+            "h": 0.055
+          }
+        },
+        {
+          "id": "h_grate",
+          "kind": "evidence",
+          "fact": "f_ash_paper",
+          "shape": {
+            "x": 0.38,
+            "y": 0.54,
+            "w": 0.15,
+            "h": 0.1
+          }
+        },
+        {
+          "id": "h_cardtable",
+          "kind": "evidence",
+          "fact": "f_ious",
+          "shape": {
+            "x": 0.815,
+            "y": 0.545,
+            "w": 0.18,
+            "h": 0.08
+          }
+        },
+        {
+          "id": "h_armchair",
+          "kind": "evidence",
+          "fact": "f_brother_wire",
+          "shape": {
+            "x": 0.137,
+            "y": 0.52,
+            "w": 0.105,
+            "h": 0.105
+          }
+        },
+        {
+          "id": "h_ashtray",
+          "kind": "flavour",
+          "text": "A silver ashtray heaped with cigar ends. Somebody in this room smokes a great deal.",
+          "shape": {
+            "x": 0.417,
+            "y": 0.72,
+            "w": 0.062,
+            "h": 0.048
+          }
+        },
+        {
+          "id": "h_club_window",
+          "kind": "flavour",
+          "text": "Across the street, through the fog, the telegraph office lamp burns green. Anyone at that window could watch the club steps.",
+          "shape": {
+            "x": 0.805,
+            "y": 0.0,
+            "w": 0.17,
+            "h": 0.46
+          }
+        },
+        {
+          "id": "h_painting",
+          "kind": "flavour",
+          "text": "The club's namesake raven glowers over the mantel. It has seen worse, its expression says.",
+          "shape": {
+            "x": 0.333,
+            "y": 0.0,
+            "w": 0.23,
+            "h": 0.275
+          }
+        },
+        {
+          "id": "h_cat_club",
+          "kind": "inkwell",
+          "text": "Inkwell is asleep behind the coal scuttle, toasting his white sock by the fire.",
+          "overlay": "char_inkwell_sleep",
+          "shape": {
+            "x": 0.615,
+            "y": 0.53,
+            "w": 0.055,
+            "h": 0.125
+          }
+        }
+      ]
+    },
+    {
+      "id": "telegraph",
+      "title": "The Telegraph Office, Ravensgate Street",
+      "art": "scene_c03_telegraph",
+      "ambience": "amb_telegraph_tick",
+      "hotspots": [
+        {
+          "id": "h_forms",
+          "kind": "evidence",
+          "fact": "f_form",
+          "shape": {
+            "x": 0.237,
+            "y": 0.115,
+            "w": 0.033,
+            "h": 0.26
+          }
+        },
+        {
+          "id": "h_carbons",
+          "kind": "evidence",
+          "fact": "f_carbon",
+          "shape": {
+            "x": 0.33,
+            "y": 0.21,
+            "w": 0.32,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "h_log",
+          "kind": "evidence",
+          "fact": "f_ledger",
+          "shape": {
+            "x": 0.25,
+            "y": 0.455,
+            "w": 0.095,
+            "h": 0.05
+          }
+        },
+        {
+          "id": "h_pen_tray",
+          "kind": "arc",
+          "fact": "f_arc_match",
+          "shape": {
+            "x": 0.845,
+            "y": 0.57,
+            "w": 0.09,
+            "h": 0.08
+          }
+        },
+        {
+          "id": "h_tape",
+          "kind": "flavour",
+          "text": "The receiving machine chatters out tape in purple-black ink. Everything in this office is faintly purple, the clerk included.",
+          "shape": {
+            "x": 0.34,
+            "y": 0.67,
+            "w": 0.12,
+            "h": 0.15
+          }
+        },
+        {
+          "id": "h_office_clock",
+          "kind": "flavour",
+          "text": "The office clock keeps perfect time. After Fetter Lane, you find that oddly comforting.",
+          "shape": {
+            "x": 0.472,
+            "y": 0.015,
+            "w": 0.122,
+            "h": 0.175
+          }
+        },
+        {
+          "id": "h_coat",
+          "kind": "flavour",
+          "text": "Ned's overcoat, still damp from running across the street. A penny bun in one pocket, a library ticket in the other.",
+          "shape": {
+            "x": 0.7,
+            "y": 0.09,
+            "w": 0.08,
+            "h": 0.48
+          }
+        },
+        {
+          "id": "h_wastebasket",
+          "kind": "flavour",
+          "text": "Spoilt forms. Somebody tried three times to spell 'Worcestershire'.",
+          "shape": {
+            "x": 0.908,
+            "y": 0.83,
+            "w": 0.09,
+            "h": 0.165
+          }
+        },
+        {
+          "id": "h_office_window",
+          "kind": "flavour",
+          "text": "Through the window: the lamps of the Ravensgate Club, and every step up to its door.",
+          "shape": {
+            "x": 0.835,
+            "y": 0.0,
+            "w": 0.16,
+            "h": 0.36
+          }
+        },
+        {
+          "id": "h_cat_office",
+          "kind": "inkwell",
+          "text": "Inkwell has claimed the warmest spot in the office: the dispatch trunk under the pigeonholes.",
+          "overlay": "char_inkwell_sit",
+          "shape": {
+            "x": 0.505,
+            "y": 0.6,
+            "w": 0.123,
+            "h": 0.195
+          }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "the victim's wife; amateur botanist",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. In mourning for her mother; devoted to her younger brother Edmund; a skilled amateur botanist who presses flowers. Turns icy the moment her family is touched.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "LIE: You came to the club at twenty to eleven to plead with Percy for your brother Edmund, left at five to eleven — before any decanter was brought — and took a cab straight home to Linden Square. (In truth you stayed: when the fresh decanter came at eleven you tipped in foxglove tincture brewed from your mother's flowers and poured Percy's glass yourself; while he read Edmund's begging wire at ten past you burned his letter to Scotland Yard about Edmund's forged cheque; and at 11:15 you crossed to the telegraph office and wired Edmund 'IT WILL BE ALL RIGHT NOW'.)",
+        "B": "TRUE: You came to the club at twenty to eleven to plead with Percy for your brother Edmund, who forged Percy's name on a cheque. You poured Percy's first glass from the fresh decanter at eleven. He refused you. He saw you down to your cab at ten past eleven and you went home to Linden Square.",
+        "C": "TRUE: You came to the club at twenty to eleven to plead with Percy for your brother Edmund, who forged Percy's name on a cheque. You poured Percy's first glass from the fresh decanter at eleven. He refused you. He saw you down to your cab at ten past eleven and you went home to Linden Square."
+      },
+      "tells": {
+        "A": "You smooth your black gloves and become very precise about times whenever the decanter or the hour you left comes up."
+      },
+      "deflectTopics": [
+        "your brother Edmund (until shown his wire)",
+        "your household money"
+      ],
+      "fallbackLines": [
+        "I don't believe that is a question, Detective.",
+        "You will forgive me if I decline to answer that.",
+        "My husband is dead. Ask me something that matters."
+      ],
+      "breakLine": {
+        "A": "He would have sent Edmund to prison for a scrap of paper. Edmund is all I have left of my mother. I grew that foxglove from her seed.",
+        "B": "Very well! Edmund forged Percy's name, and I came here to beg. I would have begged on my knees. I did not kill him for it.",
+        "C": "Very well! Edmund forged Percy's name, and I came here to beg. I would have begged on my knees. I did not kill him for it."
+      }
+    },
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "club member, retired Indian Army; deep in card debts",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle and an ever-present cigar. A ruined gambler with a great deal of pride. Takes doctor's drops for his heart. Blusters when cornered.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "TRUE: You lost at whist till half past ten, then sat at the card table at the far end playing patience till half past eleven, never going near Fenwick's chair, and walked home to your rooms off the Haymarket. You owe Fenwick £800, due Monday.",
+        "B": "LIE: You sat at the card table at the far end playing patience till half past eleven, never left it, never went near Fenwick's chair, then walked home to your rooms off the Haymarket. (In truth at twenty past eleven you went to beg Fenwick for time on your £800, and he told you he had written to the Committee that you play with marked cards. While he turned to the fire you tipped your own foxglove heart drops into his glass, cigar ash falling in with them, and burned the letter; then you crossed to the telegraph office at 11:25 to wire your creditors 'FENWICK MATTER SETTLED BY MONDAY' and went back up the club steps for your hat.)",
+        "C": "TRUE: You lost at whist till half past ten, then sat at the card table at the far end playing patience till half past eleven, never going near Fenwick's chair, and walked home to your rooms off the Haymarket. At ten past eleven you looked up and saw the telegraph lad standing alone at Fenwick's table — Fenwick had gone down with his wife. You thought the boy was leaving a wire."
+      },
+      "tells": {
+        "B": "You puff hard on your cigar and say 'what?' far too often whenever Fenwick's chair or the hour after eleven comes up."
+      },
+      "deflectTopics": [
+        "your army pension",
+        "the club Committee"
+      ],
+      "fallbackLines": [
+        "Can't say, old chap. Can't say.",
+        "Ask me something sensible, Detective, what?",
+        "That's a matter for my solicitor, I fancy."
+      ],
+      "breakLine": {
+        "A": "Very well! I've been selling my medals one by one to pay my markers. The last went on Tuesday. A soldier's shame, Detective, not a murderer's.",
+        "B": "He was going to stand up before the Committee and call me a cheat. Thirty years' service, and I'd have been a cheat.",
+        "C": "Very well! I've been selling my medals one by one to pay my markers. The last went on Tuesday. A soldier's shame, Detective, not a murderer's."
+      }
+    },
+    {
+      "id": "prentice",
+      "name": "Ned Prentice",
+      "age": 19,
+      "role": "night clerk at the Ravensgate Street telegraph office",
+      "portrait": "char_c03_prentice",
+      "personality": "Quick, eager to please, proud of his speed on the telegraph key. Ink always on his fingers. Devoted to his widowed mother, whose heart is poorly. Goes pale and talks too fast when frightened.",
+      "speechStyle": "'Sir' in every sentence, a touch of London in the vowels, telegraph habits ('received', 'all in order', 'stop'). Rushes when nervous.",
+      "coverStory": {
+        "A": "TRUE: You were on duty alone from eight. At 11:10 you ran a wire from Edmund Ashcombe across to Lord Fenwick and gave it to the club page, J. Toller, at the door. At 11:15 Lady Fenwick handed in a wire to Bath. At 11:20 a muffled gentleman handed in 'IT IS DONE' with no name — he drew two crossed matches in the sender's box — and asked you to put two burnt matches in the envelope. You ran it across at 11:55 and the page carried it in.",
+        "B": "TRUE: You were on duty alone from eight. At 11:10 you ran a wire from Edmund Ashcombe across to Lord Fenwick and gave it to the club page, J. Toller, at the door. At 11:20 a muffled gentleman handed in 'IT IS DONE' with no name — he drew two crossed matches in the sender's box — and asked you to put two burnt matches in the envelope. At 11:25 Major Dunmore handed in a wire to his creditors, then went straight back up the club steps, lighting a cigar. You ran the telegram across at 11:55 and the page carried it in.",
+        "C": "LIE: You were on duty alone from eight. At 11:10 you ran a wire from Edmund Ashcombe across to Lord Fenwick and gave it to the club page at the door — you never set foot inside. At 11:20 a muffled gentleman handed in 'IT IS DONE' with no name — he drew two crossed matches in the sender's box — and asked you to put two burnt matches in the envelope. You ran it across at 11:55 and the page carried it in. (In truth at 11:10 the page was at supper. You went up to the smoking room yourself with your mother's notice to quit in your pocket. The room was empty but for the Major at his patience; you tipped your mother's new bottle of foxglove drops into the decanter, threw the notice on the fire, left the wire on the table and ran back. In your log you left the 'signed for' space blank.)"
+      },
+      "tells": {
+        "C": "You hide your inky fingers behind your back and talk very fast about the club page whenever the 11:10 wire comes up."
+      },
+      "deflectTopics": [
+        "what other people's wires say",
+        "your mother's health in detail"
+      ],
+      "fallbackLines": [
+        "Begging your pardon, sir, I don't follow.",
+        "I only send the wires, sir. I don't know what's behind them.",
+        "I'd best not say, sir. The Postmaster's very strict."
+      ],
+      "breakLine": {
+        "A": "All right! I sell the Major the racing results early, a shilling a time. It's against the rules. It's not murder, sir!",
+        "B": "All right! I sell the Major the racing results early, a shilling a time. It's against the rules. It's not murder, sir!",
+        "C": "He was turning Mother out on Monday, sir. Out, with her heart. I told myself it would only make him poorly… I never meant him not to wake."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_cause",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "Foxglove — digitalis, the surgeon says. It slows the heart, then stops it. He drank it in his port during his last hour.",
+      "cardText": "Cause: foxglove (digitalis), drunk in his port during his last hour.",
+      "clueTokens": [
+        "foxglove|mao địa hoàng",
+        "port"
+      ]
+    },
+    {
+      "id": "f_collapse",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "He opened a telegram at two minutes to midnight and fell where he sat. Every man in the club swears the telegram killed him.",
+      "cardText": "Fenwick collapsed at 11:58 pm while reading a telegram.",
+      "clueTokens": [
+        "11:58"
+      ]
+    },
+    {
+      "id": "f_decanter_fresh",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "At eleven the steward brought his lordship a fresh decanter of his own port. No one else drank from it.",
+      "cardText": "Fresh decanter of Fenwick's own port brought at 11:00; no one else drank from it.",
+      "clueTokens": [
+        "11:00"
+      ]
+    },
+    {
+      "id": "f_port_test",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "The surgeon tested the decanter. The foxglove is in the port itself — someone dosed the whole decanter.",
+        "B": "The surgeon tested the decanter. It is clean — the foxglove was only ever in his glass.",
+        "C": "The surgeon tested the decanter. The foxglove is in the port itself — someone dosed the whole decanter."
+      },
+      "variantCardText": {
+        "A": "Foxglove found in the decanter itself.",
+        "B": "Decanter clean — the foxglove was only in his glass.",
+        "C": "Foxglove found in the decanter itself."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "decanter|bình rượu"
+        ],
+        "B": [
+          "glass|ly rượu"
+        ],
+        "C": [
+          "decanter|bình rượu"
+        ]
+      }
+    },
+    {
+      "id": "f_telegram",
+      "type": "evidence",
+      "source": "h_salver",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c03_telegram",
+      "text": "The telegram on its silver salver: 'IT IS DONE.' Handed in at the Ravensgate Street office at 11:20 pm. No sender's name. Two burnt matches lie crossed upon it — they fell from the envelope, the page says.",
+      "cardText": "Telegram: 'IT IS DONE.' Handed in 11:20 pm, no name; two burnt matches crossed on it.",
+      "clueTokens": [
+        "IT IS DONE",
+        "11:20"
+      ]
+    },
+    {
+      "id": "f_port_glass",
+      "type": "evidence",
+      "source": "h_glass",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "iconByVariant": {
+        "A": "ev_c03_port_glass",
+        "B": "ev_c03_cigar_ash",
+        "C": "ev_c03_port_glass"
+      },
+      "variantText": {
+        "A": "His port glass, overturned as he fell. A faint green tinge in the last of the dregs.",
+        "B": "His port glass, overturned as he fell. Grey flecks of cigar ash float in the dregs — and his lordship never smoked; doctor's orders, the steward says.",
+        "C": "His port glass, overturned as he fell. A faint green tinge in the last of the dregs."
+      },
+      "variantCardText": {
+        "A": "Port glass: a faint green tinge in the dregs.",
+        "B": "Port glass: cigar ash in the dregs — and Fenwick never smoked.",
+        "C": "Port glass: a faint green tinge in the dregs."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "green|xanh"
+        ],
+        "B": [
+          "ash|tàn"
+        ],
+        "C": [
+          "green|xanh"
+        ]
+      }
+    },
+    {
+      "id": "f_decanter",
+      "type": "evidence",
+      "source": "h_decanter",
+      "variants": "all",
+      "required": [
+        "A",
+        "C"
+      ],
+      "iconByVariant": {
+        "A": "ev_c03_stopper_lavender",
+        "B": "ev_c03_stopper_lavender",
+        "C": "ev_c03_ink_print"
+      },
+      "variantText": {
+        "A": "The crystal stopper of the new decanter smells of lavender water. A sprig of dried lavender lies beside it.",
+        "B": "The crystal stopper of the new decanter smells of lavender water. A sprig of dried lavender lies beside it.",
+        "C": "On the neck of the new decanter: a purple-black thumbprint in telegraph ink."
+      },
+      "variantCardText": {
+        "A": "Decanter stopper smells of lavender water; a lavender sprig beside it.",
+        "B": "Decanter stopper smells of lavender water; a lavender sprig beside it.",
+        "C": "Thumbprint in purple telegraph ink on the decanter's neck."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "lavender|oải hương"
+        ],
+        "B": [
+          "lavender|oải hương"
+        ],
+        "C": [
+          "ink|mực"
+        ]
+      }
+    },
+    {
+      "id": "f_notebook",
+      "type": "evidence",
+      "source": "h_books",
+      "variants": "all",
+      "icon": "ev_c03_foxglove",
+      "variantText": {
+        "A": "A lady's pressed-flower book left on the side table, initialled C.F. It falls open at a sprig of foxglove — and the facing page, her notes, has been cut out.",
+        "B": "A lady's pressed-flower book left on the side table, initialled C.F. It falls open at a sprig of foxglove: 'Digitalis — Ashcombe, June.'",
+        "C": "A lady's pressed-flower book left on the side table, initialled C.F. It falls open at a sprig of foxglove: 'Digitalis — Ashcombe, June.'"
+      },
+      "variantCardText": {
+        "A": "Lady Clara's flower book: pressed foxglove; the facing page of notes cut out.",
+        "B": "Lady Clara's flower book, open at a pressed foxglove.",
+        "C": "Lady Clara's flower book, open at a pressed foxglove."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "foxglove|mao địa hoàng",
+          "cut|cắt"
+        ],
+        "B": [
+          "foxglove|mao địa hoàng"
+        ],
+        "C": [
+          "foxglove|mao địa hoàng"
+        ]
+      }
+    },
+    {
+      "id": "f_ash_paper",
+      "type": "evidence",
+      "source": "h_grate",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c03_ash_paper",
+      "variantText": {
+        "A": "A charred letter in the grate, in Fenwick's hand: '…E. Ashcombe… a cheque for £300… my signature forged… I shall lay the matter before Scotland Yard on Monday…'",
+        "B": "A charred letter in the grate, in Fenwick's hand: '…to the Committee… Major H. Dunmore… marked cards at whist… I move that he be expelled…'",
+        "C": "A charred paper in the grate: '…NOTICE TO QUIT… 7 Tanner's Row… Mrs M. Prentice… by order of the owner, Lord P. Fenwick… Monday…'"
+      },
+      "variantCardText": {
+        "A": "Burnt letter: Fenwick would report Edmund Ashcombe's forged £300 cheque to Scotland Yard on Monday.",
+        "B": "Burnt letter: Fenwick would tell the Committee that Major Dunmore cheats at whist.",
+        "C": "Burnt notice to quit: Mrs M. Prentice, 7 Tanner's Row, by order of Lord Fenwick."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "Ashcombe",
+          "300"
+        ],
+        "B": [
+          "Dunmore",
+          "whist"
+        ],
+        "C": [
+          "Prentice",
+          "7"
+        ]
+      }
+    },
+    {
+      "id": "f_ious",
+      "type": "evidence",
+      "source": "h_cardtable",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c03_ious",
+      "text": "On the card table, under the cards: IOUs signed 'H. Dunmore' — eight hundred pounds in all, owed to Lord Fenwick, every one due on Monday.",
+      "cardText": "IOUs signed H. Dunmore: £800 owed to Fenwick, due Monday.",
+      "clueTokens": [
+        "800",
+        "Dunmore"
+      ]
+    },
+    {
+      "id": "f_brother_wire",
+      "type": "evidence",
+      "source": "h_armchair",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "icon": "ev_c03_brother_wire",
+      "text": "Tucked down the side of his armchair, in its envelope: a telegram delivered at 11:10. 'PERCY I BEG YOU NOT THE POLICE STOP I WILL REPAY EVERY PENNY STOP EDMUND.'",
+      "cardText": "Wire to Fenwick, 11:10 pm: 'PERCY I BEG YOU NOT THE POLICE — EDMUND.'",
+      "clueTokens": [
+        "11:10",
+        "EDMUND"
+      ]
+    },
+    {
+      "id": "f_form",
+      "type": "evidence",
+      "source": "h_forms",
+      "variants": "all",
+      "icon": "ev_c03_form",
+      "text": "The original form for 'IT IS DONE', handed in at 11:20 pm. Block capitals, addressed to Lord Fenwick at the Ravensgate Club. In the box for the sender's name: two crossed matches, drawn in ink.",
+      "cardText": "Original form for 'IT IS DONE', 11:20 pm: no name — the sender drew two crossed matches.",
+      "clueTokens": [
+        "11:20",
+        "matches|que diêm"
+      ]
+    },
+    {
+      "id": "f_carbon",
+      "type": "evidence",
+      "source": "h_carbons",
+      "variants": "all",
+      "required": [
+        "A",
+        "B"
+      ],
+      "icon": "ev_c03_wire_carbon",
+      "variantText": {
+        "A": "Tonight's carbons. One wire handed in at 11:15 pm by Lady C. Fenwick, to E. Ashcombe, Bath: 'IT WILL BE ALL RIGHT NOW STOP TELL NO ONE STOP C.'",
+        "B": "Tonight's carbons. One wire handed in at 11:25 pm by Major H. Dunmore, to Sampson & Grey, Chancery Lane: 'FENWICK MATTER SETTLED BY MONDAY STOP H.D.'",
+        "C": "Tonight's carbons. One private wire sent at 10:05 pm by the clerk himself, to Mrs M. Prentice, 7 Tanner's Row: 'DONT PACK MOTHER STOP I WILL SEE HIM TONIGHT STOP NED.'"
+      },
+      "variantCardText": {
+        "A": "Carbon, 11:15 pm: Lady Fenwick wires Edmund — 'IT WILL BE ALL RIGHT NOW. TELL NO ONE.'",
+        "B": "Carbon, 11:25 pm: Major Dunmore wires his creditors — 'FENWICK MATTER SETTLED BY MONDAY.'",
+        "C": "Carbon, 10:05 pm: Ned wires his mother — 'DON'T PACK. I WILL SEE HIM TONIGHT.'"
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "11:15",
+          "ALL RIGHT NOW|ỔN CẢ RỒI"
+        ],
+        "B": [
+          "11:25",
+          "SETTLED|XONG"
+        ],
+        "C": [
+          "10:05",
+          "TONIGHT|TỐI NAY"
+        ]
+      }
+    },
+    {
+      "id": "f_ledger",
+      "type": "evidence",
+      "source": "h_log",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c03_ledger",
+      "variantText": {
+        "A": "The office log in Ned's neat hand. '11:10 — wire to Ld Fenwick, Ravensgate Club, by hand: signed for, J. Toller, page. 11:20 — handed in, to Ld Fenwick, no name. 11:55 — delivered.'",
+        "B": "The office log in Ned's neat hand. '11:10 — wire to Ld Fenwick, Ravensgate Club, by hand: signed for, J. Toller, page. 11:20 — handed in, to Ld Fenwick, no name. 11:55 — delivered.'",
+        "C": "The office log in Ned's neat hand. '11:10 — wire to Ld Fenwick, Ravensgate Club, by hand: signed for —' and the space is blank. '11:20 — handed in, to Ld Fenwick, no name. 11:55 — delivered.'"
+      },
+      "variantCardText": {
+        "A": "Office log: the 11:10 wire was signed for by J. Toller, the club page.",
+        "B": "Office log: the 11:10 wire was signed for by J. Toller, the club page.",
+        "C": "Office log: no one signed for the 11:10 wire — the space is blank."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "11:10",
+          "Toller"
+        ],
+        "B": [
+          "11:10",
+          "Toller"
+        ],
+        "C": [
+          "11:10",
+          "blank|trống"
+        ]
+      }
+    },
+    {
+      "id": "f_arc_match",
+      "type": "evidence",
+      "source": "h_pen_tray",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "In the pen tray of the public writing desk: two burnt matches laid in a neat cross. Ned swears they were not there at supper.",
+      "cardText": "Two burnt matches laid in a cross in the pen tray.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_clara_alibi",
+      "type": "testimony",
+      "source": "clara",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "variantText": {
+        "A": "I came at twenty to eleven to plead with Percy for my brother. I left at five to eleven — before any decanter was brought — and took a cab straight home.",
+        "B": "I came at twenty to eleven to plead with Percy for my brother. I poured his first glass from the new decanter at eleven. He refused me. He saw me down to my cab at ten past.",
+        "C": "I came at twenty to eleven to plead with Percy for my brother. I poured his first glass from the new decanter at eleven. He refused me. He saw me down to my cab at ten past."
+      },
+      "variantCardText": {
+        "A": "Clara: left at 10:55, before any decanter came; cab straight home.",
+        "B": "Clara: poured Percy's first glass at 11:00; he saw her to her cab at 11:10.",
+        "C": "Clara: poured Percy's first glass at 11:00; he saw her to her cab at 11:10."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "10:55"
+        ],
+        "B": [
+          "11:00",
+          "11:10"
+        ],
+        "C": [
+          "11:00",
+          "11:10"
+        ]
+      }
+    },
+    {
+      "id": "f_edmund_forgery",
+      "type": "testimony",
+      "source": "clara",
+      "variants": "all",
+      "text": "Edmund signed Percy's name to a cheque. Three hundred pounds. Percy meant to go to Scotland Yard on Monday.",
+      "cardText": "Clara: Edmund forged Percy's name on a £300 cheque; Percy meant to tell Scotland Yard.",
+      "clueTokens": [
+        "300"
+      ]
+    },
+    {
+      "id": "f_dunmore_alibi",
+      "type": "testimony",
+      "source": "dunmore",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "text": "At the card table at the far end, playing patience, till half past eleven. Never left it, never went near Fenwick's chair. Then home to my rooms off the Haymarket.",
+      "cardText": "Dunmore: at the card table till 11:30; never left it, never went near Fenwick.",
+      "clueTokens": [
+        "11:30"
+      ]
+    },
+    {
+      "id": "f_dunmore_saw_ned",
+      "type": "testimony",
+      "source": "dunmore",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "At ten past eleven I looked up from my patience and the telegraph lad was standing at Fenwick's table — alone. Fenwick had gone down with his wife. Thought the boy was leaving a wire.",
+      "cardText": "Dunmore saw the telegraph lad alone at Fenwick's table at 11:10.",
+      "clueTokens": [
+        "11:10"
+      ]
+    },
+    {
+      "id": "f_dunmore_drops",
+      "type": "testimony",
+      "source": "dunmore",
+      "variants": "all",
+      "variantText": {
+        "A": "Doctor's drops for my heart — foxglove, as it happens. Ten at bedtime. Bottle's nearly full; see for yourself.",
+        "B": "Doctor's drops for my heart — foxglove, as it happens. Bottle's… dash it, I seem to have got through rather a lot this week.",
+        "C": "Doctor's drops for my heart — foxglove, as it happens. Ten at bedtime. Bottle's nearly full; see for yourself."
+      },
+      "variantCardText": {
+        "A": "Dunmore takes foxglove heart drops; his bottle is nearly full.",
+        "B": "Dunmore takes foxglove heart drops; his bottle is half empty.",
+        "C": "Dunmore takes foxglove heart drops; his bottle is nearly full."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "full|đầy"
+        ],
+        "B": [
+          "half|nửa"
+        ],
+        "C": [
+          "full|đầy"
+        ]
+      }
+    },
+    {
+      "id": "f_ned_alibi",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "On duty alone from eight, sir. At 11:10 I ran a wire across to his lordship and gave it to the club page at the door — never set foot inside. At 11:55 I ran the other across the same way.",
+      "cardText": "Ned: handed the 11:10 wire to the club page at the door; never went inside.",
+      "clueTokens": [
+        "11:10"
+      ]
+    },
+    {
+      "id": "f_ned_saw_major",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": [
+        "B"
+      ],
+      "text": "The Major came in at 11:25 to send a wire, sir, then went straight back up the club steps, lighting a cigar.",
+      "cardText": "Ned: Major Dunmore sent a wire at 11:25, then went back into the club.",
+      "clueTokens": [
+        "11:25"
+      ]
+    },
+    {
+      "id": "f_ned_stranger",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": "all",
+      "text": "A gentleman handed it in at 11:20, sir — muffled to the eyes, gloves on. No name; where the name goes he drew two crossed matches. Asked me to slip two burnt matches in the envelope. A joke between old friends, he said.",
+      "cardText": "Ned: the 11:20 sender was muffled and nameless, and had two burnt matches put in the envelope.",
+      "clueTokens": [
+        "11:20"
+      ]
+    },
+    {
+      "id": "f_ned_mother",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "variantText": {
+        "A": "Mother's heart is poorly; she takes foxglove drops. We rent a little house in Tanner's Row — his lordship's our landlord, as it happens. Her bottle's on the mantel at home, near full.",
+        "B": "Mother's heart is poorly; she takes foxglove drops. We rent a little house in Tanner's Row — his lordship's our landlord, as it happens. Her bottle's on the mantel at home, near full.",
+        "C": "Mother's heart is poorly; she takes foxglove drops. We rent a little house in Tanner's Row — his lordship's our landlord. I fetched her a new bottle yesterday… I must have mislaid it."
+      },
+      "variantCardText": {
+        "A": "Ned's mother takes foxglove drops; Fenwick is their landlord. Her bottle is near full.",
+        "B": "Ned's mother takes foxglove drops; Fenwick is their landlord. Her bottle is near full.",
+        "C": "Ned's mother takes foxglove drops; Fenwick is their landlord. Ned has 'mislaid' her new bottle."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "foxglove|mao địa hoàng",
+          "landlord|chủ nhà"
+        ],
+        "B": [
+          "foxglove|mao địa hoàng",
+          "landlord|chủ nhà"
+        ],
+        "C": [
+          "foxglove|mao địa hoàng",
+          "landlord|chủ nhà"
+        ]
+      }
+    },
+    {
+      "id": "f_ned_racing",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": "all",
+      "herring": true,
+      "text": "All right — I pass the Major the racing results before they're chalked up at the clubs. A shilling a time. It's against the rules, sir, but it's not murder.",
+      "cardText": "Ned secretly sells the Major the racing results early — a shilling a time.",
+      "clueTokens": [
+        "shilling"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_clara_alibi",
+      "suspect": "clara",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "what did you do this evening",
+        "when did you leave",
+        "ở đâu",
+        "tối qua"
+      ],
+      "answer": {
+        "A": "I came at twenty to eleven to plead with Percy for my brother. I left at five to eleven — before any decanter was brought — and took a cab straight home.",
+        "B": "I came at twenty to eleven to plead with Percy for my brother. I poured his first glass from the new decanter at eleven, and he refused me over it. He saw me down to my cab at ten past.",
+        "C": "I came at twenty to eleven to plead with Percy for my brother. I poured his first glass from the new decanter at eleven, and he refused me over it. He saw me down to my cab at ten past."
+      },
+      "reveals": [
+        "f_clara_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_clara_percy",
+      "suspect": "clara",
+      "label": "Tell me about Lord Fenwick.",
+      "aliases": [
+        "about your husband",
+        "what was he like",
+        "tell me about percy",
+        "about lord fenwick"
+      ],
+      "answer": {
+        "all": "Percy was a just man, Detective, in the way a locked gate is just. He never once raised his voice. He never once needed to."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_clara_enemies",
+      "suspect": "clara",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm"
+      ],
+      "answer": {
+        "all": "Percy kept accounts of everyone. The Major owed him a fortune at cards, and the whole club knew it."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_clara_telegram",
+      "suspect": "clara",
+      "label": "About the telegram",
+      "aliases": [
+        "telegram",
+        "it is done",
+        "the wire",
+        "who sent it"
+      ],
+      "answer": {
+        "all": "'IT IS DONE.' I have no notion what it means, Detective, and I should very much like to know who sent it."
+      },
+      "reveals": [],
+      "requires": [
+        "f_telegram"
+      ]
+    },
+    {
+      "id": "t_clara_brother",
+      "suspect": "clara",
+      "label": "Tell me about your brother.",
+      "aliases": [
+        "brother",
+        "edmund",
+        "ashcombe",
+        "your family",
+        "plead for"
+      ],
+      "answer": {
+        "all": "Edmund is my younger brother. He lives in Bath. He is not your concern, Detective."
+      },
+      "repeatAnswer": {
+        "all": "…Very well. Edmund signed Percy's name to a cheque. Three hundred pounds. Percy meant to go to Scotland Yard on Monday. I came tonight to beg."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_edmund_forgery"
+      ],
+      "requires": [
+        "f_clara_alibi"
+      ]
+    },
+    {
+      "id": "t_clara_flowers",
+      "suspect": "clara",
+      "label": "About your flower book",
+      "aliases": [
+        "flower book",
+        "pressed flowers",
+        "foxglove",
+        "botany",
+        "notebook"
+      ],
+      "answer": {
+        "A": "I press flowers, Detective. Foxglove is a handsome thing in June. The page? It must have come loose.",
+        "B": "Foxglove from my mother's garden at Ashcombe. I press flowers, Detective. I do not brew them.",
+        "C": "Foxglove from my mother's garden at Ashcombe. I press flowers, Detective. I do not brew them."
+      },
+      "reveals": [],
+      "requires": [
+        "f_notebook"
+      ]
+    },
+    {
+      "id": "t_dunmore_alibi",
+      "suspect": "dunmore",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "what did you do this evening",
+        "when did you leave",
+        "ở đâu",
+        "tối qua"
+      ],
+      "answer": {
+        "A": "At the card table at the far end, playing patience, till half past eleven. Never left it, never went near Fenwick's chair. Then home to my rooms off the Haymarket, what?",
+        "B": "At the card table at the far end, playing patience, till half past eleven. Never left it, never went near Fenwick's chair. Then home to my rooms off the Haymarket, what?",
+        "C": "At the card table at the far end, playing patience, till half past eleven. Never left it, never went near Fenwick's chair. Odd thing, though — at ten past eleven I looked up and the telegraph lad was standing at Fenwick's table, alone. Fenwick had gone down with his wife. Thought the boy was leaving a wire."
+      },
+      "reveals": {
+        "A": [
+          "f_dunmore_alibi"
+        ],
+        "B": [
+          "f_dunmore_alibi"
+        ],
+        "C": [
+          "f_dunmore_alibi",
+          "f_dunmore_saw_ned"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_dunmore_percy",
+      "suspect": "dunmore",
+      "label": "Tell me about Lord Fenwick.",
+      "aliases": [
+        "about fenwick",
+        "what was he like",
+        "tell me about percy",
+        "your friendship"
+      ],
+      "answer": {
+        "all": "Hard as a gun-carriage. Never forgot a debt and never forgave one. Played a sound rubber, I'll give him that."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_dunmore_enemies",
+      "suspect": "dunmore",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm"
+      ],
+      "answer": {
+        "all": "His wife's brother's in some scrape, I hear. And Fenwick owned half the houses in Tanner's Row. Landlords aren't loved, what?"
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_dunmore_telegram",
+      "suspect": "dunmore",
+      "label": "About the telegram",
+      "aliases": [
+        "telegram",
+        "it is done",
+        "the wire",
+        "who sent it"
+      ],
+      "answer": {
+        "all": "'IT IS DONE' — gave him the fright of his life, what? Some joker with a cruel streak, I'd say."
+      },
+      "reveals": [],
+      "requires": [
+        "f_telegram"
+      ]
+    },
+    {
+      "id": "t_dunmore_debts",
+      "suspect": "dunmore",
+      "label": "About your card debts",
+      "aliases": [
+        "debts",
+        "iou",
+        "ious",
+        "eight hundred",
+        "£800",
+        "markers",
+        "money you owed"
+      ],
+      "answer": {
+        "A": "Eight hundred, due Monday. I'd have found it. A Dunmore pays his debts — eventually.",
+        "B": "Eight hundred, due Monday. Fenwick was… patient about it. Most patient. We were friends, dash it.",
+        "C": "Eight hundred, due Monday. I'd have found it. A Dunmore pays his debts — eventually."
+      },
+      "reveals": [],
+      "requires": [
+        "f_ious"
+      ]
+    },
+    {
+      "id": "t_dunmore_health",
+      "suspect": "dunmore",
+      "label": "Do you take any medicine?",
+      "aliases": [
+        "medicine",
+        "drops",
+        "your health",
+        "your heart",
+        "doctor",
+        "thuốc"
+      ],
+      "answer": {
+        "A": "Doctor's drops for my heart — foxglove, as it happens. Ten at bedtime. Bottle's nearly full; see for yourself.",
+        "B": "Doctor's drops for my heart — foxglove, as it happens. Bottle's… dash it, I seem to have got through rather a lot this week.",
+        "C": "Doctor's drops for my heart — foxglove, as it happens. Ten at bedtime. Bottle's nearly full; see for yourself."
+      },
+      "reveals": [
+        "f_dunmore_drops"
+      ],
+      "requires": [
+        "f_cause"
+      ]
+    },
+    {
+      "id": "t_ned_alibi",
+      "suspect": "prentice",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "what did you do this evening",
+        "your shift",
+        "ở đâu",
+        "tối qua"
+      ],
+      "answer": {
+        "A": "On duty alone from eight, sir. At 11:10 I ran a wire across to his lordship and gave it to the club page at the door — never set foot inside. Lady Fenwick came in at a quarter past to wire Bath. At 11:55 I ran the other across the same way.",
+        "B": "On duty alone from eight, sir. At 11:10 I ran a wire across to his lordship and gave it to the club page at the door — never set foot inside. The Major came in at 11:25 to send a wire, then went straight back up the club steps, lighting a cigar. At 11:55 I ran the other across the same way.",
+        "C": "On duty alone from eight, sir. At 11:10 I ran a wire across to his lordship and gave it to the club page at the door — never set foot inside. At 11:55 I ran the other across the same way."
+      },
+      "reveals": {
+        "A": [
+          "f_ned_alibi"
+        ],
+        "B": [
+          "f_ned_alibi",
+          "f_ned_saw_major"
+        ],
+        "C": [
+          "f_ned_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_ned_percy",
+      "suspect": "prentice",
+      "label": "Tell me about Lord Fenwick.",
+      "aliases": [
+        "about fenwick",
+        "what was he like",
+        "tell me about his lordship",
+        "about lord fenwick"
+      ],
+      "answer": {
+        "all": "He tipped a penny, sir. Always a penny, never tuppence. Very exact sort of gentleman."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_ned_enemies",
+      "suspect": "prentice",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm"
+      ],
+      "answer": {
+        "all": "I wouldn't know, sir. But he got a great many wires, and not many of them were friendly."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_ned_telegram",
+      "suspect": "prentice",
+      "label": "Who sent the telegram?",
+      "aliases": [
+        "telegram",
+        "it is done",
+        "who sent it",
+        "the sender",
+        "the wire"
+      ],
+      "answer": {
+        "all": "A gentleman handed it in at twenty past eleven, sir — muffled to the eyes, gloves on. No name; where the name goes he drew two crossed matches. Asked me to slip two burnt matches in the envelope. A joke between old friends, he said."
+      },
+      "reveals": [
+        "f_ned_stranger"
+      ],
+      "requires": [
+        "f_telegram"
+      ]
+    },
+    {
+      "id": "t_ned_matches",
+      "suspect": "prentice",
+      "label": "About the matches in the pen tray",
+      "aliases": [
+        "matches",
+        "pen tray",
+        "crossed matches",
+        "burnt matches",
+        "que diêm"
+      ],
+      "answer": {
+        "all": "They weren't there at supper, sir, I'd swear to it. Only the 11:20 gentleman used that desk tonight."
+      },
+      "reveals": [],
+      "requires": [
+        "f_arc_match"
+      ]
+    },
+    {
+      "id": "t_ned_wires",
+      "suspect": "prentice",
+      "label": "Do you read the messages?",
+      "aliases": [
+        "read the wires",
+        "read the messages",
+        "secrets",
+        "what the wires say",
+        "racing"
+      ],
+      "answer": {
+        "all": "Never, sir! Well — you can't help seeing the words. But I don't read them."
+      },
+      "repeatAnswer": {
+        "all": "…All right. I pass the Major the racing results before they're chalked up at the clubs. A shilling a time. It's against the rules, sir, but it's not murder."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_ned_racing"
+      ],
+      "requires": [
+        "f_ned_alibi"
+      ]
+    },
+    {
+      "id": "t_ned_family",
+      "suspect": "prentice",
+      "label": "Tell me about your family.",
+      "aliases": [
+        "family",
+        "your mother",
+        "mother",
+        "home",
+        "where do you live"
+      ],
+      "answer": {
+        "A": "Just Mother, sir. Her heart's poorly; she takes foxglove drops. We rent a little house in Tanner's Row — his lordship's our landlord, as it happens. Her bottle's on the mantel at home, near full.",
+        "B": "Just Mother, sir. Her heart's poorly; she takes foxglove drops. We rent a little house in Tanner's Row — his lordship's our landlord, as it happens. Her bottle's on the mantel at home, near full.",
+        "C": "Just Mother, sir. Her heart's poorly; she takes foxglove drops. We rent a little house in Tanner's Row — his lordship's our landlord. I fetched her a new bottle yesterday… I must have mislaid it."
+      },
+      "reveals": [
+        "f_ned_mother"
+      ],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_clara_stopper",
+      "suspect": "clara",
+      "card": "f_decanter",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Lavender water? Half the ladies in London wear it, Detective. And I never touched that decanter.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_stopper_true",
+      "suspect": "clara",
+      "card": "f_decanter",
+      "variants": [
+        "B"
+      ],
+      "pressure": 0,
+      "reaction": "Of course it smells of lavender. I poured his first glass — I told you so.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_ink",
+      "suspect": "clara",
+      "card": "f_decanter",
+      "variants": [
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "Ink? I wore gloves, Detective, and I do not write telegrams.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_carbon",
+      "suspect": "clara",
+      "card": "f_carbon",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "A sister may comfort her brother, surely. I… may have stopped at the office on my way.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_ash",
+      "suspect": "clara",
+      "card": "f_ash_paper",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Percy burned letters every night. He had a temper and a fire, and he used both.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_ash_herring",
+      "suspect": "clara",
+      "card": "f_ash_paper",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "I never read Percy's papers, Detective, burnt or otherwise.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_brother",
+      "suspect": "clara",
+      "card": "f_brother_wire",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Edmund made one mistake. Very well — he signed Percy's name to a cheque. Three hundred pounds. Percy meant to go to Scotland Yard on Monday.",
+      "mood": "angry",
+      "reveals": [
+        "f_edmund_forgery"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_notebook_cut",
+      "suspect": "clara",
+      "card": "f_notebook",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "The page must have come loose. Books do, Detective.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_notebook",
+      "suspect": "clara",
+      "card": "f_notebook",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "I press flowers, Detective. I do not brew them.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_telegram",
+      "suspect": "clara",
+      "card": "f_telegram",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Must you show me that? I was not there to see him read it, and I am glad of it.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_stopper_lie",
+      "suspect": "clara",
+      "card": "d_clara_stopper",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "…You have been very thorough. I should like to sit down, if you please.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_clara_wire_lie",
+      "suspect": "clara",
+      "card": "d_clara_wire",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "I said straight home. I meant… very nearly straight home.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_glass",
+      "suspect": "dunmore",
+      "card": "f_port_glass",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Ash? The club's full of cigars, dash it. Any fellow might have leaned over.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_glass_herring",
+      "suspect": "dunmore",
+      "card": "f_port_glass",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "Green dregs? Port's not my tipple, old chap. Brandy man.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_carbon",
+      "suspect": "dunmore",
+      "card": "f_carbon",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A man may wire his man of business. Private matter, what?",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_ash",
+      "suspect": "dunmore",
+      "card": "f_ash_paper",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Marked cards? I have never cheated at cards in my life! Fenwick was a liar and a — no. No, I'll not speak ill.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_ious",
+      "suspect": "dunmore",
+      "card": "f_ious",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Eight hundred, due Monday. Every man in this club has a marker or two.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_racing",
+      "suspect": "dunmore",
+      "card": "f_ned_racing",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "A shilling for a result — what of it? A man must have some luck.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_drops",
+      "suspect": "dunmore",
+      "card": "f_dunmore_drops",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "My heart drops are my own affair, Detective!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_ash_lie",
+      "suspect": "dunmore",
+      "card": "d_dunmore_ash",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "…I'll say nothing more without my solicitor.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_dun_wire_lie",
+      "suspect": "dunmore",
+      "card": "d_dunmore_wire",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "I stepped out for a breath of air. A breath, what?",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_decanter",
+      "suspect": "prentice",
+      "card": "f_decanter",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "That's — that's anybody's thumb, sir! There's ink all up and down this street.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_decanter_herring",
+      "suspect": "prentice",
+      "card": "f_decanter",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 0,
+      "reaction": "Lavender, sir? Can't say I've ever smelt it on a telegram.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_ledger",
+      "suspect": "prentice",
+      "card": "f_ledger",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "The page must've forgot to sign. He's always forgetting, sir.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_ledger_ok",
+      "suspect": "prentice",
+      "card": "f_ledger",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 0,
+      "reaction": "All in order, sir. I keep a neat book — the Postmaster says so.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_ash",
+      "suspect": "prentice",
+      "card": "f_ash_paper",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "That's… that's Mother's notice. I don't know how it got in his fire, sir. I don't.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_saw",
+      "suspect": "prentice",
+      "card": "f_dunmore_saw_ned",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "The Major was half asleep over his patience! He'd say anything, sir.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_ink_lie",
+      "suspect": "prentice",
+      "card": "d_ned_ink",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "…I want to go home to Mother now, sir. Please.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_cause_c",
+      "suspect": "prentice",
+      "card": "f_cause",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Foxglove… Mother's drops… I — I don't know where her new bottle's got to, sir.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_cause",
+      "suspect": "prentice",
+      "card": "f_cause",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Foxglove? Mother takes that! But hers is at home on the mantel, sir, near full.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_form",
+      "suspect": "prentice",
+      "card": "f_form",
+      "variants": "all",
+      "pressure": 0,
+      "reaction": "That's the gentleman's form, sir. Muffled to the eyes he was, and he paid in new silver. Asked me to slip two burnt matches in the envelope — a joke between old friends, he said.",
+      "mood": "neutral",
+      "reveals": [
+        "f_ned_stranger"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_carbon",
+      "suspect": "prentice",
+      "card": "f_carbon",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "I don't read the carbons, sir! …Not properly.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ned_ious",
+      "suspect": "prentice",
+      "card": "f_ious",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "The Major's markers? Nothing to do with me, sir! I only ever pass him the racing — oh. A shilling a time, sir. It's against the rules.",
+      "mood": "nervous",
+      "reveals": [
+        "f_ned_racing"
+      ],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_telegram_not_weapon",
+      "pair": [
+        "f_cause",
+        "f_telegram"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The telegram was not the weapon. The foxglove was already in him when it arrived."
+    },
+    {
+      "id": "d_lamplighter",
+      "pair": [
+        "f_form",
+        "f_arc_match"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The sender of 'IT IS DONE' signed with two crossed matches — the same mark left at the clockmaker's. Someone knew Fenwick would die tonight."
+    },
+    {
+      "id": "d_clara_stopper",
+      "pair": [
+        "f_clara_alibi",
+        "f_decanter"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "clara",
+      "result": "Clara swears she left before the decanter came at eleven — yet her lavender water is on its stopper."
+    },
+    {
+      "id": "d_clara_wire",
+      "pair": [
+        "f_clara_alibi",
+        "f_carbon"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "clara",
+      "result": "Clara says she went straight home at 10:55 — but at 11:15 she was across the street, wiring her brother."
+    },
+    {
+      "id": "d_clara_motive",
+      "pair": [
+        "f_ash_paper",
+        "f_brother_wire"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "clara",
+      "result": "Fenwick was taking Edmund's forgery to Scotland Yard on Monday. Someone burned the letter — and Clara would do anything for her brother."
+    },
+    {
+      "id": "d_clara_means",
+      "pair": [
+        "f_notebook",
+        "f_port_test"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "clara",
+      "result": "Foxglove was poured into the decanter — and the page of notes beside Clara's pressed foxglove has been cut out."
+    },
+    {
+      "id": "d_dunmore_ash",
+      "pair": [
+        "f_dunmore_alibi",
+        "f_port_glass"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "dunmore",
+      "result": "The Major swears he never went near Fenwick's chair — yet there is cigar ash in the glass of a man who never smoked."
+    },
+    {
+      "id": "d_dunmore_wire",
+      "pair": [
+        "f_dunmore_alibi",
+        "f_ned_saw_major"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "dunmore",
+      "result": "The Major says he never left the card table — but at 11:25 he was across the street, sending a wire."
+    },
+    {
+      "id": "d_dunmore_motive",
+      "pair": [
+        "f_ash_paper",
+        "f_ious"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "dunmore",
+      "result": "£800 due on Monday, and a letter that would have thrown him out of the club as a cheat. The Major faced ruin."
+    },
+    {
+      "id": "d_dunmore_means",
+      "pair": [
+        "f_port_test",
+        "f_dunmore_drops"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "dunmore",
+      "result": "The foxglove was dropped into his glass — and the Major's own foxglove heart drops are half gone."
+    },
+    {
+      "id": "d_ned_ink",
+      "pair": [
+        "f_ned_alibi",
+        "f_decanter"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "prentice",
+      "result": "Ned swears he never set foot inside — yet there is telegraph ink on the decanter's neck."
+    },
+    {
+      "id": "d_ned_ledger",
+      "pair": [
+        "f_ned_alibi",
+        "f_ledger"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "prentice",
+      "result": "Ned says the page took the 11:10 wire — but in his own log no one signed for it."
+    },
+    {
+      "id": "d_ned_motive",
+      "pair": [
+        "f_ash_paper",
+        "f_ned_mother"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "prentice",
+      "result": "The burnt notice to quit was for Ned's mother. Fenwick was turning her out of Tanner's Row on Monday."
+    },
+    {
+      "id": "d_ned_means",
+      "pair": [
+        "f_port_test",
+        "f_ned_mother"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "prentice",
+      "result": "Foxglove was poured into the decanter — and Ned has 'mislaid' his mother's new bottle of foxglove drops."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m_brother",
+        "text": "To save a brother from prison"
+      },
+      {
+        "id": "m_debt",
+        "text": "To escape ruinous debts and disgrace"
+      },
+      {
+        "id": "m_home",
+        "text": "To stop a family being turned out of their home"
+      },
+      {
+        "id": "m_inheritance",
+        "text": "To inherit his fortune"
+      }
+    ],
+    "methods": [
+      {
+        "id": "x_decanter",
+        "text": "Foxglove poured into his port decanter"
+      },
+      {
+        "id": "x_glass",
+        "text": "Foxglove dropped into his glass"
+      },
+      {
+        "id": "x_fright",
+        "text": "A telegram meant to stop his heart with fright"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "clara",
+      "motive": "m_brother",
+      "method": "x_decanter",
+      "weight": 1,
+      "proof": [
+        "d_clara_stopper",
+        "f_carbon",
+        "f_ash_paper",
+        "d_clara_motive"
+      ],
+      "confession": "Percy would have put Edmund in the dock for three hundred pounds. I grew that foxglove from my mother's seed, Detective. It seemed only fitting it should save her son."
+    },
+    {
+      "id": "B",
+      "culprit": "dunmore",
+      "motive": "m_debt",
+      "method": "x_glass",
+      "weight": 1,
+      "proof": [
+        "d_dunmore_ash",
+        "f_carbon",
+        "f_ash_paper",
+        "d_dunmore_motive"
+      ],
+      "confession": "Eight hundred pounds I could have survived. Being called a cheat before the Committee, I could not. My own heart drops, Detective. I thought it would look like his heart."
+    },
+    {
+      "id": "C",
+      "culprit": "prentice",
+      "motive": "m_home",
+      "method": "x_decanter",
+      "weight": 1,
+      "proof": [
+        "d_ned_ink",
+        "f_dunmore_saw_ned",
+        "f_ash_paper",
+        "d_ned_motive"
+      ],
+      "confession": "He was turning Mother out on Monday, with her heart the way it is. I took her new bottle across with his wire. I told myself it would only make him poorly… I'm sorry, sir. I'm so sorry."
+    }
+  ],
+  "reveal": {
+    "A": [
+      {
+        "text": "Lady Clara never left at five to eleven. When the fresh decanter came, her lavender water went on its stopper — and her foxglove into the port.",
+        "cards": [
+          "d_clara_stopper",
+          "f_port_test"
+        ]
+      },
+      {
+        "text": "Her brother had forged Percy's name. While Percy read Edmund's begging wire, she burned his letter to Scotland Yard.",
+        "cards": [
+          "f_ash_paper",
+          "d_clara_motive"
+        ]
+      },
+      {
+        "text": "At 11:15 she crossed the street and wired Edmund: IT WILL BE ALL RIGHT NOW.",
+        "cards": [
+          "f_carbon",
+          "d_clara_wire"
+        ]
+      },
+      {
+        "text": "But she did not send the other telegram. 'IT IS DONE' was handed in at 11:20 by a muffled stranger who signed with two crossed matches — the mark from Fetter Lane. Someone knew.",
+        "cards": [
+          "f_form",
+          "d_lamplighter"
+        ]
+      },
+      {
+        "text": "Next morning Mrs Pell climbs the stairs at 9 Fogmoor Lane with a telegram on her tray. It is addressed to you. Where the sender's name should be: two crossed matches."
+      }
+    ],
+    "B": [
+      {
+        "text": "At twenty past eleven the Major left his patience to beg Fenwick for time. Fenwick told him the Committee would hear he cheats at whist.",
+        "cards": [
+          "f_ash_paper",
+          "d_dunmore_motive"
+        ]
+      },
+      {
+        "text": "While Fenwick turned to the fire, the Major tipped his own foxglove heart drops into the glass — and let cigar ash fall in with them.",
+        "cards": [
+          "d_dunmore_ash",
+          "d_dunmore_means"
+        ]
+      },
+      {
+        "text": "He burned the letter, crossed the street at 11:25 and wired his creditors: FENWICK MATTER SETTLED BY MONDAY.",
+        "cards": [
+          "f_carbon",
+          "d_dunmore_wire"
+        ]
+      },
+      {
+        "text": "But he did not send the other telegram. 'IT IS DONE' was handed in at 11:20 by a muffled stranger who signed with two crossed matches — the mark from Fetter Lane. Someone knew.",
+        "cards": [
+          "f_form",
+          "d_lamplighter"
+        ]
+      },
+      {
+        "text": "Next morning Mrs Pell climbs the stairs at 9 Fogmoor Lane with a telegram on her tray. It is addressed to you. Where the sender's name should be: two crossed matches."
+      }
+    ],
+    "C": [
+      {
+        "text": "At 11:10 the club page was at supper. Ned carried Edmund's wire up himself — with his mother's notice to quit in his pocket.",
+        "cards": [
+          "d_ned_ledger",
+          "f_dunmore_saw_ned"
+        ]
+      },
+      {
+        "text": "The room was empty but for the Major at his patience. Ned tipped his mother's foxglove drops into the decanter and left a thumbprint in telegraph ink.",
+        "cards": [
+          "d_ned_ink",
+          "d_ned_means"
+        ]
+      },
+      {
+        "text": "He threw the notice to quit on the fire and ran back across the street.",
+        "cards": [
+          "f_ash_paper",
+          "d_ned_motive"
+        ]
+      },
+      {
+        "text": "Ten minutes later a muffled stranger handed Ned a form with no name — only two crossed matches, the mark from Fetter Lane — and Ned carried the words to his own victim: IT IS DONE. Someone knew.",
+        "cards": [
+          "f_form",
+          "d_lamplighter"
+        ]
+      },
+      {
+        "text": "Next morning Mrs Pell climbs the stairs at 9 Fogmoor Lane with a telegram on her tray. It is addressed to you. Where the sender's name should be: two crossed matches."
+      }
+    ]
+  },
+  "hattieOpener": "Everyone in that room blamed the telegram. In my experience, telegrams are seldom the guilty party."
+}

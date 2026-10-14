@@ -1,0 +1,509 @@
+{
+  "schema": 2,
+  "id": "m04_mooring",
+  "chapter": 0,
+  "order": 4,
+  "title": "The Loose Mooring",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "THEATRE'S SKIFF SET ADRIFT AT LARK STAIRS",
+    "summary": "A waterman's skiff, hired by the Gilded Lark Theatre for Saturday's river tableau, was moored at Lark Stairs at midnight and found drifting by the bridge at six this morning. The waterman, Jem Pike, says it was set loose on purpose.",
+    "briefing": [
+      "Boat went walkabout in the night, Detective. Nobody hurt — just Jem Pike's pride and the Lark's big tableau.",
+      "Pike swears that skiff never slipped its own rope. Somebody let it go.",
+      "Two people were on those stairs after midnight. See which one's knot don't hold."
+    ]
+  },
+  "reports": [
+    "f_m04_report"
+  ],
+  "scenes": [
+    {
+      "id": "stairs",
+      "title": "Lark Stairs, Early Morning",
+      "art": "scene_c02_stairs",
+      "ambience": "amb_river_dawn",
+      "hotspots": [
+        {
+          "id": "h_post",
+          "kind": "evidence",
+          "fact": "f_m04_painter",
+          "shape": { "x": 0.235, "y": 0.4, "w": 0.065, "h": 0.15 }
+        },
+        {
+          "id": "h_steps",
+          "kind": "evidence",
+          "fact": "f_m04_prints",
+          "shape": { "x": 0.36, "y": 0.86, "w": 0.26, "h": 0.13 }
+        },
+        {
+          "id": "h_skiff",
+          "kind": "flavour",
+          "text": "Pike's skiff, towed back and tied up again with new rope. Oars shipped, seats beaded with fog.",
+          "shape": { "x": 0.34, "y": 0.54, "w": 0.2, "h": 0.16 }
+        },
+        {
+          "id": "h_lamp",
+          "kind": "flavour",
+          "text": "The stair lamp burned all night. Whoever came down here could see their own hands.",
+          "shape": { "x": 0.74, "y": 0.11, "w": 0.055, "h": 0.18 }
+        },
+        {
+          "id": "h_stage_door",
+          "kind": "flavour",
+          "text": "The stage door of the Gilded Lark, a few steps from the water. Anyone leaving late walks right past the mooring post.",
+          "shape": { "x": 0.86, "y": 0.18, "w": 0.05, "h": 0.44 }
+        },
+        {
+          "id": "h_cat_m04",
+          "kind": "inkwell",
+          "text": "Inkwell peers out from behind a sea chest, deeply offended by the river.",
+          "overlay": "char_inkwell_peek",
+          "shape": { "x": 0.92, "y": 0.71, "w": 0.08, "h": 0.21 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Knows every knot and every tide. Defensive about being thought a thief.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'. Talks about the river like a person.",
+      "coverStory": {
+        "A": "LIE: You moored Pike's skiff at midnight with a round turn and two half hitches, a knot that never slips. (In truth you tied a slippery hitch so the ebb would take her, then 'found' her by the bridge at six and claimed Pike's shilling.)",
+        "B": "TRUE: You moored Pike's skiff fast at midnight. A little after, you saw a lady with a violin case going down the stairs. At six you found the skiff by the bridge and claimed Pike's shilling, fair and square.",
+        "C": "LIE: You moored Pike's skiff fast at midnight and walked home to Wapping. You never came back. (In truth Pike called you a thief in front of the whole stair last week; at one you came back, worked the knot loose and shoved her off on the ebb with your boot.)"
+      },
+      "tells": {
+        "A": "You start explaining knots, in great detail, whenever the rope comes up.",
+        "C": "You talk about Pike's meanness whenever one o'clock or the bottom step comes up."
+      },
+      "deflectTopics": [
+        "what you do on the low tide"
+      ],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "River don't talk and neither do I.",
+        "I tie knots. I don't tell tales."
+      ],
+      "breakLine": {
+        "A": "All right! I tied it to slip. A shilling for a boat brought back, and the tide does the work. River gives, guv. I only helped it.",
+        "B": "All right! I keep what the tide leaves on the stairs — buttons, coins, a watch once. That's salvage, guv. Not this boat.",
+        "C": "He called me a thief in front of the whole stair, over a coal sack I never touched. So I let his boat go for a swim. Let him chase it in the cold, I thought."
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued, gifted; detests being made ridiculous. Hides fear behind wit.",
+      "speechStyle": "Dry, cutting one-liners and musical jokes; drops into a soft French phrase (mon Dieu, chérie) when rattled.",
+      "coverStory": {
+        "A": "TRUE: You left by the stage door at midnight and watched Reek tie up Pike's skiff — some fiddly knot, very quick. You dread playing the river tableau standing in that boat.",
+        "B": "LIE: You were home in your Lambeth lodgings by eleven. (In truth you came back after midnight with your violin case and cut the skiff's rope with your music knife — no boat, no tableau. A hair from your bow caught in the cut.)",
+        "C": "TRUE: You stayed late copying parts and left by the stage door at one. You saw Reek on the bottom step, shoving something off with his boot. You dread playing the river tableau standing in that boat."
+      },
+      "tells": {
+        "B": "You talk about your music very fast whenever the stairs or midnight come up."
+      },
+      "deflectTopics": [
+        "how you feel about boats"
+      ],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play the violin. I do not row."
+      ],
+      "breakLine": {
+        "A": "Fine! I wrote to the management that I had a weak chest, so I'd be excused the tableau. My chest is perfectly strong. There.",
+        "B": "A barcarolle, standing in a leaking tub, on the Thames, in November! I cut it loose. No boat, no tableau, no Rosa in the river.",
+        "C": "Fine! I wrote to the management that I had a weak chest, so I'd be excused the tableau. My chest is perfectly strong. There."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m04_report",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "Tobias Reek moored Jem Pike's skiff at Lark Stairs at midnight. At six this morning it was found drifting by the bridge — by Reek himself, who claimed Pike's shilling reward for bringing it back.",
+      "cardText": "Reek moored the skiff at midnight; it was found adrift at 6:00 — by Reek, who claimed the shilling reward.",
+      "clueTokens": ["6:00", "shilling"]
+    },
+    {
+      "id": "f_m04_painter",
+      "type": "evidence",
+      "source": "h_post",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "On the mooring post: the end of the old painter, still kinked in the shape of a slippery hitch — a knot that comes free with one tug, or a strong tide.",
+        "B": "On the mooring post: the end of the old painter, cut clean through. A long white horsehair is caught in the fibres.",
+        "C": "On the mooring post: the end of the old painter, neither cut nor slipped. The knot was worked loose by hand, and the frost rubbed off the rope."
+      },
+      "variantCardText": {
+        "A": "Old rope on the post, kinked in a slippery hitch — a knot made to come free.",
+        "B": "Old rope on the post cut clean; a white horsehair caught in the fibres.",
+        "C": "Old rope on the post untied by hand — not cut, not slipped."
+      },
+      "clueTokensByVariant": {
+        "A": ["slippery|tuột"],
+        "B": ["horsehair|lông đuôi ngựa"],
+        "C": ["hand|tay"]
+      }
+    },
+    {
+      "id": "f_m04_prints",
+      "type": "evidence",
+      "source": "h_steps",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "Hobnailed boot prints in the slime of the steps — down as far as the mooring post, and no further.",
+        "B": "Small heeled boot prints in the slime of the steps, beside the usual hobnails — a lady's boots, going down to the post.",
+        "C": "Hobnailed boot prints running right down to the water's edge, and a long scrape on the bottom step where a boot shoved off hard."
+      },
+      "variantCardText": {
+        "A": "Hobnail prints only as far as the mooring post.",
+        "B": "A lady's small heeled boot prints going down to the post.",
+        "C": "Hobnail prints to the water's edge; a scrape where a boot shoved off."
+      },
+      "clueTokensByVariant": {
+        "A": ["hobnail|đinh"],
+        "B": ["heeled|gót"],
+        "C": ["hobnail|đinh"]
+      }
+    },
+    {
+      "id": "f_m04_reek_night",
+      "type": "testimony",
+      "source": "reek",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Tied her fast at midnight, guv — round turn and two half hitches. That knot never slips.",
+        "B": "Tied her fast at midnight, guv. Bit after, I saw a lady with a violin case going down the stairs. Thought it odd.",
+        "C": "Tied her fast at midnight and walked home to Wapping, guv. Never came back."
+      },
+      "variantCardText": {
+        "A": "Reek: moored it at midnight with a knot that 'never slips'.",
+        "B": "Reek saw a lady with a violin case on the stairs after midnight.",
+        "C": "Reek: moored it at midnight, walked home to Wapping, never came back."
+      },
+      "clueTokensByVariant": {
+        "A": ["never|không bao giờ"],
+        "B": ["violin|vĩ cầm"],
+        "C": ["Wapping"]
+      }
+    },
+    {
+      "id": "f_m04_rosa_night",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "required": ["B", "C"],
+      "variantText": {
+        "A": "I left by the stage door at midnight and watched Reek tie up that wretched boat. Some fiddly knot — very quick.",
+        "B": "Home in my lodgings in Lambeth by eleven, chérie, and fast asleep.",
+        "C": "I stayed late copying parts and left at one. Reek was on the bottom step, shoving something off with his boot."
+      },
+      "variantCardText": {
+        "A": "Rosa watched Reek moor the skiff at midnight — 'some fiddly knot'.",
+        "B": "Rosa: home in Lambeth by 11:00.",
+        "C": "Rosa saw Reek shove something off the bottom step at 1:00."
+      },
+      "clueTokensByVariant": {
+        "A": ["midnight|nửa đêm"],
+        "B": ["11:00"],
+        "C": ["1:00"]
+      }
+    },
+    {
+      "id": "f_m04_rosa_tableau",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "text": "Mr Ashby wants me to play a barcarolle standing up in that leaky tub, on the Thames, in November. I told him I'd sooner play in a coal hole.",
+      "cardText": "Rosa dreads playing the river tableau standing in the skiff.",
+      "clueTokens": ["skiff|thuyền"]
+    },
+    {
+      "id": "f_m04_reek_pike",
+      "type": "testimony",
+      "source": "reek",
+      "variants": "all",
+      "text": "Pike? Called me a thief in front of the whole stair last week, guv. Over a coal sack I never touched.",
+      "cardText": "Pike called Reek a thief last week, over a coal sack.",
+      "clueTokens": ["Pike"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m04_reek_night",
+      "suspect": "reek",
+      "label": "Where were you last night?",
+      "aliases": ["where were you", "last night", "alibi", "midnight", "the knot", "tối qua", "ở đâu"],
+      "answer": {
+        "A": "Tied her fast at midnight, guv — round turn and two half hitches. That knot never slips. Then home.",
+        "B": "Tied her fast at midnight, guv. Bit after, I saw a lady with a violin case going down the stairs. Thought it odd, at that hour. Then home.",
+        "C": "Tied her fast at midnight and walked home to Wapping, guv. Never came back. Why would I?"
+      },
+      "reveals": ["f_m04_reek_night"],
+      "requires": []
+    },
+    {
+      "id": "t_m04_reek_pike",
+      "suspect": "reek",
+      "label": "What's between you and Jem Pike?",
+      "aliases": ["pike", "jem pike", "the waterman", "người lái đò"],
+      "answer": {
+        "all": "Pike? Called me a thief in front of the whole stair last week, guv. Over a coal sack I never touched. River knows who's honest."
+      },
+      "reveals": ["f_m04_reek_pike"],
+      "requires": []
+    },
+    {
+      "id": "t_m04_reek_shilling",
+      "suspect": "reek",
+      "label": "About the shilling reward",
+      "aliases": ["shilling", "reward", "found it", "the bridge", "tiền thưởng"],
+      "answer": {
+        "all": "Found her by the bridge at six, fair and square. Pike pays a shilling for any boat brought back — he's mean, but he pays."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m04_rosa_night",
+      "suspect": "rosa",
+      "label": "Where were you last night?",
+      "aliases": ["where were you", "last night", "alibi", "midnight", "tối qua", "ở đâu"],
+      "answer": {
+        "A": "I left by the stage door at midnight and watched Reek tie up that wretched boat. Some fiddly knot — very quick. Then a cab to Lambeth.",
+        "B": "Home in my lodgings in Lambeth by eleven, chérie, and fast asleep. I am a second violin, not an owl.",
+        "C": "I stayed late copying parts — Mr Ashby changes everything on Fridays — and left at one. Reek was on the bottom step, shoving something off with his boot."
+      },
+      "reveals": ["f_m04_rosa_night"],
+      "requires": []
+    },
+    {
+      "id": "t_m04_rosa_tableau",
+      "suspect": "rosa",
+      "label": "What do you think of the river tableau?",
+      "aliases": ["tableau", "the boat", "barcarolle", "the skiff", "play in the boat", "cảnh trên sông"],
+      "answer": {
+        "all": "Mr Ashby wants me to play a barcarolle standing up in that leaky tub, on the Thames, in November. I told him I'd sooner play in a coal hole. He said that could be arranged."
+      },
+      "reveals": ["f_m04_rosa_tableau"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m04_reek_painter",
+      "suspect": "reek",
+      "card": "f_m04_painter",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "That's… a slippery hitch, aye. Must've tied it wrong in the fog.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_reek_slip",
+      "suspect": "reek",
+      "card": "d_m04_slip",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "So I tied it quick. Fog was thick. Don't make it more than it is, guv.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_reek_prints",
+      "suspect": "reek",
+      "card": "f_m04_prints",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Hobnails? 'Alf the river wears 'em, guv.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_reek_lied",
+      "suspect": "reek",
+      "card": "d_m04_reek_lied",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "Copying parts at one in the morning, was she? Then she was seeing things.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_reek_pike",
+      "suspect": "reek",
+      "card": "f_m04_reek_pike",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Pike's a liar and a skinflint, guv. Don't make me a thief for hating him.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_rosa_painter",
+      "suspect": "rosa",
+      "card": "f_m04_painter",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "Horsehair? Every fiddler in London sheds bow hair, chérie. So do horses.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_rosa_lied",
+      "suspect": "rosa",
+      "card": "d_m04_rosa_lied",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "Mon Dieu… very well, I came back for my music. That is all I came back for.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m04_rosa_tableau_herring",
+      "suspect": "rosa",
+      "card": "f_m04_rosa_tableau",
+      "variants": ["A", "C"],
+      "pressure": 1,
+      "reaction": "I hate that boat, yes. I would not touch it with my bow.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m04_slip",
+      "pair": ["f_m04_painter", "f_m04_reek_night"],
+      "variants": ["A"],
+      "suspect": "reek",
+      "result": "Reek says he tied a knot that never slips — but the rope still holds the shape of a slippery hitch."
+    },
+    {
+      "id": "d_m04_shilling",
+      "pair": ["f_m04_painter", "f_m04_report"],
+      "variants": ["A"],
+      "suspect": "reek",
+      "result": "A knot made to slip on the tide — and the man who tied it 'found' the boat at dawn for Pike's shilling."
+    },
+    {
+      "id": "d_m04_rosa_lied",
+      "pair": ["f_m04_rosa_night", "f_m04_reek_night"],
+      "variants": ["B"],
+      "suspect": "rosa",
+      "result": "Rosa says she was home by eleven — but Reek saw a lady with a violin case on the stairs after midnight."
+    },
+    {
+      "id": "d_m04_bow_hair",
+      "pair": ["f_m04_painter", "f_m04_rosa_tableau"],
+      "variants": ["B"],
+      "suspect": "rosa",
+      "result": "A violin bow's horsehair in the cut rope — and Rosa would do anything to stay out of that boat."
+    },
+    {
+      "id": "d_m04_reek_lied",
+      "pair": ["f_m04_reek_night", "f_m04_rosa_night"],
+      "variants": ["C"],
+      "suspect": "reek",
+      "result": "Reek says he never came back — but Rosa saw him on the bottom step at 1:00, shoving something off."
+    },
+    {
+      "id": "d_m04_shoved",
+      "pair": ["f_m04_prints", "f_m04_painter"],
+      "variants": ["C"],
+      "suspect": "reek",
+      "result": "Untied by hand, hobnails right to the water's edge: the skiff was pushed off on the ebb by the man who moored it."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_reward", "text": "To 'find' it and claim the shilling" },
+      { "id": "m_avoid", "text": "To get out of playing in the boat" },
+      { "id": "m_spite", "text": "To pay Pike back for calling him a thief" },
+      { "id": "m_sell", "text": "To sell the boat downriver" }
+    ],
+    "methods": [
+      { "id": "x_slip", "text": "Tied a knot made to slip on the tide" },
+      { "id": "x_cut", "text": "Cut the rope with a blade" },
+      { "id": "x_shove", "text": "Untied it and shoved it off on the ebb" },
+      { "id": "x_row", "text": "Rowed it out and left it by the bridge" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "reek",
+      "motive": "m_reward",
+      "method": "x_slip",
+      "weight": 1,
+      "proof": ["d_m04_slip", "d_m04_shilling", "f_m04_painter"],
+      "confession": "A slippery hitch, a strong ebb, and a shilling at six. The river did the work, guv. I only gave it a reason."
+    },
+    {
+      "id": "B",
+      "culprit": "rosa",
+      "motive": "m_avoid",
+      "method": "x_cut",
+      "weight": 1,
+      "proof": ["d_m04_rosa_lied", "d_m04_bow_hair", "f_m04_painter"],
+      "confession": "A barcarolle, standing in a leaking tub, on the Thames, in November! One stroke of my music knife, chérie. No boat, no tableau — and no Rosa in the river."
+    },
+    {
+      "id": "C",
+      "culprit": "reek",
+      "motive": "m_spite",
+      "method": "x_shove",
+      "weight": 1,
+      "proof": ["d_m04_reek_lied", "d_m04_shoved", "f_m04_prints"],
+      "confession": "He called me a thief in front of the whole stair, over a sack I never touched. So I let his boat go for a swim. I fetched it back after, didn't I? Took his shilling for it, too."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "At midnight Reek moored Pike's skiff — with a slippery hitch, not the sure knot he claimed. Rosa watched him tie it.", "cards": ["f_m04_rosa_night", "d_m04_slip"] },
+      { "text": "The ebb tide tugged the knot free and carried the skiff down to the bridge.", "cards": ["f_m04_painter", "f_m04_prints"] },
+      { "text": "At six Reek 'found' it and claimed Pike's shilling.", "cards": ["f_m04_report", "d_m04_shilling"] }
+    ],
+    "B": [
+      { "text": "Rosa dreaded playing the tableau standing in that skiff.", "cards": ["f_m04_rosa_tableau"] },
+      { "text": "After midnight she came down the stairs with her violin case — Reek saw her — and cut the rope.", "cards": ["f_m04_reek_night", "d_m04_rosa_lied"] },
+      { "text": "A hair from her bow caught in the cut, and her heeled boots left their marks on the steps.", "cards": ["f_m04_painter", "d_m04_bow_hair"] }
+    ],
+    "C": [
+      { "text": "Pike had called Reek a thief in front of the whole stair.", "cards": ["f_m04_reek_pike"] },
+      { "text": "At one Reek came back, worked his own knot loose and shoved the skiff off with his boot — Rosa saw him.", "cards": ["f_m04_rosa_night", "d_m04_reek_lied"] },
+      { "text": "His hobnails went right down to the water, and at six he 'found' the boat and took Pike's shilling anyway.", "cards": ["f_m04_prints", "d_m04_shoved"] }
+    ]
+  },
+  "hattieOpener": "A knot is a sentence written in rope. This one was a lie."
+}

@@ -1,0 +1,328 @@
+{
+  "schema": 2,
+  "id": "m09_programme",
+  "chapter": 0,
+  "order": 9,
+  "title": "The Torn Programme",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "ORPHANS' AUCTION PRIZE TORN IN TWO AT THE GILDED LARK",
+    "summary": "At the Gilded Lark's benefit concert on Saturday 25 October 1890, a programme signed by the composer Signor Marchetti — the star lot of the orphans' auction — was found torn, its signed half gone.",
+    "briefing": [
+      "A torn programme, Detective. Signed by Signor Marchetti himself, and meant to fetch twenty guineas for the orphans.",
+      "It hung in the dressing room between six and seven. Only two people went in: Julian Ashby the conductor, and Rosa Delacroix, second violin.",
+      "The auction starts at the interval. Be quick about it."
+    ]
+  },
+  "reports": ["f_report", "f_marchetti"],
+  "scenes": [
+    {
+      "id": "dressing_room",
+      "title": "The Dressing Room, the Gilded Lark",
+      "art": "scene_c02_dressing",
+      "ambience": "amb_dressing_candles",
+      "hotspots": [
+        { "id": "h_pinned", "kind": "evidence", "fact": "f_programme", "shape": { "x": 0.262, "y": 0.07, "w": 0.056, "h": 0.2 } },
+        { "id": "h_vase", "kind": "evidence", "fact": "f_vase", "shape": { "x": 0.045, "y": 0.5, "w": 0.055, "h": 0.13 } },
+        { "id": "h_candle", "kind": "evidence", "fact": "f_candle", "shape": { "x": 0.205, "y": 0.37, "w": 0.055, "h": 0.075 } },
+        { "id": "h_shawl", "kind": "evidence", "fact": "f_shawl", "shape": { "x": 0.345, "y": 0.545, "w": 0.125, "h": 0.42 } },
+        { "id": "h_metronome", "kind": "flavour", "text": "A brass metronome under an ostrich plume, ticking patiently at nobody.", "shape": { "x": 0.275, "y": 0.34, "w": 0.05, "h": 0.1 } },
+        { "id": "h_window", "kind": "flavour", "text": "Fog on the river and a lamplit bridge. The orphans would like this view, if they ever got to see it.", "shape": { "x": 0.66, "y": 0.06, "w": 0.135, "h": 0.37 } },
+        { "id": "h_cat_screen", "kind": "inkwell", "text": "Inkwell peeks out from behind the folding screen, pretending he has always been part of the orchestra.", "overlay": "char_inkwell_peek", "shape": { "x": 0.505, "y": 0.53, "w": 0.06, "h": 0.1 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Proud of his charity work. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, coda, fortissimo). Calls the detective 'my dear Detective'. Grows clipped and quiet when cornered.",
+      "coverStory": {
+        "A": "TRUE: You were on the podium from six until five to seven, rehearsing the overture. Signor Marchetti signed the programme in Milan in the spring and you were there. Rosa has worshipped Marchetti since she was twelve.",
+        "B": "LIE: You were on the podium from six until five to seven, and Signor Marchetti signed the programme in Milan while you watched. (In truth you signed it yourself to raise money for the orphans. When Marchetti arrived at half past six asking to see it, you slipped into the dressing room at twenty to seven, tore off the signature and burned it in the candle.)",
+        "C": "TRUE: You were on the podium from six until five to seven, rehearsing the overture. Signor Marchetti signed the programme in Milan in the spring and you were there. Rosa has worshipped Marchetti since she was twelve."
+      },
+      "tells": { "B": "You straighten your cuffs and talk about the orphans whenever Milan or Marchetti come up." },
+      "deflectTopics": ["the orchestra's accounts", "who wrote the overture"],
+      "fallbackLines": [
+        "My dear Detective, that question has no tempo at all.",
+        "I conduct an orchestra, not a confessional.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "Very well — bars nine to forty of my overture are Marchetti's, borrowed. Every conductor borrows, my dear Detective. That is all.",
+        "B": "I was never in Milan. I signed it myself, for the orphans — twenty guineas, who would know? And then the man himself walked in.",
+        "C": "Very well — bars nine to forty of my overture are Marchetti's, borrowed. Every conductor borrows, my dear Detective. That is all."
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued and gifted; hides every soft feeling behind wit. Secretly adores the music of Signor Marchetti. Fusses over her lilies.",
+      "speechStyle": "Dry, cutting one-liners and musical jokes. Drops into a soft French phrase (mon Dieu, chérie) when rattled.",
+      "coverStory": {
+        "A": "LIE: You were tuning in the dressing room from six until a quarter to seven and never touched the programme. (In truth your bow caught it as you took the bow down from the hook beside it; it tore, you panicked, and you stuffed the signed half down among your lilies.)",
+        "B": "TRUE: You were tuning in the dressing room from six until a quarter to seven and never touched the programme. Julian slipped in at twenty to seven while you were behind the screen, and left in a great hurry.",
+        "C": "LIE: You were tuning in the dressing room from six until a quarter to seven and never touched the programme. (In truth you could not bear Marchetti's signature going to some banker at auction, so you tore off the signed half along the fold and wrapped it in a handkerchief inside your shawl.)"
+      },
+      "tells": {
+        "A": "You keep glancing at your lilies and talking too quickly about tuning.",
+        "C": "You keep one hand on your shawl whenever Marchetti is mentioned."
+      },
+      "deflectTopics": ["your wages", "what you play in the interval"],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play second violin. I am used to not being listened to."
+      ],
+      "breakLine": {
+        "A": "It caught on my bow, Detective. I heard it rip, and I did the stupidest thing in the world. I hid it in the lilies.",
+        "B": "Très bien. I would sell my bow for one line in Marchetti's hand. But I did not touch that programme.",
+        "C": "One line in his hand, Detective. Going to a banker who would hang it in his billiard room. I could not let it."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "The stage manager pinned the signed programme by the mirror at six, whole. At seven it was torn across, and the signed half was gone.",
+      "cardText": "Signed programme pinned up whole at 6; at 7 it was torn, signed half gone.",
+      "clueTokens": ["6", "7"]
+    },
+    {
+      "id": "f_marchetti", "type": "report", "source": "gully", "variants": "all", "required": ["B"],
+      "text": "Signor Marchetti arrived unexpectedly at half past six and asked to see the signed programme.",
+      "cardText": "Signor Marchetti arrived at 6:30 and asked to see the signed programme.",
+      "clueTokens": ["6:30", "Marchetti"]
+    },
+    {
+      "id": "f_programme", "type": "evidence", "source": "h_pinned", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "What's left of the programme, still on its pin: the top half. The tear runs raggedly down from the pin, as if the paper caught on something and was dragged.",
+        "B": "What's left of the programme, still on its pin: the top half, torn neatly along a fold. Someone did this carefully.",
+        "C": "What's left of the programme, still on its pin: the top half, torn neatly along a fold. Someone did this carefully."
+      },
+      "variantCardText": {
+        "A": "Programme: torn raggedly down from the pin, as if caught and dragged.",
+        "B": "Programme: torn neatly along a fold — on purpose.",
+        "C": "Programme: torn neatly along a fold — on purpose."
+      },
+      "clueTokensByVariant": { "A": ["caught|vướng"], "B": ["fold|nếp gấp"], "C": ["fold|nếp gấp"] }
+    },
+    {
+      "id": "f_vase", "type": "evidence", "source": "h_vase", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "Rosa's lilies — the card says 'For Miss Delacroix'. Stuffed down among the stems: the signed half of the programme, sodden, the ink running.",
+        "B": "Rosa's lilies — the card says 'For Miss Delacroix'. Just water and stems.",
+        "C": "Rosa's lilies — the card says 'For Miss Delacroix'. Just water and stems."
+      },
+      "variantCardText": {
+        "A": "In Rosa's lily vase: the signed half, sodden.",
+        "B": "Rosa's lily vase: just water and stems.",
+        "C": "Rosa's lily vase: just water and stems."
+      },
+      "clueTokensByVariant": { "A": ["lily|loa kèn"], "B": [], "C": [] }
+    },
+    {
+      "id": "f_candle", "type": "evidence", "source": "h_candle", "variants": "all", "required": ["B"],
+      "variantText": {
+        "A": "The candle sconce by the mirror. Wax drips, nothing else.",
+        "B": "In the dish under the candle sconce: charred flakes of paper. One still shows the tail of a grand, looping 'M'.",
+        "C": "The candle sconce by the mirror. Wax drips, nothing else."
+      },
+      "variantCardText": {
+        "A": "Candle sconce: only wax drips.",
+        "B": "Candle dish: charred paper; one flake shows a looping 'M'.",
+        "C": "Candle sconce: only wax drips."
+      },
+      "clueTokensByVariant": { "A": [], "B": ["charred|cháy"], "C": [] }
+    },
+    {
+      "id": "f_shawl", "type": "evidence", "source": "h_shawl", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "Rosa's paisley shawl, flung over the chair. It smells of rosin and peppermints.",
+        "B": "Rosa's paisley shawl, flung over the chair. It smells of rosin and peppermints.",
+        "C": "Rosa's paisley shawl on the chair. Folded inside, smoothed flat and wrapped in a clean handkerchief: the signed half of the programme."
+      },
+      "variantCardText": {
+        "A": "Rosa's shawl: smells of rosin and peppermints.",
+        "B": "Rosa's shawl: smells of rosin and peppermints.",
+        "C": "Folded in Rosa's shawl: the signed half, smoothed flat and wrapped with care."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["shawl|khăn choàng"] }
+    },
+    {
+      "id": "f_rosa_alibi", "type": "testimony", "source": "rosa", "variants": "all", "required": ["A", "C"],
+      "text": "Here, tuning, from six until a quarter to seven. I never touched the programme.",
+      "cardText": "Rosa: tuning in here 6 to 6:45; never touched the programme.",
+      "clueTokens": ["6:45"]
+    },
+    {
+      "id": "f_ashby_alibi", "type": "testimony", "source": "ashby", "variants": "all", "required": ["B"],
+      "text": "On the podium from six until five to seven, drawing an overture out of thirty reluctant souls.",
+      "cardText": "Ashby: on the podium rehearsing from 6 until 6:55.",
+      "clueTokens": ["6:55"]
+    },
+    {
+      "id": "f_rosa_adores", "type": "testimony", "source": "ashby", "variants": "all", "required": ["C"],
+      "text": "Rosa has worshipped Marchetti since she was twelve. She owns every score he ever wrote.",
+      "cardText": "Ashby: Rosa has adored Marchetti since she was 12.",
+      "clueTokens": ["12"]
+    },
+    {
+      "id": "f_rosa_saw_ashby", "type": "testimony", "source": "rosa", "variants": ["B"], "required": ["B"],
+      "text": "Julian slipped in at twenty to seven while I was behind the screen, and left in a great hurry.",
+      "cardText": "Rosa: Ashby slipped in at 6:40 and left in a hurry.",
+      "clueTokens": ["6:40"]
+    },
+    {
+      "id": "f_rosa_accident", "type": "testimony", "source": "rosa", "variants": ["A"],
+      "text": "It caught on my bow as I took it down from the hook. It tore before I could stop it, and I panicked.",
+      "cardText": "Rosa: her bow caught the programme and tore it; she panicked.",
+      "clueTokens": ["bow|vĩ"]
+    },
+    {
+      "id": "f_ashby_forged", "type": "testimony", "source": "ashby", "variants": ["B"],
+      "text": "I was never in Milan. I signed it myself, for the orphans.",
+      "cardText": "Ashby admits he signed 'Marchetti' himself.",
+      "clueTokens": ["Marchetti"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_ro_where", "suspect": "rosa", "label": "Where were you between six and seven?",
+      "aliases": ["where were you", "six", "seven", "alibi", "ở đâu", "sáu giờ"],
+      "answer": {
+        "A": "Here, tuning, from six until a quarter to seven. I never touched the programme, chérie.",
+        "B": "Here, tuning, from six. Julian slipped in at twenty to seven while I was behind the screen — and left in a great hurry. I never touched the programme.",
+        "C": "Here, tuning, from six until a quarter to seven. I never touched the programme, chérie."
+      },
+      "reveals": { "A": ["f_rosa_alibi"], "B": ["f_rosa_alibi", "f_rosa_saw_ashby"], "C": ["f_rosa_alibi"] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_marchetti", "suspect": "rosa", "label": "About Signor Marchetti",
+      "aliases": ["marchetti", "the composer", "signor", "nhà soạn nhạc", "marchetti là ai"],
+      "answer": {
+        "A": "A genius. I would play second fiddle to him gladly — and since I play second fiddle anyway, that is not much of a sacrifice.",
+        "B": "A genius. I would play second fiddle to him gladly — and since I play second fiddle anyway, that is not much of a sacrifice.",
+        "C": "A genius. I — mon Dieu, why does everybody keep asking me about Marchetti?"
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_ro_programme", "suspect": "rosa", "label": "About the torn programme",
+      "aliases": ["programme", "program", "torn", "the tear", "tờ chương trình", "bị xé"],
+      "answer": {
+        "A": "Torn? What a pity. Paper is so fragile, chérie. Like reputations.",
+        "B": "Torn neatly along the fold. Someone with steady hands and a reason, Detective.",
+        "C": "Torn neatly along the fold. Someone with steady hands and a reason, Detective."
+      },
+      "reveals": [],
+      "requires": ["f_programme"]
+    },
+    {
+      "id": "t_as_where", "suspect": "ashby", "label": "Where were you between six and seven?",
+      "aliases": ["where were you", "six", "seven", "alibi", "ở đâu", "sáu giờ"],
+      "answer": { "all": "On the podium from six until five to seven, my dear Detective, drawing an overture out of thirty reluctant souls. Fortissimo, for once." },
+      "reveals": ["f_ashby_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_as_programme", "suspect": "ashby", "label": "About the signed programme",
+      "aliases": ["programme", "program", "signed", "autograph", "milan", "chữ ký", "tờ chương trình"],
+      "answer": { "all": "Signor Marchetti signed it in Milan in the spring — I was there, my dear Detective, I held the pen. It will fetch twenty guineas for the orphans. Or it would have." },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_as_rosa", "suspect": "ashby", "label": "About Rosa Delacroix",
+      "aliases": ["rosa", "delacroix", "second violin", "miss delacroix", "cô rosa", "vĩ cầm hai"],
+      "answer": { "all": "Rosa has worshipped Marchetti since she was twelve. She owns every score he ever wrote, and plays them all a little too fast." },
+      "reveals": ["f_rosa_adores"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_ro_vase", "suspect": "rosa", "card": "f_vase", "variants": ["A"], "pressure": 2, "reaction": "Mon Dieu — it caught on my bow! I took the bow down from the hook and the tip went straight through. I heard it rip and I — I panicked, Detective.", "mood": "nervous", "reveals": ["f_rosa_accident"], "unlocksTopics": [] },
+    { "id": "x_ro_hid", "suspect": "rosa", "card": "d_rosa_hid", "variants": ["A"], "pressure": 1, "reaction": "I meant to tell someone. I did. And then Marchetti himself walked in, and I could not breathe.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_shawl", "suspect": "rosa", "card": "f_shawl", "variants": ["C"], "pressure": 1, "reaction": "It was going to some banker who would hang it in his billiard room. Is it a crime to rescue something?", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_adores", "suspect": "rosa", "card": "f_rosa_adores", "variants": ["C"], "pressure": 1, "reaction": "Since I was twelve, yes. Julian should mind his own scores.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_kept", "suspect": "rosa", "card": "d_rosa_kept", "variants": ["C"], "pressure": 1, "reaction": "Wrapped in my best handkerchief, chérie. You do not do that to something you mean to destroy.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_candle_hint", "suspect": "rosa", "card": "f_candle", "variants": ["B"], "pressure": 0, "reaction": "Burnt paper with an 'M'? Julian practises grand signatures by candlelight. He thinks nobody knows.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_candle", "suspect": "ashby", "card": "f_candle", "variants": ["B"], "pressure": 1, "reaction": "Candles gutter, paper burns. A theatre is made of both, my dear Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_marchetti", "suspect": "ashby", "card": "f_marchetti", "variants": ["B"], "pressure": 1, "reaction": "Marchetti is an old friend. Old friends needn't inspect programmes.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_came", "suspect": "ashby", "card": "d_ashby_came", "variants": ["B"], "pressure": 1, "reaction": "Very well — I came back. I had to. I was never in Milan; I signed it myself, for the orphans. And then the man himself walked in.", "mood": "angry", "reveals": ["f_ashby_forged"], "unlocksTopics": [] },
+    { "id": "x_as_vase_hint", "suspect": "ashby", "card": "f_vase", "variants": ["A"], "pressure": 0, "reaction": "Rosa's lilies? She guards them like a dragon guards gold, my dear Detective.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_shawl_hint", "suspect": "ashby", "card": "f_shawl", "variants": ["C"], "pressure": 0, "reaction": "Wrapped in a clean handkerchief? Only Rosa treats Marchetti's paper like a holy relic.", "mood": "neutral", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_rosa_hid", "pair": ["f_vase", "f_rosa_alibi"], "variants": ["A"], "suspect": "rosa", "result": "Rosa says she never touched the programme — its signed half is stuffed among her own lilies." },
+    { "id": "d_accident", "pair": ["f_programme", "f_vase"], "variants": ["A"], "suspect": null, "result": "Torn raggedly from the pin and hidden in a hurry: an accident, panicked over — not a plan." },
+    { "id": "d_ashby_came", "pair": ["f_ashby_alibi", "f_rosa_saw_ashby"], "variants": ["B"], "suspect": "ashby", "result": "Ashby says he never left the podium — Rosa saw him slip into the dressing room at twenty to seven." },
+    { "id": "d_burned", "pair": ["f_candle", "f_marchetti"], "variants": ["B"], "suspect": null, "result": "The signature was burned in the candle just after Signor Marchetti arrived asking to see it." },
+    { "id": "d_rosa_kept", "pair": ["f_shawl", "f_rosa_alibi"], "variants": ["C"], "suspect": "rosa", "result": "Rosa says she never touched the programme — its signed half is folded carefully inside her shawl." },
+    { "id": "d_keepsake", "pair": ["f_shawl", "f_rosa_adores"], "variants": ["C"], "suspect": "rosa", "result": "Rosa has adored Marchetti since she was twelve. She didn't destroy his signature — she kept it." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_accident", "text": "To hide an accident" },
+      { "id": "m_forgery", "text": "To hide a forged autograph" },
+      { "id": "m_keepsake", "text": "To keep a beloved composer's autograph" },
+      { "id": "m_spite", "text": "To spite the auction committee" }
+    ],
+    "methods": [
+      { "id": "x_vase", "text": "Hid the torn half in a vase of lilies" },
+      { "id": "x_burned", "text": "Burned the signature in a candle" },
+      { "id": "x_shawl", "text": "Folded the signed half into a shawl" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "rosa", "motive": "m_accident", "method": "x_vase", "weight": 1,
+      "proof": ["d_rosa_hid", "d_accident", "f_vase"],
+      "confession": "My bow went straight through it, Detective. I heard it rip, and I did the stupidest thing in the world — I hid it in the lilies. The orphans deserved better than my nerves."
+    },
+    {
+      "id": "B", "culprit": "ashby", "motive": "m_forgery", "method": "x_burned", "weight": 1,
+      "proof": ["d_ashby_came", "d_burned", "f_candle"],
+      "confession": "Twenty guineas for the orphans, my dear Detective, for one flourish of my own pen. Who would ever know? And then the man himself walked in. Coda."
+    },
+    {
+      "id": "C", "culprit": "rosa", "motive": "m_keepsake", "method": "x_shawl", "weight": 1,
+      "proof": ["d_rosa_kept", "d_keepsake", "f_shawl"],
+      "confession": "One line in his hand, Detective, going to a banker who would hang it in his billiard room. I would have paid the orphans myself, a shilling a week, for the rest of my life."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Tuning alone at half past six, Rosa took her bow down from the hook beside the programme.", "cards": ["f_rosa_alibi"] },
+      { "text": "The bow-tip caught the paper and dragged it — a ragged tear straight down from the pin.", "cards": ["f_programme", "d_accident"] },
+      { "text": "Panicking, she stuffed the signed half down among her lilies.", "cards": ["f_vase", "d_rosa_hid"] }
+    ],
+    "B": [
+      { "text": "Ashby had signed 'Marchetti' himself, for the orphans — and at half past six Signor Marchetti walked in, asking to see it.", "cards": ["f_marchetti"] },
+      { "text": "At twenty to seven Ashby slipped off the podium and into the dressing room. Rosa saw him from behind the screen.", "cards": ["f_rosa_saw_ashby", "d_ashby_came"] },
+      { "text": "He tore along the fold and burned his forged signature in the candle by the mirror.", "cards": ["f_candle", "d_burned"] }
+    ],
+    "C": [
+      { "text": "Rosa has adored Marchetti's music since she was twelve.", "cards": ["f_rosa_adores"] },
+      { "text": "Alone in the dressing room, she tore the signed half neatly along its fold.", "cards": ["f_programme", "d_rosa_kept"] },
+      { "text": "She wrapped it in her best handkerchief and hid it in her shawl — a keepsake, not a ruin.", "cards": ["f_shawl", "d_keepsake"] }
+    ]
+  },
+  "hattieOpener": "Paper tears in two ways, my dear: by accident, and on purpose. The edge always tells you which."
+}

@@ -119,7 +119,7 @@ namespace Fogbound.Runtime
             var at = Array.IndexOf(Study.Slots.ToArray(), Study.InkwellSlot(save));
             var slotRt = (RectTransform)slots[Math.Max(0, at)].transform;
             inkwell.SetParent(slotRt, false);
-            inkwell.anchorMin = inkwell.anchorMax = new Vector2(0.85f, 1f);
+            inkwell.anchorMin = inkwell.anchorMax = new Vector2(0.88f, 0.55f);
             inkwell.anchoredPosition = Vector2.zero;
             if (shop.activeSelf && _shopSlot != null) BuildShop(_shopSlot);
         }

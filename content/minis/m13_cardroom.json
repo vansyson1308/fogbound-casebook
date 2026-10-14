@@ -1,0 +1,355 @@
+{
+  "schema": 2,
+  "id": "m13_cardroom",
+  "chapter": 0,
+  "order": 13,
+  "title": "The Card-Room Cheat",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "'CHEAT!' — RAVENSGATE HAMPER DRAW ABANDONED",
+    "summary": "The Ravensgate Club's Christmas hamper draw on Saturday 8 November 1890 was stopped before it began when Mr Pelham found the winning card missing from the pack.",
+    "briefing": [
+      "The Ravensgate hamper goes to whoever draws the ace of hearts, Detective. Someone helped themselves to the ace before the draw.",
+      "Three were near the card table beforehand: Major Dunmore, Lady Clara Fenwick, and young Ned Prentice, who'd brought a telegram over.",
+      "The steward's left everything as it was. Find the ace, and you'll find the cheat."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "card_room",
+      "title": "The Card Room, Ravensgate Club",
+      "art": "scene_c03_club",
+      "ambience": "amb_club_fire",
+      "hotspots": [
+        { "id": "h_cards", "kind": "evidence", "fact": "f_the_pack", "shape": { "x": 0.815, "y": 0.545, "w": 0.17, "h": 0.08 } },
+        { "id": "h_chair", "kind": "evidence", "fact": "f_chair", "shape": { "x": 0.67, "y": 0.53, "w": 0.1, "h": 0.42 } },
+        { "id": "h_trophy", "kind": "evidence", "fact": "f_trophy", "shape": { "x": 0.105, "y": 0.165, "w": 0.05, "h": 0.09 } },
+        { "id": "h_scuttle", "kind": "evidence", "fact": "f_scuttle", "shape": { "x": 0.615, "y": 0.53, "w": 0.05, "h": 0.13 } },
+        { "id": "h_horse", "kind": "flavour", "text": "A bronze horseman. The plaque says it was won in a raffle in 1851. Nobody cheated then, apparently.", "shape": { "x": 0.755, "y": 0.33, "w": 0.06, "h": 0.105 } },
+        { "id": "h_cat_cards", "kind": "inkwell", "text": "Inkwell is batting a fallen card about under the table. It is the two of clubs. He is not a suspect.", "overlay": "char_inkwell_peek", "shape": { "x": 0.88, "y": 0.66, "w": 0.07, "h": 0.1 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "Ravensgate member, retired Indian Army",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle and a great deal of pride. Blusters when cornered — and is softer-hearted than he lets on, especially about Mrs Tallis.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "LIE: You never touched the pack. (In truth you shuffled it 'for luck' at a quarter to ten, palmed the ace of hearts and tucked it down your chair cushion, meaning to slip it into Mrs Tallis's hand when she drew.)",
+        "B": "TRUE: You never touched the pack. Lady Clara has asked after old Bunce the hall porter's wife twice tonight — the poor woman is poorly.",
+        "C": "TRUE: You never touched the pack. The page boys are sniggering that young Ned bet them a shilling apiece he'd win the hamper."
+      },
+      "tells": { "A": "You keep patting your chair cushion and polishing your monocle." },
+      "deflectTopics": ["your army pension", "the club Committee"],
+      "fallbackLines": [
+        "Can't say, old chap. Can't say.",
+        "Dash it, Detective, ask me something sensible, what?",
+        "Pass. As we say at the table."
+      ],
+      "breakLine": {
+        "A": "Mrs Tallis has never won a thing in her life, Detective. I only wanted to see her face.",
+        "B": "Dash it — very well! I've a side bet with the Colonel on who'll win the hamper. But I never touched the pack, old chap.",
+        "C": "Dash it — very well! I've a side bet with the Colonel on who'll win the hamper. But I never touched the pack, old chap."
+      }
+    },
+    {
+      "id": "clara",
+      "name": "Lady Clara Fenwick",
+      "age": 41,
+      "role": "wife of Lord Percival Fenwick; amateur botanist; guest at the hamper draw",
+      "portrait": "char_c03_clara",
+      "personality": "Composed, gracious, cool as glass. A skilled amateur botanist with a quiet soft spot for servants in trouble. Turns icy the moment her dignity is touched.",
+      "speechStyle": "Measured, formal sentences. Calls the player 'Detective'. Reaches for flower and garden images. Never raises her voice.",
+      "coverStory": {
+        "A": "TRUE: You never went near the card table before the draw. The Major has told half the room the hamper is going to Mrs Tallis.",
+        "B": "LIE: You never went near the card table before the draw. (In truth, while the steward's back was turned you slid the ace of hearts from the pack and hid it in the silver racing cup on the shelf, meaning to slip it to old Bunce the hall porter, whose wife is ill.)",
+        "C": "TRUE: You never went near the card table before the draw. At a quarter to ten the telegraph boy offered to 'square the pack' for the steward, then went to warm his hands at the fire."
+      },
+      "tells": { "B": "Your eyes go to the bookshelf whenever the ace is mentioned." },
+      "deflectTopics": ["your family", "your household money"],
+      "fallbackLines": [
+        "I don't believe that is a question, Detective.",
+        "One does not prune a rose by shouting at it. Try again.",
+        "You will forgive me if I decline to answer that."
+      ],
+      "breakLine": {
+        "A": "Very well. I keep a wager in the club book under my maid's name — on the first snowdrop at Kew. That is my only crime tonight.",
+        "B": "Mrs Bunce has been ill since Michaelmas, Detective. I meant the ace for her husband's hand. I would do it again.",
+        "C": "Very well. I keep a wager in the club book under my maid's name — on the first snowdrop at Kew. That is my only crime tonight."
+      }
+    },
+    {
+      "id": "prentice",
+      "name": "Ned Prentice",
+      "age": 19,
+      "role": "night clerk at the Ravensgate Street telegraph office; brought a telegram over and stayed for the draw",
+      "portrait": "char_c03_prentice",
+      "personality": "Quick, eager to please, proud of his speed on the telegraph key. Goes pale and talks too fast when frightened.",
+      "speechStyle": "'Sir' in every sentence, a touch of London in the vowels, telegraph habits ('received', 'all in order', 'stop'). Rushes when nervous.",
+      "coverStory": {
+        "A": "TRUE: You only brought the telegram and never touched the cards. At a quarter to ten you saw the Major shuffle the pack 'for luck'.",
+        "B": "TRUE: You only brought the telegram and never touched the cards. At twenty to ten you saw Lady Clara turning over the pack, then put her hand inside the silver cup on the shelf.",
+        "C": "LIE: You only brought the telegram and never touched the cards. (In truth you offered to 'square the pack' for the steward, slipped the ace of hearts out, hid it in the brass coal scuttle while warming your hands at the fire, and meant to palm it when your turn came — you'd bet the page boys a shilling apiece you'd win.)"
+      },
+      "tells": { "C": "You keep glancing at the fireplace and rushing your words." },
+      "deflectTopics": ["what other people's wires say", "the page boys"],
+      "fallbackLines": [
+        "Begging your pardon, sir — could you send that again?",
+        "All in order, sir, I'm sure. I only brought a telegram.",
+        "I'd best not say, sir. Not my place."
+      ],
+      "breakLine": {
+        "A": "Alright, sir! I read the telegram before I brought it — only that the hamper had come safe. I shouldn't have. That's all, sir, honest.",
+        "B": "Alright, sir! I read the telegram before I brought it — only that the hamper had come safe. I shouldn't have. That's all, sir, honest.",
+        "C": "A shilling apiece from six page boys, sir. I'd never have heard the end of it. I'd have given them the hamper anyway, honest."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "Every member, every guest — and, by the steward's kindness, young Prentice — was to draw one card. At ten, before the draw began, Mr Pelham cried 'Cheat!' and the steward stopped everything.",
+      "cardText": "Hamper draw stopped at 10, before it began — Pelham cried 'Cheat!'.",
+      "clueTokens": ["10", "Pelham"]
+    },
+    {
+      "id": "f_the_pack", "type": "evidence", "source": "h_cards", "variants": "all", "required": true,
+      "text": "The fresh pack for the hamper draw, fanned on the baize: fifty-one cards. The ace of hearts is missing.",
+      "cardText": "Draw pack: 51 cards — the ace of hearts is missing.",
+      "clueTokens": ["51"]
+    },
+    {
+      "id": "f_chair", "type": "evidence", "source": "h_chair", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "The Major's favourite chair. Down the side of the cushion, tucked ready to hand: the ace of hearts.",
+        "B": "The Major's favourite chair. Down the side of the cushion: a peppermint and a lost collar stud.",
+        "C": "The Major's favourite chair. Down the side of the cushion: a peppermint and a lost collar stud."
+      },
+      "variantCardText": {
+        "A": "Down the Major's chair cushion: the missing ace of hearts.",
+        "B": "Major's chair: a peppermint and a collar stud.",
+        "C": "Major's chair: a peppermint and a collar stud."
+      },
+      "clueTokensByVariant": { "A": ["ace|át"], "B": [], "C": [] }
+    },
+    {
+      "id": "f_trophy", "type": "evidence", "source": "h_trophy", "variants": "all", "required": ["B"],
+      "variantText": {
+        "A": "The club's silver racing cup on the bookshelf, 1872. Empty, apart from dust.",
+        "B": "The club's silver racing cup on the bookshelf. Lying inside it: the ace of hearts.",
+        "C": "The club's silver racing cup on the bookshelf, 1872. Empty, apart from dust."
+      },
+      "variantCardText": {
+        "A": "Silver racing cup on the shelf: empty.",
+        "B": "Inside the silver racing cup on the shelf: the ace of hearts.",
+        "C": "Silver racing cup on the shelf: empty."
+      },
+      "clueTokensByVariant": { "A": [], "B": ["ace|át"], "C": [] }
+    },
+    {
+      "id": "f_scuttle", "type": "evidence", "source": "h_scuttle", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "The brass coal scuttle by the fire. Coal, and a good deal of it.",
+        "B": "The brass coal scuttle by the fire. Coal, and a good deal of it.",
+        "C": "The brass coal scuttle by the fire. Balanced on the coals, a little sooty: the ace of hearts."
+      },
+      "variantCardText": {
+        "A": "Coal scuttle by the fire: only coal.",
+        "B": "Coal scuttle by the fire: only coal.",
+        "C": "In the coal scuttle by the fire: the ace of hearts, a little sooty."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["ace|át"] }
+    },
+    {
+      "id": "f_dun_never", "type": "testimony", "source": "dunmore", "variants": "all", "required": ["A"],
+      "text": "Never laid a finger on the pack, old chap.",
+      "cardText": "Dunmore: never touched the pack.",
+      "clueTokens": ["Dunmore"]
+    },
+    {
+      "id": "f_cl_never", "type": "testimony", "source": "clara", "variants": "all", "required": ["B"],
+      "text": "I never went near the card table before the draw, Detective.",
+      "cardText": "Clara: never went near the card table before the draw.",
+      "clueTokens": ["Clara"]
+    },
+    {
+      "id": "f_pr_never", "type": "testimony", "source": "prentice", "variants": "all", "required": ["C"],
+      "text": "I only brought the telegram, sir. Never touched the cards.",
+      "cardText": "Prentice: only brought the telegram; never touched the cards.",
+      "clueTokens": ["Prentice"]
+    },
+    {
+      "id": "f_pr_saw_major", "type": "testimony", "source": "prentice", "variants": ["A"], "required": ["A"],
+      "text": "The Major shuffled the pack at a quarter to ten, sir — 'for luck', he said.",
+      "cardText": "Prentice: the Major shuffled the pack 'for luck' at 9:45.",
+      "clueTokens": ["9:45"]
+    },
+    {
+      "id": "f_major_tallis", "type": "testimony", "source": "clara", "variants": ["A"],
+      "text": "The Major has told half the room the hamper is going to Mrs Tallis. One wonders how he knows.",
+      "cardText": "Clara: the Major says the hamper is 'going to Mrs Tallis'.",
+      "clueTokens": ["Tallis"]
+    },
+    {
+      "id": "f_pr_saw_clara", "type": "testimony", "source": "prentice", "variants": ["B"], "required": ["B"],
+      "text": "Lady Clara was turning over the pack at the card table at twenty to ten, sir — then she had her hand right inside the silver cup on the shelf. Admiring it, I suppose.",
+      "cardText": "Prentice: Clara handled the pack at 9:40, then put her hand inside the silver cup.",
+      "clueTokens": ["9:40"]
+    },
+    {
+      "id": "f_bunce", "type": "testimony", "source": "dunmore", "variants": ["B"],
+      "text": "Lady Clara's asked after old Bunce's wife twice tonight — the hall porter, poor devil. His missus is poorly.",
+      "cardText": "Dunmore: Clara keeps asking after the hall porter Bunce's sick wife.",
+      "clueTokens": ["Bunce"]
+    },
+    {
+      "id": "f_cl_saw_ned", "type": "testimony", "source": "clara", "variants": ["C"], "required": ["C"],
+      "text": "The boy offered to 'square the pack' for the steward at a quarter to ten, then went to warm his hands at the fire. Most obliging.",
+      "cardText": "Clara: at 9:45 Prentice 'squared the pack', then warmed his hands at the fire.",
+      "clueTokens": ["9:45"]
+    },
+    {
+      "id": "f_pages_bet", "type": "testimony", "source": "dunmore", "variants": ["C"],
+      "text": "The page boys are sniggering — young Ned bet them a shilling apiece he'd win the hamper.",
+      "cardText": "Dunmore: Prentice bet the page boys a shilling apiece he'd win.",
+      "clueTokens": ["shilling"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_dun_pack", "suspect": "dunmore", "label": "Did you touch the pack?",
+      "aliases": ["touch the pack", "the cards", "the pack", "shuffle", "bộ bài", "chạm vào"],
+      "answer": { "all": "Never laid a finger on it, old chap. Not my place, what?" },
+      "reveals": ["f_dun_never"],
+      "requires": []
+    },
+    {
+      "id": "t_dun_others", "suspect": "dunmore", "label": "Was anyone behaving oddly?",
+      "aliases": ["anyone odd", "behaving oddly", "anything strange", "who else", "ai lạ", "có gì lạ"],
+      "answer": {
+        "A": "Nobody, old chap. Splendid evening. Splendid.",
+        "B": "Lady Clara's asked after old Bunce's wife twice tonight — the hall porter, poor devil. His missus is poorly.",
+        "C": "The page boys are sniggering, what? Say young Ned bet them a shilling apiece he'd win the hamper."
+      },
+      "reveals": { "A": [], "B": ["f_bunce"], "C": ["f_pages_bet"] },
+      "requires": []
+    },
+    {
+      "id": "t_cl_pack", "suspect": "clara", "label": "Did you touch the pack?",
+      "aliases": ["touch the pack", "the cards", "the pack", "card table", "bộ bài", "chạm vào"],
+      "answer": { "all": "I never went near the card table before the draw, Detective. I was admiring the room." },
+      "reveals": ["f_cl_never"],
+      "requires": []
+    },
+    {
+      "id": "t_cl_others", "suspect": "clara", "label": "Was anyone behaving oddly?",
+      "aliases": ["anyone odd", "behaving oddly", "anything strange", "who else", "ai lạ", "có gì lạ"],
+      "answer": {
+        "A": "The Major has told half the room the hamper is going to Mrs Tallis. One wonders how he knows.",
+        "B": "Nobody. Everybody. It is a gentlemen's club, Detective — the oddness is in the soil.",
+        "C": "The boy offered to 'square the pack' for the steward at a quarter to ten, then went to warm his hands at the fire. Most obliging."
+      },
+      "reveals": { "A": ["f_major_tallis"], "B": [], "C": ["f_cl_saw_ned"] },
+      "requires": []
+    },
+    {
+      "id": "t_pr_pack", "suspect": "prentice", "label": "Did you touch the pack?",
+      "aliases": ["touch the pack", "the cards", "the pack", "square the pack", "bộ bài", "chạm vào"],
+      "answer": { "all": "No, sir! I only brought the telegram, sir. All in order." },
+      "reveals": ["f_pr_never"],
+      "requires": []
+    },
+    {
+      "id": "t_pr_others", "suspect": "prentice", "label": "Was anyone behaving oddly?",
+      "aliases": ["anyone odd", "behaving oddly", "anything strange", "who else", "ai lạ", "có gì lạ"],
+      "answer": {
+        "A": "The Major shuffled the pack at a quarter to ten, sir — 'for luck', he said.",
+        "B": "Lady Clara was turning over the pack at the card table at twenty to ten, sir — then she had her hand right inside the silver cup on the shelf. Admiring it, I suppose.",
+        "C": "No, sir. Everyone very proper, sir. Received and understood."
+      },
+      "reveals": { "A": ["f_pr_saw_major"], "B": ["f_pr_saw_clara"], "C": [] },
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_dun_chair", "suspect": "dunmore", "card": "f_chair", "variants": ["A"], "pressure": 1, "reaction": "Down my cushion? Dash it, cards get everywhere in this club!", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_seen", "suspect": "dunmore", "card": "f_pr_saw_major", "variants": ["A"], "pressure": 1, "reaction": "Shuffled it for luck! A man may shuffle, what?", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_shuffled", "suspect": "dunmore", "card": "d_major_shuffled", "variants": ["A"], "pressure": 1, "reaction": "Mrs Tallis has never won a thing in her life, Detective. Not one thing.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_cup_hint", "suspect": "dunmore", "card": "f_trophy", "variants": ["B"], "pressure": 0, "reaction": "In the racing cup? Lady Clara was mooning over that cup before the draw, old chap.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_dun_scuttle_hint", "suspect": "dunmore", "card": "f_scuttle", "variants": ["C"], "pressure": 0, "reaction": "In the coal scuttle? Young Ned was warming his hands right over it at a quarter to ten, what?", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_cup", "suspect": "clara", "card": "f_trophy", "variants": ["B"], "pressure": 1, "reaction": "Silver should be admired, Detective. I admired it.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_seen", "suspect": "clara", "card": "f_pr_saw_clara", "variants": ["B"], "pressure": 1, "reaction": "The boy watches ladies' hands very closely for a telegraph clerk.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_lied", "suspect": "clara", "card": "d_clara_lied", "variants": ["B"], "pressure": 1, "reaction": "Mrs Bunce has been ill since Michaelmas. Some gardens need a little help to bloom.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cl_chair_hint", "suspect": "clara", "card": "f_chair", "variants": ["A"], "pressure": 0, "reaction": "The Major's chair. He has been patting that cushion all evening like a favourite dog.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_scuttle", "suspect": "prentice", "card": "f_scuttle", "variants": ["C"], "pressure": 1, "reaction": "In the coal? Cards blow about, sir! Draughty old club, sir!", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_seen", "suspect": "prentice", "card": "f_cl_saw_ned", "variants": ["C"], "pressure": 1, "reaction": "I was only being helpful, sir! Squaring a pack's helpful!", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_pr_squared", "suspect": "prentice", "card": "d_ned_squared", "variants": ["C"], "pressure": 1, "reaction": "A shilling apiece, sir, from six of 'em. I'd never have heard the end of it.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_major_shuffled", "pair": ["f_dun_never", "f_pr_saw_major"], "variants": ["A"], "suspect": "dunmore", "result": "The Major says he never touched the pack — Prentice saw him shuffle it 'for luck' at a quarter to ten." },
+    { "id": "d_ace_chair", "pair": ["f_chair", "f_the_pack"], "variants": ["A"], "suspect": "dunmore", "result": "The ace missing from the pack is tucked down the Major's own chair, ready to hand." },
+    { "id": "d_clara_lied", "pair": ["f_cl_never", "f_pr_saw_clara"], "variants": ["B"], "suspect": "clara", "result": "Lady Clara says she never went near the card table — yet Prentice saw her turning over the pack at twenty to ten." },
+    { "id": "d_ace_cup", "pair": ["f_trophy", "f_pr_saw_clara"], "variants": ["B"], "suspect": "clara", "result": "The missing ace is in the very cup Lady Clara put her hand into, minutes after handling the pack." },
+    { "id": "d_ned_squared", "pair": ["f_pr_never", "f_cl_saw_ned"], "variants": ["C"], "suspect": "prentice", "result": "Prentice swears he never touched the cards — yet he offered to 'square the pack' at a quarter to ten." },
+    { "id": "d_ace_scuttle", "pair": ["f_scuttle", "f_cl_saw_ned"], "variants": ["C"], "suspect": "prentice", "result": "The missing ace is in the coal scuttle — right where Prentice warmed his hands after squaring the pack." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_lady", "text": "To make sure a certain lady won" },
+      { "id": "m_porter", "text": "To see a deserving porter win" },
+      { "id": "m_pages", "text": "To win a bet with the page boys" },
+      { "id": "m_self", "text": "To win the hamper for oneself" }
+    ],
+    "methods": [
+      { "id": "x_chair", "text": "Hid the ace down a chair cushion, to pass on later" },
+      { "id": "x_cup", "text": "Hid the ace in a silver cup, to pass on later" },
+      { "id": "x_scuttle", "text": "Hid the ace in the coal scuttle" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "dunmore", "motive": "m_lady", "method": "x_chair", "weight": 1,
+      "proof": ["d_major_shuffled", "d_ace_chair", "f_chair"],
+      "confession": "A shuffle for luck, a card down the cushion, and the ace in Mrs Tallis's hand when her turn came. Never won a thing in her life, Detective. I only wanted to see her face."
+    },
+    {
+      "id": "B", "culprit": "clara", "motive": "m_porter", "method": "x_cup", "weight": 1,
+      "proof": ["d_clara_lied", "d_ace_cup", "f_trophy"],
+      "confession": "Mrs Bunce has been ill since Michaelmas, Detective, and a hamper is a great deal of beef tea. I meant the ace for her husband's hand. Some gardens need a little help to bloom."
+    },
+    {
+      "id": "C", "culprit": "prentice", "motive": "m_pages", "method": "x_scuttle", "weight": 1,
+      "proof": ["d_ned_squared", "d_ace_scuttle", "f_scuttle"],
+      "confession": "I bet the page boys a shilling apiece, sir, and then I saw the size of that hamper. I'd have shared it with them, honest. Stop."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Major Dunmore had told half the room the hamper was going to Mrs Tallis.", "cards": ["f_major_tallis"] },
+      { "text": "At a quarter to ten he shuffled the pack 'for luck' and palmed the ace of hearts.", "cards": ["f_pr_saw_major", "d_major_shuffled"] },
+      { "text": "He tucked it down his chair cushion, ready to slip into her hand at the draw.", "cards": ["f_chair", "d_ace_chair"] }
+    ],
+    "B": [
+      { "text": "Lady Clara had asked twice after the hall porter's sick wife.", "cards": ["f_bunce"] },
+      { "text": "While the steward's back was turned, she slid the ace from the pack.", "cards": ["f_the_pack", "d_clara_lied"] },
+      { "text": "She hid it in the silver racing cup on the shelf, meaning to pass it to old Bunce when he drew.", "cards": ["f_trophy", "d_ace_cup"] }
+    ],
+    "C": [
+      { "text": "Ned Prentice had bet the page boys a shilling apiece that he would win the hamper.", "cards": ["f_pages_bet"] },
+      { "text": "At a quarter to ten he kindly offered to 'square the pack' for the steward.", "cards": ["f_cl_saw_ned", "d_ned_squared"] },
+      { "text": "Warming his hands at the fire, he dropped the ace into the coal scuttle, ready to palm when his turn came.", "cards": ["f_scuttle", "d_ace_scuttle"] }
+    ]
+  },
+  "hattieOpener": "Fifty-two cards, one hamper, and a great deal of very polite shouting."
+}

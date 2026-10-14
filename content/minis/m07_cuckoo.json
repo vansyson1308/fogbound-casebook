@@ -1,0 +1,601 @@
+{
+  "schema": 2,
+  "id": "m07_cuckoo",
+  "chapter": 0,
+  "order": 7,
+  "title": "The Silent Cuckoo",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "FETTER LANE CUCKOO LOSES ITS VOICE",
+    "summary": "The carved Black Forest cuckoo clock in the window wall of Harrow & Niece, 14 Fetter Lane, has not called since ten o'clock this morning. It keeps perfect time; only the bird is mute. Miss Harrow says somebody has meddled with it.",
+    "briefing": [
+      "A bird's gone quiet, Detective. A wooden one. I'm told this is serious.",
+      "The clock still ticks. Somebody shut the cuckoo up — and three people had the chance.",
+      "Find out who, before Miss Harrow takes the whole wall apart to look."
+    ]
+  },
+  "reports": [
+    "f_m07_report"
+  ],
+  "scenes": [
+    {
+      "id": "shop",
+      "title": "The Shop, Fetter Lane",
+      "art": "scene_c01_shop",
+      "ambience": "amb_clocks_rain",
+      "hotspots": [
+        {
+          "id": "h_cuckoo",
+          "kind": "evidence",
+          "fact": "f_m07_cuckoo",
+          "shape": { "x": 0.68, "y": 0.12, "w": 0.067, "h": 0.18 }
+        },
+        {
+          "id": "h_desk_letter",
+          "kind": "evidence",
+          "fact": "f_m07_offer",
+          "shape": { "x": 0.81, "y": 0.59, "w": 0.135, "h": 0.06 }
+        },
+        {
+          "id": "h_pen_pot",
+          "kind": "evidence",
+          "fact": "f_m07_tweezers",
+          "shape": { "x": 0.595, "y": 0.515, "w": 0.04, "h": 0.085 }
+        },
+        {
+          "id": "h_chair",
+          "kind": "evidence",
+          "fact": "f_m07_chair",
+          "shape": { "x": 0.73, "y": 0.66, "w": 0.13, "h": 0.15 }
+        },
+        {
+          "id": "h_longcase",
+          "kind": "flavour",
+          "text": "The long-case clock ticks on, unbothered. It has seen worse.",
+          "shape": { "x": 0.13, "y": 0.02, "w": 0.125, "h": 0.82 }
+        },
+        {
+          "id": "h_bell",
+          "kind": "flavour",
+          "text": "The shop bell. It rings for every visitor — Mrs Pymm hears it from anywhere in the house.",
+          "shape": { "x": 0.015, "y": 0.1, "w": 0.04, "h": 0.09 }
+        },
+        {
+          "id": "h_cat_m07",
+          "kind": "inkwell",
+          "text": "Inkwell is asleep on the hatboxes, one ear turned toward the silent cuckoo. He approves.",
+          "overlay": "char_inkwell_sleep",
+          "shape": { "x": 0.94, "y": 0.46, "w": 0.06, "h": 0.38 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "crane",
+      "name": "Silas Crane",
+      "age": 54,
+      "role": "moneylender and pawnbroker of Holborn",
+      "portrait": "char_c01_crane",
+      "personality": "Oily-polite, calls everyone 'my friend', turns cold and precise when cornered. Never pays full price for anything.",
+      "speechStyle": "Smooth, slightly florid. Rounds every answer off with reassurance. Drops the warmth entirely when angry.",
+      "coverStory": {
+        "A": "LIE: You were in Holborn all morning and sent your offer for the cuckoo clock yesterday by a boy. (In truth you came in at half past nine, wrote an offer of five shillings for the clock 'being broken', climbed on the desk chair while Mrs Pymm was in the back and wedged a page of your red-edged pocket book into the bellows. A gentleman in Bloomsbury will pay three guineas for it, once it sings again.)",
+        "B": "TRUE: You were in Holborn all morning. Yesterday you sent round an offer of thirty shillings for the cuckoo clock in good order; a gentleman in Bloomsbury wants one.",
+        "C": "TRUE: You were in Holborn all morning. Yesterday you sent round an offer of thirty shillings for the cuckoo clock in good order; a gentleman in Bloomsbury wants one."
+      },
+      "tells": {
+        "A": "You touch your breast pocket, where your pocket book lives, whenever the bellows come up."
+      },
+      "deflectTopics": [
+        "your price in Bloomsbury"
+      ],
+      "fallbackLines": [
+        "I'll not answer that, my friend.",
+        "Ask me something sensible, Detective.",
+        "A man in my line hears a great deal of nonsense. That was some of it."
+      ],
+      "breakLine": {
+        "A": "Five shillings for a broken cuckoo, my friend, and three guineas for a mended one. That is not a crime. That is arithmetic.",
+        "B": "Very well. I'd have offered five shillings if it had broken of its own accord. It didn't. I offered thirty. I am an honest buyer, for once.",
+        "C": "Very well. I'd have offered five shillings if it had broken of its own accord. It didn't. I offered thirty. I am an honest buyer, for once."
+      }
+    },
+    {
+      "id": "lottie",
+      "name": "Charlotte \"Lottie\" Harrow",
+      "age": 22,
+      "role": "apprentice clockmaker; lives upstairs",
+      "portrait": "char_c01_lottie",
+      "personality": "Bright, quick, proud, impatient at being called 'girl'. Loathes noise when she is doing fine work.",
+      "speechStyle": "Short sharp sentences. Technical words about clocks (bellows, escapement, strike train). Never gushes.",
+      "coverStory": {
+        "A": "TRUE: You were at the counter from nine on a watch escapement. The cuckoo called at a quarter to ten as usual, and never again.",
+        "B": "LIE: You were at the counter from nine on a watch escapement and haven't opened the cuckoo clock in a month. (In truth its quarter-hour shriek was ruining your work and your head; at ten you unhooked its bellows wires with your fine tweezers.)",
+        "C": "TRUE: You were at the counter from nine on a watch escapement. The cuckoo called at a quarter to ten as usual, and never again."
+      },
+      "tells": {
+        "B": "You rub your temples whenever the cuckoo's call comes up."
+      },
+      "deflectTopics": [
+        "your headaches"
+      ],
+      "fallbackLines": [
+        "I've an escapement in pieces, Detective. Ask me something useful.",
+        "That's not a question. That's noise.",
+        "Clocks don't silence themselves. People do."
+      ],
+      "breakLine": {
+        "A": "Fine! I've been taking that cuckoo's call out of my own head with cotton wool in my ears for a week. That's all.",
+        "B": "Every quarter of an hour, a shriek, while I'm setting a hairspring with a hand that must not shake. I unhooked its bellows. I'd have hooked them back by closing time.",
+        "C": "Fine! I've been taking that cuckoo's call out of my own head with cotton wool in my ears for a week. That's all."
+      }
+    },
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper at Harrow & Niece",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout; soft-hearted about babies and sore about her knees. Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "TRUE: You let Mr Crane in at half past nine. He wrote his note at the desk and stood a long while admiring the high clocks while you went to the back.",
+        "B": "TRUE: Only you and Miss Lottie were in the shop this morning. Mr Crane left his note yesterday. Miss Lottie had a headache and said the bird was 'drilling into her skull'.",
+        "C": "LIE: Only you and Miss Lottie were in the shop, and you never reach the high clocks with your knees. (In truth your niece's poorly baby next door cannot sleep for the cuckoo, so at ten you climbed on the desk chair and tied the bird's little door shut with the red wool you are knitting her comforter from.)"
+      },
+      "tells": {
+        "C": "You count stitches under your breath whenever the high clocks come up."
+      },
+      "deflectTopics": [
+        "your niece's family"
+      ],
+      "fallbackLines": [
+        "Oh, sir, I'm sure I don't know.",
+        "The Lord sees all, Detective, and I've nothing to add to that.",
+        "I only keep the house, sir. The clocks keep themselves."
+      ],
+      "breakLine": {
+        "A": "There! I've been sitting in the master's chair with my feet up when the shop's quiet, sir. My knees. That's all — nothing to do with any bird.",
+        "B": "There! I've been sitting in the master's chair with my feet up when the shop's quiet, sir. My knees. That's all — nothing to do with any bird.",
+        "C": "Three nights that mite hasn't slept, sir, and the bird shrieking through the wall every quarter. 'Suffer the little children.' I'd have untied it come Sunday."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m07_report",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "The cuckoo clock has not called since ten this morning. It keeps perfect time; only the bird won't come out. Miss Harrow says somebody has meddled with it.",
+      "cardText": "The cuckoo clock still ticks, but has been silent since 10:00.",
+      "clueTokens": ["10:00"]
+    },
+    {
+      "id": "f_m07_cuckoo",
+      "type": "evidence",
+      "source": "h_cuckoo",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Inside the cuckoo's little door: a folded scrap wedged into the bellows — a page torn from a pocket book, edged in red.",
+        "B": "Inside the cuckoo's little door: the bellows wires unhooked, neatly, as only fine tweezers could manage.",
+        "C": "The cuckoo's little door is tied shut with a twist of red darning wool."
+      },
+      "variantCardText": {
+        "A": "A red-edged pocket-book page wedged in the cuckoo's bellows.",
+        "B": "The cuckoo's bellows wires neatly unhooked — fine tweezers' work.",
+        "C": "The cuckoo's door tied shut with red darning wool."
+      },
+      "clueTokensByVariant": {
+        "A": ["red|đỏ"],
+        "B": ["tweezers|nhíp"],
+        "C": ["wool|len"]
+      }
+    },
+    {
+      "id": "f_m07_offer",
+      "type": "evidence",
+      "source": "h_desk_letter",
+      "variants": "all",
+      "required": ["A"],
+      "variantText": {
+        "A": "A note on the desk, on red-edged pocket-book paper: 'Will give 5s. for the cuckoo clock, it being broken. — S. Crane. 9:30 a.m.'",
+        "B": "A note on the desk, left yesterday: 'Will give 30s. for the cuckoo clock in good order. — S. Crane.'",
+        "C": "A note on the desk, left yesterday: 'Will give 30s. for the cuckoo clock in good order. — S. Crane.'"
+      },
+      "variantCardText": {
+        "A": "Crane's note, 9:30 today: offers 5s. for the cuckoo clock 'being broken'.",
+        "B": "Crane's note from yesterday: 30s. for the cuckoo clock in good order.",
+        "C": "Crane's note from yesterday: 30s. for the cuckoo clock in good order."
+      },
+      "clueTokensByVariant": {
+        "A": ["9:30", "5s"],
+        "B": ["30s"],
+        "C": ["30s"]
+      }
+    },
+    {
+      "id": "f_m07_tweezers",
+      "type": "evidence",
+      "source": "h_pen_pot",
+      "variants": "all",
+      "required": ["B"],
+      "variantText": {
+        "A": "In the brass pen pot: pens, a burnisher and Lottie's fine tweezers, clean as a whistle.",
+        "B": "In the brass pen pot: Lottie's fine tweezers, a curl of bellows wire still caught in their jaws.",
+        "C": "In the brass pen pot: pens, a burnisher and Lottie's fine tweezers, clean as a whistle."
+      },
+      "variantCardText": {
+        "A": "Lottie's tweezers in the pen pot — clean.",
+        "B": "Lottie's tweezers in the pen pot, a curl of bellows wire in their jaws.",
+        "C": "Lottie's tweezers in the pen pot — clean."
+      },
+      "clueTokensByVariant": {
+        "A": ["tweezers|nhíp"],
+        "B": ["wire|dây"],
+        "C": ["tweezers|nhíp"]
+      }
+    },
+    {
+      "id": "f_m07_chair",
+      "type": "evidence",
+      "source": "h_chair",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "The desk chair has been dragged beneath the clock wall. A large man's boot print in the dust of the seat.",
+        "B": "The desk chair stands at the desk where it belongs, the dust on its seat undisturbed.",
+        "C": "The desk chair has been dragged beneath the clock wall. A small boot print on the seat, and a strand of red wool caught on the rail."
+      },
+      "variantCardText": {
+        "A": "Desk chair dragged under the clocks; a large man's boot print on the seat.",
+        "B": "Desk chair in its place; the dust on its seat undisturbed.",
+        "C": "Desk chair dragged under the clocks; a small boot print and a strand of red wool."
+      },
+      "clueTokensByVariant": {
+        "A": ["boot|giày"],
+        "B": ["dust|bụi"],
+        "C": ["wool|len"]
+      }
+    },
+    {
+      "id": "f_m07_lottie_claim",
+      "type": "testimony",
+      "source": "lottie",
+      "variants": "all",
+      "required": ["A", "B"],
+      "variantText": {
+        "A": "At the counter from nine on a watch escapement. The cuckoo called at a quarter to ten, as usual — and never again.",
+        "B": "At the counter from nine on a watch escapement. I never touched that cuckoo. Haven't opened it in a month.",
+        "C": "At the counter from nine on a watch escapement. The cuckoo called at a quarter to ten, as usual — and never again."
+      },
+      "variantCardText": {
+        "A": "Lottie: at the counter from 9:00; the cuckoo last called at 9:45.",
+        "B": "Lottie: hasn't touched the cuckoo clock in a month.",
+        "C": "Lottie: at the counter from 9:00; the cuckoo last called at 9:45."
+      },
+      "clueTokensByVariant": {
+        "A": ["9:45"],
+        "B": ["month|tháng"],
+        "C": ["9:45"]
+      }
+    },
+    {
+      "id": "f_m07_pymm_morning",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "required": ["A", "C"],
+      "variantText": {
+        "A": "Mr Crane came in at half past nine, sir. Wrote his little note at the desk and stood a long while admiring the high clocks while I went to the back.",
+        "B": "Only Miss Lottie and me, sir. Mr Crane left his note yesterday. Miss Lottie had a headache — said the bird was 'drilling into her skull'.",
+        "C": "Only Miss Lottie and me, sir. And I never reach the high clocks — not with my knees."
+      },
+      "variantCardText": {
+        "A": "Pymm: Crane came at 9:30, wrote a note, lingered under the high clocks.",
+        "B": "Pymm: only she and Lottie here; Lottie said the bird was 'drilling into her skull'.",
+        "C": "Pymm: only she and Lottie here; with her knees she 'never reaches the high clocks'."
+      },
+      "clueTokensByVariant": {
+        "A": ["9:30", "Crane"],
+        "B": ["Lottie"],
+        "C": ["knees|đầu gối", "never|không bao giờ"]
+      }
+    },
+    {
+      "id": "f_m07_pymm_baby",
+      "type": "testimony",
+      "source": "pymm",
+      "variants": "all",
+      "required": ["C"],
+      "text": "My niece's little one next door is poorly, sir, and can't sleep for the noise through the wall. I'm knitting her a red comforter.",
+      "cardText": "Pymm is knitting a red comforter for her niece's poorly baby, kept awake by the noise.",
+      "clueTokens": ["red|đỏ"]
+    },
+    {
+      "id": "f_m07_crane_claim",
+      "type": "testimony",
+      "source": "crane",
+      "variants": "all",
+      "required": ["A"],
+      "text": "In Holborn all morning, my friend. I sent my offer round yesterday by a boy.",
+      "cardText": "Crane: in Holborn all morning; sent his offer yesterday by a boy.",
+      "clueTokens": ["Holborn"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m07_lottie_morning",
+      "suspect": "lottie",
+      "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "when did it stop", "sáng nay", "ở đâu"],
+      "answer": {
+        "A": "At the counter from nine on a watch escapement. The cuckoo called at a quarter to ten, as usual — and never again. I noticed. Believe me, I noticed.",
+        "B": "At the counter from nine on a watch escapement. I never touched that cuckoo. Haven't opened it in a month.",
+        "C": "At the counter from nine on a watch escapement. The cuckoo called at a quarter to ten, as usual — and never again. I noticed. Believe me, I noticed."
+      },
+      "reveals": ["f_m07_lottie_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m07_lottie_cuckoo",
+      "suspect": "lottie",
+      "label": "What do you think of the cuckoo?",
+      "aliases": ["the cuckoo", "the bird", "cuckoo clock", "do you like it", "đồng hồ cúc cu", "con chim"],
+      "answer": {
+        "all": "Black Forest pine and a bird with a voice like a rusty hinge. It shrieks every quarter of an hour. If it were mine, I'd wring its neck."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m07_crane_morning",
+      "suspect": "crane",
+      "label": "Where were you this morning?",
+      "aliases": ["where were you", "this morning", "alibi", "your note", "sáng nay", "ở đâu"],
+      "answer": {
+        "all": "In Holborn all morning, my friend. I sent my offer round yesterday by a boy. I never climb ladders for a bargain — I wait for bargains to come down."
+      },
+      "reveals": ["f_m07_crane_claim"],
+      "requires": []
+    },
+    {
+      "id": "t_m07_crane_why",
+      "suspect": "crane",
+      "label": "Why do you want the cuckoo clock?",
+      "aliases": ["why the clock", "buy it", "the offer", "bloomsbury", "sao lại muốn mua"],
+      "answer": {
+        "all": "A gentleman in Bloomsbury will pay three guineas for a Black Forest cuckoo in good voice, my friend. I deal in voices — and in good prices."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m07_pymm_morning",
+      "suspect": "pymm",
+      "label": "Who was in the shop this morning?",
+      "aliases": ["who was here", "this morning", "visitors", "who came in", "what did you see", "sáng nay", "ai đã đến"],
+      "answer": {
+        "A": "Mr Crane came in at half past nine, sir. Wrote his little note at the desk and stood a long while admiring the high clocks while I went to the back for the kettle.",
+        "B": "Only Miss Lottie and me, sir. Mr Crane left his note yesterday. Miss Lottie had one of her heads — said the bird was 'drilling into her skull'.",
+        "C": "Only Miss Lottie and me, sir. And I never reach the high clocks — not with my knees. 'The spirit indeed is willing, but the flesh is weak.'"
+      },
+      "reveals": ["f_m07_pymm_morning"],
+      "requires": []
+    },
+    {
+      "id": "t_m07_pymm_family",
+      "suspect": "pymm",
+      "label": "Tell me about your family.",
+      "aliases": ["family", "niece", "the baby", "knitting", "gia đình"],
+      "answer": {
+        "all": "My niece's little one next door is poorly, sir, and can't sleep for the noise through the wall. I'm knitting her a red comforter, see — nearly done."
+      },
+      "reveals": ["f_m07_pymm_baby"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m07_crane_offer",
+      "suspect": "crane",
+      "card": "f_m07_offer",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "A low offer is no crime, my friend. It is commerce.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_crane_lied",
+      "suspect": "crane",
+      "card": "d_m07_crane_lied",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "Mrs Pymm talks too much. I may have stepped in. Briefly. In passing, my friend.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_crane_offer_herring",
+      "suspect": "crane",
+      "card": "f_m07_offer",
+      "variants": ["B", "C"],
+      "pressure": 1,
+      "reaction": "Thirty shillings, fair and square, for a clock in good voice. Why should I break what I mean to buy, my friend?",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_lottie_tweezers",
+      "suspect": "lottie",
+      "card": "f_m07_tweezers",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "Everyone borrows my tweezers. Everyone.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_lottie_lied",
+      "suspect": "lottie",
+      "card": "d_m07_lottie_lied",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "It shrieks every quarter hour! Do you know what that does to an escapement? To a person?",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_lottie_tweezers_herring",
+      "suspect": "lottie",
+      "card": "f_m07_tweezers",
+      "variants": ["A", "C"],
+      "pressure": 1,
+      "reaction": "My tweezers are clean, Detective. Look at them. Cleaner than your questions.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_pymm_chair",
+      "suspect": "pymm",
+      "card": "f_m07_chair",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Oh! I — I only stood up to dust, sir.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m07_pymm_wool",
+      "suspect": "pymm",
+      "card": "d_m07_red_wool",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "The poor mite hasn't slept in three nights, sir…",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m07_crane_lied",
+      "pair": ["f_m07_crane_claim", "f_m07_pymm_morning"],
+      "variants": ["A"],
+      "suspect": "crane",
+      "result": "Crane says he was in Holborn all morning — Mrs Pymm let him in at 9:30 and left him under the high clocks."
+    },
+    {
+      "id": "d_m07_early_offer",
+      "pair": ["f_m07_offer", "f_m07_lottie_claim"],
+      "variants": ["A"],
+      "suspect": "crane",
+      "result": "At 9:30 Crane offered for a 'broken' cuckoo — but it was still calling at 9:45. He knew it was about to fall silent."
+    },
+    {
+      "id": "d_m07_lottie_lied",
+      "pair": ["f_m07_lottie_claim", "f_m07_tweezers"],
+      "variants": ["B"],
+      "suspect": "lottie",
+      "result": "Lottie swears she hasn't touched the cuckoo in a month — yet her own tweezers hold its bellows wire."
+    },
+    {
+      "id": "d_m07_tweezers",
+      "pair": ["f_m07_tweezers", "f_m07_cuckoo"],
+      "variants": ["B"],
+      "suspect": "lottie",
+      "result": "The bellows wires were unhooked with fine tweezers — and the curl of wire is still in Lottie's."
+    },
+    {
+      "id": "d_m07_red_wool",
+      "pair": ["f_m07_cuckoo", "f_m07_pymm_baby"],
+      "variants": ["C"],
+      "suspect": "pymm",
+      "result": "Red darning wool on the cuckoo's door — the same wool as Mrs Pymm's comforter for the sleepless baby."
+    },
+    {
+      "id": "d_m07_chair",
+      "pair": ["f_m07_chair", "f_m07_pymm_morning"],
+      "variants": ["C"],
+      "suspect": "pymm",
+      "result": "Mrs Pymm says she never reaches the high clocks — but a small boot stood on the chair beneath them, and left red wool behind."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_bargain", "text": "To buy it cheap as 'broken'" },
+      { "id": "m_noise", "text": "To stop its racket while she worked" },
+      { "id": "m_baby", "text": "To let a poorly baby sleep" },
+      { "id": "m_spite", "text": "To spite the shop" }
+    ],
+    "methods": [
+      { "id": "x_paper", "text": "Wedged a paper into the bellows" },
+      { "id": "x_unhook", "text": "Unhooked the bellows wires" },
+      { "id": "x_wool", "text": "Tied the bird's door shut with wool" },
+      { "id": "x_pendulum", "text": "Stopped the pendulum" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "crane",
+      "motive": "m_bargain",
+      "method": "x_paper",
+      "weight": 1,
+      "proof": ["d_m07_crane_lied", "d_m07_early_offer", "f_m07_cuckoo"],
+      "confession": "Five shillings for a broken cuckoo, my friend, three guineas for a mended one in Bloomsbury. One page of my pocket book in the bellows. That is not a crime. That is arithmetic."
+    },
+    {
+      "id": "B",
+      "culprit": "lottie",
+      "motive": "m_noise",
+      "method": "x_unhook",
+      "weight": 1,
+      "proof": ["d_m07_lottie_lied", "d_m07_tweezers", "f_m07_tweezers"],
+      "confession": "Every quarter hour, a shriek, while I set a hairspring with a hand that must not shake. Two little wires, Detective. I'd have hooked them back by closing time."
+    },
+    {
+      "id": "C",
+      "culprit": "pymm",
+      "motive": "m_baby",
+      "method": "x_wool",
+      "weight": 1,
+      "proof": ["d_m07_red_wool", "d_m07_chair", "f_m07_cuckoo"],
+      "confession": "Three nights that mite hasn't slept, sir, with the bird shrieking through the wall. I got up on the chair, knees and all, and tied its little door. 'Suffer the little children', sir."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Crane came in at half past nine and wrote an offer for the cuckoo clock 'being broken' — while it still called.", "cards": ["f_m07_offer", "d_m07_early_offer"] },
+      { "text": "Left alone under the high clocks, he climbed on the desk chair and wedged a page of his pocket book into the bellows.", "cards": ["f_m07_chair", "f_m07_cuckoo"] },
+      { "text": "Then he swore he had been in Holborn all morning.", "cards": ["f_m07_crane_claim", "d_m07_crane_lied"] }
+    ],
+    "B": [
+      { "text": "The cuckoo's quarter-hour shriek was drilling into Lottie's skull while she worked.", "cards": ["f_m07_pymm_morning"] },
+      { "text": "At ten she unhooked its bellows wires with her fine tweezers.", "cards": ["f_m07_cuckoo", "d_m07_tweezers"] },
+      { "text": "She dropped the tweezers back in the pen pot — a curl of wire still in their jaws — and swore she hadn't touched it in a month.", "cards": ["f_m07_tweezers", "d_m07_lottie_lied"] }
+    ],
+    "C": [
+      { "text": "Mrs Pymm's niece's baby next door could not sleep for the cuckoo.", "cards": ["f_m07_pymm_baby"] },
+      { "text": "At ten, knees and all, she climbed on the desk chair beneath the clock wall.", "cards": ["f_m07_chair", "d_m07_chair"] },
+      { "text": "She tied the bird's little door shut with the red wool from the comforter she was knitting.", "cards": ["f_m07_cuckoo", "d_m07_red_wool"] }
+    ]
+  },
+  "hattieOpener": "A cuckoo clock is a small wooden liar: it pretends a bird lives inside. Today someone made it tell the truth."
+}

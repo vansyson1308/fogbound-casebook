@@ -331,7 +331,7 @@
       "cardText": "Time of death: 10 pm – midnight (police surgeon).",
       "clueTokens": [
         "10",
-        "midnight"
+        "midnight|nửa đêm"
       ]
     },
     {
@@ -392,14 +392,14 @@
       },
       "clueTokensByVariant": {
         "A": [
-          "snuff"
+          "snuff|thuốc hít"
         ],
         "B": [
-          "brass",
-          "beeswax"
+          "brass|đồng thau",
+          "beeswax|sáp ong"
         ],
         "C": [
-          "tallow"
+          "tallow|mỡ"
         ]
       }
     },
@@ -412,7 +412,7 @@
       "text": "The stock ledger. The November page has been torn out cleanly.",
       "cardText": "Stock ledger — the November page has been torn out.",
       "clueTokens": [
-        "November"
+        "November|tháng Mười Một"
       ]
     },
     {
@@ -428,7 +428,7 @@
       "cardText": "Letter from S. Crane demanding £40, stained with snuff.",
       "clueTokens": [
         "Crane",
-        "snuff"
+        "snuff|thuốc hít"
       ]
     },
     {
@@ -452,7 +452,7 @@
       "text": "Cold cocoa. A bitter smell, and brown sediment at the bottom of the cup.",
       "cardText": "Cocoa cup: bitter smell, brown sediment.",
       "clueTokens": [
-        "cocoa"
+        "cocoa|ca cao"
       ]
     },
     {
@@ -491,11 +491,11 @@
         ],
         "B": [
           "Voss",
-          "twenty pounds"
+          "twenty pounds|hai mươi bảng"
         ],
         "C": [
-          "missing",
-          "Mrs P"
+          "missing|thất lạc",
+          "Mrs P|bà P"
         ]
       }
     },
@@ -527,10 +527,10 @@
         ],
         "B": [
           "L.H.",
-          "cocoa"
+          "cocoa|ca cao"
         ],
         "C": [
-          "patten"
+          "patten|guốc sắt"
         ]
       }
     },
@@ -546,8 +546,8 @@
       "text": "Lottie's bench: brass filings everywhere and a block of polishing beeswax.",
       "cardText": "Lottie's bench: brass filings and polishing beeswax.",
       "clueTokens": [
-        "brass",
-        "beeswax"
+        "brass|đồng thau",
+        "beeswax|sáp ong"
       ]
     },
     {
@@ -559,7 +559,7 @@
       "text": "The cocoa pot. Someone warmed it after Mrs Pymm left — the hob is still sooty.",
       "cardText": "The cocoa pot was warmed later — hob still sooty.",
       "clueTokens": [
-        "warmed"
+        "warmed|hâm"
       ]
     },
     {
@@ -574,7 +574,7 @@
       "text": "A tallow candle stub on the scullery shelf — the cheap kind for the kitchen. The house uses oil lamps.",
       "cardText": "Tallow candle stub — kitchen kind; the house uses oil lamps.",
       "clueTokens": [
-        "tallow"
+        "tallow|mỡ"
       ]
     },
     {
@@ -586,7 +586,7 @@
       "text": "The yard door is unbolted — from the inside.",
       "cardText": "Yard door unbolted from inside.",
       "clueTokens": [
-        "unbolted"
+        "unbolted|tháo then"
       ]
     },
     {
@@ -614,7 +614,7 @@
       "cardText": "Lottie heard Harrow laughing with a man near 11 pm.",
       "clueTokens": [
         "11",
-        "man"
+        "man|đàn ông"
       ]
     },
     {
@@ -631,7 +631,7 @@
       "cardText": "Lottie heard pattens in the yard near 11 pm.",
       "clueTokens": [
         "11",
-        "pattens"
+        "pattens|guốc sắt"
       ]
     },
     {
@@ -643,7 +643,7 @@
       "text": "I sell my own designs to a jeweller, under a man's name. Uncle didn't know.",
       "cardText": "Lottie secretly sells her designs under a man's name.",
       "clueTokens": [
-        "designs"
+        "designs|thiết kế"
       ]
     },
     {
@@ -657,7 +657,7 @@
       "text": "Not mine. Mine's upstairs, nearly full — go and look.",
       "cardText": "Lottie's own laudanum bottle is upstairs, nearly full.",
       "clueTokens": [
-        "full"
+        "full|đầy"
       ]
     },
     {
@@ -670,7 +670,7 @@
       "text": "I… must have mislaid mine.",
       "cardText": "Lottie cannot produce her own laudanum bottle.",
       "clueTokens": [
-        "bottle"
+        "bottle|lọ"
       ]
     },
     {
@@ -686,7 +686,7 @@
       "text": "I left that glove there days ago.",
       "cardText": "Lottie claims the glove was dropped days ago.",
       "clueTokens": [
-        "days ago"
+        "days ago|hôm trước"
       ]
     },
     {
@@ -699,7 +699,7 @@
       "text": "Twenty pounds. After everything.",
       "cardText": "Lottie knew about the sale and the twenty pounds.",
       "clueTokens": [
-        "twenty"
+        "twenty|hai mươi"
       ]
     },
     {
@@ -714,7 +714,7 @@
       "cardText": "Crane: Crown & Anchor till 10, then home to bed.",
       "clueTokens": [
         "10",
-        "home"
+        "home|nhà"
       ]
     },
     {
@@ -739,7 +739,7 @@
       "text": "I… took a turn in a cab after ten. To clear my head. Nothing more.",
       "cardText": "Crane admits he 'took a turn in a cab' after ten.",
       "clueTokens": [
-        "cab"
+        "cab|xe ngựa"
       ]
     },
     {
@@ -771,8 +771,8 @@
       "text": "He told me stock was vanishing from his shop and he'd 'deal with it in his own house'.",
       "cardText": "Crane: Harrow said stock was vanishing; he'd 'deal with it in his own house'.",
       "clueTokens": [
-        "vanishing",
-        "own house"
+        "vanishing|biến mất",
+        "own house|nhà mình"
       ]
     },
     {
@@ -789,7 +789,7 @@
       "cardText": "A Bow Street constable asked Harrow about stolen watches on Monday.",
       "clueTokens": [
         "Bow Street",
-        "stolen"
+        "stolen|đánh cắp"
       ]
     },
     {
@@ -832,7 +832,7 @@
       "text": "I brushed Miss Lottie's grey gloves before she went to class — both of them.",
       "cardText": "Pymm brushed both of Lottie's grey gloves before class.",
       "clueTokens": [
-        "both"
+        "both|cả hai"
       ]
     },
     {
@@ -845,7 +845,7 @@
       "text": "Plenty of women wear pattens, sir!",
       "cardText": "Pymm does not deny the pattens are hers — 'plenty of women wear them'.",
       "clueTokens": [
-        "pattens"
+        "pattens|guốc sắt"
       ]
     },
     {
@@ -858,7 +858,7 @@
       "text": "I don't know anything about watches!",
       "cardText": "Pymm denies knowing about the missing watches.",
       "clueTokens": [
-        "watches"
+        "watches|quả quýt"
       ]
     }
   ],

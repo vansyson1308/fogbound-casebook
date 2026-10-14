@@ -1,0 +1,2192 @@
+{
+  "schema": 2,
+  "id": "c02_violinist",
+  "chapter": 1,
+  "order": 2,
+  "title": "The Drowned Violinist",
+  "free": true,
+  "par": 26,
+  "difficulty": 2,
+  "maxAttempts": 3,
+  "tutorial": false,
+  "public": {
+    "headline": "STAR VIOLINIST DRAWN FROM THE THAMES AT DAWN",
+    "summary": "Isadora Vance, 31, first violin of the Gilded Lark Theatre, found drowned at the foot of Lark Stairs at dawn on Sunday 16 November 1890, the morning after the theatre's winter gala. Her famous violin, the Countess, is missing.",
+    "victimPortrait": "portrait_c02_isadora",
+    "briefing": [
+      "Waterman found her at ten past six, Detective, at the foot of Lark Stairs. White gown, no shawl, and the tide still pulling at her.",
+      "Surgeon says she drowned. Her fiddle — the one they call the Countess — is gone from its case.",
+      "Three people were still in the Lark after the gala. This lot will lie to your face — so put the proof under their noses and watch the story crack."
+    ]
+  },
+  "reports": [
+    "f_found",
+    "f_tod",
+    "f_cause"
+  ],
+  "scenes": [
+    {
+      "id": "dressing",
+      "title": "Isadora's Dressing Room, the Gilded Lark",
+      "art": "scene_c02_dressing",
+      "ambience": "amb_dressing_candles",
+      "hotspots": [
+        {
+          "id": "h_case",
+          "kind": "evidence",
+          "fact": "f_case_empty",
+          "shape": {
+            "x": 0.18,
+            "y": 0.46,
+            "w": 0.22,
+            "h": 0.12
+          }
+        },
+        {
+          "id": "h_glasses",
+          "kind": "evidence",
+          "fact": "f_glass",
+          "overlayByVariant": {
+            "A": "ev_c02_glass_cloudy_256",
+            "B": "ev_c02_glass_rouge_256",
+            "C": "ev_c02_glass_mud_256"
+          },
+          "shape": {
+            "x": 0.26,
+            "y": 0.58,
+            "w": 0.06,
+            "h": 0.06
+          }
+        },
+        {
+          "id": "h_scent_bottles",
+          "kind": "evidence",
+          "fact": "f_chloral",
+          "shape": {
+            "x": 0.12,
+            "y": 0.51,
+            "w": 0.06,
+            "h": 0.09
+          }
+        },
+        {
+          "id": "h_scissors",
+          "kind": "evidence",
+          "fact": "f_cut_string",
+          "shape": {
+            "x": 0.18,
+            "y": 0.59,
+            "w": 0.08,
+            "h": 0.06
+          }
+        },
+        {
+          "id": "h_mirror",
+          "kind": "evidence",
+          "fact": "f_telegram",
+          "shape": {
+            "x": 0.265,
+            "y": 0.08,
+            "w": 0.05,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "h_window_seat",
+          "kind": "evidence",
+          "fact": "f_letter",
+          "shape": {
+            "x": 0.66,
+            "y": 0.39,
+            "w": 0.05,
+            "h": 0.07
+          }
+        },
+        {
+          "id": "h_bouquet",
+          "kind": "flavour",
+          "text": "A bouquet from an admirer, trodden flat on the boards. The card says only 'Brava'.",
+          "shape": {
+            "x": 0.49,
+            "y": 0.58,
+            "w": 0.19,
+            "h": 0.17
+          }
+        },
+        {
+          "id": "h_rack",
+          "kind": "flavour",
+          "text": "Isadora's gowns. One hanger is empty — the white silk she played in last night.",
+          "shape": {
+            "x": 0.32,
+            "y": 0.08,
+            "w": 0.17,
+            "h": 0.45
+          }
+        },
+        {
+          "id": "h_window",
+          "kind": "flavour",
+          "text": "From here you can see the river, and the lamp over Lark Stairs, just below the stage door.",
+          "shape": {
+            "x": 0.67,
+            "y": 0.07,
+            "w": 0.12,
+            "h": 0.31
+          }
+        },
+        {
+          "id": "h_door",
+          "kind": "flavour",
+          "text": "The passage to the stage door. It opens straight onto the river stairs.",
+          "shape": {
+            "x": 0.85,
+            "y": 0.1,
+            "w": 0.06,
+            "h": 0.63
+          }
+        },
+        {
+          "id": "h_chaise",
+          "kind": "flavour",
+          "text": "A red velvet cloak for the curtain call, flung over the chaise. It still smells of greasepaint and lilies.",
+          "shape": {
+            "x": 0.79,
+            "y": 0.77,
+            "w": 0.21,
+            "h": 0.23
+          }
+        },
+        {
+          "id": "h_cat_dressing",
+          "kind": "inkwell",
+          "text": "Inkwell has curled up on the velvet stool, on Isadora's shawl. Nobody has the heart to move him.",
+          "overlay": "char_inkwell_sleep",
+          "shape": {
+            "x": 0.66,
+            "y": 0.53,
+            "w": 0.12,
+            "h": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "title": "Lark Stairs at Dawn",
+      "art": "scene_c02_stairs",
+      "ambience": "amb_river_dawn",
+      "hotspots": [
+        {
+          "id": "h_water_step",
+          "kind": "evidence",
+          "fact": "f_stair_item",
+          "overlayByVariant": {
+            "A": "ev_c02_scarf_256",
+            "B": "ev_c02_button_256",
+            "C": "ev_c02_hook_256"
+          },
+          "shape": {
+            "x": 0.46,
+            "y": 0.85,
+            "w": 0.16,
+            "h": 0.07
+          }
+        },
+        {
+          "id": "h_step_edge",
+          "kind": "evidence",
+          "fact": "f_scuffs",
+          "shape": {
+            "x": 0.34,
+            "y": 0.75,
+            "w": 0.11,
+            "h": 0.09
+          }
+        },
+        {
+          "id": "h_mooring_post",
+          "kind": "evidence",
+          "fact": "f_rope",
+          "shape": {
+            "x": 0.24,
+            "y": 0.42,
+            "w": 0.07,
+            "h": 0.16
+          }
+        },
+        {
+          "id": "h_skiff",
+          "kind": "evidence",
+          "fact": "f_skiff",
+          "shape": {
+            "x": 0.34,
+            "y": 0.53,
+            "w": 0.2,
+            "h": 0.17
+          }
+        },
+        {
+          "id": "h_tarpaulin",
+          "kind": "evidence",
+          "fact": "f_countess",
+          "shape": {
+            "x": 0.91,
+            "y": 0.5,
+            "w": 0.09,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "h_bollard",
+          "kind": "arc",
+          "fact": "f_arc_match",
+          "shape": {
+            "x": 0.64,
+            "y": 0.68,
+            "w": 0.05,
+            "h": 0.06
+          }
+        },
+        {
+          "id": "h_stage_door",
+          "kind": "flavour",
+          "text": "The stage door of the Gilded Lark. It bolts from the inside, and opens straight onto the stairs.",
+          "shape": {
+            "x": 0.85,
+            "y": 0.18,
+            "w": 0.05,
+            "h": 0.44
+          }
+        },
+        {
+          "id": "h_lamp",
+          "kind": "flavour",
+          "text": "The stage-door lamp. Reek trims it every night; it burned until the waterman came.",
+          "shape": {
+            "x": 0.74,
+            "y": 0.11,
+            "w": 0.06,
+            "h": 0.18
+          }
+        },
+        {
+          "id": "h_far_bridge",
+          "kind": "flavour",
+          "text": "The bridge, lamps still lit in the fog. Nobody up there could see the stairs last night.",
+          "shape": {
+            "x": 0.31,
+            "y": 0.32,
+            "w": 0.4,
+            "h": 0.1
+          }
+        },
+        {
+          "id": "h_cat_stairs",
+          "kind": "inkwell",
+          "text": "Inkwell sits on the iron-bound chest, glaring at the river as if it owes him a fish.",
+          "overlay": "char_inkwell_sit",
+          "shape": {
+            "x": 0.92,
+            "y": 0.72,
+            "w": 0.08,
+            "h": 0.2
+          }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Married to a wealthy wife whose money keeps his orchestra alive. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, coda, fortissimo, the downbeat). Calls the detective 'my dear Detective'. Grows clipped and quiet when cornered.",
+      "coverStory": {
+        "A": "LIE: You toasted the gala with Isadora in her dressing room at eleven, left by the front door at a quarter past eleven and took a cab home to Bedford Square. You never went near the river. (In truth you stayed — Reek heard you laughing in her room at midnight. You had read her letter to your wife, so you stirred your own chloral into her champagne, walked her down Lark Stairs at half past twelve to 'play to the river', and when she grew drowsy on the bottom step you eased her into the tide. Your white silk scarf tore on the iron ring.)",
+        "B": "TRUE: You toasted the gala with Isadora in her dressing room at eleven, left by the front door at a quarter past eleven and took a cab home to Bedford Square. On Saturday Isadora had told you that either Rosa left the Lark or she would — and you would have chosen Isadora.",
+        "C": "TRUE: You toasted the gala with Isadora in her dressing room at eleven, left by the front door at a quarter past eleven and took a cab home to Bedford Square. As you left, Reek was in her doorway with the ice bucket, staring at the Countess like a hungry dog."
+      },
+      "tells": {
+        "A": "You conduct the air with one finger whenever the river, the stairs or the hour after midnight is mentioned, and you reach for a scarf that is no longer round your neck."
+      },
+      "deflectTopics": [
+        "your marriage",
+        "the orchestra's accounts"
+      ],
+      "fallbackLines": [
+        "My dear Detective, that question has no tempo at all.",
+        "I conduct an orchestra, not a confessional.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "She wrote to my wife. My wife's money is every chair, every string, every candle in that pit. I only meant her to sleep… and the river kept the time for me.",
+        "B": "Very well! Isadora and I were lovers, and my wife does not know. That is a sin, Detective. It is not a murder.",
+        "C": "Very well! Isadora and I were lovers, and my wife does not know. That is a sin, Detective. It is not a murder."
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued, gifted and bitter about fifteen years at the second desk behind a woman she thought no better than herself. Wears green velvet and crimson rouge. Hides hurt behind wit.",
+      "speechStyle": "Dry, cutting one-liners; musical jokes at Isadora's expense; drops into a soft French phrase (mon Dieu, chérie) when rattled. Never says Isadora's name kindly.",
+      "coverStory": {
+        "A": "TRUE: You left by the front door at half past eleven and went home to your lodgings in Lambeth. You never went near Isadora's room. Before the gala you nicked her E string with scissors so it would snap in the solo — you wanted her to falter once in front of London.",
+        "B": "LIE: You left by the front door at half past eleven and went home to your lodgings in Lambeth. You never went near Isadora's room. (In truth Reek let you back in at the stage door at ten past midnight. You went to her room to beg for one more season; she poured you champagne and laughed. You read her letter to Mr Pryor — 'Miss Delacroix goes, or I do' — followed her down to Lark Stairs, and held her under at the bottom step. She tore a button from your green gown.)",
+        "C": "TRUE: You left by the front door at half past eleven and went home to your lodgings in Lambeth. As you left, Reek was in the passage by the stage door, scraping at the drain with that mudlark's hook of his."
+      },
+      "tells": {
+        "B": "You keep smoothing the front of your green gown, and you answer questions about the stairs a fraction too quickly."
+      },
+      "deflectTopics": [
+        "your wages",
+        "the E string (until shown it)"
+      ],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play second violin. I am used to not being listened to."
+      ],
+      "breakLine": {
+        "A": "Fine! I nicked her E string before the gala. I wanted her to falter once — once! — in front of London. She finished on three strings and they stood up for her anyway.",
+        "B": "Fifteen years at the second desk. She poured me champagne and told me to find a pit band. I followed her down to beg… and then I wasn't begging.",
+        "C": "Fine! I nicked her E string before the gala. I wanted her to falter once — once! — in front of London. She finished on three strings and they stood up for her anyway."
+      }
+    },
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Knows every tide and every stair on the river. Still goes out on the low tide to scavenge and sells what he finds. Defensive about being thought a thief.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'. Talks about the river like a person.",
+      "coverStory": {
+        "A": "TRUE: You fetched ice for Miss Vance's champagne at eleven and locked the front door at midnight — you heard Mr Ashby laughing in her room as you did. You had a pint at the Half Moon, then took your skiff out on the low tide at two and worked the foreshore by Blackfriars till dawn. Coming back in the fog you found the Countess lying wet on the bottom step and hid it under the tarpaulin to sell. You never saw Miss Vance in the water.",
+        "B": "TRUE: You fetched Miss Delacroix's green gown back from the menders at noon on Saturday, every button sewn tight. You locked the front door at midnight; at ten past twelve Miss Delacroix knocked at the stage door saying she'd forgotten her music, and you let her in. You had a pint at the Half Moon, then took your skiff out on the low tide at two and worked the foreshore by Blackfriars till dawn. Coming back in the fog you found the Countess lying wet on the bottom step and hid it under the tarpaulin to sell. You never saw Miss Vance in the water.",
+        "C": "LIE: You fetched ice for Miss Vance at eleven, locked up at midnight and walked home to Wapping, and slept till six. You never touched the skiff. (In truth Miss Vance gave you a glass of champagne when you brought the ice, and you saw the Countess up close. After locking up you rowed round to the stairs and waited in the fog. At one she sat playing on the bottom step; you struck her with your hook from the skiff and she went into the river. You hid the Countess under the tarpaulin to move by water later, and re-tied the skiff in a hurry. Your hook slipped from your hand under the step.)"
+      },
+      "tells": {
+        "C": "You rub your thumb over your knuckles and talk about the tide instead of answering whenever the skiff or the hours after midnight come up."
+      },
+      "deflectTopics": [
+        "what you sell from the foreshore",
+        "your old mudlark mates"
+      ],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "River don't talk and neither do I.",
+        "I shift scenery. I don't ask questions."
+      ],
+      "breakLine": {
+        "A": "All right! I found the fiddle on the bottom step at dawn, wet through, and I hid it to sell. Three thousand pound lying in the fog. I'm no saint, guv — but I never saw her. I swear I never saw her.",
+        "B": "All right! I found the fiddle on the bottom step at dawn, wet through, and I hid it to sell. Three thousand pound lying in the fog. I'm no saint, guv — but I never saw her. I swear I never saw her.",
+        "C": "Three thousand pound, lying in her lap on a wet step. I've pulled worse from the mud for a penny. One swing, guv. She went in so quiet."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_found",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "Found at ten past six this morning by a waterman, at the foot of Lark Stairs below the theatre's stage door.",
+      "cardText": "Found 6:10 am at the foot of Lark Stairs, by a waterman.",
+      "clueTokens": [
+        "6:10",
+        "Lark Stairs"
+      ]
+    },
+    {
+      "id": "f_tod",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "The police surgeon puts death between midnight and two in the morning.",
+      "cardText": "Time of death: midnight – 2 am (police surgeon).",
+      "clueTokens": [
+        "midnight|nửa đêm",
+        "2"
+      ]
+    },
+    {
+      "id": "f_cause",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Drowned — Thames water in her lungs. Not a bruise on her. She went into the water without a struggle.",
+        "B": "Drowned — Thames water in her lungs. Finger-shaped bruises on both shoulders, as if she were held down.",
+        "C": "Drowned — Thames water in her lungs. A curved gash at the back of her head: she was struck before she went in."
+      },
+      "variantCardText": {
+        "A": "Cause: drowned. Not a bruise — no struggle.",
+        "B": "Cause: drowned. Finger bruises on both shoulders.",
+        "C": "Cause: drowned. Curved gash at the back of the head."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "drowned|chết đuối",
+          "no struggle|không hề giằng co"
+        ],
+        "B": [
+          "drowned|chết đuối",
+          "shoulders|vai"
+        ],
+        "C": [
+          "drowned|chết đuối",
+          "head|đầu"
+        ]
+      }
+    },
+    {
+      "id": "f_case_empty",
+      "type": "evidence",
+      "source": "h_case",
+      "variants": "all",
+      "icon": "ev_c02_case_empty",
+      "text": "The Countess's case lies open on the dressing table, empty. The spare bow is still clipped in the lid; her playing bow has gone with the violin.",
+      "cardText": "Violin case open and empty; only the spare bow left in the lid.",
+      "clueTokens": [
+        "empty|trống",
+        "bow|vĩ"
+      ]
+    },
+    {
+      "id": "f_glass",
+      "type": "evidence",
+      "source": "h_glasses",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c02_glass_cloudy",
+        "B": "ev_c02_glass_rouge",
+        "C": "ev_c02_glass_mud"
+      },
+      "variantText": {
+        "A": "Two champagne coupes. Isadora's still holds an inch of wine — and white crystals, undissolved, at the bottom.",
+        "B": "Two champagne coupes. The second has a print of crimson rouge on the rim. Isadora wore only pale rose.",
+        "C": "Two champagne coupes. The second lies on its side, a thumbprint of grey river mud on the stem."
+      },
+      "variantCardText": {
+        "A": "Isadora's champagne glass: white crystals undissolved at the bottom.",
+        "B": "Second champagne glass: crimson rouge on the rim (Isadora wore pale rose).",
+        "C": "Second champagne glass knocked over: grey river-mud thumbprint on the stem."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "crystals|tinh thể"
+        ],
+        "B": [
+          "crimson|đỏ thẫm"
+        ],
+        "C": [
+          "mud|bùn"
+        ]
+      }
+    },
+    {
+      "id": "f_chloral",
+      "type": "evidence",
+      "source": "h_scent_bottles",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "icon": "ev_c02_chloral",
+      "variantText": {
+        "A": "Among the scent bottles: a small amber bottle of chloral hydrate, the label scraped off. Nearly empty, and the cork still damp.",
+        "B": "Among the scent bottles: a small amber bottle of chloral hydrate, the label scraped off. Full to the cork; nobody has touched it tonight.",
+        "C": "Among the scent bottles: a small amber bottle of chloral hydrate, the label scraped off. Full to the cork; nobody has touched it tonight."
+      },
+      "variantCardText": {
+        "A": "Bottle of chloral among her scent bottles — nearly empty, cork damp.",
+        "B": "Bottle of chloral among her scent bottles — full, untouched.",
+        "C": "Bottle of chloral among her scent bottles — full, untouched."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "chloral",
+          "empty|cạn"
+        ],
+        "B": [
+          "chloral",
+          "full|đầy"
+        ],
+        "C": [
+          "chloral",
+          "full|đầy"
+        ]
+      }
+    },
+    {
+      "id": "f_cut_string",
+      "type": "evidence",
+      "source": "h_scissors",
+      "variants": "all",
+      "herring": true,
+      "icon": "ev_c02_string",
+      "text": "Beside the hairbrush: the E string that broke in last night's solo, and a pair of brass scissors. The break is half clean — it was nicked with scissors before it ever snapped.",
+      "cardText": "The E string that snapped in the solo had been cut half through with scissors.",
+      "clueTokens": [
+        "cut|cắt",
+        "scissors|kéo"
+      ]
+    },
+    {
+      "id": "f_telegram",
+      "type": "evidence",
+      "source": "h_mirror",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c02_telegram",
+      "text": "A telegram pinned beside the mirror among the costume sketches, from Lindqvist & Son, violin dealers: 'COUNTESS VALUED THREE THOUSAND POUNDS STOP INSURE AT ONCE STOP'.",
+      "cardText": "Telegram from a violin dealer: the Countess is valued at £3000.",
+      "clueTokens": [
+        "3000",
+        "Countess"
+      ]
+    },
+    {
+      "id": "f_letter",
+      "type": "evidence",
+      "source": "h_window_seat",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c02_letter",
+      "variantText": {
+        "A": "A letter in Isadora's hand on the window seat, ready for Monday's post, its seal broken: 'Dear Mrs Ashby, you deserve to know where your husband spends his evenings…'",
+        "B": "A letter in Isadora's hand to Mr Pryor, the manager, its seal broken: 'Either Miss Delacroix leaves the Lark at the season's end, or I do. I want your answer on Monday.'",
+        "C": "A letter in Isadora's hand to Mr Pryor, the manager, its seal broken: 'Someone has forced the latch of the Countess's case twice this week. Only Reek holds the other key to my room. Change the lock on Monday.'"
+      },
+      "variantCardText": {
+        "A": "Isadora's letter to Mrs Ashby about her husband's evenings — seal broken.",
+        "B": "Isadora to the manager: 'Either Miss Delacroix leaves, or I do.' Seal broken.",
+        "C": "Isadora to the manager: the Countess's case forced twice; only Reek has the other key. Seal broken."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "Mrs Ashby|bà Ashby"
+        ],
+        "B": [
+          "Delacroix"
+        ],
+        "C": [
+          "Reek",
+          "key|chìa khoá"
+        ]
+      }
+    },
+    {
+      "id": "f_stair_item",
+      "type": "evidence",
+      "source": "h_water_step",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c02_scarf",
+        "B": "ev_c02_button",
+        "C": "ev_c02_hook"
+      },
+      "variantText": {
+        "A": "Snagged on the iron ring of the bottom step: a gentleman's white silk evening scarf, wet through, the fringe torn. Monogram J.A.",
+        "B": "In a crack of the bottom step, where the water laps: a green velvet button with a brass rim, its thread torn out.",
+        "C": "Wedged under the bottom step: a mudlark's iron hook on an ash pole. A long dark hair is caught in the barb."
+      },
+      "variantCardText": {
+        "A": "White silk evening scarf, monogram J.A., torn on the bottom step's ring.",
+        "B": "Green velvet button, brass rim, thread torn — on the bottom step.",
+        "C": "Mudlark's iron hook under the bottom step; a long dark hair in the barb."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "J.A."
+        ],
+        "B": [
+          "green|xanh",
+          "button|cúc"
+        ],
+        "C": [
+          "hook|móc",
+          "hair|tóc"
+        ]
+      }
+    },
+    {
+      "id": "f_scuffs",
+      "type": "evidence",
+      "source": "h_step_edge",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c02_scuffs",
+      "text": "Fresh scrapes along the edge of the lowest stair, pale against the slime — someone went off this step backwards, heels first.",
+      "cardText": "Fresh heel-scrapes on the edge of the lowest stair — someone went in backwards.",
+      "clueTokens": [
+        "scrape|trầy"
+      ]
+    },
+    {
+      "id": "f_rope",
+      "type": "evidence",
+      "source": "h_mooring_post",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c02_rope",
+      "text": "The skiff's mooring rope, frayed and wet, freshly re-tied to the post in a hurried knot. The night's frost has been rubbed off it — the skiff went out and came back in the night.",
+      "cardText": "Skiff's rope re-tied in a hurry — the boat went out in the night.",
+      "clueTokens": [
+        "re-tied|buộc lại"
+      ]
+    },
+    {
+      "id": "f_skiff",
+      "type": "evidence",
+      "source": "h_skiff",
+      "variants": "all",
+      "icon": "ev_c02_skiff",
+      "text": "A battered skiff tied at the stairs, oars shipped, an empty sack in the bilge. T.R. is burned into the transom.",
+      "cardText": "Skiff at the stairs, marked T.R.; an empty sack in the bilge.",
+      "clueTokens": [
+        "T.R."
+      ]
+    },
+    {
+      "id": "f_countess",
+      "type": "evidence",
+      "source": "h_tarpaulin",
+      "variants": "all",
+      "icon": "ev_c02_countess",
+      "text": "Under the tarpaulin on the stage-door crates: a mudlark's sack. Inside, wrapped in sacking and still beaded with river water — the Countess.",
+      "cardText": "The Countess, wet, hidden in a sack under the stage-door tarpaulin.",
+      "clueTokens": [
+        "Countess",
+        "sack|bao"
+      ]
+    },
+    {
+      "id": "f_arc_match",
+      "type": "evidence",
+      "source": "h_bollard",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "Two burnt matches laid in a neat cross on the iron bollard. The same as on the clockmaker's windowsill. Hattie says nothing, but she writes it down.",
+      "cardText": "Two burnt matches laid in a cross on the bollard.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_ashby_alibi",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "One toast with Isadora at eleven, then out by the front at a quarter past and a cab home to Bedford Square.",
+      "cardText": "Ashby: one toast at 11, left 11:15, cab home to Bedford Square.",
+      "clueTokens": [
+        "11:15",
+        "Bedford Square"
+      ]
+    },
+    {
+      "id": "f_ashby_chloral",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "The chloral is mine. A few drops at night — a conductor never sleeps.",
+      "cardText": "Ashby admits the chloral is his — he takes it to sleep.",
+      "clueTokens": [
+        "chloral"
+      ]
+    },
+    {
+      "id": "f_ashby_stairs",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": [
+        "A"
+      ],
+      "text": "I walked her down to the stairs at half past twelve. She wanted to play to the river. I left her playing.",
+      "cardText": "Ashby admits he walked Isadora down Lark Stairs at 12:30.",
+      "clueTokens": [
+        "12:30"
+      ]
+    },
+    {
+      "id": "f_ashby_affair",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": "all",
+      "herring": true,
+      "text": "Isadora and I were… close. My wife does not know. I should prefer she never did.",
+      "cardText": "Ashby and Isadora were lovers; his wife does not know.",
+      "clueTokens": [
+        "lovers|tình nhân"
+      ]
+    },
+    {
+      "id": "f_ashby_ultimatum",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "On Saturday she told me: Rosa goes, or I go to Vienna. I'd have chosen Isadora. Anyone would.",
+      "cardText": "Ashby: Isadora demanded Rosa be dismissed — and he'd have agreed.",
+      "clueTokens": [
+        "Rosa"
+      ]
+    },
+    {
+      "id": "f_ashby_saw_reek",
+      "type": "testimony",
+      "source": "ashby",
+      "variants": [
+        "C"
+      ],
+      "text": "When I left at a quarter past eleven, Reek was in her doorway with the ice bucket, staring at the Countess like a hungry dog.",
+      "cardText": "Ashby saw Reek at Isadora's door at 11:15, staring at the Countess.",
+      "clueTokens": [
+        "Reek",
+        "11:15"
+      ]
+    },
+    {
+      "id": "f_rosa_alibi",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "text": "Out by the front at half past eleven, home to my lodgings in Lambeth. I never went near her room.",
+      "cardText": "Rosa: left 11:30, home to Lambeth; never went to Isadora's room.",
+      "clueTokens": [
+        "11:30",
+        "Lambeth"
+      ]
+    },
+    {
+      "id": "f_rosa_habit",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "text": "After every gala she played on Lark Stairs, to the river. Showing off to the fish.",
+      "cardText": "Isadora always played on Lark Stairs after a gala.",
+      "clueTokens": [
+        "Lark Stairs"
+      ]
+    },
+    {
+      "id": "f_wife_money",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "Julian married money. Mrs Ashby's fortune pays for every chair in that orchestra, and everyone knows it but her.",
+      "cardText": "Mrs Ashby's fortune pays for Ashby's orchestra.",
+      "clueTokens": [
+        "Mrs Ashby|bà Ashby"
+      ]
+    },
+    {
+      "id": "f_rosa_sabotage",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": "all",
+      "herring": true,
+      "text": "I nicked her E string with scissors before the gala. I wanted her to falter once, in front of London.",
+      "cardText": "Rosa nicked Isadora's E string before the gala.",
+      "clueTokens": [
+        "E string|dây Mi"
+      ]
+    },
+    {
+      "id": "f_rosa_visit",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": [
+        "B"
+      ],
+      "text": "Fine. I went to her room at midnight to beg for one more season. She poured me a glass and laughed.",
+      "cardText": "Rosa admits she drank with Isadora in her room at midnight.",
+      "clueTokens": [
+        "midnight|nửa đêm"
+      ]
+    },
+    {
+      "id": "f_rosa_button_claim",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "That button? I lost it weeks ago. Buttons come off gowns, Detective.",
+      "cardText": "Rosa says she lost the green button weeks ago.",
+      "clueTokens": [
+        "weeks|tuần"
+      ]
+    },
+    {
+      "id": "f_rosa_saw_hook",
+      "type": "testimony",
+      "source": "rosa",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "As I left at half past eleven, Reek was in the passage by the stage door, scraping at the drain with that hook of his.",
+      "cardText": "Rosa saw Reek with his hook by the stage door at 11:30.",
+      "clueTokens": [
+        "hook|móc",
+        "11:30"
+      ]
+    },
+    {
+      "id": "f_reek_alibi",
+      "type": "testimony",
+      "source": "reek",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "variantText": {
+        "A": "Locked up at midnight. Pint at the Half Moon, then out in the skiff on the low tide at two. Foreshore by Blackfriars till dawn.",
+        "B": "Locked up at midnight. Pint at the Half Moon, then out in the skiff on the low tide at two. Foreshore by Blackfriars till dawn.",
+        "C": "Locked up at midnight, walked home to Wapping, slept till six. Never touched the skiff last night."
+      },
+      "variantCardText": {
+        "A": "Reek: locked up at 12, then out in his skiff on the low tide from 2 am till dawn.",
+        "B": "Reek: locked up at 12, then out in his skiff on the low tide from 2 am till dawn.",
+        "C": "Reek: locked up at 12, walked home to Wapping; never took the skiff out."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "skiff|xuồng",
+          "2"
+        ],
+        "B": [
+          "skiff|xuồng",
+          "2"
+        ],
+        "C": [
+          "Wapping",
+          "never|không hề"
+        ]
+      }
+    },
+    {
+      "id": "f_reek_heard_ashby",
+      "type": "testimony",
+      "source": "reek",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "When I locked up at midnight I heard Mr Ashby laughing in Miss Vance's room. Thought nothing of it. He often stays.",
+      "cardText": "Reek heard Ashby laughing in Isadora's room at midnight.",
+      "clueTokens": [
+        "Ashby",
+        "midnight|nửa đêm"
+      ]
+    },
+    {
+      "id": "f_reek_let_rosa",
+      "type": "testimony",
+      "source": "reek",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "Ten past twelve Miss Delacroix knocked at the stage door — said she'd forgot her music. I let her in and went off for my pint.",
+      "cardText": "Reek let Rosa back in by the stage door at 12:10.",
+      "clueTokens": [
+        "12:10"
+      ]
+    },
+    {
+      "id": "f_reek_gown",
+      "type": "testimony",
+      "source": "reek",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "I fetched Miss Delacroix's green gown from the menders at noon on Saturday. Every button sewn tight — she counted 'em in front of me.",
+      "cardText": "Reek fetched Rosa's green gown from the menders on Saturday — every button sewn tight.",
+      "clueTokens": [
+        "green|xanh",
+        "Saturday|thứ Bảy"
+      ]
+    },
+    {
+      "id": "f_reek_found_violin",
+      "type": "testimony",
+      "source": "reek",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "herring": true,
+      "text": "I found the fiddle lying on the bottom step at dawn, wet through, fog thick as wool. I hid it to sell. I never saw her, guv.",
+      "cardText": "Reek found the Countess on the step at dawn and hid it to sell.",
+      "clueTokens": [
+        "dawn|bình minh"
+      ]
+    },
+    {
+      "id": "f_reek_hook_claim",
+      "type": "testimony",
+      "source": "reek",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "That hook? Lost it a week back. Anyone on the river could've had it.",
+      "cardText": "Reek claims he lost his hook a week ago.",
+      "clueTokens": [
+        "week|tuần"
+      ]
+    },
+    {
+      "id": "f_reek_glass",
+      "type": "testimony",
+      "source": "reek",
+      "variants": [
+        "C"
+      ],
+      "text": "All right — she gave me a glass when I brought the ice. She was kind like that. Then I locked up and went home.",
+      "cardText": "Reek admits Isadora gave him champagne when he brought the ice.",
+      "clueTokens": [
+        "ice|đá"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_ashby_alibi",
+      "suspect": "ashby",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "after the gala",
+        "what did you do after the concert",
+        "ở đâu",
+        "tối qua",
+        "sau buổi hòa nhạc"
+      ],
+      "answer": {
+        "all": "One toast with Isadora at eleven — a triumph deserves a coda — then out by the front at a quarter past and a cab home to Bedford Square. My wife will tell you the hour."
+      },
+      "reveals": [
+        "f_ashby_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_ashby_isadora",
+      "suspect": "ashby",
+      "label": "Tell me about Isadora.",
+      "aliases": [
+        "about isadora",
+        "about miss vance",
+        "what was she like",
+        "tell me about the victim",
+        "về isadora",
+        "cô vance",
+        "were you close",
+        "your relationship",
+        "lovers"
+      ],
+      "answer": {
+        "all": "The finest bow arm in London, my dear Detective. Temperamental, of course. All great soloists are. After every gala she would play to the river from Lark Stairs, like a girl."
+      },
+      "repeatAnswer": {
+        "all": "…You are persistent. Very well. Isadora and I were close. My wife does not know, and I should prefer she never did."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_ashby_affair"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_ashby_enemies",
+      "suspect": "ashby",
+      "label": "Did she have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated her",
+        "who would want her dead",
+        "anyone wish her harm",
+        "kẻ thù",
+        "ai ghét cô ấy"
+      ],
+      "answer": {
+        "all": "A first violin has no enemies, only a second violin. Ask Miss Delacroix how she enjoys the view of Isadora's back."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_ashby_gala",
+      "suspect": "ashby",
+      "label": "About last night's gala",
+      "aliases": [
+        "gala",
+        "the concert",
+        "last night's performance",
+        "e string",
+        "string snapped",
+        "the solo",
+        "buổi dạ tiệc",
+        "dây đàn"
+      ],
+      "answer": {
+        "all": "Her E string went in the middle of the solo. She finished it on three strings without dropping a note, and the house rose. I have never been prouder of anyone."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_ashby_countess",
+      "suspect": "ashby",
+      "label": "About the Countess",
+      "aliases": [
+        "countess",
+        "the violin",
+        "the fiddle",
+        "her violin",
+        "violin case",
+        "missing violin",
+        "cây đàn",
+        "đàn vĩ cầm"
+      ],
+      "answer": {
+        "all": "Two hundred years old, Italian, and worth more than this theatre. Isadora called her the Countess because she had better manners than most of the peerage."
+      },
+      "reveals": [],
+      "requires": [
+        "f_case_empty"
+      ]
+    },
+    {
+      "id": "t_ashby_rosa",
+      "suspect": "ashby",
+      "label": "About Rosa Delacroix",
+      "aliases": [
+        "rosa",
+        "delacroix",
+        "second violin",
+        "about rosa",
+        "về rosa"
+      ],
+      "answer": {
+        "A": "Rosa plays beautifully when nobody is listening, which is most of the time.",
+        "B": "On Saturday Isadora told me: Rosa goes, or I go to Vienna. I'd have chosen Isadora. Anyone would.",
+        "C": "Rosa plays beautifully when nobody is listening, which is most of the time."
+      },
+      "reveals": {
+        "A": [],
+        "B": [
+          "f_ashby_ultimatum"
+        ],
+        "C": []
+      },
+      "requires": []
+    },
+    {
+      "id": "t_ashby_reek",
+      "suspect": "ashby",
+      "label": "About Tobias Reek",
+      "aliases": [
+        "reek",
+        "tobias",
+        "stagehand",
+        "mudlark",
+        "about reek",
+        "về reek"
+      ],
+      "answer": {
+        "A": "A stagehand. He fetches, he carries, he smells faintly of the river. I have never had a conversation with him and I intend to keep it that way.",
+        "B": "A stagehand. He fetches, he carries, he smells faintly of the river. I have never had a conversation with him and I intend to keep it that way.",
+        "C": "When I left at a quarter past eleven, Reek was in her doorway with the ice bucket, staring at the Countess like a hungry dog. I told Pryor never to hire a mudlark."
+      },
+      "reveals": {
+        "A": [],
+        "B": [],
+        "C": [
+          "f_ashby_saw_reek"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_rosa_alibi",
+      "suspect": "rosa",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "after the gala",
+        "what did you do after the concert",
+        "ở đâu",
+        "tối qua",
+        "sau buổi hòa nhạc"
+      ],
+      "answer": {
+        "A": "Out by the front at half past eleven, home to my lodgings in Lambeth. I never went near her room. Why would I? To applaud?",
+        "B": "Out by the front at half past eleven, home to my lodgings in Lambeth. I never went near her room. Why would I? To applaud?",
+        "C": "Out by the front at half past eleven, home to my lodgings in Lambeth. I never went near her room. As I left, Reek was in the passage by the stage door, scraping at the drain with that hook of his."
+      },
+      "reveals": {
+        "A": [
+          "f_rosa_alibi"
+        ],
+        "B": [
+          "f_rosa_alibi"
+        ],
+        "C": [
+          "f_rosa_alibi",
+          "f_rosa_saw_hook"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_rosa_isadora",
+      "suspect": "rosa",
+      "label": "Tell me about Isadora.",
+      "aliases": [
+        "about isadora",
+        "about miss vance",
+        "what was she like",
+        "tell me about the victim",
+        "về isadora",
+        "cô vance"
+      ],
+      "answer": {
+        "all": "Talented. Adored. Unbearable. After every gala she went down to Lark Stairs and played to the river. Showing off to the fish, I called it."
+      },
+      "reveals": [
+        "f_rosa_habit"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_rosa_enemies",
+      "suspect": "rosa",
+      "label": "Did she have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated her",
+        "who would want her dead",
+        "anyone wish her harm",
+        "kẻ thù",
+        "ai ghét cô ấy"
+      ],
+      "answer": {
+        "all": "Everyone she ever stood in front of, chérie. Which is everyone."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_rosa_ashby",
+      "suspect": "rosa",
+      "label": "About Julian Ashby",
+      "aliases": [
+        "ashby",
+        "julian",
+        "conductor",
+        "about the conductor",
+        "his wife",
+        "về ashby"
+      ],
+      "answer": {
+        "all": "Julian married money. Mrs Ashby's fortune pays for every chair in that orchestra, and everyone knows it but her. Draw your own conclusions; the whole pit has."
+      },
+      "reveals": [
+        "f_wife_money"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_rosa_gala",
+      "suspect": "rosa",
+      "label": "About last night's gala",
+      "aliases": [
+        "gala",
+        "the concert",
+        "last night's performance",
+        "e string",
+        "string snapped",
+        "the solo",
+        "buổi dạ tiệc",
+        "dây đàn"
+      ],
+      "answer": {
+        "all": "Her E string snapped in the solo. She finished on three. Of course she did. They stood up for her. Of course they did."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_rosa_countess",
+      "suspect": "rosa",
+      "label": "About the Countess",
+      "aliases": [
+        "countess",
+        "the violin",
+        "the fiddle",
+        "her violin",
+        "violin case",
+        "missing violin",
+        "cây đàn",
+        "đàn vĩ cầm"
+      ],
+      "answer": {
+        "all": "I would have given my right hand to play the Countess for one evening. My right hand, Detective — not hers."
+      },
+      "reveals": [],
+      "requires": [
+        "f_case_empty"
+      ]
+    },
+    {
+      "id": "t_reek_alibi",
+      "suspect": "reek",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "after the gala",
+        "what did you do after the concert",
+        "ở đâu",
+        "tối qua",
+        "sau buổi hòa nhạc"
+      ],
+      "answer": {
+        "A": "Locked up at midnight — heard Mr Ashby laughing in Miss Vance's room as I did, he often stays. Pint at the Half Moon, then out in the skiff on the low tide at two. Foreshore by Blackfriars till dawn.",
+        "B": "Locked up at midnight. Ten past, Miss Delacroix knocks at the stage door — forgot her music, she says — so I let her in. Then a pint at the Half Moon, and out in the skiff on the low tide at two. Foreshore by Blackfriars till dawn.",
+        "C": "Locked up at midnight, walked home to Wapping, slept till six. Never touched the skiff last night, guv."
+      },
+      "reveals": {
+        "A": [
+          "f_reek_alibi",
+          "f_reek_heard_ashby"
+        ],
+        "B": [
+          "f_reek_alibi",
+          "f_reek_let_rosa"
+        ],
+        "C": [
+          "f_reek_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_reek_duties",
+      "suspect": "reek",
+      "label": "What did you do at the gala?",
+      "aliases": [
+        "your duties",
+        "what was your job",
+        "the gala",
+        "what did you do",
+        "ice",
+        "công việc"
+      ],
+      "answer": {
+        "A": "Shifted flats, fetched ice for Miss Vance's champagne at eleven, trimmed the stage-door lamp. Same as always.",
+        "B": "Shifted flats, fetched ice for Miss Vance's champagne, trimmed the lamp. And at noon I fetched Miss Delacroix's green gown from the menders — every button sewn tight, she counted 'em in front of me.",
+        "C": "Shifted flats, fetched ice for Miss Vance's champagne at eleven, trimmed the stage-door lamp. Same as always."
+      },
+      "reveals": {
+        "A": [],
+        "B": [
+          "f_reek_gown"
+        ],
+        "C": []
+      },
+      "requires": []
+    },
+    {
+      "id": "t_reek_isadora",
+      "suspect": "reek",
+      "label": "Tell me about Isadora.",
+      "aliases": [
+        "about isadora",
+        "about miss vance",
+        "what was she like",
+        "tell me about the victim",
+        "về isadora",
+        "cô vance"
+      ],
+      "answer": {
+        "all": "She was kind to me, guv. A shilling every gala and 'thank you, Tobias'. Nobody else in this place knows my Christian name."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_reek_enemies",
+      "suspect": "reek",
+      "label": "Did she have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated her",
+        "who would want her dead",
+        "anyone wish her harm",
+        "kẻ thù",
+        "ai ghét cô ấy"
+      ],
+      "answer": {
+        "all": "Up there they all smile and bite. Down here we just bite. Ask the fiddlers, not me."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_reek_river",
+      "suspect": "reek",
+      "label": "About the river",
+      "aliases": [
+        "the river",
+        "the thames",
+        "mudlark",
+        "foreshore",
+        "tide",
+        "sông",
+        "con sông"
+      ],
+      "answer": {
+        "all": "Mudlarked from six years old — coal, copper, bones, the odd ring. River gives you what it wants to. Low tide was at half past two last night."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_reek_skiff",
+      "suspect": "reek",
+      "label": "About your skiff",
+      "aliases": [
+        "skiff",
+        "boat",
+        "your boat",
+        "rowing boat",
+        "the rope",
+        "thuyền",
+        "xuồng"
+      ],
+      "answer": {
+        "A": "Took her out on the low tide at two, back at dawn. Foreshore by Blackfriars. Ask any lighterman.",
+        "B": "Took her out on the low tide at two, back at dawn. Foreshore by Blackfriars. Ask any lighterman.",
+        "C": "She stayed tied where I left her. Never touched her last night."
+      },
+      "reveals": [],
+      "requiresAny": [
+        "f_skiff",
+        "f_rope"
+      ]
+    },
+    {
+      "id": "t_reek_door",
+      "suspect": "reek",
+      "label": "About the stage door",
+      "aliases": [
+        "stage door",
+        "the door",
+        "locked",
+        "bolted",
+        "who has keys",
+        "cửa sau"
+      ],
+      "answer": {
+        "all": "Bolts from the inside, opens on the stairs. I bolt it at midnight. Anyone inside can let themselves out; nobody outside gets in unless someone opens it."
+      },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_ashby_chloral",
+      "suspect": "ashby",
+      "card": "f_chloral",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "That is… mine. A few drops at night — a conductor never sleeps. I must have left it in her room some other evening.",
+      "mood": "nervous",
+      "reveals": [
+        "f_ashby_chloral"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_chloral_herring",
+      "suspect": "ashby",
+      "card": "f_chloral",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Mine, yes. A few drops at night — a conductor never sleeps. I keep a bottle wherever I rest my head. Draw no conclusions about where that is.",
+      "mood": "nervous",
+      "reveals": [
+        "f_ashby_chloral"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_scarf",
+      "suspect": "ashby",
+      "card": "f_stair_item",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "My scarf… Very well. I walked her down to the stairs at half past twelve. She wanted to play to the river. I left her there playing — alive, I swear it.",
+      "mood": "nervous",
+      "reveals": [
+        "f_ashby_stairs"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_letter",
+      "suspect": "ashby",
+      "card": "f_letter",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "She would never have posted it. Isadora liked to hold a knife, my dear Detective. She never used one.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_wife",
+      "suspect": "ashby",
+      "card": "f_wife_money",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "My wife's money is my wife's business. And, I grant you, mine.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_alibi_false",
+      "suspect": "ashby",
+      "card": "d_ashby_alibi_false",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Reek hears whatever Reek is paid to hear. …I shall say no more without my solicitor.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_on_stairs",
+      "suspect": "ashby",
+      "card": "d_ashby_on_stairs",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Half past twelve, the river, a little Bach. It was the loveliest thing I ever heard. Do not make it ugly.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_letter_b",
+      "suspect": "ashby",
+      "card": "f_letter",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Rosa or Isadora? There was never a contest. I would not have had to kill anyone to make that choice.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_ashby_letter_c",
+      "suspect": "ashby",
+      "card": "f_letter",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Reek had a key to her room? I told Pryor a mudlark would rob us blind. Nobody listens to the conductor.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_string",
+      "suspect": "rosa",
+      "card": "f_cut_string",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…Fine. I nicked her E string with scissors before the gala. I wanted her to falter once, in front of London. Once!",
+      "mood": "angry",
+      "reveals": [
+        "f_rosa_sabotage"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_glass",
+      "suspect": "rosa",
+      "card": "f_glass",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Mon Dieu. Fine. I went to her room at midnight to beg for one more season. She poured me a glass and laughed at me. Then I went home.",
+      "mood": "nervous",
+      "reveals": [
+        "f_rosa_visit"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_button",
+      "suspect": "rosa",
+      "card": "f_stair_item",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "That button? I lost it weeks ago. Buttons come off gowns, Detective. Even in Lambeth.",
+      "mood": "nervous",
+      "reveals": [
+        "f_rosa_button_claim"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_letter",
+      "suspect": "rosa",
+      "card": "f_letter",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Fifteen years at the second desk, and she would have me thrown out like orange peel. Write that down. I want it written down.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_button_lie",
+      "suspect": "rosa",
+      "card": "d_button_lie",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Reek counts buttons now? Then let him count how many times she humiliated me.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_alibi_false",
+      "suspect": "rosa",
+      "card": "d_rosa_alibi_false",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "I forgot my music. Is that a crime? Musicians forget their music.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_countess_herring",
+      "suspect": "rosa",
+      "card": "f_case_empty",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Gone? Then someone has better taste than courage. Don't look at me — I wanted to play her, not pawn her.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_rosa_telegram_herring",
+      "suspect": "rosa",
+      "card": "f_telegram",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Three thousand pounds. More than I will earn in my life. Write that down too, while you're at it.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_countess",
+      "suspect": "reek",
+      "card": "f_countess",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "…All right. I found her on the bottom step at dawn, wet through, fog thick as wool. I hid her to sell. I never saw Miss Vance, guv, I swear on my mother.",
+      "mood": "nervous",
+      "reveals": [
+        "f_reek_found_violin"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_skiff_herring",
+      "suspect": "reek",
+      "card": "f_rope",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Course she went out. Low tide's my living. Ask any lighterman on the Blackfriars stairs.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_telegram_herring",
+      "suspect": "reek",
+      "card": "f_telegram",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Three thousand? For a fiddle? …I never knew that. Don't you write down that I said 'three thousand' like that.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_hook",
+      "suspect": "reek",
+      "card": "f_stair_item",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "That hook? Lost it a week back. Anyone on the river could've had it.",
+      "mood": "nervous",
+      "reveals": [
+        "f_reek_hook_claim"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_glass",
+      "suspect": "reek",
+      "card": "f_glass",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "All right — she gave me a glass when I brought the ice. She was kind like that. Then I locked up and went home.",
+      "mood": "nervous",
+      "reveals": [
+        "f_reek_glass"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_countess_c",
+      "suspect": "reek",
+      "card": "f_countess",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Never seen that sack. Anyone can lift a tarpaulin, guv.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_letter",
+      "suspect": "reek",
+      "card": "f_letter",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "The other key? I've keys to every room in the Lark. Doesn't make me a thief. Doesn't make me nothing.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_alibi_false",
+      "suspect": "reek",
+      "card": "d_reek_alibi_false",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Frost comes off a rope in the wind. …Ask me something else.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_reek_hook_lie",
+      "suspect": "reek",
+      "card": "d_hook_lie",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "She's mistaken. Fiddlers don't know one hook from another.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_played_stairs",
+      "pair": [
+        "f_case_empty",
+        "f_rosa_habit"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "She carried the Countess down to Lark Stairs to play to the river — she died where she played."
+    },
+    {
+      "id": "d_countess_hidden",
+      "pair": [
+        "f_countess",
+        "f_case_empty"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The Countess never left Lark Stairs. Someone hid her under the tarpaulin and meant to come back."
+    },
+    {
+      "id": "d_drugged",
+      "pair": [
+        "f_glass",
+        "f_cause"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": null,
+      "result": "Crystals in her glass, not a mark on her body: she was drugged before she went into the water."
+    },
+    {
+      "id": "d_ashby_alibi_false",
+      "pair": [
+        "f_ashby_alibi",
+        "f_reek_heard_ashby"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "ashby",
+      "result": "Ashby says he left at 11:15 — but Reek heard him in her room at midnight."
+    },
+    {
+      "id": "d_ashby_on_stairs",
+      "pair": [
+        "f_ashby_stairs",
+        "f_tod"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "ashby",
+      "result": "Ashby was with her on the stairs at 12:30 — inside the hour she died."
+    },
+    {
+      "id": "d_ashby_chloral",
+      "pair": [
+        "f_chloral",
+        "f_ashby_chloral"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "ashby",
+      "result": "Ashby's own chloral, nearly empty, in her room — the dose went into her champagne."
+    },
+    {
+      "id": "d_ashby_motive",
+      "pair": [
+        "f_letter",
+        "f_wife_money"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "ashby",
+      "result": "If Mrs Ashby read that letter, Ashby would lose his wife's fortune — and his orchestra."
+    },
+    {
+      "id": "d_held_under",
+      "pair": [
+        "f_cause",
+        "f_scuffs"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": null,
+      "result": "Bruised shoulders, heels scraped off the step: she was pushed back and held under."
+    },
+    {
+      "id": "d_rosa_alibi_false",
+      "pair": [
+        "f_rosa_alibi",
+        "f_reek_let_rosa"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "rosa",
+      "result": "Rosa says she went home at 11:30 — but Reek let her back in by the river door at 12:10."
+    },
+    {
+      "id": "d_button_lie",
+      "pair": [
+        "f_rosa_button_claim",
+        "f_reek_gown"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "rosa",
+      "result": "Every button on Rosa's green gown was sewn tight on Saturday — she lost that one on the stairs that night."
+    },
+    {
+      "id": "d_rosa_motive",
+      "pair": [
+        "f_letter",
+        "f_ashby_ultimatum"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "rosa",
+      "result": "Isadora had made Ashby choose — and Rosa was about to lose her place at the Lark."
+    },
+    {
+      "id": "d_reek_alibi_false",
+      "pair": [
+        "f_reek_alibi",
+        "f_rope"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "reek",
+      "result": "Reek swears the skiff never moved — but its rope was untied and re-tied in the night."
+    },
+    {
+      "id": "d_hook_wound",
+      "pair": [
+        "f_cause",
+        "f_stair_item"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "reek",
+      "result": "The curved gash fits the barb of the mudlark's hook — struck from below, from a boat."
+    },
+    {
+      "id": "d_hook_lie",
+      "pair": [
+        "f_reek_hook_claim",
+        "f_rosa_saw_hook"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "reek",
+      "result": "Reek's hook was 'lost a week ago' — yet Rosa saw it in his hands at 11:30 last night."
+    },
+    {
+      "id": "d_reek_motive",
+      "pair": [
+        "f_letter",
+        "f_telegram"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "reek",
+      "result": "Someone with the other key had tried for the Countess twice — and she was worth £3000."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m_affair",
+        "text": "To keep a love affair secret"
+      },
+      {
+        "id": "m_place",
+        "text": "To keep a place in the orchestra"
+      },
+      {
+        "id": "m_countess",
+        "text": "To steal the Countess"
+      },
+      {
+        "id": "m_envy",
+        "text": "Envy of her fame"
+      }
+    ],
+    "methods": [
+      {
+        "id": "x_chloral",
+        "text": "Chloral in her champagne, then eased into the river"
+      },
+      {
+        "id": "x_held_under",
+        "text": "Held under the water at the bottom step"
+      },
+      {
+        "id": "x_hook",
+        "text": "Struck with a hook from a boat"
+      },
+      {
+        "id": "x_string",
+        "text": "Strangled with a violin string"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "ashby",
+      "motive": "m_affair",
+      "method": "x_chloral",
+      "weight": 1,
+      "proof": [
+        "f_stair_item",
+        "f_glass",
+        "d_ashby_alibi_false",
+        "d_ashby_on_stairs",
+        "d_ashby_chloral",
+        "d_drugged",
+        "f_reek_heard_ashby",
+        "d_ashby_motive"
+      ],
+      "confession": "She wrote to my wife. Everything I have built stands on my wife's money, and Isadora meant to post it on Monday. I only wanted her to sleep… and the river kept the time for me. God forgive me, I let it."
+    },
+    {
+      "id": "B",
+      "culprit": "rosa",
+      "motive": "m_place",
+      "method": "x_held_under",
+      "weight": 1,
+      "proof": [
+        "f_stair_item",
+        "f_glass",
+        "d_rosa_alibi_false",
+        "d_button_lie",
+        "d_held_under",
+        "f_reek_let_rosa",
+        "d_rosa_motive"
+      ],
+      "confession": "Fifteen years at the second desk. She poured me champagne and told me to find a pit band. I followed her down to the water to beg — and then I wasn't begging. Mon Dieu, she was still holding the bow."
+    },
+    {
+      "id": "C",
+      "culprit": "reek",
+      "motive": "m_countess",
+      "method": "x_hook",
+      "weight": 1,
+      "proof": [
+        "f_stair_item",
+        "f_rope",
+        "d_reek_alibi_false",
+        "d_hook_wound",
+        "d_hook_lie",
+        "f_rosa_saw_hook",
+        "d_reek_motive"
+      ],
+      "confession": "Three thousand pound, lying in her lap on a wet step. I've pulled worse than that from the mud for a penny. One swing from the skiff, guv. She went in so quiet. She was the only one ever called me Tobias."
+    }
+  ],
+  "reveal": {
+    "A": [
+      {
+        "text": "Ashby never took a cab at 11:15. Reek heard him laughing in Isadora's room at midnight.",
+        "cards": [
+          "f_ashby_alibi",
+          "d_ashby_alibi_false"
+        ]
+      },
+      {
+        "text": "He had read her letter to his wife. Everything he had stood on Mrs Ashby's money.",
+        "cards": [
+          "f_letter",
+          "d_ashby_motive"
+        ]
+      },
+      {
+        "text": "He stirred his own chloral into her champagne; the last crystals never dissolved.",
+        "cards": [
+          "f_glass",
+          "d_ashby_chloral"
+        ]
+      },
+      {
+        "text": "At half past twelve he walked her down Lark Stairs to play to the river, as she always did.",
+        "cards": [
+          "f_ashby_stairs",
+          "d_played_stairs"
+        ]
+      },
+      {
+        "text": "When she grew drowsy on the bottom step he eased her into the tide — no struggle, no bruise — and tore his scarf on the iron ring.",
+        "cards": [
+          "d_drugged",
+          "f_stair_item"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "text": "Rosa did not go home at 11:30. Reek let her back in by the stage door at ten past midnight.",
+        "cards": [
+          "f_reek_let_rosa",
+          "d_rosa_alibi_false"
+        ]
+      },
+      {
+        "text": "In Isadora's room she drank a glass of champagne and read the letter: 'Either Miss Delacroix leaves, or I do.'",
+        "cards": [
+          "f_glass",
+          "d_rosa_motive"
+        ]
+      },
+      {
+        "text": "She followed Isadora down to Lark Stairs, where she always played after a gala.",
+        "cards": [
+          "f_rosa_habit",
+          "d_played_stairs"
+        ]
+      },
+      {
+        "text": "On the bottom step Rosa pushed her back and held her under. Isadora tore a button from the green gown.",
+        "cards": [
+          "d_held_under",
+          "d_button_lie"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "text": "Reek had tried for the Countess twice that week — and a dealer had just valued her at £3000.",
+        "cards": [
+          "f_letter",
+          "d_reek_motive"
+        ]
+      },
+      {
+        "text": "At eleven, bringing the ice, he drank her champagne and saw the Countess up close.",
+        "cards": [
+          "f_glass",
+          "f_reek_glass"
+        ]
+      },
+      {
+        "text": "He locked up at midnight — then rowed his skiff round to Lark Stairs and waited in the fog.",
+        "cards": [
+          "f_rope",
+          "d_reek_alibi_false"
+        ]
+      },
+      {
+        "text": "At one she sat playing on the bottom step. He struck her with his hook from the boat and she went into the river.",
+        "cards": [
+          "d_hook_wound",
+          "d_hook_lie"
+        ]
+      },
+      {
+        "text": "He hid the Countess under the stage-door tarpaulin to move by water later, and re-tied the skiff in a hurry.",
+        "cards": [
+          "f_countess",
+          "d_countess_hidden"
+        ]
+      }
+    ]
+  },
+  "hattieOpener": "Some lies sink and some float, Detective. On Lark Stairs the trick was holding each one up to the light.",
+  "tutorialBeats": []
+}

@@ -27,7 +27,11 @@ namespace Fogbound.Runtime
         [SerializeField] private TMP_Text playLabel;
         [SerializeField] private GameObject results;
         [SerializeField] private TMP_Text resultLine;
-        [SerializeField] private TMP_Text grid;
+        [Tooltip("On-screen grid: our fonts carry no emoji, so rows are drawn with UI icons; the shared text keeps emoji.")]
+        [SerializeField] private TMP_Text gridHeader;
+        [SerializeField] private RectTransform gridRows;
+        [SerializeField] private RectTransform gridRowTemplate;
+        [SerializeField] private Image gridIconTemplate;
         [SerializeField] private Button share;
         [SerializeField] private Button shareImage;
         [SerializeField] private TMP_Text[] statValues = new TMP_Text[4];
@@ -110,7 +114,7 @@ namespace Fogbound.Runtime
 
             var r = save.Daily.History[_pick.Date];
             resultLine.text = loc.UiFormat(r.Solved ? "ui.me.solved" : "ui.me.missed", r.Score, r.Q, Clock(r.Seconds));
-            grid.text = GridText(r, stats.Streak);
+            BuildGrid(r, stats.Streak);
             statValues[0].text = stats.Played.ToString(CultureInfo.InvariantCulture);
             statValues[1].text = stats.WinPercent.ToString(CultureInfo.InvariantCulture);
             statValues[2].text = stats.Streak.ToString(CultureInfo.InvariantCulture);
@@ -118,6 +122,33 @@ namespace Fogbound.Runtime
             BuildDistribution(stats, r.Solved ? DailyStats.Bucket(r.Q) : -1);
             _ = LoadLeaderboard();
             if (!save.Notify.Asked && r.Solved) ShowNotifyAsk();
+        }
+
+        /// <summary>Same rows as the share text (clues, deductions, verdict + hints), as icons: found = ink, missing = faded.</summary>
+        private void BuildGrid(DailyResult r, int streakNow)
+        {
+            gridHeader.text = Context.Loc.UiFormat("ui.me.gridHeader", r.Number.ToString("000", CultureInfo.InvariantCulture), Clock(r.Seconds), streakNow);
+            UiList.Clear(gridRows, gridRowTemplate.gameObject);
+            Row("clues", "ui_icon_magnifier", r.Clues, r.CluesTotal);
+            Row("deductions", "ui_icon_board", r.Deductions, r.DeductionsTotal);
+            var verdict = UiList.Add(gridRowTemplate, gridRows, "verdict");
+            Icon(verdict, r.Solved ? "ui_stamp_closed" : "ui_stamp_unsolved", true);
+            for (var i = 0; i < r.Hints; i++) Icon(verdict, "ui_icon_hint", true);
+
+            void Row(string name, string sprite, int done, int total)
+            {
+                var row = UiList.Add(gridRowTemplate, gridRows, name);
+                for (var i = 0; i < total; i++) Icon(row, sprite, i < done);
+            }
+        }
+
+        private void Icon(RectTransform row, string sprite, bool on)
+        {
+            var icon = UiList.Add(gridIconTemplate, row, sprite);
+            icon.sprite = Context.Art.Get(sprite);
+            // The verdict stamp is a wide sprite: give it room in the row.
+            if (sprite.StartsWith("ui_stamp")) icon.GetComponent<LayoutElement>().preferredWidth = 220;
+            icon.color = on ? Context.Theme.ink : new Color(Context.Theme.ink.r, Context.Theme.ink.g, Context.Theme.ink.b, 0.2f);
         }
 
         private string GridText(DailyResult r, int streakNow) =>

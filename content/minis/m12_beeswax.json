@@ -1,0 +1,274 @@
+{
+  "schema": 2,
+  "id": "m12_beeswax",
+  "chapter": 0,
+  "order": 12,
+  "title": "The Beeswax Bargain",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "'BEESWAX' BARGAIN SMOKES OUT FETTER LANE CLOCKMAKER",
+    "summary": "At Harrow & Niece, Fetter Lane, a candle sold as pure beeswax smoked over a delicate clock movement on the night of Monday 3 November 1890. Cut open, it proved to be paraffin.",
+    "briefing": [
+      "Smallest case I've ever brought you, Detective. A candle.",
+      "Silas Crane sold Mrs Pymm a box of 'pure beeswax' candles on Saturday. Last night one of them smoked black soot all over Miss Lottie's work.",
+      "Was it Crane's bargain that was crooked — or did something happen to that box after it arrived?"
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "workshop",
+      "title": "The Workshop, Harrow & Niece",
+      "art": "scene_c01_workshop",
+      "ambience": "amb_workshop_tick",
+      "hotspots": [
+        { "id": "h_box", "kind": "evidence", "fact": "f_candle_box", "shape": { "x": 0.79, "y": 0.55, "w": 0.085, "h": 0.05 } },
+        { "id": "h_sill", "kind": "evidence", "fact": "f_receipt", "shape": { "x": 0.0, "y": 0.2, "w": 0.055, "h": 0.17 } },
+        { "id": "h_crocks", "kind": "evidence", "fact": "f_crocks", "shape": { "x": 0.94, "y": 0.34, "w": 0.06, "h": 0.22 } },
+        { "id": "h_belljar", "kind": "flavour", "text": "The clock movement under its glass dome — the one the candle smoked over. Miss Lottie has cleaned it twice and is still furious.", "shape": { "x": 0.195, "y": 0.29, "w": 0.06, "h": 0.14 } },
+        { "id": "h_wallclock", "kind": "flavour", "text": "Mr Harrow's wall clock, ticking along nicely. He would like you to notice.", "shape": { "x": 0.31, "y": 0.04, "w": 0.055, "h": 0.12 } },
+        { "id": "h_cat_stool", "kind": "inkwell", "text": "Inkwell is asleep on the workshop stool, smelling faintly of honey.", "overlay": "char_inkwell_sleep", "shape": { "x": 0.74, "y": 0.77, "w": 0.1, "h": 0.12 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "crane",
+      "name": "Silas Crane",
+      "age": 54,
+      "role": "moneylender and pawnbroker of Holborn",
+      "portrait": "char_c01_crane",
+      "personality": "Oily-polite, calls everyone 'my friend', loves a bargain — especially his own. Turns cold and precise when cornered.",
+      "speechStyle": "Smooth, slightly florid. Rounds every answer off with reassurance. Drops the warmth entirely when angry.",
+      "coverStory": {
+        "A": "LIE: You sold Mrs Pymm twelve pure beeswax candles from a Long Acre chandler for two shillings. (In truth you bought twelve paraffin dips from a wholesaler for sixpence, dipped them in a skin of yellow wax and sold them as pure beeswax.)",
+        "B": "TRUE: You sold Mrs Pymm twelve pure beeswax candles from a Long Acre chandler for two shillings, with the chandler's receipt in the box.",
+        "C": "TRUE: You sold Mrs Pymm twelve pure beeswax candles from a Long Acre chandler for two shillings, with the chandler's receipt in the box."
+      },
+      "tells": { "A": "You smooth your waistcoat and talk about your reputation whenever the box is mentioned." },
+      "deflectTopics": ["your other clients", "where your goods come from"],
+      "fallbackLines": [
+        "I'll not answer that, my friend.",
+        "Ask me something sensible, Detective.",
+        "A man in my line hears a great deal of nonsense. That was some of it."
+      ],
+      "breakLine": {
+        "A": "Sixpence the dozen, two shillings the dozen. It is called a margin, my friend. I only regret the young lady's clockwork.",
+        "B": "Very well — I paid the Long Acre man in IOUs, and he'll wait a month for his money. But the candles were pure, my friend. I lit one myself.",
+        "C": "Very well — I paid the Long Acre man in IOUs, and he'll wait a month for his money. But the candles were pure, my friend. I lit one myself."
+      }
+    },
+    {
+      "id": "pymm",
+      "name": "Mrs. Agnes Pymm",
+      "age": 63,
+      "role": "housekeeper to Mr Harrow for twenty years",
+      "portrait": "char_c01_pymm",
+      "personality": "Motherly, chatty, devout. Proud of her housekeeping and terrified of being thought careless. Goes vague and tearful under pressure.",
+      "speechStyle": "Warm, rambling, 'sir' and 'the master'. Quotes scripture when nervous.",
+      "coverStory": {
+        "A": "TRUE: Mr Crane brought the candles on Saturday. You put the box on the shelf and never touched them after. On Sunday you went to church for All Souls, then home to your Tommy.",
+        "B": "LIE: Mr Crane brought the candles on Saturday and you never touched them after. (In truth that same afternoon you bought six cheap paraffin candles at the oil shop, swapped them for six of the good beeswax ones, and gave the good ones to the church altar for All Souls.)",
+        "C": "LIE: Mr Crane brought the candles on Saturday and you never touched them after. (In truth you kept the box on the warming shelf over the stove; on Sunday night it slid into the heat and six candles melted. First thing Monday you bought six paraffin ones at the oil shop to fill the gap, and hid the melted lump behind your crocks.)"
+      },
+      "tells": {
+        "B": "You talk about the vicar and the lovely altar whenever the candles come up.",
+        "C": "You fuss with the stove and say how hot it's been whenever the candles come up."
+      },
+      "deflectTopics": ["your son's debts", "the housekeeping money"],
+      "fallbackLines": [
+        "Oh, sir, I'm sure I don't know.",
+        "The Lord sees all, Detective, and I've nothing to add to that.",
+        "I only keep the master's house, sir. I don't ask questions."
+      ],
+      "breakLine": {
+        "A": "I take the master's newspaper home for my Tommy before he's read it, sir — there. But I never touched those candles, as God is my witness.",
+        "B": "The Lord's altar has had nothing but cheap candles for twenty years, sir. Six good ones for All Souls — I never thought the cheap ones would smoke on Miss Lottie's work.",
+        "C": "The box slid off the warming shelf, sir, and they went soft as butter. I thought if I put six new ones in, nobody need ever know. I'm that sorry about Miss Lottie's clock."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "Last night a 'pure beeswax' candle from Mr Crane's box smoked and spat black soot all over the movement Miss Lottie was finishing. Cut open, it's paraffin.",
+      "cardText": "A 'beeswax' candle from Crane's box smoked over Lottie's work — cut open, it's paraffin.",
+      "clueTokens": ["paraffin|parafin"]
+    },
+    {
+      "id": "f_candle_box", "type": "evidence", "source": "h_box", "variants": "all", "required": true,
+      "variantText": {
+        "A": "Crane's candle box, the lid stamped 'PURE BEESWAX'. Under the paper lining: a wholesaler's chit — '12 paraffin dips, 6d, to S. Crane'.",
+        "B": "Crane's candle box, with a Long Acre chandler's receipt: '12 pure beeswax, 2s, to S. Crane'. Eleven candles left: six honey-yellow beeswax, five chalk-white paraffin.",
+        "C": "Crane's candle box, with a Long Acre chandler's receipt: '12 pure beeswax, 2s, to S. Crane'. Eleven candles left: six honey-yellow beeswax, five chalk-white paraffin."
+      },
+      "variantCardText": {
+        "A": "Crane's 'PURE BEESWAX' box: a wholesaler's chit — '12 paraffin dips, 6d, to S. Crane'.",
+        "B": "Crane's box: chandler's receipt for 12 pure beeswax; now 6 beeswax and 5 paraffin inside.",
+        "C": "Crane's box: chandler's receipt for 12 pure beeswax; now 6 beeswax and 5 paraffin inside."
+      },
+      "clueTokensByVariant": { "A": ["6d", "Crane"], "B": ["6", "5"], "C": ["6", "5"] }
+    },
+    {
+      "id": "f_receipt", "type": "evidence", "source": "h_sill", "variants": "all", "required": ["B"],
+      "variantText": {
+        "A": "Tucked under the oil lamp on the windowsill: the oil-shop bill for lamp oil. Nothing else.",
+        "B": "Tucked under the oil lamp on the windowsill: an oil-shop receipt — '6 paraffin candles, 3d. Mrs Pymm. Sat 1 Nov.'",
+        "C": "Tucked under the oil lamp on the windowsill: an oil-shop receipt — '6 paraffin candles, 3d. Mrs Pymm. Mon 3 Nov, 8 a.m.'"
+      },
+      "variantCardText": {
+        "A": "Oil-shop bill: lamp oil only.",
+        "B": "Oil-shop receipt: 6 paraffin candles for Mrs Pymm, Saturday 1 Nov.",
+        "C": "Oil-shop receipt: 6 paraffin candles for Mrs Pymm, Monday 3 Nov, 8 am."
+      },
+      "clueTokensByVariant": { "A": [], "B": ["6", "1"], "C": ["6", "3"] }
+    },
+    {
+      "id": "f_crocks", "type": "evidence", "source": "h_crocks", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "Mrs Pymm's stoneware crocks: flour, sugar and pickled onions.",
+        "B": "Mrs Pymm's stoneware crocks: flour, sugar and pickled onions.",
+        "C": "Pushed behind Mrs Pymm's stoneware crocks: a lump of melted beeswax with six blackened wicks sticking out like whiskers."
+      },
+      "variantCardText": {
+        "A": "Crocks: flour, sugar, pickled onions.",
+        "B": "Crocks: flour, sugar, pickled onions.",
+        "C": "Behind the crocks: a melted lump of beeswax with 6 blackened wicks."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["6"] }
+    },
+    {
+      "id": "f_crane_promise", "type": "testimony", "source": "crane", "variants": "all", "required": ["A"],
+      "text": "Twelve pure beeswax candles from a chandler in Long Acre, my friend. Two shillings — a bargain. My word on it.",
+      "cardText": "Crane: sold 12 pure beeswax candles for 2s, 'my word on it'.",
+      "clueTokens": ["12"]
+    },
+    {
+      "id": "f_pymm_never", "type": "testimony", "source": "pymm", "variants": "all", "required": ["B", "C"],
+      "text": "Mr Crane brought them Saturday, sir. I put the box on the shelf and never touched them after.",
+      "cardText": "Pymm: put the box away on Saturday; never touched the candles after.",
+      "clueTokens": ["Saturday|thứ Bảy"]
+    },
+    {
+      "id": "f_pymm_church", "type": "testimony", "source": "pymm", "variants": ["B"], "required": ["B"],
+      "text": "Such a lovely altar at church for All Souls, sir — real beeswax candles, the vicar said. Not a whiff of smoke.",
+      "cardText": "Pymm: the church altar had real beeswax candles for All Souls on Sunday.",
+      "clueTokens": ["All Souls|Các Đẳng"]
+    },
+    {
+      "id": "f_pymm_warming", "type": "testimony", "source": "pymm", "variants": ["C"],
+      "text": "I kept the box on the warming shelf over the stove, sir, to keep them dry. It was ever so hot Sunday night.",
+      "cardText": "Pymm kept the candle box on the stove's warming shelf; Sunday night was very hot.",
+      "clueTokens": ["Sunday|Chủ nhật"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_cr_candles", "suspect": "crane", "label": "About the candles you sold",
+      "aliases": ["candles", "the candles", "beeswax", "what you sold", "nến", "sáp ong"],
+      "answer": { "all": "Twelve pure beeswax candles from a chandler in Long Acre, my friend. Two shillings — a bargain. My word on it." },
+      "reveals": ["f_crane_promise"],
+      "requires": []
+    },
+    {
+      "id": "t_cr_why", "suspect": "crane", "label": "Why sell candles to a clockmaker?",
+      "aliases": ["why", "why candles", "clockmaker", "the sale", "tại sao", "bán nến"],
+      "answer": { "all": "A favour to Mrs Pymm, my friend. Fine work wants a clean flame, and I know every chandler in London. I like to see goods go to good homes." },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_py_candles", "suspect": "pymm", "label": "About the candles",
+      "aliases": ["candles", "the candles", "the box", "beeswax", "nến", "hộp nến"],
+      "answer": { "all": "Mr Crane brought them Saturday, sir. I put the box on the shelf and never touched them after, as God is my witness." },
+      "reveals": ["f_pymm_never"],
+      "requires": []
+    },
+    {
+      "id": "t_py_sunday", "suspect": "pymm", "label": "What did you do on Sunday?",
+      "aliases": ["sunday", "weekend", "church", "all souls", "chủ nhật", "nhà thờ"],
+      "answer": {
+        "A": "Church for All Souls, sir, then home to my Tommy. A quiet day, thank the Lord.",
+        "B": "Church for All Souls, sir. Such a lovely altar this year — real beeswax candles, the vicar said. Not a whiff of smoke.",
+        "C": "Church in the morning, sir, then back here to black the stove. Hot work. Very hot."
+      },
+      "reveals": { "A": [], "B": ["f_pymm_church"], "C": [] },
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_cr_box", "suspect": "crane", "card": "f_candle_box", "variants": ["A"], "pressure": 1, "reaction": "A wholesaler's chit? Boxes get reused, my friend. Chits wander.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_report", "suspect": "crane", "card": "f_report", "variants": ["A"], "pressure": 1, "reaction": "Paraffin? Then my chandler has robbed us both, my friend.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_lied", "suspect": "crane", "card": "d_crane_lied", "variants": ["A"], "pressure": 1, "reaction": "Very well — a little dressing-up. Everybody dresses their goods. It is called trade.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_cr_box_hint", "suspect": "crane", "card": "f_candle_box", "variants": ["B", "C"], "pressure": 0, "reaction": "Six beeswax and five paraffin? I sold twelve pure, my friend — the receipt says so. Somebody has been at that box since it left my hands.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_box_hint", "suspect": "pymm", "card": "f_candle_box", "variants": ["A"], "pressure": 0, "reaction": "A wholesaler's chit, sir? Mr Crane swore on his mother they were pure!", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_receipt_b", "suspect": "pymm", "card": "f_receipt", "variants": ["B"], "pressure": 1, "reaction": "Paraffin's for the scullery, sir! I — I buy it for the scullery.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_church", "suspect": "pymm", "card": "f_pymm_church", "variants": ["B"], "pressure": 1, "reaction": "The Lord's altar deserved the best, sir. Just the once.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_lied_b", "suspect": "pymm", "card": "d_pymm_lied_b", "variants": ["B"], "pressure": 1, "reaction": "Twenty years that altar's had the cheapest candles in Holborn, sir. Twenty years.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_crocks", "suspect": "pymm", "card": "f_crocks", "variants": ["C"], "pressure": 1, "reaction": "I — I kept the box on the warming shelf over the stove, sir, to keep them dry. It was ever so hot Sunday night…", "mood": "nervous", "reveals": ["f_pymm_warming"], "unlocksTopics": [] },
+    { "id": "x_py_receipt_c", "suspect": "pymm", "card": "f_receipt", "variants": ["C"], "pressure": 1, "reaction": "First thing Monday, sir — I only wanted things put right before Miss Lottie noticed.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_py_lied_c", "suspect": "pymm", "card": "d_pymm_lied_c", "variants": ["C"], "pressure": 1, "reaction": "The box slid, sir. Into the heat. I heard them go soft.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_crane_lied", "pair": ["f_candle_box", "f_crane_promise"], "variants": ["A"], "suspect": "crane", "result": "Crane swore 'pure beeswax' — but his own wholesaler's chit says paraffin dips at sixpence the dozen." },
+    { "id": "d_bargain", "pair": ["f_candle_box", "f_report"], "variants": ["A"], "suspect": "crane", "result": "The candle that ruined Lottie's work was paraffin — and every candle in Crane's 'beeswax' box came from the same sixpenny dozen." },
+    { "id": "d_swapped", "pair": ["f_candle_box", "f_receipt"], "variants": ["B"], "suspect": null, "result": "Six good beeswax candles were swapped for six oil-shop paraffin ones — bought on Saturday, before anything had gone wrong." },
+    { "id": "d_pymm_lied_b", "pair": ["f_pymm_never", "f_receipt"], "variants": ["B"], "suspect": "pymm", "result": "Mrs Pymm 'never touched' the candles — yet she bought six paraffin candles the very day they arrived." },
+    { "id": "d_church", "pair": ["f_pymm_church", "d_swapped"], "variants": ["B"], "suspect": "pymm", "result": "The church had real beeswax for All Souls — the six good candles went to the altar." },
+    { "id": "d_melted", "pair": ["f_crocks", "f_receipt"], "variants": ["C"], "suspect": null, "result": "Six good candles melted into a lump, and six paraffin ones were bought first thing Monday to fill the gap." },
+    { "id": "d_pymm_lied_c", "pair": ["f_pymm_never", "f_crocks"], "variants": ["C"], "suspect": "pymm", "result": "Mrs Pymm 'never touched' the candles — yet six of them lie melted behind her own crocks." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_profit", "text": "To sell cheap candles at a beeswax price" },
+      { "id": "m_church", "text": "To give good candles to the church" },
+      { "id": "m_accident", "text": "To hide an accident" },
+      { "id": "m_spite", "text": "To spite Mr Harrow" }
+    ],
+    "methods": [
+      { "id": "x_sold_fakes", "text": "Sold paraffin dips as pure beeswax" },
+      { "id": "x_swapped", "text": "Swapped six good candles for oil-shop paraffin ones" },
+      { "id": "x_replaced", "text": "Replaced six melted candles with oil-shop paraffin ones" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "crane", "motive": "m_profit", "method": "x_sold_fakes", "weight": 1,
+      "proof": ["d_crane_lied", "d_bargain", "f_candle_box"],
+      "confession": "Sixpence the dozen, two shillings the dozen, and a skin of yellow wax between them. It is called a margin, my friend. I do regret the young lady's clockwork."
+    },
+    {
+      "id": "B", "culprit": "pymm", "motive": "m_church", "method": "x_swapped", "weight": 1,
+      "proof": ["d_pymm_lied_b", "d_swapped", "d_church"],
+      "confession": "Twenty years that altar's had the cheapest candles in Holborn, sir. Six good ones for All Souls, and six from the oil shop for the master's box. I never thought they'd smoke on Miss Lottie's work."
+    },
+    {
+      "id": "C", "culprit": "pymm", "motive": "m_accident", "method": "x_replaced", "weight": 1,
+      "proof": ["d_pymm_lied_c", "d_melted", "f_crocks"],
+      "confession": "The box slid off the warming shelf, sir, and they went soft as butter. I thought if I put six new ones in, nobody need ever know. I'm that sorry about Miss Lottie's clock."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "Crane bought twelve paraffin dips from a wholesaler for sixpence.", "cards": ["f_candle_box"] },
+      { "text": "He dressed them in a skin of yellow wax and sold them to Mrs Pymm as pure beeswax, 'my word on it'.", "cards": ["f_crane_promise", "d_crane_lied"] },
+      { "text": "On Monday night one of them smoked all over Lottie's movement.", "cards": ["f_report", "d_bargain"] }
+    ],
+    "B": [
+      { "text": "Crane's candles were real beeswax, receipt and all.", "cards": ["f_candle_box"] },
+      { "text": "That same Saturday Mrs Pymm bought six paraffin candles and swapped them for six of the good ones.", "cards": ["f_receipt", "d_pymm_lied_b"] },
+      { "text": "The good ones lit the church altar for All Souls; a cheap one smoked over Lottie's work.", "cards": ["f_pymm_church", "d_church"] }
+    ],
+    "C": [
+      { "text": "Mrs Pymm kept the box on the warming shelf over the stove — and on Sunday night six candles slid into the heat.", "cards": ["f_pymm_warming", "f_crocks"] },
+      { "text": "First thing Monday she bought six paraffin candles to fill the gap.", "cards": ["f_receipt", "d_melted"] },
+      { "text": "She hid the melted lump behind her crocks and said she'd never touched the box.", "cards": ["d_pymm_lied_c"] }
+    ]
+  },
+  "hattieOpener": "Beeswax and paraffin look alike in a box. They never smell alike in a flame."
+}

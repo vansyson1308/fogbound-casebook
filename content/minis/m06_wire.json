@@ -1,0 +1,567 @@
+{
+  "schema": 2,
+  "id": "m06_wire",
+  "chapter": 0,
+  "order": 6,
+  "title": "The Crossed Wire",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 1,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "RAVENSGATE STREET TELEGRAPH STRUCK DUMB FOR AN HOUR",
+    "summary": "The telegraph office in Ravensgate Street could neither send nor receive from three until four o'clock yesterday afternoon. The Post Office line inspector reports that the fault was made inside the office — on purpose.",
+    "briefing": [
+      "A whole hour of London's wires gone dead, Detective, and the Postmaster's moustache with them.",
+      "The inspector says somebody inside that office killed the line. Not the weather. Not the rats.",
+      "Two people were behind that counter yesterday. Find out which one crossed it."
+    ]
+  },
+  "reports": [
+    "f_m06_report"
+  ],
+  "scenes": [
+    {
+      "id": "telegraph",
+      "title": "The Telegraph Office, Ravensgate Street",
+      "art": "scene_c03_telegraph",
+      "ambience": "amb_telegraph_tick",
+      "hotspots": [
+        {
+          "id": "h_wires",
+          "kind": "evidence",
+          "fact": "f_m06_terminal",
+          "shape": { "x": 0.275, "y": 0.07, "w": 0.055, "h": 0.13 }
+        },
+        {
+          "id": "h_box",
+          "kind": "evidence",
+          "fact": "f_m06_box",
+          "shape": { "x": 0.3, "y": 0.505, "w": 0.075, "h": 0.065 }
+        },
+        {
+          "id": "h_forms",
+          "kind": "evidence",
+          "fact": "f_m06_forms",
+          "shape": { "x": 0.245, "y": 0.455, "w": 0.1, "h": 0.045 }
+        },
+        {
+          "id": "h_tape",
+          "kind": "evidence",
+          "fact": "f_m06_tape",
+          "shape": { "x": 0.28, "y": 0.6, "w": 0.16, "h": 0.19 }
+        },
+        {
+          "id": "h_coat",
+          "kind": "evidence",
+          "fact": "f_m06_coat",
+          "shape": { "x": 0.7, "y": 0.12, "w": 0.085, "h": 0.44 }
+        },
+        {
+          "id": "h_office_clock",
+          "kind": "flavour",
+          "text": "The office clock, set by the Greenwich signal at ten each morning. It is never wrong, which is more than can be said for some.",
+          "shape": { "x": 0.47, "y": 0.01, "w": 0.125, "h": 0.19 }
+        },
+        {
+          "id": "h_office_window",
+          "kind": "flavour",
+          "text": "Through the window: Ravensgate Street. The inspector walked the wire outside to the first pole — sound all the way.",
+          "shape": { "x": 0.835, "y": 0.0, "w": 0.165, "h": 0.5 }
+        },
+        {
+          "id": "h_cat_m06",
+          "kind": "inkwell",
+          "text": "Inkwell is sitting on the clerk's stool, as if waiting to send a very important wire.",
+          "overlay": "char_inkwell_sit",
+          "shape": { "x": 0.65, "y": 0.53, "w": 0.13, "h": 0.2 }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "prentice",
+      "name": "Ned Prentice",
+      "age": 19,
+      "role": "clerk at the Ravensgate Street telegraph office",
+      "portrait": "char_c03_prentice",
+      "personality": "Quick, eager to please, proud of his speed on the key. Ink always on his fingers. Goes pale and talks too fast when frightened.",
+      "speechStyle": "'Sir' in every sentence, a touch of London in the vowels, telegraph habits ('received', 'all in order', 'stop'). Rushes when nervous.",
+      "coverStory": {
+        "A": "LIE: The line went dead at three, and you stayed at your key the whole hour trying to raise the central office. (In truth you twisted two line wires together at the wall terminal, hung the LINE DOWN card on the door and ran to Fleet Street to see the Lord Mayor's Show go by.)",
+        "B": "TRUE: The line went dead at three, just after Major Dunmore sent his wire. He had been lounging by the battery box, smoking, while you counted his words.",
+        "C": "LIE: The line went dead at one, which is why nothing went out after that. (In truth you dozed off on your stool after a double shift and the forms piled up. At three you backed off the line screw at the wall terminal so the fault would take the blame.)"
+      },
+      "tells": {
+        "A": "You glance toward Fleet Street whenever three o'clock comes up.",
+        "C": "You shuffle the waiting forms whenever the time comes up."
+      },
+      "deflectTopics": [
+        "how long your shifts are"
+      ],
+      "fallbackLines": [
+        "Begging your pardon, sir, I don't follow.",
+        "I only send the wires, sir. I don't know what's behind them.",
+        "I'd best not say, sir. The Postmaster's very strict."
+      ],
+      "breakLine": {
+        "A": "All right! I'd never seen the Lord Mayor's coach, sir. Not once, in nineteen years, and it went right past the end of the street. Gold, sir. All gold.",
+        "B": "All right! I eat my bun at the counter, sir, when it's against the rules. And I let the Major smoke. That's all, sir — stop.",
+        "C": "Eleven wires, sir, and me asleep on my stool with my mouth open. The Postmaster would have had my place. I only meant the line to take the blame."
+      }
+    },
+    {
+      "id": "dunmore",
+      "name": "Major Hugh Dunmore",
+      "age": 52,
+      "role": "member of the Ravensgate Club; retired Indian Army",
+      "portrait": "char_c03_dunmore",
+      "personality": "Bluff, hearty retired major with a monocle and an ever-present cigar. Cannot resist a wager. Blusters when cornered.",
+      "speechStyle": "Clipped and military: 'what?', 'dash it', 'old chap'. Short bursts. Turns stiff and formal when angry.",
+      "coverStory": {
+        "A": "TRUE: You sent your weekly wire to your sister in Bath at a quarter to three; the lad kept fidgeting at the window. You came back at half past three to grumble and found the office shut, a LINE DOWN card on the door, and nobody inside.",
+        "B": "LIE: You sent your weekly wire to your sister in Bath at a quarter to three and never went near the instruments. (In truth you had bet young Pargeter five guineas that the newfangled office line would fail within the month. While the lad counted your words you wedged a farthing across the battery terminals.)",
+        "C": "TRUE: You sent your weekly wire to your sister in Bath at half past one; the lad was asleep on his stool and you had to rap the counter twice."
+      },
+      "tells": {
+        "B": "You jingle the coins in your pocket whenever the battery box comes up."
+      },
+      "deflectTopics": [
+        "your wagers at the club"
+      ],
+      "fallbackLines": [
+        "Can't say, old chap. Can't say.",
+        "Ask me something sensible, Detective, what?",
+        "That's a matter for my solicitor, I fancy."
+      ],
+      "breakLine": {
+        "A": "Very well! I bet on the dashed line failing and I collected. Didn't touch it, mind. Providence did the work, what?",
+        "B": "Five guineas, Detective! Pargeter would sneer at me across the dining room till Christmas. One farthing for five guineas — the best odds I've had all year.",
+        "C": "Very well! I bet on the dashed line failing and I collected. Didn't touch it, mind. Providence did the work, what?"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_m06_report",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "The office line was dead from three o'clock until the inspector came at four. He found the fault inside the office and left it as he found it for you, working on the spare line meanwhile.",
+      "cardText": "Line dead 3:00–4:00; the inspector found the fault inside the office.",
+      "clueTokens": ["3:00", "4:00"]
+    },
+    {
+      "id": "f_m06_terminal",
+      "type": "evidence",
+      "source": "h_wires",
+      "variants": "all",
+      "required": ["A", "C"],
+      "variantText": {
+        "A": "At the brass wall terminal, two line wires have been twisted together — crossed — with pliers. A smudge of violet copying ink on the brass.",
+        "B": "The brass wall terminal is sound, every wire in its place. Whatever killed the line, it wasn't done here.",
+        "C": "At the brass wall terminal, the line screw has been backed off three turns and the wire hangs loose. Not a scratch — whoever did it had the proper screwdriver."
+      },
+      "variantCardText": {
+        "A": "Line wires twisted together at the wall terminal; violet ink on the brass.",
+        "B": "Wall terminal sound — the fault wasn't here.",
+        "C": "Line screw at the wall terminal loosened with a proper screwdriver."
+      },
+      "clueTokensByVariant": {
+        "A": ["ink|mực"],
+        "B": ["terminal|đầu nối"],
+        "C": ["screw|vít"]
+      }
+    },
+    {
+      "id": "f_m06_box",
+      "type": "evidence",
+      "source": "h_box",
+      "variants": "all",
+      "required": ["B"],
+      "variantText": {
+        "A": "The battery box on the counter: jars clean, terminals bright. Nothing amiss.",
+        "B": "Inside the battery box on the counter: a farthing wedged across two terminals, shorting the cells. Cigar ash on the lid.",
+        "C": "The battery box on the counter: jars clean, terminals bright. Nothing amiss."
+      },
+      "variantCardText": {
+        "A": "Battery box: clean, nothing amiss.",
+        "B": "A farthing wedged across the battery terminals; cigar ash on the lid.",
+        "C": "Battery box: clean, nothing amiss."
+      },
+      "clueTokensByVariant": {
+        "A": ["battery|pin"],
+        "B": ["farthing", "cigar|xì gà"],
+        "C": ["battery|pin"]
+      }
+    },
+    {
+      "id": "f_m06_forms",
+      "type": "evidence",
+      "source": "h_forms",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "The forms waiting to go out: three, all handed in after four o'clock. The office was up to date when the line died.",
+        "B": "The forms waiting to go out: three, all handed in after four o'clock. The office was up to date when the line died.",
+        "C": "The forms waiting to go out: eleven, stamped from 1:20 onwards — not one sent. The pile was growing long before the line died."
+      },
+      "variantCardText": {
+        "A": "Waiting forms all handed in after 4:00 — no backlog.",
+        "B": "Waiting forms all handed in after 4:00 — no backlog.",
+        "C": "Eleven unsent forms, stamped from 1:20 onwards."
+      },
+      "clueTokensByVariant": {
+        "A": ["4:00"],
+        "B": ["4:00"],
+        "C": ["1:20"]
+      }
+    },
+    {
+      "id": "f_m06_tape",
+      "type": "evidence",
+      "source": "h_tape",
+      "variants": "all",
+      "required": ["C"],
+      "variantText": {
+        "A": "The register tape: messages sent and received in good order all afternoon, until 3:00 sharp. Then nothing.",
+        "B": "The register tape: messages sent and received in good order all afternoon, until 3:00 sharp. Then nothing.",
+        "C": "The register tape: messages kept coming in clear until 3:00 — but nothing was sent out after 1:20."
+      },
+      "variantCardText": {
+        "A": "Tape: signals in good order until 3:00, then silence.",
+        "B": "Tape: signals in good order until 3:00, then silence.",
+        "C": "Tape: the line worked till 3:00, but nothing was sent after 1:20."
+      },
+      "clueTokensByVariant": {
+        "A": ["3:00"],
+        "B": ["3:00"],
+        "C": ["3:00", "1:20"]
+      }
+    },
+    {
+      "id": "f_m06_coat",
+      "type": "evidence",
+      "source": "h_coat",
+      "variants": "all",
+      "required": ["A"],
+      "variantText": {
+        "A": "Ned's overcoat on its hook. In the pocket: a programme for the Lord Mayor's Show — 'The Procession passes Fleet Street at 3 o'clock'.",
+        "B": "Ned's overcoat on its hook. In the pocket: a penny bun and a pencil stub.",
+        "C": "Ned's overcoat on its hook. In the pocket: a penny bun and a pencil stub."
+      },
+      "variantCardText": {
+        "A": "In Ned's coat: a Lord Mayor's Show programme — procession at 3:00.",
+        "B": "Ned's coat: a penny bun and a pencil stub.",
+        "C": "Ned's coat: a penny bun and a pencil stub."
+      },
+      "clueTokensByVariant": {
+        "A": ["3:00"],
+        "B": ["bun|bánh"],
+        "C": ["bun|bánh"]
+      }
+    },
+    {
+      "id": "f_m06_ned_story",
+      "type": "testimony",
+      "source": "prentice",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "The line went dead at three, sir, and I stayed at my key the whole hour trying to raise the central office. Never left it, sir.",
+        "B": "The line went dead at three, sir, just after the Major sent his wire. He'd been lounging by the battery box, smoking, while I counted his words.",
+        "C": "The line went dead at one, sir — that's why nothing went out after. All in order otherwise."
+      },
+      "variantCardText": {
+        "A": "Ned: line died at 3:00; he never left his key all hour.",
+        "B": "Ned: the Major lounged by the battery box, smoking, just before 3:00.",
+        "C": "Ned: the line died at 1:00 — 'that's why nothing went out'."
+      },
+      "clueTokensByVariant": {
+        "A": ["3:00"],
+        "B": ["battery|pin"],
+        "C": ["1:00"]
+      }
+    },
+    {
+      "id": "f_m06_dunmore_story",
+      "type": "testimony",
+      "source": "dunmore",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Sent my wire to my sister at a quarter to three, old chap. Came back at half past three to grumble — office shut, a card on the door, not a soul inside.",
+        "B": "Sent my wire to my sister at a quarter to three and never went near the instruments, what? Paid, and left.",
+        "C": "Sent my wire to my sister at half past one, old chap. The lad was asleep on his stool — had to rap the counter twice."
+      },
+      "variantCardText": {
+        "A": "Dunmore found the office shut and empty at 3:30.",
+        "B": "Dunmore: sent a wire at 2:45; never went near the instruments.",
+        "C": "Dunmore found the clerk asleep on his stool at 1:30."
+      },
+      "clueTokensByVariant": {
+        "A": ["3:30"],
+        "B": ["2:45"],
+        "C": ["1:30"]
+      }
+    },
+    {
+      "id": "f_m06_wager",
+      "type": "testimony",
+      "source": "dunmore",
+      "variants": "all",
+      "text": "Bet young Pargeter five guineas the newfangled office line would fail inside the month. Collected yesterday at three o'clock, what?",
+      "cardText": "Dunmore bet 5 guineas the line would fail this month — and won yesterday.",
+      "clueTokens": ["5"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_m06_ned_line",
+      "suspect": "prentice",
+      "label": "What happened to the line?",
+      "aliases": ["the line", "what happened", "went dead", "the fault", "where were you", "đường dây", "chuyện gì"],
+      "answer": {
+        "A": "The line went dead at three, sir, and I stayed at my key the whole hour trying to raise the central office. Never left it, sir. Not once.",
+        "B": "The line went dead at three, sir, just after the Major sent his wire. He'd been lounging by the battery box, smoking, while I counted his words. Twenty-two words, sir, and he argued every one.",
+        "C": "The line went dead at one, sir — that's why nothing went out after. All in order otherwise, sir. Received, stop."
+      },
+      "reveals": ["f_m06_ned_story"],
+      "requires": []
+    },
+    {
+      "id": "t_m06_ned_major",
+      "suspect": "prentice",
+      "label": "Tell me about the Major.",
+      "aliases": ["the major", "dunmore", "major dunmore", "thiếu tá"],
+      "answer": {
+        "all": "Sends his sister in Bath a wire every week, sir, and argues the price of every word. Smokes at my counter, too, though there's a card says not to."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_m06_dunmore_why",
+      "suspect": "dunmore",
+      "label": "Why were you at the office?",
+      "aliases": ["why were you there", "the office", "your wire", "yesterday", "where were you", "bưu cục", "hôm qua"],
+      "answer": {
+        "A": "Sent my wire to my sister at a quarter to three, old chap. Lad was fidgeting at the window like a boy before a holiday. Came back at half past three to grumble — office shut, a card on the door, not a soul inside.",
+        "B": "Sent my wire to my sister at a quarter to three and never went near the instruments, what? Paid, and left. Dashed expensive, words.",
+        "C": "Sent my wire to my sister at half past one, old chap. The lad was asleep on his stool — had to rap the counter twice. Young men today, what?"
+      },
+      "reveals": ["f_m06_dunmore_story"],
+      "requires": []
+    },
+    {
+      "id": "t_m06_dunmore_wager",
+      "suspect": "dunmore",
+      "label": "Any wagers lately, Major?",
+      "aliases": ["wager", "bet", "gambling", "pargeter", "cá cược"],
+      "answer": {
+        "all": "Bet young Pargeter five guineas the newfangled office line would fail inside the month. Collected yesterday at three o'clock, what? Never bet against old-fashioned bad luck."
+      },
+      "reveals": ["f_m06_wager"],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_m06_ned_coat",
+      "suspect": "prentice",
+      "card": "f_m06_coat",
+      "variants": ["A"],
+      "pressure": 1,
+      "reaction": "That programme? Everyone's got one, sir — they hand them out in the street!",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_ned_lied",
+      "suspect": "prentice",
+      "card": "d_m06_ned_lied",
+      "variants": ["A"],
+      "pressure": 2,
+      "reaction": "I — I only went to the corner, sir. Only to see the band go by. Stop.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_ned_coat_herring",
+      "suspect": "prentice",
+      "card": "f_m06_coat",
+      "variants": ["B", "C"],
+      "pressure": 1,
+      "reaction": "A penny bun, sir. It's my tea. Is that against regulations too?",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_ned_forms",
+      "suspect": "prentice",
+      "card": "f_m06_forms",
+      "variants": ["C"],
+      "pressure": 1,
+      "reaction": "Those came in late, sir — all in a rush — all at once, sir…",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_ned_line",
+      "suspect": "prentice",
+      "card": "d_m06_line_lie",
+      "variants": ["C"],
+      "pressure": 2,
+      "reaction": "I only shut my eyes a minute, sir. A minute. And then it was half past two and the pile was…",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_dunmore_box",
+      "suspect": "dunmore",
+      "card": "f_m06_box",
+      "variants": ["B"],
+      "pressure": 1,
+      "reaction": "A farthing? Dash it, old chap, I haven't carried a farthing since Sandhurst.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_dunmore_lied",
+      "suspect": "dunmore",
+      "card": "d_m06_dunmore_lied",
+      "variants": ["B"],
+      "pressure": 2,
+      "reaction": "Very well, I leaned! A man may lean on a counter, what? Doesn't make him an electrician.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_m06_dunmore_wager_herring",
+      "suspect": "dunmore",
+      "card": "f_m06_wager",
+      "variants": ["A", "C"],
+      "pressure": 1,
+      "reaction": "A gentleman's wager, dash it! I won it fair — I never laid a finger on the dashed line.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_m06_ned_lied",
+      "pair": ["f_m06_ned_story", "f_m06_dunmore_story"],
+      "variants": ["A"],
+      "suspect": "prentice",
+      "result": "Ned says he never left his key — but at 3:30 the Major found the office shut and empty."
+    },
+    {
+      "id": "d_m06_holiday",
+      "pair": ["f_m06_coat", "f_m06_report"],
+      "variants": ["A"],
+      "suspect": "prentice",
+      "result": "The line died at 3:00 — the very minute the Lord Mayor's procession passed Fleet Street, with Ned's programme in his pocket."
+    },
+    {
+      "id": "d_m06_dunmore_lied",
+      "pair": ["f_m06_dunmore_story", "f_m06_ned_story"],
+      "variants": ["B"],
+      "suspect": "dunmore",
+      "result": "The Major says he never went near the instruments — Ned watched him lounging by the battery box."
+    },
+    {
+      "id": "d_m06_farthing",
+      "pair": ["f_m06_box", "f_m06_ned_story"],
+      "variants": ["B"],
+      "suspect": "dunmore",
+      "result": "A farthing across the battery terminals and cigar ash on the lid — right where the Major stood smoking before 3:00."
+    },
+    {
+      "id": "d_m06_line_lie",
+      "pair": ["f_m06_tape", "f_m06_ned_story"],
+      "variants": ["C"],
+      "suspect": "prentice",
+      "result": "Ned says the line died at 1:00 — the tape shows it working till 3:00. He simply stopped sending at 1:20."
+    },
+    {
+      "id": "d_m06_asleep",
+      "pair": ["f_m06_forms", "f_m06_dunmore_story"],
+      "variants": ["C"],
+      "suspect": "prentice",
+      "result": "Eleven forms unsent from 1:20 — and at 1:30 the Major found the clerk asleep on his stool."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_holiday", "text": "To slip out and see the Lord Mayor's Show" },
+      { "id": "m_wager", "text": "To win a bet that the line would fail" },
+      { "id": "m_backlog", "text": "To excuse a pile of unsent wires" },
+      { "id": "m_rival", "text": "To stop somebody else's telegram" }
+    ],
+    "methods": [
+      { "id": "x_twist", "text": "Twisted the line wires together at the wall" },
+      { "id": "x_farthing", "text": "Wedged a coin across the battery terminals" },
+      { "id": "x_screw", "text": "Loosened the line screw at the wall terminal" },
+      { "id": "x_cut", "text": "Cut the wire outside the window" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "prentice",
+      "motive": "m_holiday",
+      "method": "x_twist",
+      "weight": 1,
+      "proof": ["d_m06_ned_lied", "d_m06_holiday", "f_m06_coat"],
+      "confession": "Nineteen years, sir, and I'd never once seen the Lord Mayor's coach. Two twists of wire and a card on the door, and there it was, all gold, at the end of Fleet Street. I'm sorry, sir. It was worth it. Stop."
+    },
+    {
+      "id": "B",
+      "culprit": "dunmore",
+      "motive": "m_wager",
+      "method": "x_farthing",
+      "weight": 1,
+      "proof": ["d_m06_dunmore_lied", "d_m06_farthing", "f_m06_box"],
+      "confession": "Five guineas, Detective. Pargeter called the line 'the future' and me 'the past'. One farthing across the cells while the boy counted my words — the past won, what?"
+    },
+    {
+      "id": "C",
+      "culprit": "prentice",
+      "motive": "m_backlog",
+      "method": "x_screw",
+      "weight": 1,
+      "proof": ["d_m06_line_lie", "d_m06_asleep", "f_m06_forms"],
+      "confession": "Double shift, sir, and I fell asleep on my stool. Eleven wires piled up. At three I backed the screw off, so the line would take the blame. I'm the fastest key in the district, sir. I couldn't be the sleepiest."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "The Lord Mayor's procession was due past Fleet Street at three.", "cards": ["f_m06_coat"] },
+      { "text": "At three Ned twisted two line wires together at the wall, hung LINE DOWN on the door and ran to watch.", "cards": ["f_m06_terminal", "d_m06_holiday"] },
+      { "text": "The Major came back at half past three and found the office shut and empty.", "cards": ["f_m06_dunmore_story", "d_m06_ned_lied"] }
+    ],
+    "B": [
+      { "text": "The Major had bet five guineas that the office line would fail within the month.", "cards": ["f_m06_wager"] },
+      { "text": "While Ned counted the words of his wire, the Major lounged by the battery box, smoking.", "cards": ["f_m06_ned_story", "d_m06_dunmore_lied"] },
+      { "text": "He wedged a farthing across the terminals, and the line died at three. He collected the same afternoon.", "cards": ["f_m06_box", "d_m06_farthing"] }
+    ],
+    "C": [
+      { "text": "After a double shift Ned fell asleep on his stool; the Major found him so at half past one.", "cards": ["f_m06_dunmore_story", "d_m06_asleep"] },
+      { "text": "Eleven wires piled up unsent while the line worked perfectly.", "cards": ["f_m06_forms", "f_m06_tape"] },
+      { "text": "At three he loosened the line screw and swore the line had died at one.", "cards": ["f_m06_terminal", "d_m06_line_lie"] }
+    ]
+  },
+  "hattieOpener": "Telegraphy is a marvel: a man in London speaks, and a man in Bath hears him. Unless someone in between would rather he didn't."
+}

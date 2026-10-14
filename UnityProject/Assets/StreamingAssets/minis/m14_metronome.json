@@ -1,0 +1,352 @@
+{
+  "schema": 2,
+  "id": "m14_metronome",
+  "chapter": 0,
+  "order": 14,
+  "title": "The Stopped Metronome",
+  "free": true,
+  "daily": true,
+  "par": 10,
+  "difficulty": 2,
+  "maxAttempts": 1,
+  "tutorial": false,
+  "public": {
+    "headline": "MAESTRO'S METRONOME FALLS SILENT — REHEARSAL IN RUINS",
+    "summary": "On Monday 27 October 1890 the Gilded Lark's string rehearsal collapsed when the conductor's metronome stopped dead a quarter of an hour in. Someone had been at it.",
+    "briefing": [
+      "A stopped metronome, Detective. I'm told it's a tragedy in music circles.",
+      "The dressing room was empty from half past ten. Three people had cause to slip in before eleven: Tobias Reek the stagehand, Julian Ashby the conductor, and Rosa Delacroix of the second violins.",
+      "Mr Ashby wants a name. I suspect he'd prefer it wasn't his."
+    ]
+  },
+  "reports": ["f_report"],
+  "scenes": [
+    {
+      "id": "dressing_room",
+      "title": "The Dressing Room, the Gilded Lark",
+      "art": "scene_c02_dressing",
+      "ambience": "amb_dressing_candles",
+      "hotspots": [
+        { "id": "h_metronome", "kind": "evidence", "fact": "f_metronome", "shape": { "x": 0.275, "y": 0.34, "w": 0.05, "h": 0.1 } },
+        { "id": "h_stool", "kind": "evidence", "fact": "f_stool", "shape": { "x": 0.66, "y": 0.53, "w": 0.115, "h": 0.155 } },
+        { "id": "h_trinket", "kind": "evidence", "fact": "f_trinket", "shape": { "x": 0.0, "y": 0.55, "w": 0.07, "h": 0.1 } },
+        { "id": "h_mirror", "kind": "flavour", "text": "The mirror, ringed with candles. Everyone at the rehearsal checked their hair in it. Nobody checked the metronome.", "shape": { "x": 0.065, "y": 0.02, "w": 0.19, "h": 0.4 } },
+        { "id": "h_door", "kind": "flavour", "text": "The door to the backstage corridor. From the fly gallery above, you can see everyone who comes and goes.", "shape": { "x": 0.845, "y": 0.1, "w": 0.065, "h": 0.64 } },
+        { "id": "h_cat_rack", "kind": "inkwell", "text": "Inkwell peeks out from among the costumes, wearing a feather boa he did not ask for.", "overlay": "char_inkwell_peek", "shape": { "x": 0.42, "y": 0.4, "w": 0.06, "h": 0.12 } }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "reek",
+      "name": "Tobias Reek",
+      "age": 34,
+      "role": "stagehand at the Gilded Lark; mudlarked the Thames foreshore as a boy",
+      "portrait": "char_c02_reek",
+      "personality": "Wary, quick-eyed, proud of having pulled himself out of the mud. Knows every rope in the flies. Practical to a fault. Defensive about being thought a thief.",
+      "speechStyle": "Rough London speech, drops his h's now and then ('alf past'), short answers, calls the detective 'guv'.",
+      "coverStory": {
+        "A": "LIE: You were up in the flies from ten, rigging the backcloth, and never came down. (In truth at twenty to eleven a counterweight snapped with the backcloth half up; you ran down, took the brass sliding weight off the metronome to hang on the line, and left an off-cut of sash-line on the stool.)",
+        "B": "TRUE: You were up in the flies from ten, rigging the backcloth. From the fly gallery you saw Miss Rosa nip up the stairs at a quarter to eleven, music under her arm.",
+        "C": "TRUE: You were up in the flies from ten, rigging the backcloth, and never came down."
+      },
+      "tells": { "A": "You glance up at the flies whenever the metronome is mentioned." },
+      "deflectTopics": ["where you sleep some nights", "your old mudlark mates"],
+      "fallbackLines": [
+        "Dunno, guv.",
+        "Ropes I understand. Music, not so much.",
+        "I shift scenery, guv. I don't do riddles."
+      ],
+      "breakLine": {
+        "A": "Thirty foot o' canvas over the band's 'eads, guv! I grabbed the first bit o' brass I saw. Would you rather I'd let it drop?",
+        "B": "Alright! I kip in the scene dock some nights, guv, when the rent's late. Don't tell the guv'nor. That's all it is.",
+        "C": "Alright! I kip in the scene dock some nights, guv, when the rent's late. Don't tell the guv'nor. That's all it is."
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Julian Ashby",
+      "age": 46,
+      "role": "conductor and musical director of the Gilded Lark",
+      "portrait": "char_c02_ashby",
+      "personality": "Vain, charming, theatrical; treats every conversation as a performance he is conducting. Courts rich patrons shamelessly. Turns brittle and icy when his dignity is touched.",
+      "speechStyle": "Long elegant sentences full of musical terms (tempo, coda, presto). Calls the detective 'my dear Detective'. Grows clipped and quiet when cornered.",
+      "coverStory": {
+        "A": "TRUE: You came up at eleven precisely to begin. You have set the second violins a presto they call impossible.",
+        "B": "TRUE: You came up at eleven precisely to begin. You have set the second violins a presto they call impossible.",
+        "C": "LIE: You came up at eleven precisely to begin. (In truth you were in the dressing room at twenty to eleven, wound the metronome only a few turns so it would run down, and hid the key wrapped in Lady Ormsby's invitation in the trinket box — so rehearsal would collapse in time for her luncheon at noon.)"
+      },
+      "tells": { "C": "You check your pocket-watch whenever the time is mentioned." },
+      "deflectTopics": ["the theatre's accounts", "Lady Ormsby's generosity"],
+      "fallbackLines": [
+        "My dear Detective, that question has no tempo at all.",
+        "I conduct an orchestra, not a confessional.",
+        "Ask me something worth answering and I shall answer it beautifully."
+      ],
+      "breakLine": {
+        "A": "Very well — I set the presto a shade too fast on purpose, so the band always sounds breathless. It thrills the gallery. Every conductor arranges his effects.",
+        "B": "Very well — I set the presto a shade too fast on purpose, so the band always sounds breathless. It thrills the gallery. Every conductor arranges his effects.",
+        "C": "Lady Ormsby's luncheons begin at twelve precisely, my dear Detective, and her patronage pays for every music stand in the pit. A metronome may run down. A patron may not."
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Delacroix",
+      "age": 33,
+      "role": "second violin of the Gilded Lark orchestra",
+      "portrait": "char_c02_rosa",
+      "personality": "Proud, sharp-tongued and gifted; hides every soft feeling behind wit. Will not suffer a bad tempo in silence.",
+      "speechStyle": "Dry, cutting one-liners and musical jokes. Drops into a soft French phrase (mon Dieu, chérie) when rattled.",
+      "coverStory": {
+        "A": "TRUE: You were warming up in the band room from half past ten and came up at eleven with the others. At twenty to eleven you saw Reek come down from the flies, cursing a snapped counterweight.",
+        "B": "LIE: You were warming up in the band room from half past ten and came up at eleven with the others. (In truth you nipped up at a quarter to eleven and folded your second violin page — 'Presto!!' and your pencilled 'IMPOSSIBLE' — tight into the metronome's works as a protest.)",
+        "C": "TRUE: You were warming up in the band room from half past ten, but dashed up for your rosin at twenty to eleven and found Julian already in the dressing room, fiddling with the metronome — 'setting the tempo', he said."
+      },
+      "tells": { "B": "You hum the presto far too slowly whenever the tempo is mentioned." },
+      "deflectTopics": ["your wages", "what the second desk thinks of Julian"],
+      "fallbackLines": [
+        "Ask me something in tune, Detective.",
+        "Mon Dieu. Is that a question or a cough?",
+        "I play second violin. I am used to not being listened to."
+      ],
+      "breakLine": {
+        "A": "Très bien. The second desk has a book of Julian's worst tempos, with drawings. It is not a crime. It is scholarship.",
+        "B": "'Impossible' is not a confession, Detective, it is a review. I wrote it. I folded it. I would do it again.",
+        "C": "Très bien. The second desk has a book of Julian's worst tempos, with drawings. It is not a crime. It is scholarship."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_report", "type": "report", "source": "gully", "variants": "all", "required": true,
+      "text": "The dressing room was empty from half past ten. The string rehearsal began there at eleven; the metronome misbehaved from the start, and by a quarter past it had stopped dead and the players had fallen apart.",
+      "cardText": "Room empty from 10:30; rehearsal began at 11; metronome stopped dead at 11:15.",
+      "clueTokens": ["10:30", "11:15"]
+    },
+    {
+      "id": "f_metronome", "type": "evidence", "source": "h_metronome", "variants": "all", "required": true,
+      "variantText": {
+        "A": "The brass metronome under the plume. Its pendulum swings loose and useless — the brass sliding weight is gone.",
+        "B": "The brass metronome under the plume. Folded tight into the works: a page of music — the second violin part, 'Presto!!' in Ashby's hand, and beneath it, pencilled hard: 'IMPOSSIBLE'.",
+        "C": "The brass metronome under the plume. Nothing broken — the spring has simply run down, and the winding key is missing from its hook."
+      },
+      "variantCardText": {
+        "A": "Metronome: the brass sliding weight is missing.",
+        "B": "Wedged in the works: a second violin page — 'Presto!!' and, beneath, 'IMPOSSIBLE'.",
+        "C": "Metronome: simply run down; the winding key is missing."
+      },
+      "clueTokensByVariant": { "A": ["weight|quả nặng"], "B": ["Presto"], "C": ["key|chìa"] }
+    },
+    {
+      "id": "f_stool", "type": "evidence", "source": "h_stool", "variants": "all", "required": ["A"],
+      "variantText": {
+        "A": "On the velvet stool: a fresh off-cut of sash-line from the flies, and a smear of scene paint.",
+        "B": "A velvet stool with a lace cloth. Nothing of note.",
+        "C": "A velvet stool with a lace cloth. Nothing of note."
+      },
+      "variantCardText": {
+        "A": "Stool: a fresh off-cut of sash-line from the flies, and scene paint.",
+        "B": "Velvet stool: nothing of note.",
+        "C": "Velvet stool: nothing of note."
+      },
+      "clueTokensByVariant": { "A": ["sash|dây"], "B": [], "C": [] }
+    },
+    {
+      "id": "f_trinket", "type": "evidence", "source": "h_trinket", "variants": "all", "required": ["C"],
+      "variantText": {
+        "A": "The brass trinket box: hairpins, a thimble and a cough lozenge.",
+        "B": "The brass trinket box: hairpins, a thimble and a cough lozenge.",
+        "C": "In the brass trinket box: the metronome's winding key, wrapped in an invitation to Mr Ashby — 'Luncheon, twelve noon. Lady Ormsby.'"
+      },
+      "variantCardText": {
+        "A": "Trinket box: hairpins, a thimble, a lozenge.",
+        "B": "Trinket box: hairpins, a thimble, a lozenge.",
+        "C": "Trinket box: the winding key, wrapped in Lady Ormsby's invitation to Ashby — luncheon at 12."
+      },
+      "clueTokensByVariant": { "A": [], "B": [], "C": ["12", "Ormsby"] }
+    },
+    {
+      "id": "f_reek_alibi", "type": "testimony", "source": "reek", "variants": "all", "required": ["A"],
+      "text": "Up in the flies since ten, guv, riggin' the backcloth. Never came down.",
+      "cardText": "Reek: up in the flies from 10; never came down.",
+      "clueTokens": ["10"]
+    },
+    {
+      "id": "f_rosa_alibi", "type": "testimony", "source": "rosa", "variants": "all", "required": ["B"],
+      "variantText": {
+        "A": "In the band room warming up from half past ten. I came up at eleven with the others.",
+        "B": "In the band room warming up from half past ten. I came up at eleven with the others.",
+        "C": "In the band room from half past ten — but I dashed up for my rosin at twenty to eleven."
+      },
+      "variantCardText": {
+        "A": "Rosa: in the band room from 10:30; came up at 11 with the others.",
+        "B": "Rosa: in the band room from 10:30; came up at 11 with the others.",
+        "C": "Rosa: in the band room from 10:30, but dashed up for her rosin at 10:40."
+      },
+      "clueTokensByVariant": { "A": ["11"], "B": ["11"], "C": ["10:40"] }
+    },
+    {
+      "id": "f_ashby_alibi", "type": "testimony", "source": "ashby", "variants": "all", "required": ["C"],
+      "text": "I came up at eleven precisely to begin, my dear Detective. Punctuality is the courtesy of conductors.",
+      "cardText": "Ashby: came up at 11 precisely.",
+      "clueTokens": ["11"]
+    },
+    {
+      "id": "f_ashby_tempo", "type": "testimony", "source": "ashby", "variants": "all", "required": ["B"],
+      "text": "Presto, my dear Detective! The second violins call it impossible. Genius is never comfortable.",
+      "cardText": "Ashby set the second violins a presto they call impossible.",
+      "clueTokens": ["presto"]
+    },
+    {
+      "id": "f_rosa_saw_reek", "type": "testimony", "source": "rosa", "variants": ["A"], "required": ["A"],
+      "text": "Reek came down from the flies at twenty to eleven, cursing like a bargee — a counterweight had snapped with the backcloth half up.",
+      "cardText": "Rosa: Reek came down at 10:40, cursing a snapped counterweight.",
+      "clueTokens": ["10:40"]
+    },
+    {
+      "id": "f_reek_saw_rosa", "type": "testimony", "source": "reek", "variants": ["B"], "required": ["B"],
+      "text": "From the fly gallery I saw Miss Rosa nip up the stairs at a quarter to eleven, guv, music under 'er arm.",
+      "cardText": "Reek saw Rosa go up at 10:45 with her music.",
+      "clueTokens": ["10:45"]
+    },
+    {
+      "id": "f_rosa_saw_ashby", "type": "testimony", "source": "rosa", "variants": ["C"], "required": ["C"],
+      "text": "Julian was already in the dressing room at twenty to eleven, fiddling with the metronome — 'setting the tempo', he said.",
+      "cardText": "Rosa: Ashby was in the dressing room at 10:40, fiddling with the metronome.",
+      "clueTokens": ["10:40"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_re_where", "suspect": "reek", "label": "Where were you before eleven?",
+      "aliases": ["where were you", "before eleven", "this morning", "alibi", "ở đâu", "trước mười một giờ"],
+      "answer": { "all": "Up in the flies since ten, guv, riggin' the backcloth. Never came down." },
+      "reveals": ["f_reek_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_re_odd", "suspect": "reek", "label": "Notice anything odd this morning?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Nah, guv. Quiet mornin'. Too quiet.",
+        "B": "From the fly gallery I saw Miss Rosa nip up the stairs at a quarter to eleven, guv, music under 'er arm.",
+        "C": "Nah, guv. Quiet mornin'. Too quiet."
+      },
+      "reveals": { "A": [], "B": ["f_reek_saw_rosa"], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_as_where", "suspect": "ashby", "label": "Where were you before eleven?",
+      "aliases": ["where were you", "before eleven", "this morning", "alibi", "ở đâu", "trước mười một giờ"],
+      "answer": { "all": "I came up at eleven precisely to begin, my dear Detective. Punctuality is the courtesy of conductors." },
+      "reveals": ["f_ashby_alibi"],
+      "requires": []
+    },
+    {
+      "id": "t_as_tempo", "suspect": "ashby", "label": "About the tempo",
+      "aliases": ["tempo", "presto", "too fast", "the music", "nhịp", "tốc độ"],
+      "answer": { "all": "Presto, my dear Detective! The second violins call it impossible. Genius is never comfortable." },
+      "reveals": ["f_ashby_tempo"],
+      "requires": []
+    },
+    {
+      "id": "t_ro_where", "suspect": "rosa", "label": "Where were you before eleven?",
+      "aliases": ["where were you", "before eleven", "this morning", "alibi", "ở đâu", "trước mười một giờ"],
+      "answer": {
+        "A": "In the band room warming up from half past ten. I came up at eleven with the others, chérie.",
+        "B": "In the band room warming up from half past ten. I came up at eleven with the others, chérie.",
+        "C": "In the band room from half past ten — but I dashed up for my rosin at twenty to eleven and found Julian already here, fiddling with the metronome. 'Setting the tempo', he said."
+      },
+      "reveals": { "A": ["f_rosa_alibi"], "B": ["f_rosa_alibi"], "C": ["f_rosa_alibi", "f_rosa_saw_ashby"] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_odd", "suspect": "rosa", "label": "Notice anything odd this morning?",
+      "aliases": ["anything odd", "noticed anything", "strange", "who came", "có gì lạ", "để ý"],
+      "answer": {
+        "A": "Reek came down from the flies at twenty to eleven, cursing like a bargee — a counterweight had snapped with the backcloth half up.",
+        "B": "Nothing, chérie, except Julian's tempo, which is always odd.",
+        "C": "Nothing, chérie, except Julian's tempo, which is always odd."
+      },
+      "reveals": { "A": ["f_rosa_saw_reek"], "B": [], "C": [] },
+      "requires": []
+    },
+    {
+      "id": "t_ro_tempo", "suspect": "rosa", "label": "About the tempo",
+      "aliases": ["tempo", "presto", "too fast", "the music", "nhịp", "tốc độ"],
+      "answer": { "all": "Julian has set us a presto that would make a hummingbird faint. The second desk has opinions, Detective. Loud ones." },
+      "reveals": [],
+      "requires": []
+    }
+  ],
+  "triggers": [
+    { "id": "x_re_stool", "suspect": "reek", "card": "f_stool", "variants": ["A"], "pressure": 1, "reaction": "Sash-line gets everywhere in a theatre, guv.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_seen", "suspect": "reek", "card": "f_rosa_saw_reek", "variants": ["A"], "pressure": 1, "reaction": "Miss Rosa 'ears what she likes.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_down", "suspect": "reek", "card": "d_reek_down", "variants": ["A"], "pressure": 1, "reaction": "Thirty foot o' canvas over the band's 'eads, guv. I grabbed the first bit o' brass I saw.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_re_trinket_hint", "suspect": "reek", "card": "f_trinket", "variants": ["C"], "pressure": 0, "reaction": "Lady Ormsby's luncheon? Mr Ashby never misses one, guv. Free claret.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_page", "suspect": "rosa", "card": "f_metronome", "variants": ["B"], "pressure": 1, "reaction": "'Impossible' is not a confession, Detective. It is a review.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_seen", "suspect": "rosa", "card": "f_reek_saw_rosa", "variants": ["B"], "pressure": 1, "reaction": "Mon Dieu, I came up for my rosin.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_up", "suspect": "rosa", "card": "d_rosa_up", "variants": ["B"], "pressure": 1, "reaction": "Sixteen bars of that presto, chérie, and the second desk would have needed a doctor.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_ro_stool_hint", "suspect": "rosa", "card": "f_stool", "variants": ["A"], "pressure": 0, "reaction": "Sash-line? That's from the flies. Only Reek goes up there.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_page_hint", "suspect": "ashby", "card": "f_metronome", "variants": ["B"], "pressure": 0, "reaction": "The second violin part! Only the second desk would dare, my dear Detective.", "mood": "neutral", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_trinket", "suspect": "ashby", "card": "f_trinket", "variants": ["C"], "pressure": 1, "reaction": "An invitation is not a crime, my dear Detective.", "mood": "nervous", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_seen", "suspect": "ashby", "card": "f_rosa_saw_ashby", "variants": ["C"], "pressure": 1, "reaction": "I was setting the tempo. A conductor's privilege.", "mood": "angry", "reveals": [], "unlocksTopics": [] },
+    { "id": "x_as_early", "suspect": "ashby", "card": "d_ashby_early", "variants": ["C"], "pressure": 1, "reaction": "Lady Ormsby's luncheons begin at twelve precisely, my dear Detective. And her patronage pays for the music stands.", "mood": "nervous", "reveals": [], "unlocksTopics": [] }
+  ],
+  "deductions": [
+    { "id": "d_reek_down", "pair": ["f_reek_alibi", "f_rosa_saw_reek"], "variants": ["A"], "suspect": "reek", "result": "Reek swears he never came down from the flies — Rosa saw him come down at twenty to eleven, cursing a snapped counterweight." },
+    { "id": "d_weight_line", "pair": ["f_metronome", "f_stool"], "variants": ["A"], "suspect": "reek", "result": "The metronome's brass weight went to hold a snapped line in the flies — the fresh sash-line off-cut is right here." },
+    { "id": "d_rosa_up", "pair": ["f_rosa_alibi", "f_reek_saw_rosa"], "variants": ["B"], "suspect": "rosa", "result": "Rosa says she stayed in the band room until eleven — Reek saw her go up at a quarter to, music under her arm." },
+    { "id": "d_impossible", "pair": ["f_metronome", "f_ashby_tempo"], "variants": ["B"], "suspect": "rosa", "result": "A second violin page marked 'IMPOSSIBLE' jammed in the works — a protest against Ashby's presto from the second desk." },
+    { "id": "d_ashby_early", "pair": ["f_ashby_alibi", "f_rosa_saw_ashby"], "variants": ["C"], "suspect": "ashby", "result": "Ashby says he came up at eleven precisely — Rosa found him at the metronome at twenty to eleven." },
+    { "id": "d_luncheon", "pair": ["f_metronome", "f_trinket"], "variants": ["C"], "suspect": "ashby", "result": "The metronome was left to run down, and its key hidden in Ashby's invitation to luncheon at noon. Someone wanted rehearsal over by twelve." }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m_counterweight", "text": "To fix a falling scenery line in a hurry" },
+      { "id": "m_protest", "text": "To protest an impossible tempo" },
+      { "id": "m_luncheon", "text": "To end rehearsal in time for a luncheon" },
+      { "id": "m_spite", "text": "To embarrass the theatre manager" }
+    ],
+    "methods": [
+      { "id": "x_took_weight", "text": "Took the sliding weight off the pendulum" },
+      { "id": "x_wedged_page", "text": "Wedged a folded page into the works" },
+      { "id": "x_hid_key", "text": "Let it run down and hid the winding key" }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A", "culprit": "reek", "motive": "m_counterweight", "method": "x_took_weight", "weight": 1,
+      "proof": ["d_reek_down", "d_weight_line", "f_metronome"],
+      "confession": "Counterweight snapped with thirty foot o' backcloth 'alf up, guv. That little brass weight was just the right 'eft. Saved the band's 'eads, it did. Nobody thanks a stagehand."
+    },
+    {
+      "id": "B", "culprit": "rosa", "motive": "m_protest", "method": "x_wedged_page", "weight": 1,
+      "proof": ["d_rosa_up", "d_impossible", "f_metronome"],
+      "confession": "Sixteen bars of that presto and the second desk would have needed a doctor, Detective. I folded my opinion very small and gave it to the metronome. It agreed with me."
+    },
+    {
+      "id": "C", "culprit": "ashby", "motive": "m_luncheon", "method": "x_hid_key", "weight": 1,
+      "proof": ["d_ashby_early", "d_luncheon", "f_trinket"],
+      "confession": "Three turns of the key, my dear Detective, and fifteen minutes of tempo. Then silence, chaos, and a carriage to Lady Ormsby's by noon. Her patronage pays for every music stand in that pit."
+    }
+  ],
+  "reveal": {
+    "A": [
+      { "text": "At twenty to eleven a counterweight snapped in the flies with the backcloth half up.", "cards": ["f_rosa_saw_reek", "d_reek_down"] },
+      { "text": "Reek ran down, took the brass sliding weight off the metronome, and hung it on the line.", "cards": ["f_metronome"] },
+      { "text": "He left a fresh off-cut of sash-line on the stool on his way back up.", "cards": ["f_stool", "d_weight_line"] }
+    ],
+    "B": [
+      { "text": "Ashby had set the second violins a presto they called impossible.", "cards": ["f_ashby_tempo"] },
+      { "text": "At a quarter to eleven Rosa nipped upstairs with her music — Reek saw her from the fly gallery.", "cards": ["f_reek_saw_rosa", "d_rosa_up"] },
+      { "text": "She folded her page, 'IMPOSSIBLE' and all, tight into the metronome's works.", "cards": ["f_metronome", "d_impossible"] }
+    ],
+    "C": [
+      { "text": "Ashby had a luncheon with his richest patron at noon.", "cards": ["f_trinket"] },
+      { "text": "At twenty to eleven he wound the metronome only a few turns — Rosa found him 'setting the tempo'.", "cards": ["f_rosa_saw_ashby", "d_ashby_early"] },
+      { "text": "It ran down at a quarter past eleven, and the key lay hidden in Lady Ormsby's invitation.", "cards": ["f_metronome", "d_luncheon"] }
+    ]
+  },
+  "hattieOpener": "A metronome has no opinions, my dear. The people around it have nothing else."
+}
