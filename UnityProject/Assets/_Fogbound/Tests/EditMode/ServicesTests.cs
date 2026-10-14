@@ -173,7 +173,7 @@ namespace Fogbound.Tests.EditMode
         {
             var speech = new MockSpeech();
             Assert.IsFalse(speech.Available);
-            Assert.Throws<InvalidOperationException>(() => speech.Start("en", _ => { }, _ => { }));
+            Assert.Throws<InvalidOperationException>(() => speech.Start("en", _ => { }, _ => { }, _ => { }));
         }
 
         [Test]

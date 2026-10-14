@@ -170,6 +170,8 @@ namespace Fogbound.EditorTools
             Group(ui, column, stacked, SettingsRules.Hunches, "ui.settings.hunches", OnOff());
             Group(ui, column, stacked, SettingsRules.AccessibleFont, "ui.settings.accessibleFont", OnOff());
             Group(ui, column, stacked, SettingsRules.AiReplies, "ui.settings.aiReplies", OnOff());
+            var privacy = ui.Label("Privacy", column, "ui.settings.privacy", TextRole.Body, PaletteToken.Ink, 30, TextAlignmentOptions.Left);
+            UiFactory.Size(privacy, stacked ? 120 : 80);
             Group(ui, column, stacked, SettingsRules.Lang, "ui.settings.language", ("en", "ui.settings.lang.en"), ("vi", "ui.settings.lang.vi"));
         }
 

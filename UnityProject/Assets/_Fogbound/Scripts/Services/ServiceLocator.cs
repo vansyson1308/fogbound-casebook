@@ -66,7 +66,8 @@ namespace Fogbound.Services
             }
             var set = BuildMock(resolveCase);
             var actor = LiveActor(set.Player.Id);
-            return actor != null ? set with { Ai = actor } : set;
+            if (actor != null) set = set with { Ai = actor };
+            return set with { Speech = SpeechFactory.Create(set.Config, actor as ITranscriber) };
         }
 
         /// <summary>The proxy actor when one is configured (DevConfig in the Editor, proxyUrl in builds), else null.</summary>

@@ -32,6 +32,11 @@ namespace Fogbound.Runtime
         public ScreenCatalog Screens { get; set; }
         public SettingsData Settings => Save.Current.Settings;
 
+        /// <summary>Set when the player refuses the mic: the mic stays hidden for the rest of this app session.</summary>
+        public bool VoiceRefused { get; set; }
+
+        public bool VoiceAvailable => Services.Speech.Available && !VoiceRefused;
+
         /// <summary>The story case currently open, if any.</summary>
         public CaseController ActiveCase { get; private set; }
 

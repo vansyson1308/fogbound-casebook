@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Fogbound.Core;
+using Fogbound.Services;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -53,6 +54,9 @@ namespace Fogbound.Runtime
         private string _suspect;
         private bool _busy;
         private float _fogUntil;
+        private int _voiceAttempt;
+        private bool _listening;
+        private Color _micIdle;
 
         public string SuspectId => _suspect;
         public bool Busy => _busy;
@@ -61,16 +65,20 @@ namespace Fogbound.Runtime
         {
             _case = Context.ActiveCase;
             back.onClick.AddListener(Router.Pop);
-            send.onClick.AddListener(() => _ = SendLine());
+            send.onClick.AddListener(() => _ = SendLine(AskMode.Free));
             input.characterLimit = MaxLineChars;
-            input.onSubmit.AddListener(submitted => _ = SendLine());
+            input.onSubmit.AddListener(submitted => _ = SendLine(AskMode.Free));
             showCard.onClick.AddListener(OpenPicker);
             tea.onClick.AddListener(() =>
             {
                 if (_case.UseTea(_suspect).Ok) toast.Show(Context.Loc.Ui("ui.suspect.teaDone"));
             });
-            // Never show a dead mic: speech arrives with native plugins in M2.
-            mic.gameObject.SetActive(Context.Services.Speech.Available);
+            // Never show a dead mic: hidden when no recogniser exists or the player refused the microphone.
+            mic.gameObject.SetActive(Context.VoiceAvailable);
+            _micIdle = mic.targetGraphic.color;
+            var hold = mic.GetComponent<PressHold>();
+            hold.Pressed += StartVoice;
+            hold.Released += StopVoice;
             typing.SetActive(false);
             picker.Hide();
             consentPanel.SetActive(false);
@@ -110,7 +118,7 @@ namespace Fogbound.Runtime
 
         public void Present(string cardId) => _case.Present(_suspect, cardId);
 
-        public async Awaitable SendLine()
+        public async Awaitable SendLine(AskMode mode = AskMode.Free)
         {
             var line = (input.text ?? "").Trim();
             if (_busy || line.Length == 0) return;
@@ -123,7 +131,7 @@ namespace Fogbound.Runtime
             try
             {
                 var delay = UnityEngine.Random.Range(0.6f, 1.2f);
-                var r = await _case.AskFree(_suspect, line, AskMode.Free, delay, destroyCancellationToken, EnsureConsent);
+                var r = await _case.AskFree(_suspect, line, mode, delay, destroyCancellationToken, EnsureConsent);
                 if (r.Ok && r.NeedsActor)
                 {
                     // Consent declined: nothing was sent or charged; keep the line for a chip or a later try.
@@ -151,6 +159,73 @@ namespace Fogbound.Runtime
                 }
             }
             Refresh(rebuildLog: true);
+        }
+
+        // ---------- voice (push to talk) ----------
+
+        /// <summary>Mic pressed: partial transcripts stream into the input field.</summary>
+        public void StartVoice()
+        {
+            if (_busy || _listening || !input.interactable || !Context.VoiceAvailable) return;
+            var attempt = ++_voiceAttempt;
+            SetListening(true);
+            input.text = "";
+            placeholder.text = Context.Loc.Ui("ui.voice.listening");
+            Context.Services.Speech.Start(Context.Loc.Lang,
+                partial => { if (attempt == _voiceAttempt && this != null) input.text = partial; },
+                final => OnVoiceFinal(attempt, final),
+                code => OnVoiceError(attempt, code));
+        }
+
+        /// <summary>Mic released: the recogniser finishes and delivers the final transcript.</summary>
+        public void StopVoice()
+        {
+            if (!_listening) return;
+            Context.Services.Speech.Stop();
+        }
+
+        private void OnVoiceFinal(int attempt, string text)
+        {
+            if (attempt != _voiceAttempt || this == null || !_listening) return;
+            SetListening(false);
+            placeholder.text = Context.Loc.Ui("ui.suspect.placeholder");
+            var line = (text ?? "").Trim();
+            if (line.Length == 0)
+            {
+                OnVoiceError(attempt, SpeechErrors.NoMatch);
+                return;
+            }
+            input.text = line;
+            Context.Services.Analytics.Event("voice_used", new System.Collections.Generic.Dictionary<string, object>
+            {
+                ["lang"] = Context.Loc.Lang,
+                ["chars"] = line.Length,
+            });
+            _ = SendLine(AskMode.Voice);
+        }
+
+        private void OnVoiceError(int attempt, string code)
+        {
+            if (attempt != _voiceAttempt || this == null) return;
+            SetListening(false);
+            placeholder.text = Context.Loc.Ui("ui.suspect.placeholder");
+            Context.Services.Analytics.Event("voice_unavailable", new System.Collections.Generic.Dictionary<string, object> { ["reason"] = code });
+            if (SpeechErrors.HidesMic(code))
+            {
+                // One-time tip for the session: the keyboard's own dictation still works.
+                Context.VoiceRefused = true;
+                mic.gameObject.SetActive(false);
+                toast.Show(Context.Loc.Ui("ui.voice.tip"), 5f);
+            }
+            else toast.Show(Context.Loc.Ui("ui.voice.retry"));
+        }
+
+        public bool Listening => _listening;
+
+        private void SetListening(bool on)
+        {
+            _listening = on;
+            mic.targetGraphic.color = on ? Context.Theme.gaslight : _micIdle;
         }
 
         /// <summary>
@@ -240,6 +315,7 @@ namespace Fogbound.Runtime
             var fog = Time.unscaledTime < _fogUntil;
             input.interactable = open && !fog;
             send.interactable = open && !fog;
+            mic.interactable = open && !fog;
             showCard.interactable = open;
         }
 

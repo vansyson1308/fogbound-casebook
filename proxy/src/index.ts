@@ -145,6 +145,8 @@ async function turn(req: Request, env: Env, ctx: ExecutionContext, deviceId: str
   return json(final, 200, { "x-model": modelUsed });
 }
 
+const STT_MAX_BYTES = 1_000_000;
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
@@ -180,6 +182,9 @@ export default {
 
     if (url.pathname === "/v1/stt") {
       if (!env.DEEPGRAM_API_KEY) return json({ error: "stt disabled" }, 503);
+      // 15 s of 16 kHz mono PCM is ~480 KB; refuse anything far beyond a single spoken question.
+      const length = Number(req.headers.get("content-length") ?? "0");
+      if (!(length > 0) || length > STT_MAX_BYTES) return json({ error: "audio too large" }, 413);
       const lang = (url.searchParams.get("lang") ?? "en").split("-")[0];
       const r = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&language=${encodeURIComponent(lang)}&smart_format=true`, {
         method: "POST",

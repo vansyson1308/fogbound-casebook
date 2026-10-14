@@ -568,6 +568,7 @@ namespace Fogbound.EditorTools
             var input = ui.Input("Input", inputRow, null, 34);
             UiFactory.Size(input, 110, 1, 0);
             var mic = ui.IconButton("Mic", inputRow, UiFactory.Sprite(Ui("ui_icon_mic")), null, 110, PaletteToken.Ink, PaletteToken.Mist);
+            mic.gameObject.AddComponent<PressHold>();
             var show = ui.IconButton("ShowCard", inputRow, UiFactory.Sprite(Ui("ui_icon_casebook")), "ui.suspect.show", 110, PaletteToken.Ink, PaletteToken.Mist);
             var send = ui.Button("Send", inputRow, "ui.suspect.send", 110, TextRole.Body, 34, PaletteToken.Gaslight);
             UiFactory.Size(send, 110, 0, 170);

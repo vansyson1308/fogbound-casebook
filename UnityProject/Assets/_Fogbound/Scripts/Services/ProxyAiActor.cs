@@ -17,7 +17,7 @@ namespace Fogbound.Services
     /// model. Short-lived bearer tokens from /v1/session; 12 s timeout; one retry on 429/5xx; a proxy fallback reply
     /// (source = fallback) is surfaced as <see cref="ActorUnavailableException"/> so the player is not charged.
     /// </summary>
-    public sealed class ProxyAiActor : IAiActor, IRemoteActor
+    public sealed class ProxyAiActor : IAiActor, IRemoteActor, ITranscriber
     {
         public const int TimeoutSeconds = 12;
         private const int RetryDelayMs = 600;
@@ -78,6 +78,16 @@ namespace Fogbound.Services
             if (code != 200) Debug.LogWarning($"[ai] report failed: {code}");
         }
 
+        /// <summary>Cloud STT fallback: one WAV → /v1/stt → transcript.</summary>
+        public async Task<string> Transcribe(byte[] wav, string locale, CancellationToken ct)
+        {
+            if (!Enabled) throw new ActorUnavailableException("disabled");
+            await EnsureToken(ct);
+            var (code, text) = await Post("/v1/stt?lang=" + UnityWebRequest.EscapeURL(locale), wav, "audio/wav", _token, ct);
+            if (code != 200) throw new ActorUnavailableException(code == 0 ? "network" : $"stt_{code}");
+            return (string?)JObject.Parse(text)["text"] ?? "";
+        }
+
         /// <summary>Proxy response → reply; a proxy fallback (source = fallback) becomes ActorUnavailableException.</summary>
         public static SuspectReply Parse(string text)
         {
@@ -114,15 +124,18 @@ namespace Fogbound.Services
         }
 
         /// <summary>Returns (status, body); status 0 means no response (offline, DNS, timeout).</summary>
-        private async Task<(long code, string body)> Post(string path, string json, string? bearer, CancellationToken ct)
+        private Task<(long code, string body)> Post(string path, string json, string? bearer, CancellationToken ct) =>
+            Post(path, Encoding.UTF8.GetBytes(json), "application/json", bearer, ct);
+
+        private async Task<(long code, string body)> Post(string path, byte[] payload, string contentType, string? bearer, CancellationToken ct)
         {
             using var req = new UnityWebRequest(_baseUrl + path, UnityWebRequest.kHttpVerbPOST)
             {
-                uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json)),
+                uploadHandler = new UploadHandlerRaw(payload),
                 downloadHandler = new DownloadHandlerBuffer(),
                 timeout = TimeoutSeconds,
             };
-            req.SetRequestHeader("Content-Type", "application/json");
+            req.SetRequestHeader("Content-Type", contentType);
             if (bearer != null) req.SetRequestHeader("Authorization", "Bearer " + bearer);
             using (ct.Register(req.Abort))
                 await req.SendWebRequest();

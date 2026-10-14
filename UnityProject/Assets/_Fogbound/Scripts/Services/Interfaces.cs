@@ -13,7 +13,12 @@ namespace Fogbound.Services
 
     public interface IAiActor { Task<SuspectReply> Ask(SuspectAsk req, CancellationToken ct); bool Enabled { get; } }
 
-    public interface ISpeech { bool Available { get; } void Start(string lang, Action<string> partial, Action<string> final); void Stop(); }
+    /// <summary>
+    /// Push-to-talk recognition. <c>lang</c> is a game language ("en", "vi"); callbacks arrive on the main thread.
+    /// Exactly one of <c>final</c> / <c>error</c> ends each <see cref="Start"/>; error codes are
+    /// <see cref="SpeechErrors"/> values.
+    /// </summary>
+    public interface ISpeech { bool Available { get; } void Start(string lang, Action<string> partial, Action<string> final, Action<string> error); void Stop(); }
 
     public interface IPurchases { Task<IReadOnlyList<Product>> Catalog(); Task<PurchaseResult> Buy(string id); Task<IReadOnlyList<string>> Owned(); }
 

@@ -12,7 +12,7 @@ namespace Fogbound.Services
     {
         public bool Available => false;
 
-        public void Start(string lang, Action<string> partial, Action<string> final) =>
+        public void Start(string lang, Action<string> partial, Action<string> final, Action<string> error) =>
             throw new InvalidOperationException("Speech is unavailable; check ISpeech.Available before showing the mic.");
 
         public void Stop() { }
