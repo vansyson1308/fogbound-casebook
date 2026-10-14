@@ -120,7 +120,9 @@ async function turn(req: Request, env: Env, ctx: ExecutionContext, deviceId: str
     usd = r.usd;
     if (r.problem) problem = r.problem;
     else reply = validateReply(r.raw, a);
-  } catch {
+  } catch (e) {
+    // Status + error class only: never log request text or keys.
+    console.warn("model_error", (e as { status?: number }).status ?? "", (e as Error).name);
     problem = "model_error";
     if (env.OPENAI_API_KEY) {
       try {
@@ -142,7 +144,7 @@ async function turn(req: Request, env: Env, ctx: ExecutionContext, deviceId: str
     const device = await hmac(env.SESSION_SECRET, deviceId);
     await env.KV.put(`log:${Date.now()}:${device}`, JSON.stringify({ sessionId: a.sessionId, caseId: a.caseId, suspectId: a.suspectId, q: a.line, r: final, model: modelUsed, usd }), { expirationTtl: 30 * 86400 });
   })());
-  return json(final, 200, { "x-model": modelUsed });
+  return json(final, 200, { "x-model": modelUsed, "x-cost-usd": usd.toFixed(6) });
 }
 
 const STT_MAX_BYTES = 1_000_000;
