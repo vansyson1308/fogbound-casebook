@@ -195,7 +195,11 @@ namespace Fogbound.EditorTools
             title.fontSizeMax = 48;
             UiFactory.Size(title, -1, 1, 0);
             var questions = ui.Text("Questions", bar.transform, TextRole.Card, PaletteToken.Gaslight, 30, TextAlignmentOptions.Center, "Questions 0 / 22", "question counter");
-            UiFactory.Size(questions, -1, 0, 230);
+            questions.enableAutoSizing = true;
+            questions.fontSizeMin = 18;
+            questions.fontSizeMax = 30;
+            questions.textWrappingMode = TextWrappingModes.NoWrap;
+            UiFactory.Size(questions, -1, 0, 300);
             var hint = ui.Image("Hint", bar.transform, UiFactory.Sprite(Chars("char_hattie_neutral")));
             hint.preserveAspect = true;
             hint.raycastTarget = true;
@@ -254,7 +258,7 @@ namespace Fogbound.EditorTools
             UiFactory.Stretch(accuseLabel.rectTransform);
 
             var hattie = Bubble(ui, safe, "char_hattie_smile", TabBar + 20);
-            var toast = ToastStrip(ui, safe, TopBar + 10);
+            var toast = ToastStrip(ui, safe, TopBar + 140); // below the scene bar / board help line
             var pointer = ui.Image("Pointer", safe, UiFactory.Sprite(Ui("ui_pin")));
             pointer.preserveAspect = true;
             pointer.rectTransform.sizeDelta = new Vector2(110, 110);

@@ -116,14 +116,16 @@ namespace Fogbound.Core
             }
             else if (trigger != null)
             {
-                // Same card again: the reaction replays, nothing new happens.
+                // DECISION: the same card again replays the reaction but adds no Pressure; it still costs 1 Patience
+                // and counts toward par, like any presentation.
                 answerText = trigger.Reaction;
                 answerKey = StringKeys.TriggerReaction(trigger.Id);
                 mood = trigger.Mood;
             }
             else if (deduction != null && deduction.Suspect == suspect && !s.Confronted.Contains(cardId))
             {
-                // Design Bible §2.2: confronting a suspect with a deduction about them raises Pressure.
+                // DECISION (Design Bible §2.2): confronting a suspect with a deduction about them raises Pressure once,
+                // even when the content has no explicit trigger for that deduction.
                 answerText = FallbackLine(suspect, out answerKey);
                 mood = Moods.Nervous;
                 pressureDelta = 1;

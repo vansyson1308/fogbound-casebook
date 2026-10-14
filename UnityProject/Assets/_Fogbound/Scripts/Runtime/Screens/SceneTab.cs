@@ -55,6 +55,10 @@ namespace Fogbound.Runtime
         private readonly Dictionary<string, Button> _hotspots = new Dictionary<string, Button>();
 
         private CaseController Case => _screen.Case;
+
+        public RectTransform SceneRoot => sceneRoot;
+        public ScrollRect ScrollView => scroll;
+        public string CurrentSceneId => Data.Scenes[_sceneIndex].Id;
         private CaseData Data => Case.Data;
 
         public void Bind(CaseScreen screen, GameContext ctx)

@@ -42,6 +42,9 @@ namespace Fogbound.EditorTools
                 : ui.Text("Title", bar, TextRole.Title, PaletteToken.Ink, 64, TextAlignmentOptions.Left, "Title", "title");
             title.textWrappingMode = TextWrappingModes.NoWrap;
             title.overflowMode = TextOverflowModes.Ellipsis;
+            title.enableAutoSizing = true;
+            title.fontSizeMin = 30;
+            title.fontSizeMax = 64;
             UiFactory.Size(title, -1, 1, 0);
             return (bar, back, title);
         }
@@ -49,9 +52,20 @@ namespace Fogbound.EditorTools
         /// <summary>Row card: frame, icon, text, star, "new" badge, selection outline.</summary>
         public static CardView CardRow(UiFactory ui, Transform parent, string name = "CardRowTemplate", float height = 210)
         {
-            var root = ui.Image(name, parent, UiFactory.Sprite(Ui("ui_card_frame_evidence")));
-            root.type = Image.Type.Sliced;
+            var root = ui.Image(name, parent, UiFactory.Sprite(Ui("ui_paper_tile")), PaletteToken.Parchment);
+            root.type = Image.Type.Tiled;
             root.raycastTarget = true;
+            var rowOutline = root.gameObject.AddComponent<Outline>();
+            rowOutline.effectColor = ui.Theme.brass;
+            rowOutline.effectDistance = new Vector2(2, -2);
+            // No ThemedImage: CardView colours the band by card type on Bind.
+            var band = ui.Image("Band", root.transform);
+            band.color = ui.Theme.brass;
+            var brt = band.rectTransform;
+            brt.anchorMin = Vector2.zero;
+            brt.anchorMax = new Vector2(0, 1);
+            brt.pivot = new Vector2(0, 0.5f);
+            brt.sizeDelta = new Vector2(18, 0);
             UiFactory.Size(root, height);
             var view = root.gameObject.AddComponent<CardView>();
             var button = root.gameObject.AddComponent<Button>();
@@ -96,6 +110,7 @@ namespace Fogbound.EditorTools
             selected.gameObject.SetActive(false);
 
             Wire(view, root, icon, text, button, starButton, star, badge.gameObject, selected.gameObject);
+            view.band = band;
             return view;
         }
 

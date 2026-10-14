@@ -1,13 +1,14 @@
-# STATUS (updated 2026-10-14 20:35)
-Current milestone: M1 — step 0/11 (Core: CaseSession, tests first)
-Next action: write Core tests for CaseSession (AskTopic, Present → Pressure/break, Link, UseTea/rescue, Accuse bundle + feedback, scoring), then implement; then IntentMatcher/ReplyValidator/SafetyFilter/HintEngine/Scoring and the A/B/C playthrough tests.
-Milestones: M0 DONE · M1 TODO · M2 TODO · M3 TODO · M4 TODO · M5 TODO
+# STATUS (updated 2026-10-14 21:25)
+Current milestone: M2 — step 1/9 (proxy review + client UgsAiActor)
+Next action: review proxy/src against Design Bible §5.5–5.6; write ProxyAiActor (Services) + ReplyCache (Core) + consent sheet + report flow; owner deploys the proxy (see BLOCKED).
+Milestones: M0 DONE · M1 DONE · M2 IN PROGRESS · M3 TODO · M4 TODO · M5 TODO
 
 How to work here (learned in M0):
 - Unity MCP: use the official server (`mcp__unity-official__Unity_RunCommand` / `Unity_GetConsoleLogs`). CoplayDev "MCP for Unity" did not connect; not needed.
 - After C# edits: `AssetDatabase.Refresh()` via RunCommand, wait ~75 s (domain reload ≈ 60 s), grep `%LOCALAPPDATA%/Unity/Editor/Editor.log` for `error CS|warning CS`. "Unity not detected" right after a refresh = reload in progress; wait and retry.
 - Tests: `Fogbound.EditorTools.TestRunnerBridge.RunEditMode()` (synchronous) / `RunPlayMode()` (async) → read `UnityProject/Logs/tests/{EditMode,PlayMode}.txt`. Clear the console with `ConsoleUtil.Clear()`.
-- Screens/Boot are generated: edit `Scripts/Editor/M0ScreenBuilder.cs` (+ `UiFactory`) and run `M0ScreenBuilder.BuildAll()`; screenshots: `ScreenCaptureTool.CaptureM0()` → `docs/reports/M0/*.jpg`.
+- Screens/Boot are generated: edit `Scripts/Editor/M1ScreenBuilder.cs` / `M1Widgets.cs` / `M0ScreenBuilder.cs` (+ `UiFactory`) and run `Fogbound.EditorTools.M1ScreenBuilder.BuildAll()` (rebuilds every screen, the catalogs and Boot). M0 screenshots: `ScreenCaptureTool.CaptureM0()`; M1 screenshots come from the PlayMode playthrough test (`docs/reports/M1`).
+- PlayMode tests may pre-install services (`ServiceLocator.Install`) before loading Boot; Bootstrapper uses them.
 - After `content/` changes: `python tools/validate_cases.py --strings content/strings`, `python tools/sync_content.py`, then `LocalizationSetup.SetupAndImport()`.
 - Active build target is now **Android** (switched by the APK build).
 
@@ -25,7 +26,7 @@ Decisions this session (details in docs/reports/M0-report.md):
 - SVG sources moved to art_source/ui_svg.
 
 Known issues:
-- 16 hotspots in c01_clockmaker.json have placeholder coordinates (fix in M1 with the hotspot tool).
+- Transcript search / "Pin this line" (Design Bible §2.4) and Casebook card detail view not built yet (planned with M2).
 - Player builds include com.unity.ai.inference (Sentis, ~20 MB shaders + DirectML.dll), com.unity.pipeline (exp), com.unity.microsoft.gdk — strip before M4 store builds (install budget ≤ 120 MB).
 - No vi string table for c01_clockmaker yet (M3).
 - bundleVersion 1.0 (set version scheme in M4).

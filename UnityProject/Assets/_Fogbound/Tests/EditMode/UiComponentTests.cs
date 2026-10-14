@@ -109,6 +109,14 @@ namespace Fogbound.Tests.EditMode
         }
 
         [Test]
+        public void Should_EmitTopLeftShape_When_PlacingHotspot()
+        {
+            // Anchors (bottom-left origin) 0.1..0.4 × 0.2..0.5 are the JSON shape x .1, y .5, w .3, h .3 (top-left origin),
+            // the exact inverse of how SceneTab anchors hotspot buttons.
+            Assert.AreEqual("{\"x\": 0.1, \"y\": 0.5, \"w\": 0.3, \"h\": 0.3}", HotspotPlacementTool.ShapeJson(new Vector2(0.1f, 0.2f), new Vector2(0.4f, 0.5f)));
+        }
+
+        [Test]
         public void Should_MatchCorePalette_When_ThemeCreated()
         {
             var theme = ScriptableObject.CreateInstance<FogboundTheme>();

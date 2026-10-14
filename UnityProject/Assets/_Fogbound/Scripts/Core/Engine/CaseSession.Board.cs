@@ -35,6 +35,8 @@ namespace Fogbound.Core
 
         /// <summary>
         /// A hint at <paramref name="tier"/>: 1 nudge, 2 pointer, 3 reveal (does it for you). Every hint costs score.
+        /// DECISION: tier 3 hands over the next card directly (no Patience spent) or makes the deduction; each call,
+        /// whatever its tier, counts as one hint (−5).
         /// </summary>
         public HintResult Hint(int tier)
         {

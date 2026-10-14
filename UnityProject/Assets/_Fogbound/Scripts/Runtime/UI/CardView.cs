@@ -17,6 +17,8 @@ namespace Fogbound.Runtime
         public Image starIcon;
         public GameObject newBadge;
         public GameObject selected;
+        [Tooltip("Row cards: a coloured strip by type instead of the ornate frame.")]
+        public Image band;
 
         [Header("Frames by type")]
         public Sprite evidenceFrame;
@@ -30,13 +32,15 @@ namespace Fogbound.Runtime
         {
             CardId = info.Id;
             name = info.Id;
-            frame.sprite = info.Type switch
-            {
-                CardTypes.Testimony => testimonyFrame,
-                CardTypes.Deduction => deductionFrame,
-                CardTypes.Report => reportFrame,
-                _ => evidenceFrame,
-            };
+            if (band != null) band.color = TypeColor(ctx.Theme, info.Type);
+            else
+                frame.sprite = info.Type switch
+                {
+                    CardTypes.Testimony => testimonyFrame,
+                    CardTypes.Deduction => deductionFrame,
+                    CardTypes.Report => reportFrame,
+                    _ => evidenceFrame,
+                };
             text.text = CardText(ctx, caseId, info);
             var sprite = info.Icon != null ? ctx.Art.Icon(info.Icon) : PortraitFor(ctx, info);
             icon.sprite = sprite;
@@ -60,6 +64,15 @@ namespace Fogbound.Runtime
         {
             if (selected != null) selected.SetActive(on);
         }
+
+        /// <summary>Type colour (never the only cue: the Casebook also groups cards under type headings).</summary>
+        public static Color TypeColor(FogboundTheme theme, string type) => type switch
+        {
+            CardTypes.Testimony => theme.moss,
+            CardTypes.Deduction => theme.gaslight,
+            CardTypes.Report => theme.fog,
+            _ => theme.brass,
+        };
 
         /// <summary>Localized card text: case table for facts/deductions, UI template for synthetic cards.</summary>
         public static string CardText(GameContext ctx, string caseId, CardInfo info)
