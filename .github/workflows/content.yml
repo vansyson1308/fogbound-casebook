@@ -18,12 +18,15 @@ jobs:
           PY
   core:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('UnityProject/Assets/_Fogbound/Scripts/Core/**/*.cs') != '' }}
     steps:
       - uses: actions/checkout@v4
+      - id: has_core
+        run: echo "found=$(ls UnityProject/Assets/_Fogbound/Scripts/Core/*.cs 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@v4
+        if: steps.has_core.outputs.found != '0'
         with: { dotnet-version: "8.0.x" }
       - run: dotnet test tools/core.csproj
+        if: steps.has_core.outputs.found != '0'
   # Unity EditMode/PlayMode via GameCI: add UNITY_LICENSE/UNITY_EMAIL/UNITY_PASSWORD secrets, then uncomment (docs/research/02-unity-stack.md §9).
   # unity-tests:
   #   runs-on: ubuntu-latest
