@@ -1,0 +1,1440 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: s01_christmas Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: s01_christmas
+  m_TableCollectionNameGuidString: c78552d934472ec41a83b9bc0221b00d
+  m_Entries:
+  - m_Id: 778993664
+    m_Key: case.s01_christmas.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131008
+    m_Key: case.s01_christmas.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131009
+    m_Key: case.s01_christmas.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131010
+    m_Key: case.s01_christmas.briefing.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131011
+    m_Key: case.s01_christmas.briefing.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131012
+    m_Key: case.s01_christmas.briefing.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131013
+    m_Key: case.s01_christmas.hattieOpener
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131014
+    m_Key: scene.study.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131015
+    m_Key: hotspot.study.h_typewriter.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131016
+    m_Key: hotspot.study.h_teapot.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131017
+    m_Key: hotspot.study.h_caseboard.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131018
+    m_Key: hotspot.study.h_streetlamp.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131019
+    m_Key: hotspot.study.h_holly.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131020
+    m_Key: hotspot.study.h_cat_study.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131021
+    m_Key: scene.kitchen.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131022
+    m_Key: hotspot.kitchen.h_chronometer.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131023
+    m_Key: hotspot.kitchen.h_stove.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131024
+    m_Key: hotspot.kitchen.h_shawl.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131025
+    m_Key: hotspot.kitchen.h_kitchen_window.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131026
+    m_Key: hotspot.kitchen.h_cat_kitchen.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131027
+    m_Key: suspect.crumb.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131028
+    m_Key: suspect.crumb.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131029
+    m_Key: suspect.crumb.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131030
+    m_Key: suspect.crumb.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131031
+    m_Key: suspect.crumb.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131032
+    m_Key: suspect.crumb.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131033
+    m_Key: suspect.crumb.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131034
+    m_Key: suspect.crumb.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131035
+    m_Key: suspect.mallow.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131036
+    m_Key: suspect.mallow.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131037
+    m_Key: suspect.mallow.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131038
+    m_Key: suspect.mallow.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131039
+    m_Key: suspect.mallow.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131040
+    m_Key: suspect.mallow.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131041
+    m_Key: suspect.mallow.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131042
+    m_Key: suspect.mallow.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131043
+    m_Key: suspect.honora.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131044
+    m_Key: suspect.honora.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131045
+    m_Key: suspect.honora.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131046
+    m_Key: suspect.honora.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131047
+    m_Key: suspect.honora.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131048
+    m_Key: suspect.honora.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131049
+    m_Key: suspect.honora.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131050
+    m_Key: suspect.honora.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131051
+    m_Key: suspect.kit.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131052
+    m_Key: suspect.kit.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131053
+    m_Key: suspect.kit.fallback.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131054
+    m_Key: suspect.kit.fallback.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131055
+    m_Key: suspect.kit.fallback.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131056
+    m_Key: suspect.kit.break.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131057
+    m_Key: suspect.kit.break.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131058
+    m_Key: suspect.kit.break.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131059
+    m_Key: fact.f_cause.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131060
+    m_Key: fact.f_cause.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131061
+    m_Key: fact.f_collapse.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131062
+    m_Key: fact.f_collapse.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131063
+    m_Key: fact.f_speech.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131064
+    m_Key: fact.f_speech.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131065
+    m_Key: fact.f_test.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131066
+    m_Key: fact.f_test.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131067
+    m_Key: fact.f_test.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131068
+    m_Key: fact.f_test.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131069
+    m_Key: fact.f_test.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131070
+    m_Key: fact.f_test.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131071
+    m_Key: fact.f_cup.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131072
+    m_Key: fact.f_cup.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131073
+    m_Key: fact.f_cup.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131074
+    m_Key: fact.f_cup.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131075
+    m_Key: fact.f_cup.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131076
+    m_Key: fact.f_cup.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131077
+    m_Key: fact.f_plate.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131078
+    m_Key: fact.f_plate.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131079
+    m_Key: fact.f_plate.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131080
+    m_Key: fact.f_plate.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131081
+    m_Key: fact.f_plate.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131082
+    m_Key: fact.f_plate.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131083
+    m_Key: fact.f_glass.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131084
+    m_Key: fact.f_glass.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131085
+    m_Key: fact.f_glass.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131086
+    m_Key: fact.f_glass.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131087
+    m_Key: fact.f_glass.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131088
+    m_Key: fact.f_glass.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131089
+    m_Key: fact.f_coat.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131090
+    m_Key: fact.f_coat.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131091
+    m_Key: fact.f_coat.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131092
+    m_Key: fact.f_coat.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131093
+    m_Key: fact.f_coat.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131094
+    m_Key: fact.f_coat.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131095
+    m_Key: fact.f_carols.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131096
+    m_Key: fact.f_carols.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131097
+    m_Key: fact.f_carols.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131098
+    m_Key: fact.f_carols.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131099
+    m_Key: fact.f_carols.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131100
+    m_Key: fact.f_carols.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131101
+    m_Key: fact.f_scuttle.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131102
+    m_Key: fact.f_scuttle.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131103
+    m_Key: fact.f_scuttle.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131104
+    m_Key: fact.f_scuttle.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131105
+    m_Key: fact.f_scuttle.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131106
+    m_Key: fact.f_scuttle.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131107
+    m_Key: fact.f_manuscript.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131108
+    m_Key: fact.f_manuscript.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131109
+    m_Key: fact.f_tin.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131110
+    m_Key: fact.f_tin.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131111
+    m_Key: fact.f_tin.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131112
+    m_Key: fact.f_tin.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131113
+    m_Key: fact.f_tin.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131114
+    m_Key: fact.f_tin.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131115
+    m_Key: fact.f_board.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131116
+    m_Key: fact.f_board.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131117
+    m_Key: fact.f_board.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131118
+    m_Key: fact.f_board.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131119
+    m_Key: fact.f_board.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131120
+    m_Key: fact.f_board.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131121
+    m_Key: fact.f_grate.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131122
+    m_Key: fact.f_grate.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131123
+    m_Key: fact.f_grate.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131124
+    m_Key: fact.f_grate.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131125
+    m_Key: fact.f_grate.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131126
+    m_Key: fact.f_grate.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131127
+    m_Key: fact.f_basket.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131128
+    m_Key: fact.f_basket.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131129
+    m_Key: fact.f_slate.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131130
+    m_Key: fact.f_slate.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131131
+    m_Key: fact.f_crumb_alibi.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131132
+    m_Key: fact.f_crumb_alibi.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131133
+    m_Key: fact.f_crumb_tin.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131134
+    m_Key: fact.f_crumb_tin.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131135
+    m_Key: fact.f_crumb_tin.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131136
+    m_Key: fact.f_crumb_tin.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131137
+    m_Key: fact.f_crumb_tin.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131138
+    m_Key: fact.f_crumb_tin.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131139
+    m_Key: fact.f_crumb_powder.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131140
+    m_Key: fact.f_crumb_powder.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131141
+    m_Key: fact.f_crumb_powder.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131142
+    m_Key: fact.f_crumb_powder.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131143
+    m_Key: fact.f_crumb_powder.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131144
+    m_Key: fact.f_crumb_powder.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131145
+    m_Key: fact.f_crumb_feeds.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131146
+    m_Key: fact.f_crumb_feeds.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131147
+    m_Key: fact.f_mallow_alibi.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131148
+    m_Key: fact.f_mallow_alibi.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131149
+    m_Key: fact.f_mallow_bottle.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131150
+    m_Key: fact.f_mallow_bottle.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131151
+    m_Key: fact.f_mallow_bottle.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131152
+    m_Key: fact.f_mallow_bottle.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131153
+    m_Key: fact.f_mallow_bottle.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131154
+    m_Key: fact.f_mallow_bottle.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131155
+    m_Key: fact.f_mallow_fund.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131156
+    m_Key: fact.f_mallow_fund.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131157
+    m_Key: fact.f_honora_alibi.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131158
+    m_Key: fact.f_honora_alibi.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131159
+    m_Key: fact.f_honora_alibi.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131160
+    m_Key: fact.f_honora_alibi.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131161
+    m_Key: fact.f_honora_alibi.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131162
+    m_Key: fact.f_honora_alibi.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131163
+    m_Key: fact.f_honora_strand.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131164
+    m_Key: fact.f_honora_strand.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131165
+    m_Key: fact.f_honora_window.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131166
+    m_Key: fact.f_honora_window.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131167
+    m_Key: fact.f_honora_writes.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131168
+    m_Key: fact.f_honora_writes.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131169
+    m_Key: fact.f_kit_alibi.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131170
+    m_Key: fact.f_kit_alibi.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131171
+    m_Key: fact.f_kit_window.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131172
+    m_Key: fact.f_kit_window.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131173
+    m_Key: fact.f_kit_window.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131174
+    m_Key: fact.f_kit_window.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131175
+    m_Key: fact.f_kit_window.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131176
+    m_Key: fact.f_kit_window.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131177
+    m_Key: fact.f_kit_after.text.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131178
+    m_Key: fact.f_kit_after.text.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131179
+    m_Key: fact.f_kit_after.text.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131180
+    m_Key: fact.f_kit_after.card.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131181
+    m_Key: fact.f_kit_after.card.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131182
+    m_Key: fact.f_kit_after.card.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131183
+    m_Key: fact.f_kit_goose.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131184
+    m_Key: fact.f_kit_goose.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131185
+    m_Key: topic.t_crumb_alibi.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131186
+    m_Key: topic.t_crumb_alibi.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131187
+    m_Key: topic.t_crumb_master.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131188
+    m_Key: topic.t_crumb_master.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131189
+    m_Key: topic.t_crumb_enemies.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131190
+    m_Key: topic.t_crumb_enemies.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131191
+    m_Key: topic.t_crumb_speech.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131192
+    m_Key: topic.t_crumb_speech.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131193
+    m_Key: topic.t_crumb_speech.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131194
+    m_Key: topic.t_crumb_speech.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131195
+    m_Key: topic.t_crumb_tin.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131196
+    m_Key: topic.t_crumb_tin.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131197
+    m_Key: topic.t_crumb_tin.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131198
+    m_Key: topic.t_crumb_tin.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131199
+    m_Key: topic.t_crumb_powder.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131200
+    m_Key: topic.t_crumb_powder.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131201
+    m_Key: topic.t_crumb_powder.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131202
+    m_Key: topic.t_crumb_powder.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131203
+    m_Key: topic.t_crumb_basket.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131204
+    m_Key: topic.t_crumb_basket.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131205
+    m_Key: topic.t_crumb_basket.repeat.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131206
+    m_Key: topic.t_mallow_alibi.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131207
+    m_Key: topic.t_mallow_alibi.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131208
+    m_Key: topic.t_mallow_victim.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131209
+    m_Key: topic.t_mallow_victim.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131210
+    m_Key: topic.t_mallow_enemies.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131211
+    m_Key: topic.t_mallow_enemies.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131212
+    m_Key: topic.t_mallow_speech.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131213
+    m_Key: topic.t_mallow_speech.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131214
+    m_Key: topic.t_mallow_speech.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131215
+    m_Key: topic.t_mallow_speech.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131216
+    m_Key: topic.t_mallow_medicine.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131217
+    m_Key: topic.t_mallow_medicine.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131218
+    m_Key: topic.t_mallow_medicine.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131219
+    m_Key: topic.t_mallow_medicine.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131220
+    m_Key: topic.t_mallow_fund.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131221
+    m_Key: topic.t_mallow_fund.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131222
+    m_Key: topic.t_mallow_fund.repeat.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131223
+    m_Key: topic.t_mallow_carols.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131224
+    m_Key: topic.t_mallow_carols.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131225
+    m_Key: topic.t_honora_alibi.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131226
+    m_Key: topic.t_honora_alibi.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131227
+    m_Key: topic.t_honora_alibi.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131228
+    m_Key: topic.t_honora_alibi.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131229
+    m_Key: topic.t_honora_uncle.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131230
+    m_Key: topic.t_honora_uncle.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131231
+    m_Key: topic.t_honora_enemies.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131232
+    m_Key: topic.t_honora_enemies.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131233
+    m_Key: topic.t_honora_wassail.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131234
+    m_Key: topic.t_honora_wassail.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131235
+    m_Key: topic.t_honora_wassail.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131236
+    m_Key: topic.t_honora_wassail.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131237
+    m_Key: topic.t_honora_visit.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131238
+    m_Key: topic.t_honora_visit.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131239
+    m_Key: topic.t_honora_will.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131240
+    m_Key: topic.t_honora_will.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131241
+    m_Key: topic.t_honora_will.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131242
+    m_Key: topic.t_honora_will.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131243
+    m_Key: topic.t_honora_writing.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131244
+    m_Key: topic.t_honora_writing.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131245
+    m_Key: topic.t_honora_writing.repeat.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131246
+    m_Key: topic.t_kit_alibi.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131247
+    m_Key: topic.t_kit_alibi.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131248
+    m_Key: topic.t_kit_victim.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131249
+    m_Key: topic.t_kit_victim.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131250
+    m_Key: topic.t_kit_enemies.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131251
+    m_Key: topic.t_kit_enemies.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131252
+    m_Key: topic.t_kit_lane.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131253
+    m_Key: topic.t_kit_lane.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131254
+    m_Key: topic.t_kit_lane.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131255
+    m_Key: topic.t_kit_lane.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131256
+    m_Key: topic.t_kit_after.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131257
+    m_Key: topic.t_kit_after.answer.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131258
+    m_Key: topic.t_kit_after.answer.B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131259
+    m_Key: topic.t_kit_after.answer.C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131260
+    m_Key: topic.t_kit_goose.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131261
+    m_Key: topic.t_kit_goose.answer.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131262
+    m_Key: topic.t_kit_goose.repeat.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131263
+    m_Key: trigger.x_crumb_plate.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131264
+    m_Key: trigger.x_crumb_plate_ok.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131265
+    m_Key: trigger.x_crumb_board.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131266
+    m_Key: trigger.x_crumb_board_ok.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131267
+    m_Key: trigger.x_crumb_tin.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131268
+    m_Key: trigger.x_crumb_tin_ok.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131269
+    m_Key: trigger.x_crumb_grate.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131270
+    m_Key: trigger.x_crumb_grate_other.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131271
+    m_Key: trigger.x_crumb_kit.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131272
+    m_Key: trigger.x_crumb_coat.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131273
+    m_Key: trigger.x_crumb_cut_lie.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131274
+    m_Key: trigger.x_crumb_tin_lie.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131275
+    m_Key: trigger.x_crumb_basket.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131276
+    m_Key: trigger.x_crumb_speech.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131277
+    m_Key: trigger.x_crumb_feeds.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131278
+    m_Key: trigger.x_crumb_glass.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131279
+    m_Key: trigger.x_crumb_slate.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131280
+    m_Key: trigger.x_mallow_cup.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131281
+    m_Key: trigger.x_mallow_cup_ok.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131282
+    m_Key: trigger.x_mallow_carols.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131283
+    m_Key: trigger.x_mallow_carols_ok.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131284
+    m_Key: trigger.x_mallow_scuttle.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131285
+    m_Key: trigger.x_mallow_scuttle_other.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131286
+    m_Key: trigger.x_mallow_grate.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131287
+    m_Key: trigger.x_mallow_grate_other.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131288
+    m_Key: trigger.x_mallow_honora.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131289
+    m_Key: trigger.x_mallow_coat.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131290
+    m_Key: trigger.x_mallow_window_lie.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131291
+    m_Key: trigger.x_mallow_cork_lie.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131292
+    m_Key: trigger.x_mallow_speech.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131293
+    m_Key: trigger.x_mallow_fund.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131294
+    m_Key: trigger.x_mallow_cause.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131295
+    m_Key: trigger.x_honora_glass.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131296
+    m_Key: trigger.x_honora_glass_ok.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131297
+    m_Key: trigger.x_honora_scuttle.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131298
+    m_Key: trigger.x_honora_scuttle_other.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131299
+    m_Key: trigger.x_honora_grate.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131300
+    m_Key: trigger.x_honora_grate_other.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131301
+    m_Key: trigger.x_honora_crumb.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131302
+    m_Key: trigger.x_honora_coat.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131303
+    m_Key: trigger.x_honora_mixed_lie.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131304
+    m_Key: trigger.x_honora_chemist_lie.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131305
+    m_Key: trigger.x_honora_manuscript.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131306
+    m_Key: trigger.x_honora_speech.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131307
+    m_Key: trigger.x_honora_writes.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131308
+    m_Key: trigger.x_kit_slate.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131309
+    m_Key: trigger.x_kit_speech.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131310
+    m_Key: trigger.x_kit_goose.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131311
+    m_Key: trigger.x_kit_cause.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131312
+    m_Key: trigger.x_kit_basket.reaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131313
+    m_Key: deduction.d_three_doses.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131314
+    m_Key: deduction.d_pocket_taken.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131315
+    m_Key: deduction.d_goose_short.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131316
+    m_Key: deduction.d_crumb_cut.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131317
+    m_Key: deduction.d_crumb_board.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131318
+    m_Key: deduction.d_crumb_tin.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131319
+    m_Key: deduction.d_crumb_means.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131320
+    m_Key: deduction.d_crumb_motive.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131321
+    m_Key: deduction.d_crumb_coat.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131322
+    m_Key: deduction.d_mallow_window.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131323
+    m_Key: deduction.d_mallow_sheet.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131324
+    m_Key: deduction.d_mallow_cork.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131325
+    m_Key: deduction.d_mallow_means.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131326
+    m_Key: deduction.d_mallow_motive.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131327
+    m_Key: deduction.d_mallow_coat.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131328
+    m_Key: deduction.d_glass_washed.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131329
+    m_Key: deduction.d_honora_mixed.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131330
+    m_Key: deduction.d_honora_chemist.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131331
+    m_Key: deduction.d_honora_means.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131332
+    m_Key: deduction.d_honora_motive.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131333
+    m_Key: deduction.d_honora_coat.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131334
+    m_Key: motive.m_place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131335
+    m_Key: motive.m_exposure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131336
+    m_Key: motive.m_will
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131337
+    m_Key: motive.m_goose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131338
+    m_Key: method.x_pudding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131339
+    m_Key: method.x_wassail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131340
+    m_Key: method.x_powder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131341
+    m_Key: method.x_goose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131342
+    m_Key: variant.A.confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131343
+    m_Key: variant.B.confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131344
+    m_Key: variant.C.confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131345
+    m_Key: reveal.A.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131346
+    m_Key: reveal.A.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131347
+    m_Key: reveal.A.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131348
+    m_Key: reveal.A.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131349
+    m_Key: reveal.A.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131350
+    m_Key: reveal.B.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131351
+    m_Key: reveal.B.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131352
+    m_Key: reveal.B.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131353
+    m_Key: reveal.B.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131354
+    m_Key: reveal.B.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131355
+    m_Key: reveal.C.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131356
+    m_Key: reveal.C.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131357
+    m_Key: reveal.C.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131358
+    m_Key: reveal.C.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825131359
+    m_Key: reveal.C.4
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 590144509150757840
+  references:
+    version: 2
+    RefIds:
+    - rid: 590144509150757840
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1792015121049

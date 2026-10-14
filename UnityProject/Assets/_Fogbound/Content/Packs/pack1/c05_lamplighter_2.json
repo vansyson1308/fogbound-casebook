@@ -1,0 +1,2173 @@
+{
+  "schema": 2,
+  "id": "c05_lamplighter_2",
+  "chapter": 2,
+  "order": 2,
+  "title": "The Gasworks Ghost",
+  "free": false,
+  "pack": "pack1",
+  "artPending": true,
+  "par": 28,
+  "difficulty": 3,
+  "maxAttempts": 3,
+  "tutorial": false,
+  "public": {
+    "headline": "GASWORKS ENGINEER DEAD AS THE 'GHOST' WALKS AT NINE ELMS",
+    "summary": "Walter Hensley, 49, night engineer at the Nine Elms Gasworks of the Metropolitan Gaslight & Coke Company, was found dead of gas in the works' valve house at 2:15 am, in the small hours after Saturday 6 December 1890. The stokers swear the works ghost was walking that night.",
+    "briefing": [
+      "Nine Elms gasworks, Detective. The night engineer, Walter Hensley, dead in the valve house. The stokers broke the door in at a quarter past two and the room was thick with gas.",
+      "The Company calls it an accident: the governor's been leaking for weeks. The stokers call it the ghost. They saw it on the retort-house gallery at half past one, lantern and all.",
+      "That's the second Company man dead in a week, after poor Wren on his lamp round. Three people had business at the works tonight. Find me the hand behind the ghost."
+    ]
+  },
+  "reports": [
+    "f_found",
+    "f_tod",
+    "f_cause"
+  ],
+  "scenes": [
+    {
+      "id": "retort",
+      "title": "The Retort House, Nine Elms Gasworks",
+      "art": "scene_c01_workshop",
+      "ambience": "amb_workshop_tick",
+      "hotspots": [
+        {
+          "id": "h_gauge_board",
+          "kind": "evidence",
+          "fact": "f_gauge_chart",
+          "shape": {
+            "x": 0.312,
+            "y": 0.068,
+            "w": 0.052,
+            "h": 0.098
+          }
+        },
+        {
+          "id": "h_gallery_stair",
+          "kind": "evidence",
+          "fact": "f_lantern",
+          "shape": {
+            "x": 0.006,
+            "y": 0.205,
+            "w": 0.036,
+            "h": 0.16
+          }
+        },
+        {
+          "id": "h_coke_barrow",
+          "kind": "evidence",
+          "fact": "f_coke",
+          "shape": {
+            "x": 0.488,
+            "y": 0.552,
+            "w": 0.065,
+            "h": 0.127
+          }
+        },
+        {
+          "id": "h_stokers_bench",
+          "kind": "evidence",
+          "fact": "f_smock",
+          "shape": {
+            "x": 0.276,
+            "y": 0.41,
+            "w": 0.146,
+            "h": 0.34
+          }
+        },
+        {
+          "id": "h_furnace",
+          "kind": "flavour",
+          "text": "The retort furnaces roar behind their iron doors. Twelve hours a shift, the stokers say, and the heat takes the hair off your arms.",
+          "shape": {
+            "x": 0.424,
+            "y": 0.376,
+            "w": 0.058,
+            "h": 0.27
+          }
+        },
+        {
+          "id": "h_coke_heap",
+          "kind": "flavour",
+          "text": "Fresh coke raked from the retorts, still steaming in the cold. It smells of hot iron and rotten eggs.",
+          "shape": {
+            "x": 0.556,
+            "y": 0.52,
+            "w": 0.108,
+            "h": 0.125
+          }
+        },
+        {
+          "id": "h_yard_door",
+          "kind": "flavour",
+          "text": "The yard door, open on the fog. Across the yard the valve house squats against the river wall; beyond it the gasholders rise like grey drums.",
+          "shape": {
+            "x": 0.7,
+            "y": 0.03,
+            "w": 0.172,
+            "h": 0.59
+          }
+        },
+        {
+          "id": "h_tea_kettle",
+          "kind": "flavour",
+          "text": "The stokers' tea kettle, still warm. The eleven o'clock tea is sacred at Nine Elms, and so, it seems, are the quarrels over it.",
+          "shape": {
+            "x": 0.425,
+            "y": 0.296,
+            "w": 0.085,
+            "h": 0.068
+          }
+        },
+        {
+          "id": "h_retort_window",
+          "kind": "flavour",
+          "text": "Through the grimy window: the river, the coal jetty, and a dome floating far off in the fog.",
+          "shape": {
+            "x": 0.045,
+            "y": 0.0,
+            "w": 0.115,
+            "h": 0.32
+          }
+        },
+        {
+          "id": "h_bait_table",
+          "kind": "flavour",
+          "text": "The stokers' bait table: tin cans, a twist of tobacco, half a saveloy. Nobody has had the heart to finish it.",
+          "shape": {
+            "x": 0.79,
+            "y": 0.53,
+            "w": 0.21,
+            "h": 0.15
+          }
+        },
+        {
+          "id": "h_cat_retort",
+          "kind": "inkwell",
+          "text": "Inkwell has found the one warm stool in the retort house, and he has no intention of sharing it.",
+          "overlay": "char_inkwell_sit",
+          "shape": {
+            "x": 0.738,
+            "y": 0.7,
+            "w": 0.085,
+            "h": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "valve",
+      "title": "The Valve House, Nine Elms Gasworks",
+      "art": "scene_c01_shop",
+      "ambience": "amb_clocks_rain",
+      "hotspots": [
+        {
+          "id": "h_governor",
+          "kind": "evidence",
+          "fact": "f_governor",
+          "shape": {
+            "x": 0.152,
+            "y": 0.3,
+            "w": 0.075,
+            "h": 0.38
+          }
+        },
+        {
+          "id": "h_door",
+          "kind": "evidence",
+          "fact": "f_door",
+          "shape": {
+            "x": 0.0,
+            "y": 0.08,
+            "w": 0.1,
+            "h": 0.8
+          }
+        },
+        {
+          "id": "h_log_desk",
+          "kind": "evidence",
+          "fact": "f_logbook",
+          "shape": {
+            "x": 0.378,
+            "y": 0.535,
+            "w": 0.205,
+            "h": 0.07
+          }
+        },
+        {
+          "id": "h_ventilator",
+          "kind": "evidence",
+          "fact": "f_air_grate",
+          "shape": {
+            "x": 0.79,
+            "y": 0.02,
+            "w": 0.14,
+            "h": 0.49
+          }
+        },
+        {
+          "id": "h_sample_case",
+          "kind": "evidence",
+          "fact": "f_sample",
+          "shape": {
+            "x": 0.258,
+            "y": 0.545,
+            "w": 0.066,
+            "h": 0.055
+          }
+        },
+        {
+          "id": "h_paybook",
+          "kind": "evidence",
+          "fact": "f_paybook",
+          "shape": {
+            "x": 0.808,
+            "y": 0.592,
+            "w": 0.064,
+            "h": 0.046
+          }
+        },
+        {
+          "id": "h_counterfoil",
+          "kind": "evidence",
+          "fact": "f_counterfoil",
+          "shape": {
+            "x": 0.873,
+            "y": 0.6,
+            "w": 0.066,
+            "h": 0.046
+          }
+        },
+        {
+          "id": "h_governor_crown",
+          "kind": "arc",
+          "fact": "f_arc_match",
+          "shape": {
+            "x": 0.14,
+            "y": 0.72,
+            "w": 0.105,
+            "h": 0.115
+          }
+        },
+        {
+          "id": "h_station_gauges",
+          "kind": "flavour",
+          "text": "The station gauges: inlet, outlet, district, holder. Every needle has settled back in its place, as if nothing had happened.",
+          "shape": {
+            "x": 0.27,
+            "y": 0.0,
+            "w": 0.48,
+            "h": 0.36
+          }
+        },
+        {
+          "id": "h_desk_lamp",
+          "kind": "flavour",
+          "text": "Hensley's desk lamp, turned down low. The stokers say it was still burning when they broke in, and nobody dared light anything else.",
+          "shape": {
+            "x": 0.335,
+            "y": 0.39,
+            "w": 0.04,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "h_tool_chests",
+          "kind": "flavour",
+          "text": "Fitters' tool chests and a coil of spare hose, stacked against the wall. Everything is labelled in Hensley's square hand.",
+          "shape": {
+            "x": 0.93,
+            "y": 0.45,
+            "w": 0.07,
+            "h": 0.53
+          }
+        },
+        {
+          "id": "h_cat_valve",
+          "kind": "inkwell",
+          "text": "Inkwell sits on Hensley's chair and will not be moved. Every so often he sniffs towards the governor, and sneezes.",
+          "overlay": "char_inkwell_sit",
+          "shape": {
+            "x": 0.738,
+            "y": 0.66,
+            "w": 0.1,
+            "h": 0.14
+          }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "tallis",
+      "name": "Ambrose Tallis",
+      "age": 56,
+      "role": "works manager of the Nine Elms Gasworks",
+      "portrait": "char_c01_crane",
+      "personality": "Stout, brisk, self-made works manager who rose from the retort benches. Proud of his gas and scornful of the Company's directors. Bluff and hearty until money is mentioned, then cold and lawyerly.",
+      "speechStyle": "Blunt engineer's talk (pressures, tons, candles) with sudden flourishes of borrowed gentility. Calls the detective 'Detective' with heavy patience. Clips his answers short when cornered.",
+      "coverStory": {
+        "A": "LIE: You left the works at ten, took a cab home to Kennington and were in bed by eleven. You never came back. (In truth at a quarter to ten Hensley logged your coke barge Nell, 20 tons not on the sheet, and told you he would take it to the Company office on Monday. You came back by the river gate at a quarter past one to see the barge off, crossed the retort-house gallery with your office lantern at half past one and dropped it when the stokers shouted. In the valve house you talked to Hensley at his desk, opened the governor's vent cock behind his back, stepped out and locked the door with your master key.)",
+        "B": "TRUE: You left the works at ten, took a cab home to Kennington and were in bed by eleven. You sell the Company's surplus coke to a Battersea dealer on the quiet and do not want it known. You know Hensley sent the names of union men to the Company office, and that the men on his list were to be sacked.",
+        "C": "TRUE: You left the works at ten, took a cab home to Kennington and were in bed by eleven. You sell the Company's surplus coke to a Battersea dealer on the quiet and do not want it known. Mrs Whitcombe has failed your gas three times this year and you dislike her heartily."
+      },
+      "tells": {
+        "A": "You finger your watch-chain whenever keys or the valve-house door come up, and you talk about tonnage instead of answering questions about the small hours."
+      },
+      "deflectTopics": [
+        "the works accounts",
+        "the coke sales"
+      ],
+      "fallbackLines": [
+        "I make gas, Detective. I don't make conversation.",
+        "Ask me about pressures and I'll talk all night.",
+        "That's a question for the Company office, not for me."
+      ],
+      "breakLine": {
+        "A": "He'd have had me in the dock by Christmas. One brass cock behind his back, one turn of my key… and the governor would take the blame. It had been weeping for weeks.",
+        "B": "Very well! I sell the Company's surplus coke on the quiet. That's theft from the shareholders, Detective. It is not murder.",
+        "C": "Very well! I sell the Company's surplus coke on the quiet. That's theft from the shareholders, Detective. It is not murder."
+      }
+    },
+    {
+      "id": "brannigan",
+      "name": "Con Brannigan",
+      "age": 36,
+      "role": "stoker on No. 4 bench and Gasworkers' Union delegate",
+      "portrait": "char_c02_reek",
+      "personality": "Big, warm-voiced London-Irish stoker and union delegate for No. 4 bench. Loyal to his mates, quick to anger at the Company, superstitious only when it suits him. Secretly plays the works ghost to protect the union's meetings.",
+      "speechStyle": "Rolling London-Irish speech ('so it is', 'sure'), tells a story instead of an answer, calls the detective 'Detective' with mock courtesy, swears on his mother.",
+      "coverStory": {
+        "A": "TRUE: You stoked No. 4 bench from ten until the alarm at two and never left the retort house. At a quarter past one you saw the manager's gig at the river gate with its lamps lit. At half past one you saw the ghost cross the gallery towards the valve house and drop its lantern. You play the ghost yourself on Tuesday nights, in a limed smock and a flour sack, to keep the foreman away from union meetings in the coal store, and you do not want that known.",
+        "B": "LIE: You stoked No. 4 bench from ten until the alarm at two and never left the retort house. At half past one you saw the ghost cross the gallery and drop its lantern. (In truth at the eleven o'clock tea Hensley told you your name was going to the Company office on Monday, top of a list of union men to be sacked. At twenty to one, while Hensley walked his round, you let yourself into the valve house and backed the governor's inlet nut off two turns with your spanner, so it would look like the old leak. Hensley came back and locked himself in. At half past one you crossed the gallery in your limed smock to make sure, and dropped your lamp, No. 14, when the lads shouted.)",
+        "C": "TRUE: You stoked No. 4 bench from ten until the alarm at two and never left the retort house. At half past one you saw the ghost cross the gallery towards the valve house and drop its lantern. You play the ghost yourself on Tuesday nights, in a limed smock and a flour sack, to keep the foreman away from union meetings in the coal store, and you do not want that known."
+      },
+      "tells": {
+        "B": "You wipe your hands on your trousers over and over, and you answer questions about the valve house with stories about the union."
+      },
+      "deflectTopics": [
+        "the union's meetings",
+        "who plays the ghost"
+      ],
+      "fallbackLines": [
+        "Ah, now, that's a question for a priest, Detective.",
+        "I shovel coal. The Company does the thinking, so it says.",
+        "Ask the lads. They'll tell you the same, so they will."
+      ],
+      "breakLine": {
+        "A": "All right! I'm the ghost. Tuesdays, limed smock and a flour sack, to keep the foreman off our meetings. But I never laid a finger on Hensley, I swear on my mother.",
+        "B": "My name at the top of his list and forty men under it. Two turns of a nut, that's all. I only wanted it to look like the leak we'd been shouting about for a month.",
+        "C": "All right! I'm the ghost. Tuesdays, limed smock and a flour sack, to keep the foreman off our meetings. But I never laid a finger on Hensley, I swear on my mother."
+      }
+    },
+    {
+      "id": "whitcombe",
+      "name": "Adela Whitcombe",
+      "age": 39,
+      "role": "gas examiner to the London County Council",
+      "portrait": "char_c01_lottie",
+      "personality": "Precise, dry, fiercely competent chemist; the County Council's gas examiner for the south bank and one of very few women in such a post. Has fought for every inch of respect and carries her late brother's memory like a badge. Hides fear behind exactness.",
+      "speechStyle": "Exact, technical sentences (candles, cubic feet, inches of water) and cool understatement. Calls the detective 'Detective'. Grows very quiet and formal when frightened.",
+      "coverStory": {
+        "A": "TRUE: You worked at the Council's testing station in Battersea until ten. At half past twelve you came to Nine Elms without notice to sample gas straight from the main, because you suspect the works boosts its gas only at test hours. Hensley let you in, and you left by the main gate at a quarter to one. At first you say you went straight home to Lambeth, because the secret visit would cost you your post.",
+        "B": "TRUE: You worked at the Council's testing station in Battersea until ten. At half past twelve you came to Nine Elms without notice to sample gas straight from the main, because you suspect the works boosts its gas only at test hours. Hensley let you in. Going out at twenty to one you looked back and saw a big stoker with a lamp and a spanner on his shoulder letting himself into the valve house. You left by the main gate at a quarter to one. At first you say you went straight home to Lambeth, because the secret visit would cost you your post.",
+        "C": "LIE: You worked at the Council's testing station in Battersea until ten and went home to Lambeth. If pressed, you admit a secret visit: you sampled the main at half past twelve and left by the main gate at a quarter to one. (In truth you never left. Hensley had told you he knew your diploma was your dead brother Arthur's, and he was writing to the Council. While he dozed in his armchair after his 1 am entry, you drove an oak wedge under the valve-house door, then crossed the retort-house gallery at half past one, dropping your green dark lantern when the stokers shouted, and from the jetty steps stuffed the river-wall ventilator with cotton waste. Your gummed sample label went in with it. The governor's old seep did the rest.)"
+      },
+      "tells": {
+        "C": "You straighten your cuffs whenever the ventilator, the gallery or the hour after one is mentioned, and you answer with figures instead of feelings."
+      },
+      "deflectTopics": [
+        "your qualifications",
+        "your night visits"
+      ],
+      "fallbackLines": [
+        "That question has no measurable quantity, Detective.",
+        "I deal in candles and cubic feet. Ask me one of those.",
+        "I should prefer to answer something exact."
+      ],
+      "breakLine": {
+        "A": "Very well. I came at night without warrant to sample the main, and the Council would dismiss me for it. But Mr Hensley was alive and well when I left at a quarter to one.",
+        "B": "Very well. I came at night without warrant to sample the main, and the Council would dismiss me for it. But Mr Hensley was alive and well when I left at a quarter to one.",
+        "C": "Arthur's paper and my knowledge. He would have ended it with one letter. I wedged the door while he slept, and let the Company's own leak do the rest."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_found",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "Found at a quarter past two this morning by the stokers, who forced the valve-house door when the night engineer would not answer. The room was thick with gas.",
+      "cardText": "Found 2:15 am by the stokers behind the forced valve-house door; room full of gas.",
+      "clueTokens": [
+        "2:15",
+        "gas|khí"
+      ]
+    },
+    {
+      "id": "f_tod",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "The police surgeon puts death between one and two in the morning. Hensley's last entry in the night log is at 1 am.",
+      "cardText": "Time of death: 1 – 2 am (police surgeon); last log entry at 1 am.",
+      "clueTokens": [
+        "1 am|1 giờ",
+        "2"
+      ]
+    },
+    {
+      "id": "f_cause",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Coal-gas poisoning, quick and heavy: cherry-pink cheeks. He fell from the stool at the log desk with the pen still in his hand.",
+        "B": "Coal-gas poisoning, slow: he had been sick, and he died at the door with his hand on his own key, too muddled to turn it.",
+        "C": "Coal-gas poisoning in his sleep. He was still in the armchair, head on his arms. He never woke."
+      },
+      "variantCardText": {
+        "A": "Cause: coal gas, sudden — fell from his stool, pen in hand.",
+        "B": "Cause: coal gas, slow — died at the door, hand on his own key.",
+        "C": "Cause: coal gas, in his sleep — still in his armchair; he never woke."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "sudden|đột ngột",
+          "pen|bút"
+        ],
+        "B": [
+          "slow|từ từ",
+          "key|chìa"
+        ],
+        "C": [
+          "sleep|ngủ"
+        ]
+      }
+    },
+    {
+      "id": "f_governor",
+      "type": "evidence",
+      "source": "h_governor",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c01_smudge_beeswax",
+        "B": "ev_c01_smudge_tallow",
+        "C": "ev_c01_smudge_snuff"
+      },
+      "variantText": {
+        "A": "The governor itself is sound; its old seep is still only a whisper. But the brass vent cock on its crown, the one that bleeds the bell, has been turned wide open: a stiff quarter-turn no leak could make.",
+        "B": "The governor's inlet nut has been backed off two full turns. Fresh bright bites from a spanner's jaws on the brass, and a smear of black coke grease.",
+        "C": "The governor seeps at its old joint, as it has for weeks: a faint hiss, and a chalk note on the casing, 'LEAK — reported 20 Nov — W.H.' Nothing on it has been touched."
+      },
+      "variantCardText": {
+        "A": "Governor sound — but its brass vent cock turned wide open by hand.",
+        "B": "Governor inlet nut loosened two turns — fresh spanner bites, coke grease.",
+        "C": "Governor's old seep, chalked 'reported 20 Nov' — nothing touched."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "vent cock|van xả",
+          "open|mở"
+        ],
+        "B": [
+          "spanner|cờ lê",
+          "grease|dầu mỡ"
+        ],
+        "C": [
+          "20 Nov",
+          "seep|rỉ"
+        ]
+      }
+    },
+    {
+      "id": "f_door",
+      "type": "evidence",
+      "source": "h_door",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c01_yard_door",
+      "variantText": {
+        "A": "The stokers forced the door off its hinges: it had been locked from outside. Hensley's own key was in his waistcoat pocket, and the spare still hangs, furred with dust, on the gate-lodge board.",
+        "B": "The stokers forced the door off its hinges: it had been locked from inside, and Hensley's own key was still in the lock.",
+        "C": "The door was never locked: Hensley's key hangs on its hook inside. An oak wedge, hammered under the door from outside, held it shut. It lies split on the step where the stokers forced it."
+      },
+      "variantCardText": {
+        "A": "Locked from outside; Hensley's key in his pocket; the lodge spare untouched.",
+        "B": "Locked from inside; Hensley's own key still in the lock.",
+        "C": "Not locked: an oak wedge driven under the door from outside held it shut."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "outside|bên ngoài",
+          "pocket|túi"
+        ],
+        "B": [
+          "inside|bên trong"
+        ],
+        "C": [
+          "wedge|nêm",
+          "outside|bên ngoài"
+        ]
+      }
+    },
+    {
+      "id": "f_logbook",
+      "type": "evidence",
+      "source": "h_log_desk",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c01_ledger",
+      "variantText": {
+        "A": "Hensley's night log, the 1 am pressure written in a steady hand. At 9:45 pm: 'Coke barge Nell at the river gate — 20 tons, not on the sheet. Mr Tallis present. To the Company office Monday.'",
+        "B": "Hensley's night log, the 1 am pressure written in a steady hand. Inside the back cover, a list: 'Union men, No. 4 bench — Brannigan (delegate), Hoyle, Treacy. For the Company office.'",
+        "C": "Hensley's night log, the 1 am pressure written in a steady hand. Folded inside, a draft letter to the County Council: 'Your gas examiner's diploma is her late brother's. I knew Arthur Whitcombe at Beckton.'"
+      },
+      "variantCardText": {
+        "A": "Night log, 9:45 pm: 20 tons of coke on barge Nell, Tallis present — 'to the Company office Monday'.",
+        "B": "List inside the log's back cover: union men, Brannigan first — 'for the Company office'.",
+        "C": "Draft letter in the log: the examiner's diploma was her late brother Arthur's."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "Tallis",
+          "20"
+        ],
+        "B": [
+          "Brannigan",
+          "union|công đoàn"
+        ],
+        "C": [
+          "diploma|bằng",
+          "Arthur"
+        ]
+      }
+    },
+    {
+      "id": "f_air_grate",
+      "type": "evidence",
+      "source": "h_ventilator",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "iconByVariant": {
+        "A": "ev_c02_scuffs",
+        "B": "ev_c02_scuffs",
+        "C": "ev_c02_rope"
+      },
+      "variantText": {
+        "A": "The louvred ventilator high in the river wall is open and clear; fog curls in through the slats.",
+        "B": "The louvred ventilator high in the river wall is open and clear; fog curls in through the slats.",
+        "C": "The louvred ventilator high in the river wall has been stuffed from outside with oily cotton waste. Caught in the waste: a gummed sample label, initialled A.W."
+      },
+      "variantCardText": {
+        "A": "River-wall ventilator open and clear.",
+        "B": "River-wall ventilator open and clear.",
+        "C": "River-wall ventilator stuffed from outside with cotton waste — a sample label 'A.W.' caught in it."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "clear|thông"
+        ],
+        "B": [
+          "clear|thông"
+        ],
+        "C": [
+          "A.W.",
+          "waste|giẻ"
+        ]
+      }
+    },
+    {
+      "id": "f_sample",
+      "type": "evidence",
+      "source": "h_sample_case",
+      "variants": "all",
+      "herring": true,
+      "icon": "ev_c02_chloral",
+      "text": "On the shelf by the test cock: a sealed glass gas-sample tube, its wax stamped A.W. and dated '6 Dec, 12:30 am'.",
+      "cardText": "Sealed gas-sample tube by the test cock, stamped A.W., dated 12:30 am.",
+      "clueTokens": [
+        "A.W.",
+        "12:30"
+      ]
+    },
+    {
+      "id": "f_paybook",
+      "type": "evidence",
+      "source": "h_paybook",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_c03_ledger",
+      "text": "The works paybook: Saturday is pay night, and Hensley paid the night men. Below the stokers' wages, a separate column in another hand: 'Special allowances — lamplighters, St John's round — by order of C.V.'",
+      "cardText": "Works paybook: 'Special allowances — lamplighters, St John's round — by order of C.V.'",
+      "clueTokens": [
+        "St John's",
+        "C.V."
+      ]
+    },
+    {
+      "id": "f_counterfoil",
+      "type": "evidence",
+      "source": "h_counterfoil",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_c03_form",
+      "text": "Under the inkstand: a telegram counterfoil from the Company office, Horseferry Road, dated Wednesday. 'ST JOHN'S ALLOWANCES AS USUAL. STRIKE WREN FROM THE BOOK.' Where the sender should sign: two crossed matches.",
+      "cardText": "Telegram from the Company office, Horseferry Road: 'St John's allowances as usual. Strike Wren from the book.' Signed with crossed matches.",
+      "clueTokens": [
+        "Horseferry Road",
+        "Wren"
+      ]
+    },
+    {
+      "id": "f_arc_match",
+      "type": "evidence",
+      "source": "h_governor_crown",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "On the governor's iron base, out of the stokers' reach: two burnt matches laid in a neat cross. Hattie says nothing, but she writes it down.",
+      "cardText": "Two burnt matches laid in a cross on the governor.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_gauge_chart",
+      "type": "evidence",
+      "source": "h_gauge_board",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c01_clocks",
+      "variantText": {
+        "A": "The recording pressure gauge on the board: its paper chart shows the main steady all night, then at 1:35 the ink line drops like a stone. Every lamp in the district must have dipped.",
+        "B": "The recording pressure gauge on the board: its chart sags slowly from 12:45, a long soft slope like a sigh, until the stokers raised the alarm.",
+        "C": "The recording pressure gauge on the board: its chart runs steady all night, not a flicker, until the stokers broke the door at 2:15."
+      },
+      "variantCardText": {
+        "A": "Pressure chart: steady all night, then a sudden drop at 1:35.",
+        "B": "Pressure chart: a slow sag from 12:45 onwards.",
+        "C": "Pressure chart: steady all night — not a flicker until 2:15."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "1:35",
+          "sudden|đột ngột"
+        ],
+        "B": [
+          "12:45",
+          "slow|chậm"
+        ],
+        "C": [
+          "steady|ổn định",
+          "2:15"
+        ]
+      }
+    },
+    {
+      "id": "f_lantern",
+      "type": "evidence",
+      "source": "h_gallery_stair",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c01_tallow_candle",
+        "B": "ev_c01_tallow_candle",
+        "C": "ev_c01_tallow_candle"
+      },
+      "variantText": {
+        "A": "On the gallery stair, where the 'ghost' dropped it at half past one: a brass office lantern, its glass smoked, engraved 'Metro. G. & C. Co. — Works Manager'.",
+        "B": "On the gallery stair, where the 'ghost' dropped it at half past one: a stoker's tin lamp, dented, with 'No. 14 — C.B.' scratched in the base.",
+        "C": "On the gallery stair, where the 'ghost' dropped it at half past one: a small dark lantern with a green glass slide, the kind a chemist uses in a photometer room."
+      },
+      "variantCardText": {
+        "A": "The ghost's dropped lantern: brass, engraved 'Works Manager'.",
+        "B": "The ghost's dropped lantern: a stoker's tin lamp, 'No. 14 — C.B.'",
+        "C": "The ghost's dropped lantern: a dark lantern with a green glass slide."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "Works Manager"
+        ],
+        "B": [
+          "14",
+          "C.B."
+        ],
+        "C": [
+          "green|xanh lục"
+        ]
+      }
+    },
+    {
+      "id": "f_coke",
+      "type": "evidence",
+      "source": "h_coke_barrow",
+      "variants": "all",
+      "icon": "ev_c01_cab_ticket",
+      "text": "A coke barrow by the furnace, chalked 'RIVER GATE — T.'. Tucked in its handle, a bundle of sale chits to a Battersea coke dealer, each one signed A.T.",
+      "cardText": "Coke barrow chalked 'River Gate — T.'; sale chits to a Battersea dealer signed A.T.",
+      "clueTokens": [
+        "A.T.",
+        "Battersea"
+      ]
+    },
+    {
+      "id": "f_smock",
+      "type": "evidence",
+      "source": "h_stokers_bench",
+      "variants": "all",
+      "herring": true,
+      "icon": "ev_c02_scarf",
+      "text": "Stuffed behind the stokers' bench: a smock whitened with lime, and a flour sack with two eye-holes cut in it. The ghost's costume — or a ghost's costume.",
+      "cardText": "Behind the stokers' bench: a limed smock and a flour sack with eye-holes.",
+      "clueTokens": [
+        "smock|áo khoác",
+        "sack|bao"
+      ]
+    },
+    {
+      "id": "f_tallis_alibi",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "Left the works at ten, a cab home to Kennington, in bed by eleven. Never came back.",
+      "cardText": "Tallis: left at 10 pm, cab home to Kennington; never came back.",
+      "clueTokens": [
+        "10",
+        "Kennington"
+      ]
+    },
+    {
+      "id": "f_tallis_back",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "Very well. I came back by the river gate at a quarter past one, to see a coke barge off. I never went near the valve house.",
+      "cardText": "Tallis admits he came back to the works at 1:15.",
+      "clueTokens": [
+        "1:15"
+      ]
+    },
+    {
+      "id": "f_tallis_keys",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "Three keys to the valve house: Hensley's, the spare on the lodge board, and my master key, which never leaves my watch-chain.",
+      "cardText": "Tallis: three keys — Hensley's, the lodge spare, and his own master key.",
+      "clueTokens": [
+        "master|chủ"
+      ]
+    },
+    {
+      "id": "f_tallis_coke",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": "all",
+      "herring": true,
+      "text": "I sell the surplus coke to a Battersea dealer on the quiet. Every manager on the river does it.",
+      "cardText": "Tallis sells the Company's coke to a Battersea dealer on the side.",
+      "clueTokens": [
+        "coke|than cốc"
+      ]
+    },
+    {
+      "id": "f_tallis_fines",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": "all",
+      "herring": true,
+      "text": "Hensley fined Brannigan twice this month for insolence. They had words at the eleven o'clock tea.",
+      "cardText": "Tallis: Hensley fined Brannigan twice; they quarrelled at the 11 pm tea.",
+      "clueTokens": [
+        "fined|phạt",
+        "11"
+      ]
+    },
+    {
+      "id": "f_tallis_blacklist",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "Hensley sent names to the Company office. Men on that list don't see the New Year at Nine Elms.",
+      "cardText": "Tallis: Hensley sent union names to the Company; those men get the sack.",
+      "clueTokens": [
+        "sack|đuổi"
+      ]
+    },
+    {
+      "id": "f_jetty_path",
+      "type": "testimony",
+      "source": "tallis",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "The ventilator is on the river wall. The only way round to it is along the retort-house gallery and down the jetty steps.",
+      "cardText": "The river-wall ventilator can only be reached along the retort-house gallery.",
+      "clueTokens": [
+        "gallery|hành lang"
+      ]
+    },
+    {
+      "id": "f_brannigan_alibi",
+      "type": "testimony",
+      "source": "brannigan",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "text": "Stoked No. 4 bench from ten till the alarm at two. Never left the retort house.",
+      "cardText": "Brannigan: stoked No. 4 bench 10 pm – 2 am; never left the retort house.",
+      "clueTokens": [
+        "No. 4",
+        "never|không hề"
+      ]
+    },
+    {
+      "id": "f_brannigan_gig",
+      "type": "testimony",
+      "source": "brannigan",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "At a quarter past one I saw the manager's gig at the river gate, lamps lit. Come to watch his barge go, I reckon.",
+      "cardText": "Brannigan saw Tallis's gig at the river gate at 1:15.",
+      "clueTokens": [
+        "1:15",
+        "gig|xe ngựa"
+      ]
+    },
+    {
+      "id": "f_ghost_seen",
+      "type": "testimony",
+      "source": "brannigan",
+      "variants": "all",
+      "required": true,
+      "text": "At half past one the ghost came along the retort-house gallery towards the valve house, lantern and all. The lads shouted; it dropped the lantern and was gone.",
+      "cardText": "1:30: the 'ghost' crossed the gallery towards the valve house and dropped its lantern.",
+      "clueTokens": [
+        "1:30",
+        "gallery|hành lang"
+      ]
+    },
+    {
+      "id": "f_brannigan_valvehouse",
+      "type": "testimony",
+      "source": "brannigan",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "All right, it's my lamp. I went to the valve house at twenty to one for the pressure figure. Hensley wasn't there. I came straight back.",
+      "cardText": "Brannigan admits he was alone in the valve house at 12:40.",
+      "clueTokens": [
+        "12:40"
+      ]
+    },
+    {
+      "id": "f_brannigan_ghost",
+      "type": "testimony",
+      "source": "brannigan",
+      "variants": "all",
+      "herring": true,
+      "text": "I play the ghost on Tuesday nights, limed smock and flour sack, so the foreman keeps out of the coal store while the union meets.",
+      "cardText": "Brannigan admits playing the ghost to keep the foreman away from union meetings.",
+      "clueTokens": [
+        "union|công đoàn"
+      ]
+    },
+    {
+      "id": "f_whitcombe_alibi",
+      "type": "testimony",
+      "source": "whitcombe",
+      "variants": "all",
+      "text": "At the Council's testing station in Battersea till ten, then home to Lambeth. I was nowhere near Nine Elms.",
+      "cardText": "Whitcombe: at the Battersea testing station till 10, then home to Lambeth.",
+      "clueTokens": [
+        "Lambeth",
+        "10"
+      ]
+    },
+    {
+      "id": "f_whitcombe_sample",
+      "type": "testimony",
+      "source": "whitcombe",
+      "variants": "all",
+      "herring": true,
+      "text": "I came at half past twelve, without notice, to sample straight from the main. I believe this works boosts its gas only at test hours. Hensley let me in, and I left by the main gate at a quarter to one.",
+      "cardText": "Whitcombe admits a secret visit: sampled at 12:30, left by the main gate at 12:45.",
+      "clueTokens": [
+        "12:30",
+        "12:45"
+      ]
+    },
+    {
+      "id": "f_whitcombe_saw_stoker",
+      "type": "testimony",
+      "source": "whitcombe",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "Going out at twenty to one I looked back. A big stoker with a lamp, and a spanner on his shoulder, was letting himself into the valve house.",
+      "cardText": "Whitcombe saw a big stoker with a spanner enter the valve house at 12:40.",
+      "clueTokens": [
+        "12:40",
+        "spanner|cờ lê"
+      ]
+    },
+    {
+      "id": "f_whitcombe_lantern",
+      "type": "testimony",
+      "source": "whitcombe",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "That dark lantern is mine. I must have dropped it on my way out, at a quarter to one.",
+      "cardText": "Whitcombe says she dropped her green lantern on her way out at 12:45.",
+      "clueTokens": [
+        "12:45",
+        "green|xanh lục"
+      ]
+    },
+    {
+      "id": "f_whitcombe_label_claim",
+      "type": "testimony",
+      "source": "whitcombe",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "My sample labels come unstuck in the damp. That one must have blown off my case at the test cock, inside, by the door.",
+      "cardText": "Whitcombe: the A.W. label blew off her sample case inside, by the test cock.",
+      "clueTokens": [
+        "A.W.",
+        "inside|bên trong"
+      ]
+    },
+    {
+      "id": "f_whitcombe_brother",
+      "type": "testimony",
+      "source": "whitcombe",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "I learned my chemistry at my brother Arthur's bench. He died in 1884, God rest him.",
+      "cardText": "Whitcombe learned chemistry from her brother Arthur, who died in 1884.",
+      "clueTokens": [
+        "Arthur",
+        "1884"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_tallis_alibi",
+      "suspect": "tallis",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "tonight",
+        "what were you doing",
+        "ở đâu",
+        "tối qua",
+        "đêm qua"
+      ],
+      "answer": {
+        "all": "I left the works at ten, took a cab home to Kennington and was in bed by eleven. Mrs Tallis will tell you I snore like a retort."
+      },
+      "reveals": [
+        "f_tallis_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_tallis_hensley",
+      "suspect": "tallis",
+      "label": "Tell me about Hensley.",
+      "aliases": [
+        "about hensley",
+        "the engineer",
+        "night engineer",
+        "what was he like",
+        "tell me about the victim",
+        "về hensley",
+        "kỹ sư"
+      ],
+      "answer": {
+        "all": "Thirty years in gas. Sober, exact, kept his log like a bank ledger. Not a man you warmed to, Detective, but not a man you could fault."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_tallis_enemies",
+      "suspect": "tallis",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "The stokers, mostly. Hensley fined Brannigan twice this month for insolence, and they had words at the eleven o'clock tea. You could hear it over the furnaces."
+      },
+      "reveals": [
+        "f_tallis_fines"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_tallis_keys",
+      "suspect": "tallis",
+      "label": "Who has keys to the valve house?",
+      "aliases": [
+        "keys",
+        "the key",
+        "who has keys",
+        "master key",
+        "the door",
+        "locked",
+        "chìa khoá",
+        "chìa khóa",
+        "ai có chìa"
+      ],
+      "answer": {
+        "all": "Three keys to the valve house: Hensley's, the spare on the lodge board, and my master key, which never leaves my watch-chain. There. Satisfied?"
+      },
+      "reveals": [
+        "f_tallis_keys"
+      ],
+      "requires": [
+        "f_door"
+      ]
+    },
+    {
+      "id": "t_tallis_valvehouse",
+      "suspect": "tallis",
+      "label": "About the valve house",
+      "aliases": [
+        "valve house",
+        "the governor",
+        "the leak",
+        "ventilator",
+        "nhà van",
+        "bộ điều áp",
+        "chỗ rò"
+      ],
+      "answer": {
+        "all": "The governor has wept at its old joint since November. Hensley reported it and the Company dawdled. The ventilator is on the river wall; the only way round to it is along the retort-house gallery and down the jetty steps."
+      },
+      "reveals": [
+        "f_jetty_path"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_tallis_union",
+      "suspect": "tallis",
+      "label": "About the union",
+      "aliases": [
+        "the union",
+        "union men",
+        "strike",
+        "blacklist",
+        "the list",
+        "công đoàn"
+      ],
+      "answer": {
+        "A": "'Union' is a word that makes the Company's directors spill their port. I keep my head down and the gas up.",
+        "B": "Since you ask: Hensley sent names to the Company office. Men on that list don't see the New Year at Nine Elms. I didn't ask for it, mind.",
+        "C": "'Union' is a word that makes the Company's directors spill their port. I keep my head down and the gas up."
+      },
+      "reveals": {
+        "A": [],
+        "B": [
+          "f_tallis_blacklist"
+        ],
+        "C": []
+      },
+      "requires": []
+    },
+    {
+      "id": "t_tallis_ghost",
+      "suspect": "tallis",
+      "label": "About the ghost",
+      "aliases": [
+        "the ghost",
+        "ghost",
+        "the lantern",
+        "on the gallery",
+        "bóng ma",
+        "con ma"
+      ],
+      "answer": {
+        "all": "Superstition. Stokers see ghosts the way sailors see mermaids: at the bottom of a bottle."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_brannigan_alibi",
+      "suspect": "brannigan",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "tonight",
+        "what were you doing",
+        "ở đâu",
+        "tối qua",
+        "đêm qua"
+      ],
+      "answer": {
+        "A": "Stoked No. 4 bench from ten till the alarm at two. Never left the retort house. Quarter past one I saw the manager's gig at the river gate, lamps lit. Come to watch his barge go, I reckon.",
+        "B": "Stoked No. 4 bench from ten till the alarm at two. Never left the retort house, so I didn't. Ask any of the lads.",
+        "C": "Stoked No. 4 bench from ten till the alarm at two. Never left the retort house, so I didn't. Ask any of the lads."
+      },
+      "reveals": {
+        "A": [
+          "f_brannigan_alibi",
+          "f_brannigan_gig"
+        ],
+        "B": [
+          "f_brannigan_alibi"
+        ],
+        "C": [
+          "f_brannigan_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_brannigan_hensley",
+      "suspect": "brannigan",
+      "label": "Tell me about Hensley.",
+      "aliases": [
+        "about hensley",
+        "the engineer",
+        "night engineer",
+        "what was he like",
+        "tell me about the victim",
+        "về hensley",
+        "kỹ sư"
+      ],
+      "answer": {
+        "all": "Company man to his boots. Fined you for breathing. But he never fiddled the scales, I'll give him that, so I will."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_brannigan_enemies",
+      "suspect": "brannigan",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Ask who he was writing to, Detective. Hensley wrote everything down, and a man who writes everything down makes enemies faster than gas."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_brannigan_ghost",
+      "suspect": "brannigan",
+      "label": "About the ghost",
+      "aliases": [
+        "the ghost",
+        "ghost",
+        "the lantern",
+        "on the gallery",
+        "bóng ma",
+        "con ma"
+      ],
+      "answer": {
+        "all": "Half past one, the ghost came along the gallery towards the valve house, lantern and all. The lads shouted, and it dropped the lantern and was gone. Saw it with my own eyes, so I did."
+      },
+      "reveals": [
+        "f_ghost_seen"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_brannigan_union",
+      "suspect": "brannigan",
+      "label": "About the union",
+      "aliases": [
+        "the union",
+        "union men",
+        "strike",
+        "blacklist",
+        "the list",
+        "công đoàn"
+      ],
+      "answer": {
+        "all": "Gasworkers' Union, and proud of it. We got the eight-hour shift out of them last year, and the Company's hated us ever since."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_brannigan_gauge",
+      "suspect": "brannigan",
+      "label": "About the pressure gauge",
+      "aliases": [
+        "pressure gauge",
+        "the gauge",
+        "the chart",
+        "pressure",
+        "đồng hồ áp suất",
+        "biểu đồ"
+      ],
+      "answer": {
+        "all": "The recording gauge? Hensley read it every hour and wrote it in his log. If that chart says the main moved, the main moved. Paper don't lie, more's the pity."
+      },
+      "reveals": [],
+      "requires": [
+        "f_gauge_chart"
+      ]
+    },
+    {
+      "id": "t_whitcombe_alibi",
+      "suspect": "whitcombe",
+      "label": "Where were you last night?",
+      "aliases": [
+        "where were you",
+        "last night",
+        "alibi",
+        "tonight",
+        "what were you doing",
+        "ở đâu",
+        "tối qua",
+        "đêm qua"
+      ],
+      "answer": {
+        "all": "At the Council's testing station in Battersea until ten, then home to Lambeth. I was nowhere near Nine Elms, Detective."
+      },
+      "reveals": [
+        "f_whitcombe_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_whitcombe_hensley",
+      "suspect": "whitcombe",
+      "label": "Tell me about Hensley.",
+      "aliases": [
+        "about hensley",
+        "the engineer",
+        "night engineer",
+        "what was he like",
+        "tell me about the victim",
+        "về hensley",
+        "kỹ sư"
+      ],
+      "answer": {
+        "all": "The only honest pair of eyes in this works. His figures matched mine to a tenth of a candle."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_whitcombe_enemies",
+      "suspect": "whitcombe",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Anyone the truth costs money. Ask Mr Tallis what his coke fetches in Battersea."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_whitcombe_training",
+      "suspect": "whitcombe",
+      "label": "How did you become an examiner?",
+      "aliases": [
+        "your training",
+        "become an examiner",
+        "your diploma",
+        "qualifications",
+        "your brother",
+        "bằng cấp",
+        "anh trai"
+      ],
+      "answer": {
+        "all": "I learned my chemistry at my brother Arthur's bench. He died in 1884, God rest him. The Council was… surprised to appoint a woman."
+      },
+      "reveals": [
+        "f_whitcombe_brother"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_whitcombe_gas",
+      "suspect": "whitcombe",
+      "label": "About the gas tests",
+      "aliases": [
+        "gas tests",
+        "the gas",
+        "candle power",
+        "gas quality",
+        "your job",
+        "kiểm định",
+        "chất lượng khí"
+      ],
+      "answer": {
+        "all": "Sixteen candles is the law. This works gives sixteen at test hours and fourteen when it thinks nobody is looking."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_whitcombe_night",
+      "suspect": "whitcombe",
+      "label": "What did you see at the works?",
+      "aliases": [
+        "what did you see",
+        "at the works",
+        "your visit",
+        "when you left",
+        "bà thấy gì",
+        "lúc rời đi"
+      ],
+      "answer": {
+        "A": "Fog, a barge waiting at the river gate, and Mr Hensley seeing me to the door. Nothing else.",
+        "B": "Going out at twenty to one I looked back. A big stoker with a lamp, and a spanner on his shoulder, was letting himself into the valve house. I thought nothing of it then.",
+        "C": "Fog, the gate, a cab. I was home in Lambeth by half past one."
+      },
+      "reveals": {
+        "A": [],
+        "B": [
+          "f_whitcombe_saw_stoker"
+        ],
+        "C": []
+      },
+      "requires": [
+        "f_whitcombe_sample"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_tallis_lantern",
+      "suspect": "tallis",
+      "card": "f_lantern",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "My office lantern… Very well. I came back by the river gate at a quarter past one, to see a coke barge off. I never went near the valve house.",
+      "mood": "nervous",
+      "reveals": [
+        "f_tallis_back"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_logbook",
+      "suspect": "tallis",
+      "card": "f_logbook",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Twenty tons of surplus. Hensley counted coal the way a miser counts sovereigns. Monday would have been… awkward. That's all.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_logbook_b",
+      "suspect": "tallis",
+      "card": "f_logbook",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A list of names? The Company asked for that, not I. I only manage the gas.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_logbook_c",
+      "suspect": "tallis",
+      "card": "f_logbook",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Her brother's diploma? Good God. That woman has failed my gas three times this year on those papers.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_coke",
+      "suspect": "tallis",
+      "card": "f_coke",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…Yes. I sell the surplus coke to a Battersea dealer on the quiet. Every manager on the river does it. That's a sin against the shareholders, Detective, not against Hensley.",
+      "mood": "angry",
+      "reveals": [
+        "f_tallis_coke"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_door",
+      "suspect": "tallis",
+      "card": "f_door",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Locked from outside? Then someone had a key. Half the works knows where the spare hangs.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_door_bc",
+      "suspect": "tallis",
+      "card": "f_door",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "I hold the master key, yes. It never leaves my chain, and I was asleep in Kennington. Write that down.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_alibi_false",
+      "suspect": "tallis",
+      "card": "d_tallis_alibi_false",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "A gig is a gig. There are a hundred of them on the Wandsworth Road.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_at_works",
+      "suspect": "tallis",
+      "card": "d_tallis_at_works",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "I was at the river gate, not the valve house. Forty yards, Detective. Forty yards is a long way at night.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_tallis_key",
+      "suspect": "tallis",
+      "card": "d_tallis_key",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "…I want my solicitor. I want him now.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_lantern",
+      "suspect": "brannigan",
+      "card": "f_lantern",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "…All right, it's my lamp. I went to the valve house at twenty to one for the pressure figure. Hensley wasn't there. I came straight back to my bench, so I did.",
+      "mood": "nervous",
+      "reveals": [
+        "f_brannigan_valvehouse"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_governor",
+      "suspect": "brannigan",
+      "card": "f_governor",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Every stoker's got a spanner. Every man on the bench has got grease on him. Look at my hands. Look at anybody's.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_logbook",
+      "suspect": "brannigan",
+      "card": "f_logbook",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "My name first. Course it is. He was the Company's nark, and now you know it too.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_logbook_a",
+      "suspect": "brannigan",
+      "card": "f_logbook",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Twenty tons off the books? The lads loaded it for nothing. Ask the manager where the money went, not me.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_logbook_c",
+      "suspect": "brannigan",
+      "card": "f_logbook",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "A borrowed diploma, is it? Well, well. The lady has her secrets and I've got mine.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_smock",
+      "suspect": "brannigan",
+      "card": "f_smock",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…All right. I play the ghost, Tuesdays. Limed smock, flour sack. Keeps the foreman out of the coal store while the union meets. Do your worst.",
+      "mood": "angry",
+      "reveals": [
+        "f_brannigan_ghost"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_fines",
+      "suspect": "brannigan",
+      "card": "f_tallis_fines",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Five bob for 'insolence'. I called him a Company dog and I'd say it again. Saying's not killing, Detective.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_alibi_false",
+      "suspect": "brannigan",
+      "card": "d_brannigan_alibi_false",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "She saw a stoker. There's forty of us, all big, all with spanners.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_brannigan_leak",
+      "suspect": "brannigan",
+      "card": "d_brannigan_leak",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A slow leak's the Company's fault. Twenty times we told them that governor weeps. Twenty times.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_sample",
+      "suspect": "whitcombe",
+      "card": "f_sample",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…Yes, that is mine. I came at half past twelve, without notice, to sample straight from the main. I believe this works boosts its gas only at test hours. Hensley let me in, and I left at a quarter to one. The Council would have my post if it knew.",
+      "mood": "nervous",
+      "reveals": [
+        "f_whitcombe_sample"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_lantern",
+      "suspect": "whitcombe",
+      "card": "f_lantern",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "That dark lantern is mine. I must have dropped it on my way out, at a quarter to one.",
+      "mood": "nervous",
+      "reveals": [
+        "f_whitcombe_lantern"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_vent",
+      "suspect": "whitcombe",
+      "card": "f_air_grate",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "My sample labels come unstuck in the damp. That one must have blown off my case at the test cock, inside, by the door.",
+      "mood": "nervous",
+      "reveals": [
+        "f_whitcombe_label_claim"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_logbook",
+      "suspect": "whitcombe",
+      "card": "f_logbook",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Arthur taught me everything he knew. A diploma is only paper, Detective. The knowledge was mine.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_logbook_a",
+      "suspect": "whitcombe",
+      "card": "f_logbook",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Coke sold off the books. That explains why this works' figures never balance. I did say so. Nobody listens to the examiner.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_logbook_b",
+      "suspect": "whitcombe",
+      "card": "f_logbook",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A list of names for the Company. Mr Hensley kept all sorts of figures. I did not know he kept those.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_gauge",
+      "suspect": "whitcombe",
+      "card": "f_gauge_chart",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "You see? The pressure at this works is never what the Company reports. Do not look at me as if I drew that line.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_alibi_false",
+      "suspect": "whitcombe",
+      "card": "d_whitcombe_alibi_false",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "The stokers saw a ghost. Ask them how many gins they had.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_whitcombe_label_lie",
+      "suspect": "whitcombe",
+      "card": "d_label_lie",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "…I should like to sit down, if I may.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_ghost_real",
+      "pair": [
+        "f_lantern",
+        "f_ghost_seen"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The 'ghost' carried a real lantern and dropped it on the gallery stair at 1:30. Ghosts don't need lamps."
+    },
+    {
+      "id": "d_company_pays",
+      "pair": [
+        "f_paybook",
+        "f_counterfoil"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The St John's lamplighters draw 'special allowances' by order of C.V., and the orders come by telegram from the Company office. Someone at the Company office pays the marked rounds."
+    },
+    {
+      "id": "d_vent_opened",
+      "pair": [
+        "f_governor",
+        "f_gauge_chart"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": null,
+      "result": "The main fell in a minute at 1:35: the vent cock was opened by a hand, not by a leak."
+    },
+    {
+      "id": "d_tallis_alibi_false",
+      "pair": [
+        "f_tallis_alibi",
+        "f_brannigan_gig"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "tallis",
+      "result": "Tallis says he never came back, but his gig stood at the river gate at 1:15."
+    },
+    {
+      "id": "d_tallis_at_works",
+      "pair": [
+        "f_tallis_back",
+        "f_tod"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "tallis",
+      "result": "Tallis was back at the works at 1:15, inside the hour Hensley died."
+    },
+    {
+      "id": "d_tallis_key",
+      "pair": [
+        "f_door",
+        "f_tallis_keys"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "tallis",
+      "result": "Locked from outside, Hensley's key in his pocket, the spare untouched: only Tallis's master key could have turned that lock."
+    },
+    {
+      "id": "d_tallis_motive",
+      "pair": [
+        "f_logbook",
+        "f_coke"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "tallis",
+      "result": "Hensley had logged Tallis's 20 tons for the Company office, and the chits show Tallis was selling the Company's coke."
+    },
+    {
+      "id": "d_union_loosened",
+      "pair": [
+        "f_governor",
+        "f_cause"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": null,
+      "result": "Spanner bites on the nut and a slow death: the leak was made, not worn."
+    },
+    {
+      "id": "d_brannigan_alibi_false",
+      "pair": [
+        "f_brannigan_alibi",
+        "f_whitcombe_saw_stoker"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "brannigan",
+      "result": "Brannigan swears he never left his bench, but a big stoker with a spanner let himself into the valve house at 12:40."
+    },
+    {
+      "id": "d_brannigan_leak",
+      "pair": [
+        "f_brannigan_valvehouse",
+        "f_gauge_chart"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "brannigan",
+      "result": "The slow sag began at 12:45, minutes after Brannigan was alone in the valve house."
+    },
+    {
+      "id": "d_brannigan_motive",
+      "pair": [
+        "f_logbook",
+        "f_tallis_blacklist"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "brannigan",
+      "result": "Hensley's list put Brannigan's name first, and every man on it was to be sacked."
+    },
+    {
+      "id": "d_sealed",
+      "pair": [
+        "f_door",
+        "f_air_grate"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": null,
+      "result": "Door wedged from outside, ventilator stuffed: someone sealed the room and let the governor's old seep do the rest."
+    },
+    {
+      "id": "d_whitcombe_alibi_false",
+      "pair": [
+        "f_whitcombe_lantern",
+        "f_ghost_seen"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "whitcombe",
+      "result": "Whitcombe 'dropped' her green lantern on her way out at 12:45, yet the ghost dropped it on the gallery at 1:30."
+    },
+    {
+      "id": "d_label_lie",
+      "pair": [
+        "f_whitcombe_label_claim",
+        "f_jetty_path"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "whitcombe",
+      "result": "Her label 'blew off inside', but it was stuffed into the ventilator from outside, on the river wall, which can only be reached by the ghost's gallery."
+    },
+    {
+      "id": "d_whitcombe_motive",
+      "pair": [
+        "f_logbook",
+        "f_whitcombe_brother"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "whitcombe",
+      "result": "Hensley knew her diploma was her dead brother's. One letter to the Council and her post was gone."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m_coke",
+        "text": "To hide the theft of the Company's coke"
+      },
+      {
+        "id": "m_names",
+        "text": "To stop a list of union names reaching the Company"
+      },
+      {
+        "id": "m_diploma",
+        "text": "To hide a borrowed diploma and keep a post"
+      },
+      {
+        "id": "m_fines",
+        "text": "Revenge for docked wages"
+      }
+    ],
+    "methods": [
+      {
+        "id": "x_vent",
+        "text": "Opened the governor's vent cock by hand and locked him in"
+      },
+      {
+        "id": "x_union",
+        "text": "Loosened the governor's inlet nut so it leaked slowly"
+      },
+      {
+        "id": "x_sealed",
+        "text": "Wedged the door and stuffed the ventilator while he slept"
+      },
+      {
+        "id": "x_struck",
+        "text": "Struck him down with a coke rake and left him to the gas"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "tallis",
+      "motive": "m_coke",
+      "method": "x_vent",
+      "weight": 1,
+      "proof": [
+        "f_lantern",
+        "f_door",
+        "d_tallis_alibi_false",
+        "d_tallis_at_works",
+        "d_tallis_key",
+        "d_vent_opened",
+        "f_brannigan_gig",
+        "d_tallis_motive"
+      ],
+      "confession": "Twenty tons a month, Detective, and the Company never missed an ounce. Hensley would have had me in the dock by Christmas. I opened one brass cock behind his back and turned one key. I told myself the governor would take the blame. It had been weeping for weeks."
+    },
+    {
+      "id": "B",
+      "culprit": "brannigan",
+      "motive": "m_names",
+      "method": "x_union",
+      "weight": 1,
+      "proof": [
+        "f_lantern",
+        "f_governor",
+        "d_brannigan_alibi_false",
+        "d_brannigan_leak",
+        "d_union_loosened",
+        "f_whitcombe_saw_stoker",
+        "d_brannigan_motive"
+      ],
+      "confession": "He had my name at the top of his list, and forty men under it with wives and little ones. Two turns of a nut, that's all it was. I wanted it to look like the leak we'd been shouting about for a month. I went back at half one to make sure, and the lads saw a ghost. God forgive me, so they did."
+    },
+    {
+      "id": "C",
+      "culprit": "whitcombe",
+      "motive": "m_diploma",
+      "method": "x_sealed",
+      "weight": 1,
+      "proof": [
+        "f_lantern",
+        "f_air_grate",
+        "d_sealed",
+        "d_whitcombe_alibi_false",
+        "d_label_lie",
+        "d_whitcombe_motive"
+      ],
+      "confession": "Arthur's diploma and my knowledge: between us we made one good examiner. Hensley would have ended it with one letter. I wedged the door while he slept, stopped the ventilator, and let the Company's own leak do what the Company never would. He was the only honest man in that works. I am so very sorry."
+    }
+  ],
+  "reveal": {
+    "A": [
+      {
+        "text": "Tallis never stayed in Kennington. His gig stood at the river gate at 1:15: he had come back to see 20 tons of the Company's coke sail away.",
+        "cards": [
+          "f_brannigan_gig",
+          "d_tallis_alibi_false"
+        ]
+      },
+      {
+        "text": "Hensley had logged the barge for the Company office on Monday, and Tallis's own chits were in the coke barrow.",
+        "cards": [
+          "f_logbook",
+          "d_tallis_motive"
+        ]
+      },
+      {
+        "text": "At 1:30 he crossed the retort-house gallery with his office lantern, the stokers' ghost, and dropped it when they shouted.",
+        "cards": [
+          "f_lantern",
+          "d_ghost_real"
+        ]
+      },
+      {
+        "text": "In the valve house he opened the governor's vent cock behind Hensley's back, stepped out and locked the door with his master key. At 1:35 the main fell like a stone.",
+        "cards": [
+          "d_vent_opened",
+          "d_tallis_key"
+        ]
+      },
+      {
+        "text": "And in Hensley's paybook, 'special allowances: lamplighters, St John's round, by order of C.V.', beside a telegram from the Company office signed with two crossed matches. Someone at the Company office pays the marked rounds.",
+        "cards": [
+          "f_paybook",
+          "d_company_pays"
+        ]
+      },
+      {
+        "text": "On Monday a gilt-edged card comes up the stairs at 9 Fogmoor Lane: an invitation to the Company's jubilee dinner at Gaslight Hall, Saturday 13 December, 'with the Secretary's compliments'."
+      }
+    ],
+    "B": [
+      {
+        "text": "Hensley's list put Brannigan's name first, bound for the Company office, and every man on it was to be sacked.",
+        "cards": [
+          "f_logbook",
+          "d_brannigan_motive"
+        ]
+      },
+      {
+        "text": "At 12:40, while Hensley walked his round, Brannigan let himself into the valve house with his spanner. Mrs Whitcombe saw him go in.",
+        "cards": [
+          "f_whitcombe_saw_stoker",
+          "d_brannigan_alibi_false"
+        ]
+      },
+      {
+        "text": "He backed the governor's nut off two turns, so the leak would look like the old fault. From 12:45 the main sagged, slow as a sigh.",
+        "cards": [
+          "d_union_loosened",
+          "d_brannigan_leak"
+        ]
+      },
+      {
+        "text": "Hensley came back, locked himself in and died at the door with his hand on his own key. At 1:30 Brannigan crossed the gallery to make sure, and the lads saw a ghost drop a stoker's lamp.",
+        "cards": [
+          "f_lantern",
+          "d_ghost_real"
+        ]
+      },
+      {
+        "text": "And in Hensley's paybook, 'special allowances: lamplighters, St John's round, by order of C.V.', beside a telegram from the Company office signed with two crossed matches. Someone at the Company office pays the marked rounds.",
+        "cards": [
+          "f_paybook",
+          "d_company_pays"
+        ]
+      },
+      {
+        "text": "On Monday a gilt-edged card comes up the stairs at 9 Fogmoor Lane: an invitation to the Company's jubilee dinner at Gaslight Hall, Saturday 13 December, 'with the Secretary's compliments'."
+      }
+    ],
+    "C": [
+      {
+        "text": "Hensley had written to the County Council: Mrs Whitcombe's diploma was her dead brother Arthur's.",
+        "cards": [
+          "f_logbook",
+          "d_whitcombe_motive"
+        ]
+      },
+      {
+        "text": "She took her sample at 12:30, but she never left by the gate. While Hensley dozed after his 1 am entry, she drove an oak wedge under the valve-house door.",
+        "cards": [
+          "f_door",
+          "d_sealed"
+        ]
+      },
+      {
+        "text": "At 1:30 she crossed the gallery towards the river wall, the stokers' ghost, and dropped her green lantern when they shouted.",
+        "cards": [
+          "f_lantern",
+          "d_whitcombe_alibi_false"
+        ]
+      },
+      {
+        "text": "From the jetty steps she stuffed the ventilator with cotton waste, and her own sample label went in with it. The governor's old seep did the rest.",
+        "cards": [
+          "f_air_grate",
+          "d_label_lie"
+        ]
+      },
+      {
+        "text": "And in Hensley's paybook, 'special allowances: lamplighters, St John's round, by order of C.V.', beside a telegram from the Company office signed with two crossed matches. Someone at the Company office pays the marked rounds.",
+        "cards": [
+          "f_paybook",
+          "d_company_pays"
+        ]
+      },
+      {
+        "text": "On Monday a gilt-edged card comes up the stairs at 9 Fogmoor Lane: an invitation to the Company's jubilee dinner at Gaslight Hall, Saturday 13 December, 'with the Secretary's compliments'."
+      }
+    ]
+  },
+  "hattieOpener": "Every gasworks has a ghost, Detective. In my experience they're the only workers who never draw wages, and this one dropped its lantern.",
+  "tutorialBeats": []
+}

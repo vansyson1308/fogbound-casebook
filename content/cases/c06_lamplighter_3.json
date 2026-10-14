@@ -1,0 +1,2490 @@
+{
+  "schema": 2,
+  "id": "c06_lamplighter_3",
+  "chapter": 2,
+  "order": 3,
+  "title": "The Last Light",
+  "free": false,
+  "pack": "pack1",
+  "artPending": true,
+  "par": 30,
+  "difficulty": 3,
+  "maxAttempts": 3,
+  "tutorial": false,
+  "public": {
+    "headline": "GAS CHAIRMAN DIES IN THE DARK AT JUBILEE DINNER",
+    "summary": "Sir Horace Kettering, 66, chairman of the Metropolitan Gaslight & Coke Company, was found dead at the head table of Gaslight Hall, Horseferry Road, at 9:32 pm on Saturday 13 December 1890, when the gas was relit after the Company's jubilee toast.",
+    "victimPortrait": "portrait_c03_fenwick",
+    "briefing": [
+      "Sir Horace Kettering, Detective. Chairman of the gas company for twenty years. Raised his glass to 'fifty years of light' — and every jet in the hall went out.",
+      "Two minutes of dark, printed in the programme. When the gas came up again he was dead in his chair at the head table.",
+      "Your invitation came 'with the Secretary's compliments', I hear. Odd sort of compliment. Three people at that table had the dark to work in."
+    ]
+  },
+  "reports": [
+    "f_cause",
+    "f_programme",
+    "f_seating"
+  ],
+  "scenes": [
+    {
+      "id": "hall",
+      "title": "The Banquet Hall, Gaslight Hall",
+      "art": "scene_c03_club",
+      "ambience": "amb_club_fire",
+      "hotspots": [
+        {
+          "id": "h_glass",
+          "kind": "evidence",
+          "fact": "f_glass",
+          "shape": {
+            "x": 0.34,
+            "y": 0.685,
+            "w": 0.056,
+            "h": 0.065
+          }
+        },
+        {
+          "id": "h_salver",
+          "kind": "evidence",
+          "fact": "f_notes",
+          "shape": {
+            "x": 0.19,
+            "y": 0.737,
+            "w": 0.148,
+            "h": 0.058
+          }
+        },
+        {
+          "id": "h_tin",
+          "kind": "evidence",
+          "fact": "f_pastilles",
+          "shape": {
+            "x": 0.4,
+            "y": 0.655,
+            "w": 0.058,
+            "h": 0.05
+          }
+        },
+        {
+          "id": "h_album",
+          "kind": "evidence",
+          "fact": "f_album",
+          "shape": {
+            "x": 0.133,
+            "y": 0.68,
+            "w": 0.1,
+            "h": 0.055
+          }
+        },
+        {
+          "id": "h_chair",
+          "kind": "evidence",
+          "fact": "f_chair",
+          "shape": {
+            "x": 0.14,
+            "y": 0.43,
+            "w": 0.19,
+            "h": 0.15
+          }
+        },
+        {
+          "id": "h_bracket",
+          "kind": "evidence",
+          "fact": "f_bracket",
+          "shape": {
+            "x": 0.2,
+            "y": 0.09,
+            "w": 0.07,
+            "h": 0.14
+          }
+        },
+        {
+          "id": "h_grate",
+          "kind": "evidence",
+          "fact": "f_grate",
+          "shape": {
+            "x": 0.38,
+            "y": 0.54,
+            "w": 0.15,
+            "h": 0.1
+          }
+        },
+        {
+          "id": "h_cable",
+          "kind": "evidence",
+          "fact": "f_cable",
+          "overlay": "ev_c02_rope_256",
+          "shape": {
+            "x": 0.56,
+            "y": 0.8,
+            "w": 0.09,
+            "h": 0.12
+          }
+        },
+        {
+          "id": "h_decanter",
+          "kind": "flavour",
+          "text": "The jubilee claret, barely touched. Gas men, it seems, save themselves for the champagne.",
+          "shape": {
+            "x": 0.284,
+            "y": 0.585,
+            "w": 0.05,
+            "h": 0.145
+          }
+        },
+        {
+          "id": "h_ashtray",
+          "kind": "flavour",
+          "text": "Cigar ends and spent matches by the dozen. Two hundred guests, and every one of them lit something tonight.",
+          "shape": {
+            "x": 0.417,
+            "y": 0.72,
+            "w": 0.062,
+            "h": 0.048
+          }
+        },
+        {
+          "id": "h_painting",
+          "kind": "flavour",
+          "text": "A raven in oils, lent by the chairman's club for the night. It looks as if it knew how the evening would end.",
+          "shape": {
+            "x": 0.333,
+            "y": 0.0,
+            "w": 0.23,
+            "h": 0.275
+          }
+        },
+        {
+          "id": "h_window",
+          "kind": "flavour",
+          "text": "Horseferry Road in the fog. Every street lamp out there belongs to the Company — and every one of them is burning.",
+          "shape": {
+            "x": 0.805,
+            "y": 0.0,
+            "w": 0.17,
+            "h": 0.46
+          }
+        },
+        {
+          "id": "h_cardtable",
+          "kind": "flavour",
+          "text": "The directors' whist table, a hand abandoned at the dinner gong. Somebody was holding all the trumps.",
+          "shape": {
+            "x": 0.815,
+            "y": 0.545,
+            "w": 0.18,
+            "h": 0.08
+          }
+        },
+        {
+          "id": "h_cat_hall",
+          "kind": "inkwell",
+          "text": "Inkwell peeks out from under the directors' table, eyes like two small gas jets. He came for the fish course.",
+          "overlay": "char_inkwell_peek",
+          "shape": {
+            "x": 0.83,
+            "y": 0.68,
+            "w": 0.07,
+            "h": 0.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "meter_room",
+      "title": "The Meter Room, beneath Gaslight Hall",
+      "art": "scene_c03_telegraph",
+      "ambience": "amb_telegraph_tick",
+      "hotspots": [
+        {
+          "id": "h_cock",
+          "kind": "evidence",
+          "fact": "f_main_cock",
+          "shape": {
+            "x": 0.265,
+            "y": 0.0,
+            "w": 0.065,
+            "h": 0.2
+          }
+        },
+        {
+          "id": "h_lantern",
+          "kind": "evidence",
+          "fact": "f_lantern",
+          "shape": {
+            "x": 0.03,
+            "y": 0.09,
+            "w": 0.13,
+            "h": 0.5
+          }
+        },
+        {
+          "id": "h_note",
+          "kind": "evidence",
+          "fact": "f_hallam_note",
+          "shape": {
+            "x": 0.335,
+            "y": 0.545,
+            "w": 0.05,
+            "h": 0.045
+          }
+        },
+        {
+          "id": "h_press",
+          "kind": "evidence",
+          "fact": "f_arc_copybook",
+          "shape": {
+            "x": 0.34,
+            "y": 0.21,
+            "w": 0.3,
+            "h": 0.32
+          }
+        },
+        {
+          "id": "h_coat",
+          "kind": "evidence",
+          "fact": "f_arc_matchbox",
+          "shape": {
+            "x": 0.7,
+            "y": 0.09,
+            "w": 0.08,
+            "h": 0.48
+          }
+        },
+        {
+          "id": "h_drawer",
+          "kind": "evidence",
+          "fact": "f_arc_rounds",
+          "shape": {
+            "x": 0.8,
+            "y": 0.69,
+            "w": 0.075,
+            "h": 0.27
+          }
+        },
+        {
+          "id": "h_inkstand",
+          "kind": "arc",
+          "fact": "f_arc_match",
+          "shape": {
+            "x": 0.845,
+            "y": 0.57,
+            "w": 0.09,
+            "h": 0.08
+          }
+        },
+        {
+          "id": "h_meter",
+          "kind": "flavour",
+          "text": "The station meter's recorder. Its pen drew a steady line all evening, then two minutes of nothing at all, then steady again.",
+          "shape": {
+            "x": 0.2,
+            "y": 0.4,
+            "w": 0.125,
+            "h": 0.22
+          }
+        },
+        {
+          "id": "h_clock",
+          "kind": "flavour",
+          "text": "The meter-room clock, set by the Company's own regulator. Down here, at least, nobody can argue about the time.",
+          "shape": {
+            "x": 0.472,
+            "y": 0.015,
+            "w": 0.122,
+            "h": 0.175
+          }
+        },
+        {
+          "id": "h_grating",
+          "kind": "flavour",
+          "text": "A grating at pavement level. Boots go by on Horseferry Road, and the fog comes in to see what's happening.",
+          "shape": {
+            "x": 0.835,
+            "y": 0.0,
+            "w": 0.16,
+            "h": 0.36
+          }
+        },
+        {
+          "id": "h_wastebasket",
+          "kind": "flavour",
+          "text": "Spoilt meter readings and a sandwich paper. The meter boy dines on bloater paste.",
+          "shape": {
+            "x": 0.908,
+            "y": 0.83,
+            "w": 0.09,
+            "h": 0.165
+          }
+        },
+        {
+          "id": "h_cat_cellar",
+          "kind": "inkwell",
+          "text": "Inkwell sits on the Secretary's trunk as if he has been appointed to the board.",
+          "overlay": "char_inkwell_sit",
+          "shape": {
+            "x": 0.505,
+            "y": 0.6,
+            "w": 0.123,
+            "h": 0.195
+          }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "vane",
+      "name": "Mr Cornelius Vane",
+      "age": 52,
+      "role": "Secretary of the Metropolitan Gaslight & Coke Company",
+      "portrait": "char_c01_crane",
+      "personality": "Thin, silver-grey and precise; pince-nez on a black ribbon, a mourning ring, and always a box of matches turning in his long fingers. Secretary of the Company for twenty-two years. Never hurried, never surprised, faintly amused by everyone. The son of a lamplighter, and proud of it in a quiet way.",
+      "speechStyle": "Dry, courteous, exact. Speaks in minutes and clauses ('at precisely…', 'I am given to understand…'). Calls the player 'Detective'. Never raises his voice; when cornered he answers a question with a smaller question.",
+      "coverStory": {
+        "A": "TRUE: You sat at the chairman's left through dinner. At a quarter past nine you set his blackcurrant pastille tin by his plate, as before every speech. At 9:20 you took the lantern and went down to the meter room, as the programme directs, sent the meter boy away, and on the bell at 9:30 turned the main cock off; at 9:32 you turned it on again and came up when the hall was lit. You saw nothing of what happened in the dark.",
+        "B": "TRUE: You sat at the chairman's left through dinner. At a quarter past nine you set his blackcurrant pastille tin by his plate, as before every speech. At 9:20 you took the lantern and went down to the meter room, as the programme directs. On your way through the service door you passed Mr Hallam's cable: it ran along the wainscot towards the head table, not to his lamp, and its end was bare copper. You thought it slovenly. You sent the meter boy away, turned the main cock off on the bell at 9:30, on again at 9:32, and came up when the hall was lit.",
+        "C": "LIE: You went down to the meter room at nine o'clock sharp, to be ready, and did not come up until the hall was lit. You never went near the chairman's place after the fish course. (In truth Sir Horace had found the 'special allowances' signed C.V. in the Company's books, and page four of his toast would name you before every guest. At a quarter past nine you set his blackcurrant pastille tin by his plate, the pastilles laced with aconite, slipped page four off the pin and burned it in the hall grate. At 9:20 you went down past Mr Hallam at the service door; at 9:30 you turned the main cock and waited below in the dark, where no one could say you stood near him. He had taken a pastille at twenty past, as he always did.)"
+      },
+      "tells": {
+        "C": "You turn your matchbox over and over and become very exact about the hour whenever the pastille tin or the time you went down comes up."
+      },
+      "deflectTopics": [
+        "the Company's accounts",
+        "the lamplighters' rounds",
+        "your matches"
+      ],
+      "fallbackLines": [
+        "I am given to understand that is not a question, Detective.",
+        "The Secretary's office does not speculate.",
+        "Minutes are my trade, Detective. Guesses are not."
+      ],
+      "breakLine": {
+        "A": "Very well. I choose the rounds. I pay the allowances. I send the telegrams, and I sign them with two matches. I am the Lamplighter's man, Detective — and I did not kill Horace. Murder is so very untidy.",
+        "B": "Very well. I choose the rounds. I pay the allowances. I send the telegrams, and I sign them with two matches. I am the Lamplighter's man, Detective — and I did not kill Horace. Murder is so very untidy.",
+        "C": "Horace found the allowances. He meant to read my name aloud to two hundred guests under a gasolier. I prefer to choose when the lights go out, Detective."
+      }
+    },
+    {
+      "id": "cecily",
+      "name": "Miss Cecily Kettering",
+      "age": 27,
+      "role": "the chairman's daughter and only heir; amateur photographer",
+      "portrait": "char_c03_clara",
+      "personality": "Bright, impulsive and warm, quick to laugh and quicker to bristle. Never takes off her late mother's jet necklace. Develops her own photographic plates in a darkroom at home and hides the silver stains on her fingertips under white gloves. Loved her father and argued with him daily.",
+      "speechStyle": "Quick and a little breathless; says 'Papa'; calls the player 'Detective'. Sharp retorts, then sudden softness. Talks too fast when frightened.",
+      "coverStory": {
+        "A": "LIE: You sat at your end of the head table all evening and did not stir in the dark; you never went near Papa's glass. At a quarter past nine Mr Vane set Papa's pastille tin by his plate, as always. (In truth on Thursday Papa learned that you had secretly married Felix Marten, a photographer, on 11 October, and his new will, to be signed on Monday, left you nothing. You brought a phial of cyanide from your darkroom. When the gas went out at 9:30 you slipped along the table into the Lord Mayor's empty chair beside him, tipped the phial into his toast glass and hurried back to your end; you were only just sitting down as the gas came up. A bead from your mother's jet necklace stayed in the chair. In the confusion afterwards you took the solicitor's letter from his pocket and dropped it in the grate.)",
+        "B": "TRUE: You sat at your end of the head table all evening and did not stir in the dark. At a quarter past nine Mr Vane set Papa's pastille tin by his plate, as always. On 11 October you secretly married Felix Marten, a photographer from Lambeth; Papa never knew, and you meant to tell him after the jubilee. You keep cyanide for your plates, locked in your darkroom at home.",
+        "C": "TRUE: You sat at your end of the head table all evening and did not stir in the dark. At a quarter past nine Mr Vane set Papa's pastille tin by his plate, as always; Papa took one at twenty past and pulled a face. On 11 October you secretly married Felix Marten, a photographer from Lambeth; Papa never knew, and you meant to tell him after the jubilee. You keep cyanide for your plates, locked in your darkroom at home."
+      },
+      "tells": {
+        "A": "You twist your mother's jet necklace and talk too fast whenever the empty chair or Papa's glass comes up."
+      },
+      "deflectTopics": [
+        "your husband (until shown the album)",
+        "your darkroom"
+      ],
+      "fallbackLines": [
+        "I don't see what that has to do with Papa.",
+        "Ask me something sensible, Detective — please.",
+        "I'd rather not say. Not tonight."
+      ],
+      "breakLine": {
+        "A": "He was going to cut me off for marrying a man with a camera. I didn't want him dead — I wanted him to stop. To stop deciding everything.",
+        "B": "All right! I married Felix in October, in secret, at St Mary's, Lambeth. Papa never knew. That's my crime, Detective — not this.",
+        "C": "All right! I married Felix in October, in secret, at St Mary's, Lambeth. Papa never knew. That's my crime, Detective — not this."
+      }
+    },
+    {
+      "id": "hallam",
+      "name": "Mr Owen Hallam",
+      "age": 41,
+      "role": "electrical engineer; the board's guest for an electric-light demonstration",
+      "portrait": "char_c02_ashby",
+      "personality": "Big, restless, burn-fingered and brilliant; talks about electricity the way other men talk about religion. Touchy about gas men's sneers, generous, rash, always short of money for his works at Vauxhall.",
+      "speechStyle": "A Welsh lilt, quick and technical — 'the dynamo', 'amperes', 'the future, man!'. Calls the player 'Detective'. Thumps the table when excited.",
+      "coverStory": {
+        "A": "TRUE: You sat at the left-hand end of the head table, by the service door. When the gas went out at 9:30 you stood by the door minding your cable and your little dynamo engine in the yard, ready to strike your arc lamp after the toast. You never went near the head table. At 9:20 Mr Vane went past you through the service door with his lantern. When the gas came up you saw Miss Kettering only just sitting down at her end, breathless, as if she had hurried. Earlier you left the meter boy half a crown to keep the gas off five minutes instead of two, so your lamp would blaze alone. Your works are mortgaged to the hilt.",
+        "B": "LIE: You stood by the service door in the dark minding your cable and your dynamo, and never went near the head table. At 9:20 Mr Vane went past you through the service door with his lantern. (In truth Sir Horace had bought the mortgage on your Vauxhall works and meant to foreclose on Monday and bury your patents in a drawer. Before the toast you ran your cable along the wainscot to the head table, its end stripped bare and fitted with a brass clip. In the dark you sat in the Lord Mayor's empty chair and clipped the live cable to the gas bracket behind the chairman; at 9:32 he reached up to light the first jet, as the programme said, and the current stopped his heart. You unclipped it and were back at the door as the hall was lit. You burned his letter in the grate.)",
+        "C": "TRUE: You sat at the left-hand end of the head table, by the service door. When the gas went out at 9:30 you stood by the door minding your cable and your little dynamo engine in the yard, ready to strike your arc lamp after the toast. You never went near the head table. At 9:20 Mr Vane went past you through the service door with his lantern, checking his watch. Earlier you left the meter boy half a crown to keep the gas off five minutes instead of two, so your lamp would blaze alone. Your works are mortgaged to the hilt."
+      },
+      "tells": {
+        "B": "You rub your burnt fingertips and start explaining amperes whenever the gas bracket or the empty chair comes up."
+      },
+      "deflectTopics": [
+        "your creditors",
+        "the meter boy"
+      ],
+      "fallbackLines": [
+        "That's gas talk, Detective. Ask me about the future.",
+        "I'm an engineer, not a gossip.",
+        "Duw, I couldn't say. Ask the gas men."
+      ],
+      "breakLine": {
+        "A": "All right! I left the meter boy half a crown to keep the hall dark five minutes, so my lamp would blaze alone in front of the whole board. Cheap and vain, I grant you. Not murder.",
+        "B": "He'd bought my works to bury them in a drawer. Ten years of my life. I thought — let him feel what the future feels like. Just once.",
+        "C": "All right! I left the meter boy half a crown to keep the hall dark five minutes, so my lamp would blaze alone in front of the whole board. Cheap and vain, I grant you. Not murder."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_cause",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Prussic acid, the surgeon says — he smelt bitter almonds on Sir Horace's lips. It works in a minute. He drank it in the dark, at the toast.",
+        "B": "An electric shock, the surgeon says. A narrow burn across the palm and fingers of the right hand, as if he had gripped live metal. Death was instant, at about 9:32.",
+        "C": "Aconite — monkshood. The surgeon says it was swallowed ten minutes or so before he died: it numbs the lips, then stops the heart. He died at 9:31, in the dark — but the dark didn't kill him."
+      },
+      "variantCardText": {
+        "A": "Cause: prussic acid (bitter almonds), drunk in the dark at the toast.",
+        "B": "Cause: an electric shock through his right hand, at about 9:32.",
+        "C": "Cause: aconite, swallowed about 10 minutes before he died at 9:31."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "almonds|hạnh nhân",
+          "dark|bóng tối"
+        ],
+        "B": [
+          "shock|điện giật",
+          "9:32"
+        ],
+        "C": [
+          "aconite|phụ tử",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "f_programme",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "The jubilee programme, printed for every guest. 9:30 — the chairman's toast, 'Fifty Years of Light'. On the bell the Secretary turns the main cock below; the hall drinks in darkness. At 9:32 the gas returns and the chairman lights the first jet himself, from the bracket behind his chair.",
+      "cardText": "Programme: gas off at 9:30 for the toast; at 9:32 the chairman lights the first jet himself.",
+      "clueTokens": [
+        "9:30",
+        "9:32"
+      ]
+    },
+    {
+      "id": "f_seating",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "Head table: Sir Horace in the centre. Mr Vane on his left until he went down to the meter room. On his right an empty chair for the Lord Mayor, who sent his regrets. Miss Kettering at the right-hand end; Mr Hallam at the left-hand end, by the service door.",
+      "cardText": "Head table: an empty chair at Sir Horace's right; Cecily and Hallam at the two ends.",
+      "clueTokens": [
+        "empty|trống"
+      ]
+    },
+    {
+      "id": "f_glass",
+      "type": "evidence",
+      "source": "h_glass",
+      "variants": "all",
+      "required": [
+        "A",
+        "C"
+      ],
+      "icon": "ev_c03_port_glass",
+      "variantText": {
+        "A": "Sir Horace's toast glass, drained and dropped as he fell. It still smells faintly of bitter almonds.",
+        "B": "Sir Horace's toast glass, drained and set down neatly by his plate. Nothing in it but the last of the champagne.",
+        "C": "Sir Horace's toast glass, knocked over as he fell. The cloth beneath is soaked with a full glass of champagne — there is no mark of his lips on the rim. He never drank the toast."
+      },
+      "variantCardText": {
+        "A": "Toast glass: drained; it smells of bitter almonds.",
+        "B": "Toast glass: drained; only champagne in it.",
+        "C": "Toast glass: knocked over full — he never drank the toast."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "almonds|hạnh nhân"
+        ],
+        "B": [
+          "champagne|sâm panh"
+        ],
+        "C": [
+          "never|chưa"
+        ]
+      }
+    },
+    {
+      "id": "f_notes",
+      "type": "evidence",
+      "source": "h_salver",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c02_letter",
+      "variantText": {
+        "A": "The chairman's toast notes on a silver salver: four pages in his big round hand, pinned at the corner, ending 'To the next fifty years — let there be light!'",
+        "B": "The chairman's toast notes on a silver salver: four pages in his big round hand, pinned at the corner, ending 'To the next fifty years — let there be light!'",
+        "C": "The chairman's toast notes on a silver salver. Page three ends '…and lastly, gentlemen, an unhappy duty —' and page four is gone, torn from the pin."
+      },
+      "variantCardText": {
+        "A": "Toast notes: four pages, complete.",
+        "B": "Toast notes: four pages, complete.",
+        "C": "Toast notes: page four, after 'an unhappy duty', is torn away."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "four|bốn"
+        ],
+        "B": [
+          "four|bốn"
+        ],
+        "C": [
+          "torn|xé"
+        ]
+      }
+    },
+    {
+      "id": "f_pastilles",
+      "type": "evidence",
+      "source": "h_tin",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c01_bottle",
+      "variantText": {
+        "A": "Sir Horace's little tin of blackcurrant voice pastilles, which the Secretary sets by his plate before every speech. Two are gone. The rest smell of nothing but blackcurrant.",
+        "B": "Sir Horace's little tin of blackcurrant voice pastilles, which the Secretary sets by his plate before every speech. Two are gone. The rest smell of nothing but blackcurrant.",
+        "C": "Sir Horace's little tin of blackcurrant voice pastilles, which the Secretary sets by his plate before every speech. Hattie touches one to the back of her glove, then to her lip, and wipes it fast: it tingles and numbs. Aconite."
+      },
+      "variantCardText": {
+        "A": "Pastille tin: harmless blackcurrant.",
+        "B": "Pastille tin: harmless blackcurrant.",
+        "C": "Pastille tin: the pastilles are laced with aconite."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "harmless|vô hại"
+        ],
+        "B": [
+          "harmless|vô hại"
+        ],
+        "C": [
+          "aconite|phụ tử"
+        ]
+      }
+    },
+    {
+      "id": "f_album",
+      "type": "evidence",
+      "source": "h_album",
+      "variants": "all",
+      "icon": "ev_c03_foxglove",
+      "text": "A small morocco photograph album at Miss Kettering's place. Every plate shows the same young man with a camera. On the last, in her hand: 'F.M. — my husband. 11 October.'",
+      "cardText": "Cecily's album: 'F.M. — my husband. 11 October.'",
+      "clueTokens": [
+        "husband|chồng",
+        "11"
+      ]
+    },
+    {
+      "id": "f_chair",
+      "type": "evidence",
+      "source": "h_chair",
+      "variants": "all",
+      "required": [
+        "A",
+        "B"
+      ],
+      "iconByVariant": {
+        "A": "ev_c02_button",
+        "B": "ev_c02_string",
+        "C": "ev_c01_cab_ticket"
+      },
+      "variantText": {
+        "A": "The empty chair at Sir Horace's right, kept for the Lord Mayor. Its cushion is still warm — and a single faceted jet bead lies in the crease.",
+        "B": "The empty chair at Sir Horace's right, kept for the Lord Mayor. A smear of black engine grease on its arm, and a curl of gutta-percha — the rubbery skin they strip from electric cable.",
+        "C": "The empty chair at Sir Horace's right, kept for the Lord Mayor. His place card stands untouched against the plate and the cushion is smooth. Nobody sat here tonight."
+      },
+      "variantCardText": {
+        "A": "Lord Mayor's empty chair: still warm; a jet bead in the cushion.",
+        "B": "Lord Mayor's empty chair: engine grease and a curl of cable skin.",
+        "C": "Lord Mayor's empty chair: untouched — nobody sat there."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "jet|huyền"
+        ],
+        "B": [
+          "grease|dầu mỡ"
+        ],
+        "C": [
+          "nobody|không ai"
+        ]
+      }
+    },
+    {
+      "id": "f_bracket",
+      "type": "evidence",
+      "source": "h_bracket",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c02_hook",
+      "variantText": {
+        "A": "The brass gas bracket behind the chairman's chair — the jet he was to light first. His taper lies unlit beneath it. The brass is clean and cold.",
+        "B": "The brass gas bracket behind the chairman's chair. The elbow is scorched black, and there are two bright bites in the brass where a clip was fastened. His taper lies beneath it.",
+        "C": "The brass gas bracket behind the chairman's chair — the jet he was to light first. His taper lies unlit beneath it. The brass is clean and cold."
+      },
+      "variantCardText": {
+        "A": "Gas bracket behind his chair: clean; his taper never lit.",
+        "B": "Gas bracket behind his chair: scorched, with the bite-marks of a clip.",
+        "C": "Gas bracket behind his chair: clean; his taper never lit."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "taper|que mồi"
+        ],
+        "B": [
+          "scorched|cháy sém",
+          "clip|kẹp"
+        ],
+        "C": [
+          "taper|que mồi"
+        ]
+      }
+    },
+    {
+      "id": "f_grate",
+      "type": "evidence",
+      "source": "h_grate",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c03_ash_paper",
+      "variantText": {
+        "A": "A half-burnt letter in the hall grate, from Sir Horace's solicitors: '…the new will to be signed on Monday… the residue to the Lamplighters' Widows' Fund… to Miss Cecily, in view of her marriage, nothing…'",
+        "B": "A half-burnt letter in the hall grate, Sir Horace to O. Hallam: '…having bought the mortgage on your works at Vauxhall, I shall foreclose on Monday… your patents become the Company's property, and will stay in a drawer…'",
+        "C": "A charred page in the hall grate, in Sir Horace's big round hand — a pin-hole in the corner: '…certain special allowances, signed C.V.… I have laid them before the police, and the Secretary will answer for them on Monday…'"
+      },
+      "variantCardText": {
+        "A": "Burnt letter: Sir Horace's new will, to be signed Monday, leaves Cecily nothing.",
+        "B": "Burnt letter: Sir Horace would foreclose on Hallam's works on Monday.",
+        "C": "Burnt page of the toast: 'special allowances, signed C.V.' — to the police on Monday."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "will|di chúc",
+          "Monday|thứ Hai"
+        ],
+        "B": [
+          "foreclose|tịch biên",
+          "Monday|thứ Hai"
+        ],
+        "C": [
+          "C.V.",
+          "Monday|thứ Hai"
+        ]
+      }
+    },
+    {
+      "id": "f_cable",
+      "type": "evidence",
+      "source": "h_cable",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c02_rope",
+      "variantText": {
+        "A": "Mr Hallam's cable, coiled by the service door. It runs out to his little dynamo engine in the yard, for the electric demonstration after the toast. Its end is neatly capped.",
+        "B": "Mr Hallam's cable, coiled by the service door. Its end has been stripped to bare copper and a brass clip fitted to it. The copper is blackened.",
+        "C": "Mr Hallam's cable, coiled by the service door. It runs out to his little dynamo engine in the yard, for the electric demonstration after the toast. Its end is neatly capped."
+      },
+      "variantCardText": {
+        "A": "Hallam's cable: coiled by the service door, its end capped.",
+        "B": "Hallam's cable: end stripped bare, a brass clip fitted, the copper blackened.",
+        "C": "Hallam's cable: coiled by the service door, its end capped."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "capped|bọc"
+        ],
+        "B": [
+          "clip|kẹp",
+          "bare|trần"
+        ],
+        "C": [
+          "capped|bọc"
+        ]
+      }
+    },
+    {
+      "id": "f_main_cock",
+      "type": "evidence",
+      "source": "h_cock",
+      "variants": "all",
+      "icon": "ev_c01_yard_door",
+      "text": "The main gas cock for the whole hall: a brass wheel valve on the riser. Turned off on the bell at 9:30 and on again at 9:32. Whoever turns it cannot see the hall at all.",
+      "cardText": "Main gas cock: off at 9:30, on at 9:32; from here you cannot see the hall.",
+      "clueTokens": [
+        "9:30",
+        "9:32"
+      ]
+    },
+    {
+      "id": "f_lantern",
+      "type": "evidence",
+      "source": "h_lantern",
+      "variants": "all",
+      "icon": "ev_c01_tallow_candle",
+      "text": "The meter-room lantern Mr Vane carried down. It was trimmed and lit fresh tonight, and has burned barely a finger's width before he put it out at 9:35 — a quarter of an hour, no more.",
+      "cardText": "Vane's lantern: lit fresh, burned only a quarter of an hour.",
+      "clueTokens": [
+        "quarter|15"
+      ]
+    },
+    {
+      "id": "f_hallam_note",
+      "type": "evidence",
+      "source": "h_note",
+      "variants": "all",
+      "icon": "ev_c01_letter",
+      "text": "On the meter-room counter: a half-crown on a folded note. 'Keep it off five minutes, not two. Another half-crown after. O.H.' The meter boy never had the chance: the Secretary sent him off and turned the cock himself.",
+      "cardText": "Note with a half-crown: 'Keep it off five minutes, not two. O.H.'",
+      "clueTokens": [
+        "five|năm",
+        "O.H."
+      ]
+    },
+    {
+      "id": "f_arc_match",
+      "type": "evidence",
+      "source": "h_inkstand",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "In the inkstand tray on the meter-room desk: two burnt matches laid in a neat cross. The mark from Fetter Lane, from Lark Stairs, from Ravensgate Street — and now from under your feet.",
+      "cardText": "Two burnt matches laid in a cross in the inkstand tray.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_arc_copybook",
+      "type": "evidence",
+      "source": "h_press",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_c03_ledger",
+      "text": "Mr Vane's letter-copying book, left on top of his document press. Tissue copies of telegrams in his precise hand: 'IT IS DONE', 21 November; 'WREN KNOWS. HURRY.', 30 November; and more. Not one is signed with a name — only two crossed matches.",
+      "cardText": "Vane's copying book: telegram copies ('IT IS DONE', 'WREN KNOWS. HURRY.') signed with crossed matches.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_arc_matchbox",
+      "type": "evidence",
+      "source": "h_coat",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "In the pocket of Mr Vane's overcoat on the peg: a box of safety matches. Every second match has been struck and put back burnt — a neat, patient habit.",
+      "cardText": "Vane's matchbox: every second match burnt and put back.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_arc_rounds",
+      "type": "evidence",
+      "source": "h_drawer",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_c03_wire_carbon",
+      "text": "In the desk drawer: the lamplighters' round lists for Westminster and Lambeth, written out in Mr Vane's precise hand. On every round, certain lamps carry a small pencilled cross.",
+      "cardText": "Round lists in Vane's hand: certain lamps marked with a small cross.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_vane_alibi",
+      "type": "testimony",
+      "source": "vane",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "variantText": {
+        "A": "I sat at the chairman's left through dinner. At 9:20 I took the lantern and went down to the meter room, as the programme directs. On the bell at 9:30 I turned the main cock off; at 9:32, on again. I came up when the hall was lit.",
+        "B": "I sat at the chairman's left through dinner. At 9:20 I took the lantern and went down to the meter room, as the programme directs. On the bell at 9:30 I turned the main cock off; at 9:32, on again. I came up when the hall was lit.",
+        "C": "I went down to the meter room at nine o'clock sharp, to be ready, and did not come up until the hall was lit. I never went near the chairman's place after the fish."
+      },
+      "variantCardText": {
+        "A": "Vane: went down at 9:20; gas off at 9:30, on at 9:32.",
+        "B": "Vane: went down at 9:20; gas off at 9:30, on at 9:32.",
+        "C": "Vane: went down at 9:00 and never came near the chairman's place."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "9:20"
+        ],
+        "B": [
+          "9:20"
+        ],
+        "C": [
+          "9:00"
+        ]
+      }
+    },
+    {
+      "id": "f_vane_saw_cable",
+      "type": "testimony",
+      "source": "vane",
+      "variants": [
+        "B"
+      ],
+      "text": "On my way down at 9:20 I passed Mr Hallam's cable at the service door. It ran along the wainscot towards the head table — not to his lamp — and its end was bare. Slovenly, I thought.",
+      "cardText": "Vane: at 9:20 Hallam's cable ran towards the head table, its end bare.",
+      "clueTokens": [
+        "9:20",
+        "bare|trần"
+      ]
+    },
+    {
+      "id": "f_vane_tin",
+      "type": "testimony",
+      "source": "vane",
+      "variants": [
+        "C"
+      ],
+      "text": "I set his pastille tin by his plate at a quarter past nine, before I went down. I have done so before every speech for twenty years. It means nothing.",
+      "cardText": "Vane admits he set the pastille tin by the chairman's plate at 9:15.",
+      "clueTokens": [
+        "9:15"
+      ]
+    },
+    {
+      "id": "f_vane_allowances",
+      "type": "testimony",
+      "source": "vane",
+      "variants": "all",
+      "herring": true,
+      "text": "Very well. Certain lamplighters' rounds draw a 'special allowance', paid on my authority alone. The board does not know. It is irregular, Detective. It is not murder.",
+      "cardText": "Vane admits paying secret 'special allowances' to certain lamplighters' rounds.",
+      "clueTokens": [
+        "allowance|phụ cấp"
+      ]
+    },
+    {
+      "id": "f_cecily_alibi",
+      "type": "testimony",
+      "source": "cecily",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "I sat at my end of the head table the whole evening. When the gas went out I sat with my hands in my lap and didn't stir till the light came back.",
+      "cardText": "Cecily: never left her end of the table in the dark.",
+      "clueTokens": [
+        "end|đầu bàn"
+      ]
+    },
+    {
+      "id": "f_cecily_moved",
+      "type": "testimony",
+      "source": "cecily",
+      "variants": [
+        "A"
+      ],
+      "text": "Very well — I went to Papa in the dark. I sat in the Lord Mayor's chair beside him for the toast. I only wanted to be near him. I was back in my place before the light.",
+      "cardText": "Cecily admits she sat beside her father in the dark.",
+      "clueTokens": [
+        "beside|bên cạnh"
+      ]
+    },
+    {
+      "id": "f_cecily_saw_tin",
+      "type": "testimony",
+      "source": "cecily",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "Only Mr Vane came near Papa's place. At a quarter past nine he set Papa's pastille tin by his plate — he always does before a speech. Papa took one at twenty past and pulled a face, as he always does.",
+      "cardText": "Cecily: Vane set Papa's pastille tin by his plate at 9:15; Papa took one at 9:20.",
+      "clueTokens": [
+        "9:15",
+        "9:20"
+      ]
+    },
+    {
+      "id": "f_cecily_marriage",
+      "type": "testimony",
+      "source": "cecily",
+      "variants": "all",
+      "herring": true,
+      "variantText": {
+        "A": "I married Felix Marten — a photographer, from Lambeth — on the eleventh of October, in secret. Papa found out on Thursday.",
+        "B": "I married Felix Marten — a photographer, from Lambeth — on the eleventh of October, in secret. Papa never knew. I was going to tell him after the jubilee.",
+        "C": "I married Felix Marten — a photographer, from Lambeth — on the eleventh of October, in secret. Papa never knew. I was going to tell him after the jubilee."
+      },
+      "variantCardText": {
+        "A": "Cecily secretly married a photographer on 11 October; Papa found out on Thursday.",
+        "B": "Cecily secretly married a photographer on 11 October; Papa never knew.",
+        "C": "Cecily secretly married a photographer on 11 October; Papa never knew."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "11",
+          "Thursday|thứ Năm"
+        ],
+        "B": [
+          "11"
+        ],
+        "C": [
+          "11"
+        ]
+      }
+    },
+    {
+      "id": "f_cecily_photo",
+      "type": "testimony",
+      "source": "cecily",
+      "variants": "all",
+      "variantText": {
+        "A": "I develop my own plates. Of course I keep cyanide of potassium — every photographer does. I… haven't looked at the bottle lately.",
+        "B": "I develop my own plates, and I keep cyanide of potassium like every photographer — locked in my darkroom at home. Here's the key. Send a constable.",
+        "C": "I develop my own plates, and I keep cyanide of potassium like every photographer — locked in my darkroom at home. Here's the key. Send a constable."
+      },
+      "variantCardText": {
+        "A": "Cecily keeps photographer's cyanide; she 'hasn't looked at the bottle lately'.",
+        "B": "Cecily keeps photographer's cyanide, locked at home; she offers the key.",
+        "C": "Cecily keeps photographer's cyanide, locked at home; she offers the key."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "cyanide|xyanua"
+        ],
+        "B": [
+          "cyanide|xyanua"
+        ],
+        "C": [
+          "cyanide|xyanua"
+        ]
+      }
+    },
+    {
+      "id": "f_hallam_alibi",
+      "type": "testimony",
+      "source": "hallam",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "text": "I stood by the service door the whole while, minding my cable — I'd my arc lamp ready to strike the moment the toast was done. I never went near the head table.",
+      "cardText": "Hallam: stood by the service door with his cable; never went near the head table.",
+      "clueTokens": [
+        "service door|cửa phục vụ"
+      ]
+    },
+    {
+      "id": "f_hallam_saw_cecily",
+      "type": "testimony",
+      "source": "hallam",
+      "variants": [
+        "A"
+      ],
+      "text": "When the gas came up, Miss Kettering was only just sitting down at her end — breathless, like she'd hurried back along the table.",
+      "cardText": "Hallam: when the gas came up, Cecily was only just sitting down again.",
+      "clueTokens": [
+        "sitting|ngồi"
+      ]
+    },
+    {
+      "id": "f_hallam_at_chair",
+      "type": "testimony",
+      "source": "hallam",
+      "variants": [
+        "B"
+      ],
+      "text": "All right — I went up to the head table in the dark. To see my cable was clear of the waiters' feet. I sat a moment in the empty chair by Sir Horace. That's all.",
+      "cardText": "Hallam admits he sat in the empty chair by Sir Horace in the dark.",
+      "clueTokens": [
+        "empty|trống"
+      ]
+    },
+    {
+      "id": "f_hallam_saw_vane",
+      "type": "testimony",
+      "source": "hallam",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "Mr Vane went past me through the service door at 9:20 by my watch, lantern in hand, down the cellar stair. Never a word, never a hurry.",
+      "cardText": "Hallam: Vane went down past him at 9:20.",
+      "clueTokens": [
+        "9:20"
+      ]
+    },
+    {
+      "id": "f_hallam_works",
+      "type": "testimony",
+      "source": "hallam",
+      "variants": "all",
+      "text": "My works are at Vauxhall — dynamos, arc lamps, the future. Mortgaged to the hilt, I'll not pretend otherwise.",
+      "cardText": "Hallam's Vauxhall works are mortgaged to the hilt.",
+      "clueTokens": [
+        "mortgaged|thế chấp"
+      ]
+    },
+    {
+      "id": "f_hallam_bribe",
+      "type": "testimony",
+      "source": "hallam",
+      "variants": "all",
+      "herring": true,
+      "text": "All right — the note's mine. I left the meter boy half a crown to keep the gas off five minutes, not two, so my arc lamp would blaze alone in the dark in front of the whole board. Vane sent the boy off and turned the cock himself.",
+      "cardText": "Hallam bribed the meter boy to keep the hall dark five minutes, for his lamp.",
+      "clueTokens": [
+        "five|năm"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_vane_alibi",
+      "suspect": "vane",
+      "label": "Where were you when the lights went out?",
+      "aliases": [
+        "where were you",
+        "in the dark",
+        "alibi",
+        "what did you do",
+        "when the lights went out",
+        "when the gas went out",
+        "ở đâu",
+        "lúc tắt đèn",
+        "trong bóng tối",
+        "lúc đèn tắt"
+      ],
+      "answer": {
+        "A": "I sat at the chairman's left through dinner. At 9:20 I took the lantern and went down to the meter room, as the programme directs. On the bell at 9:30 I turned the main cock off; at 9:32, on again. I came up when the hall was lit.",
+        "B": "I sat at the chairman's left through dinner. At 9:20 I took the lantern and went down to the meter room, as the programme directs. On my way I passed Mr Hallam's cable at the service door: it ran along the wainscot towards the head table — not to his lamp — and its end was bare. Slovenly. On the bell at 9:30 I turned the main cock off; at 9:32, on again.",
+        "C": "I went down to the meter room at nine o'clock sharp, to be ready, and did not come up until the hall was lit. I never went near the chairman's place after the fish."
+      },
+      "reveals": {
+        "A": [
+          "f_vane_alibi"
+        ],
+        "B": [
+          "f_vane_alibi",
+          "f_vane_saw_cable"
+        ],
+        "C": [
+          "f_vane_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_vane_victim",
+      "suspect": "vane",
+      "label": "Tell me about Sir Horace.",
+      "aliases": [
+        "about sir horace",
+        "what was he like",
+        "tell me about the chairman",
+        "about the chairman",
+        "about kettering",
+        "về ngài horace",
+        "ông chủ tịch"
+      ],
+      "answer": {
+        "all": "Horace Kettering chaired this Company for twenty years, Detective. I kept his minutes for all twenty. He was a man who liked to be seen switching things on."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_vane_enemies",
+      "suspect": "vane",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Mr Hallam, whose works the chairman found… inconvenient. Miss Kettering, who has argued with her father since she could talk. I merely record, Detective."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_vane_programme",
+      "suspect": "vane",
+      "label": "About the toast in the dark",
+      "aliases": [
+        "programme",
+        "toast",
+        "fifty years of light",
+        "the toast in the dark",
+        "the main cock",
+        "chương trình",
+        "nâng ly"
+      ],
+      "answer": {
+        "all": "The programme was mine. Fifty years of light: the hall drinks in darkness, the gas returns, and the chairman lights the first jet with his own taper. Theatre, Detective. Horace adored theatre."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_vane_tin",
+      "suspect": "vane",
+      "label": "About the chairman's pastilles",
+      "aliases": [
+        "pastilles",
+        "pastille tin",
+        "lozenges",
+        "his tin",
+        "blackcurrant",
+        "kẹo ngậm"
+      ],
+      "answer": {
+        "A": "I set his tin by his plate at a quarter past nine, as I have before every speech for twenty years. Blackcurrant. He was fond of them.",
+        "B": "I set his tin by his plate at a quarter past nine, as I have before every speech for twenty years. Blackcurrant. He was fond of them.",
+        "C": "The chairman's pastilles were his own affair, Detective. I was below by then. I told you so."
+      },
+      "reveals": [],
+      "requires": [
+        "f_pastilles"
+      ]
+    },
+    {
+      "id": "t_vane_rounds",
+      "suspect": "vane",
+      "label": "About the lamplighters' rounds",
+      "aliases": [
+        "rounds",
+        "round lists",
+        "lamplighters",
+        "allowances",
+        "special allowances",
+        "marked lamps",
+        "phụ cấp",
+        "người thắp đèn"
+      ],
+      "answer": {
+        "all": "The Secretary's office sets the rounds, Detective. It is dull work, and I am a dull man."
+      },
+      "repeatAnswer": {
+        "all": "…Very well. Certain rounds draw a 'special allowance', paid on my authority alone. The board does not know. It is irregular, Detective. It is not murder."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_vane_allowances"
+      ],
+      "requires": [],
+      "requiresAny": [
+        "f_arc_rounds",
+        "f_arc_copybook",
+        "f_arc_matchbox",
+        "f_arc_match"
+      ]
+    },
+    {
+      "id": "t_vane_matches",
+      "suspect": "vane",
+      "label": "About your matches",
+      "aliases": [
+        "matches",
+        "matchbox",
+        "crossed matches",
+        "burnt matches",
+        "que diêm"
+      ],
+      "answer": {
+        "all": "One strikes a match, and one puts it back. Waste not, Detective. My father was a lamplighter; he taught me the value of a light."
+      },
+      "reveals": [],
+      "requires": [],
+      "requiresAny": [
+        "f_arc_matchbox",
+        "f_arc_match"
+      ]
+    },
+    {
+      "id": "t_cecily_alibi",
+      "suspect": "cecily",
+      "label": "Where were you when the lights went out?",
+      "aliases": [
+        "where were you",
+        "in the dark",
+        "alibi",
+        "what did you do",
+        "when the lights went out",
+        "when the gas went out",
+        "ở đâu",
+        "lúc tắt đèn",
+        "trong bóng tối",
+        "lúc đèn tắt"
+      ],
+      "answer": {
+        "all": "At my end of the head table. When the gas went out I sat with my hands in my lap and didn't stir till the light came back. And then I saw Papa."
+      },
+      "reveals": [
+        "f_cecily_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_cecily_father",
+      "suspect": "cecily",
+      "label": "Tell me about your father.",
+      "aliases": [
+        "about sir horace",
+        "what was he like",
+        "tell me about the chairman",
+        "about the chairman",
+        "about kettering",
+        "về ngài horace",
+        "ông chủ tịch",
+        "your father",
+        "papa",
+        "cha cô"
+      ],
+      "answer": {
+        "all": "Papa was the Company. Fifty years of gas, and he'd have lit every lamp in London himself if they'd let him. He was impossible. I loved him."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_cecily_enemies",
+      "suspect": "cecily",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Mr Hallam hated him — Papa called electricity 'a conjuring trick for Americans'. And Mr Vane… nobody ever knows what Mr Vane thinks."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_cecily_place",
+      "suspect": "cecily",
+      "label": "Who came near your father's place?",
+      "aliases": [
+        "near his place",
+        "who came near",
+        "near your father",
+        "his plate",
+        "anyone near him",
+        "ai lại gần"
+      ],
+      "answer": {
+        "all": "Only Mr Vane. At a quarter past nine he set Papa's pastille tin by his plate — he always does before a speech. Papa took one at twenty past and pulled a face, as he always does."
+      },
+      "reveals": [
+        "f_cecily_saw_tin"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_cecily_album",
+      "suspect": "cecily",
+      "label": "About your photograph album",
+      "aliases": [
+        "album",
+        "photographs",
+        "the young man",
+        "f.m.",
+        "husband",
+        "your husband",
+        "marriage",
+        "chồng",
+        "album ảnh"
+      ],
+      "answer": {
+        "all": "My photographs. I take them myself. That's all, Detective."
+      },
+      "repeatAnswer": {
+        "A": "…Very well. I married Felix Marten — a photographer, from Lambeth — on the eleventh of October, in secret. Papa found out on Thursday.",
+        "B": "…Very well. I married Felix Marten — a photographer, from Lambeth — on the eleventh of October, in secret. Papa never knew. I was going to tell him after the jubilee.",
+        "C": "…Very well. I married Felix Marten — a photographer, from Lambeth — on the eleventh of October, in secret. Papa never knew. I was going to tell him after the jubilee."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_cecily_marriage"
+      ],
+      "requires": [
+        "f_album"
+      ]
+    },
+    {
+      "id": "t_cecily_photo",
+      "suspect": "cecily",
+      "label": "About your photography",
+      "aliases": [
+        "photography",
+        "darkroom",
+        "plates",
+        "chemicals",
+        "cyanide",
+        "nhiếp ảnh",
+        "phòng tối"
+      ],
+      "answer": {
+        "A": "I develop my own plates. Of course I keep cyanide of potassium — every photographer does. I… haven't looked at the bottle lately.",
+        "B": "I develop my own plates, and I keep cyanide of potassium like every photographer — locked in my darkroom at home. Here's the key. Send a constable.",
+        "C": "I develop my own plates, and I keep cyanide of potassium like every photographer — locked in my darkroom at home. Here's the key. Send a constable."
+      },
+      "reveals": [
+        "f_cecily_photo"
+      ],
+      "requires": [
+        "f_album"
+      ]
+    },
+    {
+      "id": "t_hallam_alibi",
+      "suspect": "hallam",
+      "label": "Where were you when the lights went out?",
+      "aliases": [
+        "where were you",
+        "in the dark",
+        "alibi",
+        "what did you do",
+        "when the lights went out",
+        "when the gas went out",
+        "ở đâu",
+        "lúc tắt đèn",
+        "trong bóng tối",
+        "lúc đèn tắt"
+      ],
+      "answer": {
+        "A": "By the service door, minding my cable — I'd my arc lamp ready to strike the moment the toast was done. Never went near the head table. Odd thing, mind: when the gas came up, Miss Kettering was only just sitting down at her end, breathless, like she'd hurried.",
+        "B": "By the service door, minding my cable — I'd my arc lamp ready to strike the moment the toast was done. Never went near the head table.",
+        "C": "By the service door, minding my cable — I'd my arc lamp ready to strike the moment the toast was done. Never went near the head table."
+      },
+      "reveals": {
+        "A": [
+          "f_hallam_alibi",
+          "f_hallam_saw_cecily"
+        ],
+        "B": [
+          "f_hallam_alibi"
+        ],
+        "C": [
+          "f_hallam_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_hallam_victim",
+      "suspect": "hallam",
+      "label": "Tell me about Sir Horace.",
+      "aliases": [
+        "about sir horace",
+        "what was he like",
+        "tell me about the chairman",
+        "about the chairman",
+        "about kettering",
+        "về ngài horace",
+        "ông chủ tịch"
+      ],
+      "answer": {
+        "all": "Sir Horace Kettering? A great man — for 1840. He'd have kept London in gaslight till the Thames caught fire."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_hallam_enemies",
+      "suspect": "hallam",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Every lamplighter he laid off, every director he outvoted. And that Secretary of his — a cold fish, Detective. Counts his matches."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_hallam_works",
+      "suspect": "hallam",
+      "label": "About your works",
+      "aliases": [
+        "your works",
+        "vauxhall",
+        "your company",
+        "money",
+        "mortgage",
+        "debts",
+        "xưởng",
+        "thế chấp"
+      ],
+      "answer": {
+        "all": "Vauxhall — dynamos, arc lamps, the future, man! Mortgaged to the hilt, I'll not pretend otherwise. Electric light doesn't come cheap. Not yet."
+      },
+      "reveals": [
+        "f_hallam_works"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_hallam_vane",
+      "suspect": "hallam",
+      "label": "Did you see Mr Vane go down?",
+      "aliases": [
+        "mr vane",
+        "the secretary",
+        "vane go down",
+        "cellar stair",
+        "saw vane",
+        "thư ký"
+      ],
+      "answer": {
+        "all": "Aye — at 9:20 by my watch, through the service door with his lantern, down the cellar stair. Never a word, never a hurry."
+      },
+      "reveals": [
+        "f_hallam_saw_vane"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_hallam_cable",
+      "suspect": "hallam",
+      "label": "About your cable",
+      "aliases": [
+        "cable",
+        "wire",
+        "dynamo",
+        "electric lamp",
+        "arc lamp",
+        "dây điện",
+        "dây cáp"
+      ],
+      "answer": {
+        "A": "Three hundred pounds of copper, that cable, out to my dynamo in the yard. The end's capped — I'm not a fool, Detective.",
+        "B": "It ran to my lamp. Where else would it run? Ask the gas men where their pipes go.",
+        "C": "Three hundred pounds of copper, that cable, out to my dynamo in the yard. The end's capped — I'm not a fool, Detective."
+      },
+      "reveals": [],
+      "requires": [
+        "f_cable"
+      ]
+    },
+    {
+      "id": "t_hallam_note",
+      "suspect": "hallam",
+      "label": "About the note in the meter room",
+      "aliases": [
+        "note",
+        "half-crown",
+        "half crown",
+        "five minutes",
+        "meter boy",
+        "o.h.",
+        "tờ giấy",
+        "đồng nửa crown"
+      ],
+      "answer": {
+        "all": "Not my hand. Plenty of O.H.s in London."
+      },
+      "repeatAnswer": {
+        "all": "…All right — the note's mine. I left the meter boy half a crown to keep the gas off five minutes, not two, so my arc lamp would blaze alone in front of the whole board. Vane sent the boy off and turned the cock himself."
+      },
+      "reveals": [],
+      "revealsOnRepeat": [
+        "f_hallam_bribe"
+      ],
+      "requires": [
+        "f_hallam_note"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_vane_copybook",
+      "suspect": "vane",
+      "card": "f_arc_copybook",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "My copying book is Company property, Detective. As are its contents. As, I might add, is the shelf you took it from.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_rounds",
+      "suspect": "vane",
+      "card": "f_arc_rounds",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "The Secretary's office sets the rounds. A cross in pencil is a note to oneself… Very well. Certain rounds draw a special allowance, on my authority. The board does not know.",
+      "mood": "nervous",
+      "reveals": [
+        "f_vane_allowances"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_matchbox",
+      "suspect": "vane",
+      "card": "f_arc_matchbox",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "A habit, Detective. One strikes a match, and one puts it back. You will find it is not a crime.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_match",
+      "suspect": "vane",
+      "card": "f_arc_match",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Two matches in a tray. You have a remarkable eye for litter, Detective.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_lamplighter",
+      "suspect": "vane",
+      "card": "d_lamplighter",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…You have been reading my correspondence. How very thorough of you.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_tin_ab",
+      "suspect": "vane",
+      "card": "f_pastilles",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 0,
+      "reaction": "His tin? I set it by his plate at a quarter past nine, as always. Blackcurrant. He was fond of them.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_tin",
+      "suspect": "vane",
+      "card": "f_pastilles",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Aconite? I… may have set the tin by his plate before I went down. One does it without thinking, after twenty years.",
+      "mood": "nervous",
+      "reveals": [
+        "f_vane_tin"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_saw_tin",
+      "suspect": "vane",
+      "card": "f_cecily_saw_tin",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Miss Kettering is overwrought. One cannot rely on the times she gives.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_hallam",
+      "suspect": "vane",
+      "card": "f_hallam_saw_vane",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Mr Hallam's watch is as reliable as his electricity, Detective.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_lantern",
+      "suspect": "vane",
+      "card": "f_lantern",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Candles burn as they please. I am not answerable for wicks.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_notes",
+      "suspect": "vane",
+      "card": "f_notes",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Page four? The chairman was forever losing pages. He lost two at the Mansion House.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_grate",
+      "suspect": "vane",
+      "card": "f_grate",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Special allowances are an accounting matter, Detective. Not a hanging one.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_grate_ab",
+      "suspect": "vane",
+      "card": "f_grate",
+      "variants": [
+        "A",
+        "B"
+      ],
+      "pressure": 0,
+      "reaction": "The chairman's private papers are not the Secretary's concern. Burnt or otherwise.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_time_lie",
+      "suspect": "vane",
+      "card": "d_vane_time",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Nine o'clock, twenty past… I am not a railway timetable, Detective.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_place_lie",
+      "suspect": "vane",
+      "card": "d_vane_place",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "…I should like a glass of water. Not from that table.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_vane_tin_lie",
+      "suspect": "vane",
+      "card": "d_vane_tin",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "You have been very precise, Detective. I find I admire it, a little.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_chair",
+      "suspect": "cecily",
+      "card": "f_chair",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "That's… Mama's jet. Very well — I went to Papa in the dark. I sat beside him for the toast. I only wanted to be near him.",
+      "mood": "nervous",
+      "reveals": [
+        "f_cecily_moved"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_chair_b",
+      "suspect": "cecily",
+      "card": "f_chair",
+      "variants": [
+        "B"
+      ],
+      "pressure": 0,
+      "reaction": "Engine grease? Not mine, Detective. I've worn white gloves all evening.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_chair_c",
+      "suspect": "cecily",
+      "card": "f_chair",
+      "variants": [
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "Nobody sat there. The Lord Mayor sent his regrets at seven.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_glass",
+      "suspect": "cecily",
+      "card": "f_glass",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Almonds? The pudding was full of them! Everyone smells of almonds tonight.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_glass_bc",
+      "suspect": "cecily",
+      "card": "f_glass",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "Papa's glass. Please — put it away.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_grate",
+      "suspect": "cecily",
+      "card": "f_grate",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Everything to the widows of lamplighters he never met. And to me — nothing. For marrying a man he'd never troubled to meet.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_saw",
+      "suspect": "cecily",
+      "card": "f_hallam_saw_cecily",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Mr Hallam was staring at his own lamp all evening. He saw nothing.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_cause",
+      "suspect": "cecily",
+      "card": "f_cause",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Prussic acid… no. No, that's — that's for plates. For photographs.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_bead_lie",
+      "suspect": "cecily",
+      "card": "d_cecily_bead",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "…I'd like Felix. Will you send for Felix, please?",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_glass_lie",
+      "suspect": "cecily",
+      "card": "d_cecily_glass",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "I only wanted him to stop. To stop deciding everything.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_album",
+      "suspect": "cecily",
+      "card": "f_album",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "That's private! …Oh, very well. Felix and I were married on the eleventh of October. In secret.",
+      "mood": "nervous",
+      "reveals": [
+        "f_cecily_marriage"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_marriage",
+      "suspect": "cecily",
+      "card": "f_cecily_marriage",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Papa never knew. Never! And now he never will.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_cecily_photo",
+      "suspect": "cecily",
+      "card": "f_cecily_photo",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Cyanide is for plates, Detective, not people! Send your constable — the bottle's sealed.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_chair",
+      "suspect": "hallam",
+      "card": "f_chair",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Grease… well, it's an engine, isn't it? All right — I went up to the head table in the dark. To see my cable was clear of the waiters' feet. I sat a moment in the empty chair. That's all.",
+      "mood": "nervous",
+      "reveals": [
+        "f_hallam_at_chair"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_chair_ac",
+      "suspect": "hallam",
+      "card": "f_chair",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "The Lord Mayor's chair? He's a gas man too. Stayed away, didn't he?",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_bracket",
+      "suspect": "hallam",
+      "card": "f_bracket",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Scorched? Gas brackets scorch. Gas is a filthy, dangerous business — I've said so in print!",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_bracket_ac",
+      "suspect": "hallam",
+      "card": "f_bracket",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 0,
+      "reaction": "Gas brackets are not my department, thank God.",
+      "mood": "neutral",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_cable",
+      "suspect": "hallam",
+      "card": "f_cable",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A clip is a clip. Every lamp wants a connection, man!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_cable_ac",
+      "suspect": "hallam",
+      "card": "f_cable",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Keep your hands off my cable! That's three hundred pounds of copper and ten years of my life.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_grate",
+      "suspect": "hallam",
+      "card": "f_grate",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "He'd bought the mortgage behind my back. To put my patents in a drawer. A drawer, Detective!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_vane",
+      "suspect": "hallam",
+      "card": "f_vane_saw_cable",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Vane was half down the cellar stair with a lantern. What would he know of where a cable runs?",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_works",
+      "suspect": "hallam",
+      "card": "f_hallam_works",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Every inventor in London owes money, Detective. It's how you can tell we're inventors.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_note",
+      "suspect": "hallam",
+      "card": "f_hallam_note",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…All right, it's mine. Half a crown to keep the gas off five minutes, not two, so my lamp would blaze alone in front of the board. Vane sent the boy off and turned the cock himself.",
+      "mood": "nervous",
+      "reveals": [
+        "f_hallam_bribe"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_chair_lie",
+      "suspect": "hallam",
+      "card": "d_hallam_chair",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "…I'll want to speak to a solicitor. An honest one, if the gas company's left any.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_hallam_bracket_lie",
+      "suspect": "hallam",
+      "card": "d_hallam_bracket",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "It was only meant to… Duw. I'll say no more.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_lamplighter",
+      "pair": [
+        "f_arc_copybook",
+        "f_arc_match"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The crossed matches are a signature, and the signature is Mr Vane's. His copying book holds the telegrams — IT IS DONE, WREN KNOWS — and his hand marks the rounds. Cornelius Vane is the Lamplighter's agent."
+    },
+    {
+      "id": "d_drunk_in_dark",
+      "pair": [
+        "f_cause",
+        "f_programme"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": null,
+      "result": "He drank the poison at the toast, in the dark. Someone reached his glass while the gas was off."
+    },
+    {
+      "id": "d_cecily_bead",
+      "pair": [
+        "f_cecily_alibi",
+        "f_chair"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "cecily",
+      "result": "Cecily swears she never left her end of the table — yet a bead of jet lies in the warm chair beside her father."
+    },
+    {
+      "id": "d_cecily_seen",
+      "pair": [
+        "f_cecily_alibi",
+        "f_hallam_saw_cecily"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "cecily",
+      "result": "Cecily says she never stirred — but when the gas came up she was only just sitting down, out of breath."
+    },
+    {
+      "id": "d_cecily_glass",
+      "pair": [
+        "f_cecily_moved",
+        "f_glass"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "cecily",
+      "result": "Cecily sat beside her father in the dark — and his toast glass smells of bitter almonds."
+    },
+    {
+      "id": "d_cecily_motive",
+      "pair": [
+        "f_grate",
+        "f_cecily_marriage"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "cecily",
+      "result": "Sir Horace learned of the secret marriage on Thursday; on Monday his new will would have left Cecily nothing."
+    },
+    {
+      "id": "d_cecily_means",
+      "pair": [
+        "f_cause",
+        "f_cecily_photo"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "cecily",
+      "result": "Prussic acid killed him — and Cecily keeps photographer's cyanide she 'hasn't looked at lately'."
+    },
+    {
+      "id": "d_live_bracket",
+      "pair": [
+        "f_cause",
+        "f_bracket"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": null,
+      "result": "The bracket he reached to light at 9:32 had been made live. The shock came through the brass."
+    },
+    {
+      "id": "d_hallam_chair",
+      "pair": [
+        "f_hallam_alibi",
+        "f_chair"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "hallam",
+      "result": "Hallam swears he never left the service door — yet engine grease and cable skin lie on the chair beside the chairman."
+    },
+    {
+      "id": "d_hallam_cable",
+      "pair": [
+        "f_hallam_alibi",
+        "f_vane_saw_cable"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "hallam",
+      "result": "Hallam says he only minded his cable by the door — but at 9:20 it already ran to the head table, its end bare."
+    },
+    {
+      "id": "d_hallam_bracket",
+      "pair": [
+        "f_hallam_at_chair",
+        "f_bracket"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "hallam",
+      "result": "Hallam sat beside the chairman in the dark — and the bracket the chairman was to light bears the bite of a clip."
+    },
+    {
+      "id": "d_hallam_means",
+      "pair": [
+        "f_cause",
+        "f_cable"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "hallam",
+      "result": "An electric shock killed him — and Hallam's cable ends in bare, blackened copper and a brass clip."
+    },
+    {
+      "id": "d_hallam_motive",
+      "pair": [
+        "f_grate",
+        "f_hallam_works"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "hallam",
+      "result": "Sir Horace had bought the mortgage on Hallam's works and meant to foreclose on Monday."
+    },
+    {
+      "id": "d_poisoned_before",
+      "pair": [
+        "f_cause",
+        "f_glass"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": null,
+      "result": "He never drank the toast. The poison was in him ten minutes before the lights went out — the dark was only a curtain."
+    },
+    {
+      "id": "d_vane_place",
+      "pair": [
+        "f_vane_alibi",
+        "f_cecily_saw_tin"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "vane",
+      "result": "Vane swears he never came near the chairman's place — yet at 9:15 he set the pastille tin by his plate."
+    },
+    {
+      "id": "d_vane_time",
+      "pair": [
+        "f_vane_alibi",
+        "f_hallam_saw_vane"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "vane",
+      "result": "Vane says he went down at nine — but Hallam saw him go down at 9:20."
+    },
+    {
+      "id": "d_vane_lantern",
+      "pair": [
+        "f_vane_alibi",
+        "f_lantern"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "vane",
+      "result": "Vane claims he waited below from nine — but his lantern burned only a quarter of an hour."
+    },
+    {
+      "id": "d_vane_tin",
+      "pair": [
+        "f_vane_tin",
+        "f_pastilles"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "vane",
+      "result": "Vane set the chairman's tin by his plate at 9:15 — and the pastilles in it are laced with aconite."
+    },
+    {
+      "id": "d_vane_motive",
+      "pair": [
+        "f_grate",
+        "f_notes"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "vane",
+      "result": "Page four of the toast named the 'special allowances, signed C.V.' — and someone tore it from the pin and burned it."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m_will",
+        "text": "To inherit before he changed his will"
+      },
+      {
+        "id": "m_works",
+        "text": "To save his electric works from ruin"
+      },
+      {
+        "id": "m_exposure",
+        "text": "To stop him exposing the secret allowances"
+      },
+      {
+        "id": "m_chair",
+        "text": "To take his place as chairman of the Company"
+      }
+    ],
+    "methods": [
+      {
+        "id": "x_cyanide",
+        "text": "Cyanide poured into his toast glass in the dark"
+      },
+      {
+        "id": "x_live_bracket",
+        "text": "A live electric cable clipped to the gas bracket he would light"
+      },
+      {
+        "id": "x_pastille",
+        "text": "Aconite in his voice pastilles before the toast"
+      },
+      {
+        "id": "x_coal_gas",
+        "text": "Coal gas left flowing from his jet in the dark"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "cecily",
+      "motive": "m_will",
+      "method": "x_cyanide",
+      "weight": 1,
+      "proof": [
+        "d_cecily_bead",
+        "d_cecily_glass",
+        "d_cecily_seen",
+        "f_grate",
+        "d_cecily_motive"
+      ],
+      "confession": "He found out about Felix on Thursday, and by Monday I'd have been nobody's daughter. I only had to cross six chairs in the dark. I didn't even spill it, Detective. Papa always said I had steady hands."
+    },
+    {
+      "id": "B",
+      "culprit": "hallam",
+      "motive": "m_works",
+      "method": "x_live_bracket",
+      "weight": 1,
+      "proof": [
+        "d_hallam_chair",
+        "d_hallam_bracket",
+        "d_hallam_cable",
+        "f_cable",
+        "d_hallam_motive"
+      ],
+      "confession": "He bought my works to bury them in a drawer, and then he invited me to his jubilee to watch. He was going to light the first jet of the next fifty years. I made sure it was the last thing gas ever did for him."
+    },
+    {
+      "id": "C",
+      "culprit": "vane",
+      "motive": "m_exposure",
+      "method": "x_pastille",
+      "weight": 1,
+      "proof": [
+        "d_vane_tin",
+        "d_vane_place",
+        "d_vane_time",
+        "f_notes",
+        "d_vane_motive"
+      ],
+      "confession": "Horace found the allowances and wrote them into his toast, to read aloud by gaslight. I set his tin as I have for twenty years, and went below to turn off the lights. A Secretary should always be somewhere else, Detective. It is in the job."
+    }
+  ],
+  "reveal": {
+    "A": [
+      {
+        "text": "On Thursday Sir Horace learned that Cecily had married a photographer in secret. On Monday his new will would have left her nothing.",
+        "cards": [
+          "f_grate",
+          "d_cecily_motive"
+        ]
+      },
+      {
+        "text": "When the gas died at 9:30 she slipped along the head table into the Lord Mayor's empty chair and tipped photographer's cyanide into her father's toast glass.",
+        "cards": [
+          "d_cecily_bead",
+          "d_cecily_glass"
+        ]
+      },
+      {
+        "text": "He drank to fifty years of light. She was back at her end, breathless, as the jets came up — and a bead of her mother's jet stayed in the chair.",
+        "cards": [
+          "d_cecily_seen",
+          "d_cecily_means"
+        ]
+      },
+      {
+        "text": "But the dark itself belonged to someone else. Below, by the main cock, two burnt matches lay crossed in the inkstand, and Mr Vane's copying book held every telegram, signed the same way.",
+        "cards": [
+          "f_arc_copybook",
+          "d_lamplighter"
+        ]
+      },
+      {
+        "text": "Unmasked, Cornelius Vane only smiles, strikes a match and lets it burn. \"I only light the lamps, Detective. Someone else decides which ones.\""
+      }
+    ],
+    "B": [
+      {
+        "text": "Sir Horace had bought the mortgage on Owen Hallam's works, and meant to foreclose on Monday and bury his patents in a drawer.",
+        "cards": [
+          "f_grate",
+          "d_hallam_motive"
+        ]
+      },
+      {
+        "text": "Before the toast Hallam ran his cable along the wainscot to the head table, its end stripped bare and fitted with a brass clip.",
+        "cards": [
+          "d_hallam_cable",
+          "f_cable"
+        ]
+      },
+      {
+        "text": "In the dark he sat in the empty chair and clipped the live cable to the bracket behind the chairman. At 9:32 Sir Horace reached up to light the first jet.",
+        "cards": [
+          "d_hallam_chair",
+          "d_hallam_bracket"
+        ]
+      },
+      {
+        "text": "But the dark itself belonged to someone else. Below, by the main cock, two burnt matches lay crossed in the inkstand, and Mr Vane's copying book held every telegram, signed the same way.",
+        "cards": [
+          "f_arc_copybook",
+          "d_lamplighter"
+        ]
+      },
+      {
+        "text": "Unmasked, Cornelius Vane only smiles, strikes a match and lets it burn. \"I only light the lamps, Detective. Someone else decides which ones.\""
+      }
+    ],
+    "C": [
+      {
+        "text": "Sir Horace had found the special allowances signed C.V. Page four of his toast would have named the Secretary before every guest in the hall.",
+        "cards": [
+          "f_grate",
+          "d_vane_motive"
+        ]
+      },
+      {
+        "text": "At 9:15 Vane set the chairman's pastille tin by his plate, laced with aconite, and burned page four in the grate.",
+        "cards": [
+          "d_vane_tin",
+          "d_vane_place"
+        ]
+      },
+      {
+        "text": "At 9:20 he went down with his lantern, and at 9:30 he turned the main cock: an alibi in the dark, a floor below his victim.",
+        "cards": [
+          "d_vane_time",
+          "f_main_cock"
+        ]
+      },
+      {
+        "text": "Sir Horace took his pastille at twenty past and died before he could drink the toast. The dark was only a curtain.",
+        "cards": [
+          "d_poisoned_before",
+          "f_glass"
+        ]
+      },
+      {
+        "text": "And the crossed matches in the inkstand, the copying book, the marked rounds — all in one precise hand. Cornelius Vane is the Lamplighter's agent.",
+        "cards": [
+          "f_arc_copybook",
+          "d_lamplighter"
+        ]
+      },
+      {
+        "text": "Unmasked, Cornelius Vane only smiles, strikes a match and lets it burn. \"I only light the lamps, Detective. Someone else decides which ones.\""
+      }
+    ]
+  },
+  "hattieOpener": "The invitation came 'with the Secretary's compliments', and a gentleman is dead before the pudding. I don't care for the Secretary's compliments, Detective."
+}

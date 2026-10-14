@@ -16,6 +16,7 @@ falls back to the in-build defaults in `Fogbound.Services.RemoteKeys` when offli
 | `interrogation_cap` | int | `0` mobile, `200` Steam | Live questions per app session (0 = unlimited). Shown in Settings when > 0. |
 | `interrogation_cap_per_pack` | int | `50` | Extra live questions per owned pack/DLC. |
 | `seasonal_sale` | string pack id | `""` | Seasonal case on sale (e.g. `xmas`). Empty = not listed for non-owners; owners always keep it. |
+| `show_art_pending` | bool | `false` | QA only: list packs whose cases are still `artPending` (stand-in art). Never on in production. |
 | `stt_cloud` | bool | `false` | Cloud voice (Deepgram via proxy) on phones without an on-device recogniser. Needs `DEEPGRAM_API_KEY` on the proxy. |
 
 Create each key once with the default above (Remote Config → Add key). Use **Campaigns/Overrides** for A/B or regional

@@ -21,6 +21,7 @@
     "title": { "type": "string", "minLength": 1 },
     "free": { "type": "boolean" },
     "pack": { "type": "string", "description": "content pack id for paid cases (free: false), e.g. pack1; shipped via Addressables" },
+    "artPending": { "type": "boolean", "description": "true while the case uses stand-in art (docs/ART_REQUESTS.md); the shop hides a pack whose cases are art-pending" },
     "par": { "type": "integer", "minimum": 1 },
     "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
     "maxAttempts": { "type": "integer", "minimum": 1, "default": 3 },

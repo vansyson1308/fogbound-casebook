@@ -1,7 +1,7 @@
 # Fogbound Casebook — Acceptance Report (2026-10-15)
 
 Build **1.0.31** (`main` @ M5 milestone). Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL · M5
-PARTIAL. Every PARTIAL is blocked **only** on owner items: accounts, keys, devices, art and Vietnamese review (§6).
+PARTIAL · M6 DONE (QC fixes, VI fonts, polish, Pack 1 — `docs/reports/M6-report.md`). Every PARTIAL is blocked **only** on owner items: accounts, keys, devices, art and Vietnamese review (§6).
 Everything buildable and testable on this machine is built, tested and committed. Per-milestone detail is in
 `docs/reports/M0…M5-report.md`; the live owner list is in `docs/STATUS.md`.
 
@@ -53,7 +53,7 @@ All screens work at 360×640 / 390×844 portrait and 1920×1080 landscape. The s
 ### The Study (meta)
 - Your room: earn and place décor, plus Inkwell outfits.
 - **Library**: re-read the write-up of any solved case and share its card.
-- **Honours**: achievements. These are mirrored to Steam now, and to Game Center and Play Games once they are set up.
+- **Honours**: achievements. These are mirrored to Steam, Game Center (GameKit bridge) and Play Games (PGS v2) — the mobile two report once the owner creates the store records (M6).
 
 | Screen | Portrait | Landscape |
 |---|---|---|
@@ -62,7 +62,7 @@ All screens work at 360×640 / 390×844 portrait and 1920×1080 landscape. The s
 | Honours | `docs/reports/M3/Study_honours_portrait_390x844.jpg` | — |
 
 ### Shop, packs and seasonal
-- **Shop**: Pack 1 "The Lamplighter" (currently placeholder content `c04_sample`), `hints_10`, premium décor and
+- **Shop**: Pack 1 "The Lamplighter" (cases c04–c06 written in M6; hidden from sale while `artPending` — stand-in art), `hints_10`, premium décor and
   outfits. Prices come from the store, and there is a Restore button.
 - Packs download remotely through Addressables, with a progress bar, and are cached. Locked pack doors on Case select
   lead to the shop.
@@ -83,7 +83,7 @@ Store screenshot set (6 screens × 1290×2796 / 1284×2778 / 1920×1080): `docs/
 
 ---
 
-## 2. Exit criteria, M0–M5
+## 2. Exit criteria, M0–M6
 
 | M | Criterion | Evidence | Status |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Store screenshot set (6 screens × 1290×2796 / 1284×2778 / 1920×1080): `docs/
 | M2 | Consent and report flows | `TrustFlowTests`; `docs/reports/M2/Consent_*`, `Report_*` | ✅ |
 | M2 | Voice on an Android device | `VoiceFlowTests` (scripted recogniser); APK with the speech plugin builds | ✅ tests · ⛔ device |
 | M2 | Proxy smoke test `/v1/turn` | Local `wrangler dev` passes; the deployed test needs a Cloudflare account | ⚠️ local |
-| M3 | 3 cases + 14 minis validator green | Now 25 files green (3 cases + 20 minis + c04_sample + c05_christmas) | ✅ |
+| M3 | 3 cases + 14 minis validator green | Now 27 files green (3 Chapter 1 cases + 3 Pack 1 cases + `s01_christmas` + 20 minis) | ✅ |
 | M3 | Chips-only playthrough for every variant | `Tests/Core/AllContentPlaythroughTests.cs` (every variant of every file) | ✅ |
 | M3 | Daily offline end to end | `M3FlowTests` on mock offline services; an airplane-mode run on a phone is an owner check | ✅ · ⛔ device |
 | M3 | Share grid matches spec | `DailyTests` (≤ 6 lines, no names) | ✅ |
@@ -113,6 +113,11 @@ Store screenshot set (6 screens × 1290×2796 / 1284×2778 / 1920×1080): `docs/
 | M5 | Christmas case playable in all variants | `AllContentPlaythroughTests` (c05 v1–v3); `M5FlowTests` (sale gating → buy → install → solve) | ✅ (stand-in art) |
 | M5 | Achievements unlock in Editor (mock) and are listed for stores | `M5FlowTests.Should_UnlockPlatformAchievement_When_FirstCaseSolved`; `docs/ACHIEVEMENTS.md` | ✅ |
 | M5 | `docs/LIVEOPS.md` complete | Keys, schedule, minis, seasonal window, kill switches | ✅ |
+| M6 | Tests all green incl. the glyph test | Core 362, EditMode 82 (`VietnameseGlyphTests`), PlayMode 18 + 1 skip (`M6VisualTests`) | ✅ |
+| M6 | VI screenshots show correct diacritics on every screen | `docs/reports/M6/*_vi_*` (Suspect, Casebook, card detail, Accusation, Verdict; portrait + landscape); PlayMode asserts no missing glyph on any visible label in VI | ✅ |
+| M6 | Before/after polish screenshots | `docs/reports/M6/before/*` → `docs/reports/M6/{Title,Case,Accusation,Suspect}_*` | ✅ |
+| M6 | Pack 1 cases validator-green, ART_REQUESTS complete | `c04_lamplighter_1`…`c06_lamplighter_3`: validator 0/0, chips-only A/B/C, Pack 1 purchase → download → solve; every new asset row in `docs/ART_REQUESTS.md` with a Codex prompt | ✅ (stand-in art, `artPending`) |
+| M6 | BLOCKED list reduced to accounts/art/device items | `docs/STATUS.md` (fonts, card detail, store hooks, per-platform packs and the .NET/IL2CPP optional items are gone) | ✅ |
 
 ---
 
@@ -156,12 +161,12 @@ Extra events beyond §19.1: `ai_reply_reported` (`CaseController.cs:259`), `dail
 
 | Suite | Result | What it covers |
 |---|---|---|
-| `Fogbound.Tests.Core` (inside Unity) | **328 passed / 0 failed** | Engine rules (unlocks, Patience, Pressure, deductions, accusation, hints, tea, rescue), reply validator + safety filter, intent matching (EN and VI without tone marks), save/migrations, daily scheduler/stats/leaderboard packing, progression/achievements/study, store/entitlements/hint policy, interrogation budget, schedule file, **chips-only playthrough of every variant of all 25 content files** |
-| `Fogbound.Tests.EditMode` | **64 passed / 0 failed** (+1 Addressables sample) | Mock services, SaveStore, SafeArea/orientation, theme, prefab structure in both layouts, **no UI literals**, import rules (compressed on Android), atlases, fonts, Boot references, validator through Core |
-| `Fogbound.Tests.PlayMode` | **15 passed / 0 failed / 1 skipped** (explicit store-screenshot capture) | Boot + `app_open`, save round-trip, Case 1 A/B/C through the real screens, consent/report trust flow, voice flow, daily offline flow, pack purchase → download → play, seasonal sale gating + Christmas solve, platform achievement unlock |
+| `Fogbound.Tests.Core` (inside Unity) | **362 passed / 0 failed** (M6) | Engine rules (unlocks, Patience, Pressure, deductions, accusation, hints, tea, rescue), reply validator + safety filter, intent matching (EN and VI without tone marks), save/migrations, daily scheduler/stats/leaderboard packing, progression/achievements/study, store/entitlements/hint policy, interrogation budget, schedule file, **chips-only playthrough of every variant of all 27 content files**, card detail, tutorial dismissal, WCAG contrast of text pairs |
+| `Fogbound.Tests.EditMode` | **82 passed / 0 failed** (+1 Addressables sample) (M6) | Mock services, SaveStore, SafeArea/orientation, theme, prefab structure in both layouts, **no UI literals**, import rules (compressed on Android), atlases, fonts + **Vietnamese glyphs through every font asset**, toast stacking, platform achievements, Boot references, validator through Core |
+| `Fogbound.Tests.PlayMode` | **18 passed / 0 failed / 1 skipped** (explicit store-screenshot capture) (M6) | Boot + `app_open`, save round-trip, Case 1 A/B/C through the real screens, consent/report trust flow, voice flow, daily offline flow, pack purchase → download → play, seasonal sale gating + Christmas solve, platform achievement unlock, **M6: tutorial dismissal, toast vs bubble, card detail + Show to…, Pressure cracks 1/2/3, full VI playthrough** |
 | Proxy (`cd proxy; npm test`) | **12 / 12** | Turn schema/fallbacks/leak guard, store verification and reports/delete endpoints |
-| Content validator | **25 files, 0 failures, 0 warnings** | Schema, solvability by chips (BFS), strings present in EN+VI, no TODO, art ids exist |
-| Live actor eval (`tools/eval_actor.py`) | Harness green locally (0 leaks, valid JSON); model gates **not yet measured** | Needs the deployed proxy and a real key (owner) |
+| Content validator | **27 files, 0 failures, 0 warnings** | Schema, solvability by chips (BFS), strings present in EN+VI, no TODO, art ids exist |
+| Live actor eval (`tools/eval_actor.py`) | Offline `--mock` run: gates PASS (0 leaks, 10/10 valid, `docs/reports/M6/eval_c01_clockmaker_mock.md`; also in CI). Live model gates **not yet measured** | Live needs the deployed proxy and a real key (owner) |
 | Unity console | 0 errors, 0 warnings that we introduced | — |
 
 Results files: `UnityProject/Logs/tests/EditMode.txt`, `PlayMode.txt`. The .NET CLI runner (`dotnet test tools/core.csproj`) needs the .NET 8 SDK, which isn't installed here (optional).
@@ -234,17 +239,16 @@ The model ID is pinned in `proxy/wrangler.toml`; no key ever reaches the device.
 **Gaps (built but not finished):**
 - Live AI quality is **unmeasured** on a real model until the proxy is deployed. Chips-only play is guaranteed, so the
   game is fully playable without AI, but the "free-text share ≥ 30 %" KPI depends on that measurement.
-- **Pack 1 is placeholder** (`c04_sample`, a reprise of mini m01). It must be replaced by cases c04–c06 before Pack 1 is sold.
+- **Pack 1 waits for art** (M6): cases `c04_lamplighter_1`…`c06_lamplighter_3` are written, validator-green and chips-solvable; they use Chapter 1–3 stand-in art and `artPending: true` hides the pack from sale until `docs/ART_REQUESTS.md` lands.
 - **Christmas case on stand-in art.** It reuses Chapter 1 faces and two existing scenes, and six hotspots sit next to their clue rather than on it. It must not be sold until the art lands.
-- **Game Center and Play Games achievements:** ids are mapped, but the SDK hooks aren't added. Steam and the Editor mock work.
+- **Game Center and Play Games achievements (M6):** hooks are in (`Services/Platform/MobileAchievements.cs`), but unverified on a device until the owner creates the store records and adds the Play Games dependency/app id (`docs/ACHIEVEMENTS.md`).
 - **IAP receipt verification:** the two store calls in `proxy/src/store.ts` are TODO until the Apple and Google credentials exist. Orders without verification stay pending; nothing is granted unverified.
-- The Casebook card detail view isn't built (transcript search covers the need for now).
-- Pack bundles are built for Android only. Rebuild per platform before uploading to the CDN.
+- Pack bundles: one command per platform since M6 (`BuildScripts.BuildPacks{Android,IOS,Windows}`); all three were built here on 15 Oct (`UnityProject/ServerData/{Android,iOS,StandaloneWindows64}`, git-ignored); upload is the owner's CDN step.
 - The Windows build uses Mono, not IL2CPP.
 
 **Risks:**
 - **Schedule:** the Morning Edition schedule must be refilled before mid-January 2027. After that the date-hash fallback still runs, but without the 30-day no-repeat guarantee.
 - **AI cost:** caps exist (daily budget in the proxy, `interrogation_cap`, `ai_enabled` kill switch). Set them before any public launch.
-- **Vietnamese:** the text is machine-drafted and the fonts fall back to LiberationSans. The VI release needs both the review and the fonts.
+- **Vietnamese:** VI-complete OFL fonts ship since M6 (no missing glyphs on any screen, EditMode + PlayMode glyph tests). The text is still machine-drafted and needs the owner's review.
 - **Store review:** the AI disclosure, the consent copy and the privacy policy carry legal weight. The owner should review the wording.
 - **Build size:** the AAB has about 35 MB of headroom under the 120 MB budget. Pack art ships remotely, but any new Chapter 1 art adds to the base size.

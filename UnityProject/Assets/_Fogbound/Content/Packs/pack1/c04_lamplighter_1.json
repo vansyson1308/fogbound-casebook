@@ -1,0 +1,2403 @@
+{
+  "schema": 2,
+  "id": "c04_lamplighter_1",
+  "chapter": 2,
+  "order": 1,
+  "title": "The Lamplighter's Round",
+  "free": false,
+  "pack": "pack1",
+  "artPending": true,
+  "par": 26,
+  "difficulty": 2,
+  "maxAttempts": 3,
+  "tutorial": false,
+  "public": {
+    "headline": "LAMPLIGHTER FOUND DEAD BENEATH HIS OWN LAMP",
+    "summary": "Josiah Wren, 54, lamplighter of the St John's round, Clerkenwell, found dead at the foot of his ladder under lamp no. 7 in Gaslight Court at 6:40 am on Monday 1 December 1890. The Metropolitan Gaslight & Coke Company calls it a fall.",
+    "victimPortrait": "portrait_c01_edwin",
+    "briefing": [
+      "Your telegram came at six, Detective: WREN KNOWS. HURRY. No name on it — just two crossed matches where the name should be.",
+      "We hurried. Not fast enough. A milk-woman found Josiah Wren at twenty to seven, at the foot of his ladder under lamp 7 in Gaslight Court.",
+      "The Company calls it a fall. The surgeon doesn't. Three people knew Wren's round to the minute: his inspector, the chemist under lamp 7, and his own nephew. Your turn."
+    ]
+  },
+  "reports": [
+    "f_found",
+    "f_tod",
+    "f_cause"
+  ],
+  "scenes": [
+    {
+      "id": "court",
+      "title": "Gaslight Court at Dawn",
+      "art": "scene_c02_stairs",
+      "ambience": "amb_river_dawn",
+      "hotspots": [
+        {
+          "id": "h_lamp7",
+          "kind": "evidence",
+          "fact": "f_arc_slip",
+          "shape": {
+            "x": 0.742,
+            "y": 0.112,
+            "w": 0.054,
+            "h": 0.176
+          }
+        },
+        {
+          "id": "h_ladder_rest",
+          "kind": "arc",
+          "fact": "f_arc_match",
+          "shape": {
+            "x": 0.8,
+            "y": 0.164,
+            "w": 0.043,
+            "h": 0.068
+          }
+        },
+        {
+          "id": "h_pole",
+          "kind": "evidence",
+          "fact": "f_pole",
+          "shape": {
+            "x": 0.697,
+            "y": 0.04,
+            "w": 0.03,
+            "h": 0.43
+          }
+        },
+        {
+          "id": "h_ladder",
+          "kind": "evidence",
+          "fact": "f_ladder",
+          "shape": {
+            "x": 0.8,
+            "y": 0.4,
+            "w": 0.048,
+            "h": 0.256
+          }
+        },
+        {
+          "id": "h_gutter",
+          "kind": "evidence",
+          "fact": "f_gutter",
+          "overlayByVariant": {
+            "A": "ev_c01_glove_256",
+            "B": "ev_c03_stopper_lavender_256",
+            "C": "ev_c01_yard_door_256"
+          },
+          "shape": {
+            "x": 0.645,
+            "y": 0.683,
+            "w": 0.047,
+            "h": 0.057
+          }
+        },
+        {
+          "id": "h_shop_door",
+          "kind": "evidence",
+          "fact": "f_cert",
+          "shape": {
+            "x": 0.86,
+            "y": 0.19,
+            "w": 0.048,
+            "h": 0.42
+          }
+        },
+        {
+          "id": "h_shop_window",
+          "kind": "evidence",
+          "fact": "f_shop_window",
+          "shape": {
+            "x": 0.945,
+            "y": 0.0,
+            "w": 0.055,
+            "h": 0.5
+          }
+        },
+        {
+          "id": "h_standpipe",
+          "kind": "flavour",
+          "text": "The court's iron stand-pipe, white with frost. The milk-woman set her cans down here when she saw him.",
+          "shape": {
+            "x": 0.722,
+            "y": 0.478,
+            "w": 0.044,
+            "h": 0.21
+          }
+        },
+        {
+          "id": "h_step",
+          "kind": "flavour",
+          "text": "The chemist's step, scrubbed white yesterday. The frozen cobbles have kept no footprints.",
+          "shape": {
+            "x": 0.775,
+            "y": 0.66,
+            "w": 0.1,
+            "h": 0.09
+          }
+        },
+        {
+          "id": "h_chalk",
+          "kind": "flavour",
+          "text": "Where he lay. The constable has chalked a ring round the place and set his lantern on the kerb.",
+          "shape": {
+            "x": 0.716,
+            "y": 0.765,
+            "w": 0.17,
+            "h": 0.12
+          }
+        },
+        {
+          "id": "h_crates",
+          "kind": "flavour",
+          "text": "The chemist's empty bottle crates under a tarpaulin, waiting for the carrier.",
+          "shape": {
+            "x": 0.91,
+            "y": 0.53,
+            "w": 0.09,
+            "h": 0.17
+          }
+        },
+        {
+          "id": "h_skyline",
+          "kind": "flavour",
+          "text": "Beyond the roofs the dome of St Paul's floats on the fog. All over London the lamps are going out.",
+          "shape": {
+            "x": 0.15,
+            "y": 0.08,
+            "w": 0.45,
+            "h": 0.22
+          }
+        },
+        {
+          "id": "h_cat_court",
+          "kind": "inkwell",
+          "text": "Inkwell sits on the carrier's chest, watching lamp 7 as if it might light itself again.",
+          "overlay": "char_inkwell_sit",
+          "shape": {
+            "x": 0.92,
+            "y": 0.72,
+            "w": 0.08,
+            "h": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lodge",
+      "title": "The Lamplighters' Lodge, St John Street",
+      "art": "scene_c03_telegraph",
+      "ambience": "amb_telegraph_tick",
+      "hotspots": [
+        {
+          "id": "h_round_book",
+          "kind": "evidence",
+          "fact": "f_arc_book",
+          "shape": {
+            "x": 0.496,
+            "y": 0.237,
+            "w": 0.043,
+            "h": 0.048
+          }
+        },
+        {
+          "id": "h_schedule",
+          "kind": "evidence",
+          "fact": "f_schedule",
+          "shape": {
+            "x": 0.236,
+            "y": 0.115,
+            "w": 0.033,
+            "h": 0.26
+          }
+        },
+        {
+          "id": "h_lodge_book",
+          "kind": "evidence",
+          "fact": "f_lodge_book",
+          "shape": {
+            "x": 0.247,
+            "y": 0.455,
+            "w": 0.095,
+            "h": 0.055
+          }
+        },
+        {
+          "id": "h_burners",
+          "kind": "evidence",
+          "fact": "f_burner_tray",
+          "shape": {
+            "x": 0.0,
+            "y": 0.58,
+            "w": 0.2,
+            "h": 0.16
+          }
+        },
+        {
+          "id": "h_coat",
+          "kind": "evidence",
+          "fact": "f_coat_paper",
+          "shape": {
+            "x": 0.703,
+            "y": 0.09,
+            "w": 0.08,
+            "h": 0.49
+          }
+        },
+        {
+          "id": "h_lantern",
+          "kind": "evidence",
+          "fact": "f_lantern",
+          "shape": {
+            "x": 0.817,
+            "y": 0.363,
+            "w": 0.09,
+            "h": 0.235
+          }
+        },
+        {
+          "id": "h_clock",
+          "kind": "flavour",
+          "text": "The Lodge clock has stopped at three minutes past twelve. Wren always wound it when he came in.",
+          "shape": {
+            "x": 0.472,
+            "y": 0.02,
+            "w": 0.122,
+            "h": 0.18
+          }
+        },
+        {
+          "id": "h_rack",
+          "kind": "flavour",
+          "text": "The round-book rack: one pigeon-hole for every lamplighter in Clerkenwell, each with a name card.",
+          "shape": {
+            "x": 0.345,
+            "y": 0.43,
+            "w": 0.3,
+            "h": 0.19
+          }
+        },
+        {
+          "id": "h_stool",
+          "kind": "flavour",
+          "text": "The Inspector's high stool, set where he can watch the door and the book at once.",
+          "shape": {
+            "x": 0.655,
+            "y": 0.6,
+            "w": 0.125,
+            "h": 0.34
+          }
+        },
+        {
+          "id": "h_window",
+          "kind": "flavour",
+          "text": "The Lodge yard. Beyond the railings the corner lamp is still burning — nobody came to put it out.",
+          "shape": {
+            "x": 0.835,
+            "y": 0.0,
+            "w": 0.165,
+            "h": 0.35
+          }
+        },
+        {
+          "id": "h_lodge_lamp",
+          "kind": "flavour",
+          "text": "The Lodge lamp, green-shaded and turned up full. The Company does not stint its own light.",
+          "shape": {
+            "x": 0.02,
+            "y": 0.085,
+            "w": 0.15,
+            "h": 0.47
+          }
+        },
+        {
+          "id": "h_basket",
+          "kind": "flavour",
+          "text": "The waste-paper basket: wick ends, a pie crust, and Saturday's tally sheet in Wren's hand — '80 out'.",
+          "shape": {
+            "x": 0.91,
+            "y": 0.83,
+            "w": 0.09,
+            "h": 0.17
+          }
+        },
+        {
+          "id": "h_cat_lodge",
+          "kind": "inkwell",
+          "text": "Inkwell has found the warmest place in the Lodge: the spare-wick chest under the round-book rack.",
+          "overlay": "char_inkwell_sleep",
+          "shape": {
+            "x": 0.505,
+            "y": 0.705,
+            "w": 0.125,
+            "h": 0.11
+          }
+        }
+      ]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "skerritt",
+      "name": "Lemuel Skerritt",
+      "age": 49,
+      "role": "District Inspector of Lamps, Metropolitan Gaslight & Coke Company (Clerkenwell)",
+      "portrait": "char_c01_crane",
+      "personality": "Punctilious, officious and proud of the Company; a man of schedules, seals and certified figures. Lives a little above an inspector's means (a new villa in Highbury). Cold courtesy that turns to bluster when his figures are questioned.",
+      "speechStyle": "Clipped and bureaucratic: 'per the schedule', 'Company regulations', exact figures and times. Calls the detective 'Detective' with faint disapproval. Grows pompous, then very quiet, when cornered.",
+      "coverStory": {
+        "A": "LIE: You were at the Lodge from five o'clock, checking the burner count and minding the sign-out book, and you never set foot outside until the constable's runner came at a quarter to seven. At seven you fetched the boy Alfie from Pentonville; every one of his lamps was out. On Sunday evening, passing under lamp 7, you heard Mrs Bramwell tell Wren 'You will ruin me, Josiah.' (In truth for three years you have certified twelve lamps on the St John's round that do not stand and pocketed the Vestry's money for them. On Saturday Wren asked you, very politely, why his schedule said ninety-two. At ten to six you took your green lantern and walked to Gaslight Court; Wren came down from lamp 7 at ten past six and told you he had written to the Vestry Clerk. You snatched his pole and struck him behind the ear with the brass hook, laid the ladder over him, wiped the hook with your handkerchief and were back at the Lodge by twenty-five past six. You lost a grey kid glove in the gutter grating.)",
+        "B": "TRUE: You were at the Lodge from five o'clock, checking the burner count and minding the sign-out book, and you never set foot outside until the constable's runner came at a quarter to seven. At seven you fetched the boy Alfie from Pentonville; every one of his lamps was out. On Sunday evening, passing under lamp 7, you heard Mrs Bramwell tell Wren 'You will ruin me, Josiah.' For three years you have drawn the Vestry's money for twelve lamps on the St John's round that do not stand, and you would very much rather nobody counted.",
+        "C": "TRUE: You were at the Lodge from five o'clock, checking the burner count and minding the sign-out book, and you never set foot outside until the constable's runner came at a quarter to seven. At seven you went up to Pentonville to fetch the boy Alfie and found his first four lamps still burning in daylight; he had not been near them. On Sunday evening, passing under lamp 7, you heard Mrs Bramwell tell Wren 'You will ruin me, Josiah.' For three years you have drawn the Vestry's money for twelve lamps on the St John's round that do not stand, and you would very much rather nobody counted."
+      },
+      "tells": {
+        "A": "You straighten papers that are already straight and quote Company regulations whenever the court, your lantern or the half hour after six comes up, and you keep your bare left hand in your coat pocket."
+      },
+      "deflectTopics": [
+        "your salary",
+        "your new house in Highbury"
+      ],
+      "fallbackLines": [
+        "That is not a matter for the schedule, Detective.",
+        "I answer to the Company, and the Company has not asked me that.",
+        "Put it in writing and I shall consider it."
+      ],
+      "breakLine": {
+        "A": "Twelve lamps nobody missed, and he would not let them be. I only meant to take the pole from him. The Company would have finished me, Detective — the Company finishes everyone.",
+        "B": "Very well! Twelve lamps on that round do not stand, and I have drawn the Vestry's money for them three years. I am a thief, Detective. I am not a murderer.",
+        "C": "Very well! Twelve lamps on that round do not stand, and I have drawn the Vestry's money for them three years. I am a thief, Detective. I am not a murderer."
+      }
+    },
+    {
+      "id": "bramwell",
+      "name": "Esther Bramwell",
+      "age": 41,
+      "role": "chemist's widow, keeping A. Bramwell, Chemist & Druggist, under lamp 7 in Gaslight Court",
+      "portrait": "char_c03_clara",
+      "personality": "Brisk, capable, proud widow keeping her late husband's shop; generous to the children of the court (free cough linctus), fierce about her independence, frightened of losing the shop.",
+      "speechStyle": "Precise and dry, with a dispensing chemist's vocabulary (grains, drachms, tinctures). Calls the detective 'Detective' and the victim 'Josiah'. Counts under her breath when rattled.",
+      "coverStory": {
+        "A": "TRUE: You were abed above the shop until the constable knocked at seven; the shop opens at eight. A little after six a clatter woke you, and through the curtain you saw a green lantern going quickly out of the court; you thought it was the Company and dozed off again. You are not registered: your late husband Arthur's name is on the certificate, and you have made up every bottle since he died in 1888. Josiah knew, and on Sunday he begged you to sit the Society's examination; you told him it would ruin you.",
+        "B": "LIE: You were abed above the shop until the constable knocked at seven, and you heard nothing at all. (In truth Josiah had written to the Pharmaceutical Society that you dispense unregistered under your dead husband's name, and on Sunday evening he told you he would have to speak the truth at their inquiry on Thursday. You were up at a quarter to six with the shop gas high, watching for him from the window. When he came down from lamp 7 at ten past six you went out to beg him; he would not lie for you. You struck him behind the ear with the heavy glass stopper of your green show carboy, laid his ladder over him, and when the milk-cart rattled into the street you dropped the stopper through the gutter grating.)",
+        "C": "TRUE: You were abed above the shop until the constable knocked at seven; the shop opens at eight. A little after six a clatter woke you, then quick, light steps running off towards St John Street — a boy's step, you thought — and you dozed off again. You are not registered: your late husband Arthur's name is on the certificate, and you have made up every bottle since he died in 1888. Josiah knew, and on Sunday he begged you to sit the Society's examination; you told him it would ruin you."
+      },
+      "tells": {
+        "B": "You count under your breath like a chemist weighing grains, and you glance towards your window whenever the carboys, the gutter or the hour before seven are mentioned."
+      },
+      "deflectTopics": [
+        "your late husband's illness",
+        "the shop's accounts"
+      ],
+      "fallbackLines": [
+        "I measure my words, Detective, the way I measure my drops.",
+        "That is no business of a chemist's.",
+        "Ask me something with a proper dose of sense in it."
+      ],
+      "breakLine": {
+        "A": "Very well. I am not registered. Arthur's name is on that certificate and I have made up every bottle since he died. Josiah knew — he begged me to sit the examination. He would never have told. I did not hurt him.",
+        "B": "Twenty years I made up Arthur's prescriptions while he signed them. Josiah would have closed my door for a piece of paper. I went out to beg him… and the stopper was in my hand.",
+        "C": "Very well. I am not registered. Arthur's name is on that certificate and I have made up every bottle since he died. Josiah knew — he begged me to sit the examination. He would never have told. I did not hurt him."
+      }
+    },
+    {
+      "id": "alfie",
+      "name": "Alfie Cobb",
+      "age": 17,
+      "role": "Wren's nephew and apprentice lamplighter (Pentonville round)",
+      "portrait": "char_c03_prentice",
+      "personality": "Eager, cheeky, soft-hearted lad who worshipped his uncle; poor, proud of his own round and frightened of losing it. Supports his widowed mother.",
+      "speechStyle": "Quick Cockney, drops his h's now and then ('is round), says 'sir' every other sentence and 'honest' when nervous. Calls the victim 'Uncle Jos'.",
+      "coverStory": {
+        "A": "TRUE: You signed out at 5:35 and went straight up St John Street to your own round at Pentonville; you never came near the court until Mr Skerritt fetched you at seven. On 27 November you pawned three of the Company's brass burners to pay your mother's rent, and you mean to redeem them on Friday. Uncle's round is eighty lamps — he made you count them your first week.",
+        "B": "TRUE: You signed out at 5:35 and went straight up St John Street to your own round at Pentonville; at a quarter to six, passing the mouth of the court, you saw Mrs Bramwell at her window with the gas up high, watching for Uncle. You never came near the court again until Mr Skerritt fetched you at seven. On Sunday evening, waiting in her shop for Uncle's liniment, you watched her polish both carboys, stoppers and all. On 27 November you pawned three of the Company's brass burners to pay your mother's rent, and you mean to redeem them on Friday. Uncle's round is eighty lamps — he made you count them your first week.",
+        "C": "LIE: You signed out at 5:35 and went straight up St John Street to your own round at Pentonville; you never came near the court until Mr Skerritt fetched you at seven. Uncle's round is eighty lamps — he made you count them your first week. (In truth Uncle found your pawn ticket for three Company burners on Sunday and said he would tell Mr Skerritt on Monday — that meant the sack, maybe the magistrate, and your mother on the street. You waited at the mouth of Gaslight Court, and when Uncle came down from lamp 7 at ten past six you begged him; he only said 'Put it right, Alfie.' You struck him with your iron lamp-key, number 12, laid the ladder over him, and dropped the key through the gutter grating when a cart turned in. Then you ran for Pentonville and forgot your first four lamps.)"
+      },
+      "tells": {
+        "C": "You twist your cap round and round, and you talk very fast about your own round whenever the court, the keys or the half hour after six comes up."
+      },
+      "deflectTopics": [
+        "your mother's rent",
+        "the pawnshop on Exmouth Street"
+      ],
+      "fallbackLines": [
+        "Dunno, sir. Honest.",
+        "Uncle Jos would know. Uncle Jos always knew.",
+        "I just light 'em and put 'em out, sir."
+      ],
+      "breakLine": {
+        "A": "All right! I pawned three burners for Mum's rent. I was getting 'em back Friday, honest. But I never touched Uncle Jos. He was the only one ever stood up for me.",
+        "B": "All right! I pawned three burners for Mum's rent. I was getting 'em back Friday, honest. But I never touched Uncle Jos. He was the only one ever stood up for me.",
+        "C": "He was going to tell Mr Skerritt. That's the sack, sir, and the magistrate, and Mum on the street. I only wanted him to listen… I'm sorry, Uncle Jos. I'm so sorry."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "f_found",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "text": "Found at twenty to seven by a milk-woman, at the foot of his ladder under lamp 7 in Gaslight Court. Lamp 7 above him was out; lamp 8 at the end of the court was still burning.",
+      "cardText": "Found 6:40 am under lamp 7, Gaslight Court. Lamp 7 out; lamp 8 still lit.",
+      "clueTokens": [
+        "6:40",
+        "lamp 7|đèn số 7"
+      ]
+    },
+    {
+      "id": "f_tod",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "text": "The police surgeon puts death between six and half past six this morning.",
+      "cardText": "Time of death: 6 – 6:30 am (police surgeon).",
+      "clueTokens": [
+        "6:30"
+      ]
+    },
+    {
+      "id": "f_cause",
+      "type": "report",
+      "source": "gully",
+      "variants": "all",
+      "required": true,
+      "variantText": {
+        "A": "Skull broken behind the right ear by a curved blow — a crescent-shaped dent, with green flecks of verdigris in the hair. His palms are clean: he never put out a hand to break a fall.",
+        "B": "Skull broken behind the right ear by a round, smooth blow; the hair beside it is damp and stained bright green. His palms are clean: he never put out a hand to break a fall.",
+        "C": "Skull broken behind the right ear by a square-edged blow, with flakes of rust in the hair. His palms are clean: he never put out a hand to break a fall."
+      },
+      "variantCardText": {
+        "A": "Cause: crescent-shaped blow behind the ear, verdigris in the hair; palms clean.",
+        "B": "Cause: round, smooth blow behind the ear, hair stained green; palms clean.",
+        "C": "Cause: square-edged blow behind the ear, rust in the hair; palms clean."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "crescent|lưỡi liềm",
+          "verdigris|gỉ đồng",
+          "palms|lòng bàn tay"
+        ],
+        "B": [
+          "round|tròn",
+          "green|xanh",
+          "palms|lòng bàn tay"
+        ],
+        "C": [
+          "square|vuông",
+          "rust|gỉ sắt",
+          "palms|lòng bàn tay"
+        ]
+      }
+    },
+    {
+      "id": "f_ladder",
+      "type": "evidence",
+      "source": "h_ladder",
+      "variants": "all",
+      "required": true,
+      "icon": "ev_c02_scuffs",
+      "text": "Wren's ladder lies across him, its feet still set neatly against the kerb. A ladder that throws a man falls away from him — this one was laid down.",
+      "cardText": "Ladder laid across the body, its feet still set against the kerb.",
+      "clueTokens": [
+        "kerb|lề đường"
+      ]
+    },
+    {
+      "id": "f_pole",
+      "type": "evidence",
+      "source": "h_pole",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "icon": "ev_c02_hook",
+      "variantText": {
+        "A": "Wren's lighting pole lies in the gutter. Its brass hook has been wiped bright — the only clean brass on it; the shaft is black with soot.",
+        "B": "Wren's lighting pole lies in the gutter, its brass hook green with verdigris and black with soot, like every lamplighter's.",
+        "C": "Wren's lighting pole lies in the gutter, its brass hook green with verdigris and black with soot, like every lamplighter's."
+      },
+      "variantCardText": {
+        "A": "Wren's lighting pole: brass hook wiped bright, the rest black with soot.",
+        "B": "Wren's lighting pole: brass hook dull with verdigris and soot.",
+        "C": "Wren's lighting pole: brass hook dull with verdigris and soot."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "hook|móc",
+          "wiped|lau"
+        ],
+        "B": [
+          "hook|móc",
+          "verdigris|gỉ đồng"
+        ],
+        "C": [
+          "hook|móc",
+          "verdigris|gỉ đồng"
+        ]
+      }
+    },
+    {
+      "id": "f_gutter",
+      "type": "evidence",
+      "source": "h_gutter",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c01_glove",
+        "B": "ev_c03_stopper_lavender",
+        "C": "ev_c01_yard_door"
+      },
+      "variantText": {
+        "A": "Caught in the gutter grating under lamp 7: a grey kid glove, good quality, wet through. Inked inside the cuff: L.S.",
+        "B": "Caught in the gutter grating under lamp 7: a heavy cut-glass stopper, big as a fist, wet and stained bright green.",
+        "C": "Caught in the gutter grating under lamp 7: an iron lamp-key, rusty, the number 12 stamped on its bow."
+      },
+      "variantCardText": {
+        "A": "Grey kid glove in the gutter grating, inked L.S. inside the cuff.",
+        "B": "Heavy glass carboy stopper in the gutter grating, stained green.",
+        "C": "Rusty iron lamp-key no. 12 in the gutter grating."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "L.S.",
+          "glove|găng"
+        ],
+        "B": [
+          "stopper|nút",
+          "green|xanh"
+        ],
+        "C": [
+          "12",
+          "key|chìa"
+        ]
+      }
+    },
+    {
+      "id": "f_cert",
+      "type": "evidence",
+      "source": "h_shop_door",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c03_form",
+      "text": "Framed in the chemist's door: 'Arthur Bramwell, Pharmaceutical Chemist, registered 1871.' A black mourning ribbon is tied across one corner — he died in 1888.",
+      "cardText": "Certificate in the shop door: Arthur Bramwell, chemist — died 1888.",
+      "clueTokens": [
+        "Arthur",
+        "1888"
+      ]
+    },
+    {
+      "id": "f_shop_window",
+      "type": "evidence",
+      "source": "h_shop_window",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "icon": "ev_c01_bottle",
+      "variantText": {
+        "A": "In Bramwell's window stand two great show carboys of coloured water, red and green, each with its cut-glass stopper. Inside, the shop gas is turned down to a blue bead.",
+        "B": "In Bramwell's window stand two great show carboys of coloured water, red and green. The green one has lost its stopper. Inside, the shop gas is burning high.",
+        "C": "In Bramwell's window stand two great show carboys of coloured water, red and green, each with its cut-glass stopper. Inside, the shop gas is turned down to a blue bead."
+      },
+      "variantCardText": {
+        "A": "Bramwell's window: red and green carboys, both stoppered; shop gas turned low.",
+        "B": "Bramwell's window: the green carboy has lost its stopper; shop gas burning high.",
+        "C": "Bramwell's window: red and green carboys, both stoppered; shop gas turned low."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "stoppered|đậy nút"
+        ],
+        "B": [
+          "stopper|nút",
+          "high|cao"
+        ],
+        "C": [
+          "stoppered|đậy nút"
+        ]
+      }
+    },
+    {
+      "id": "f_arc_slip",
+      "type": "evidence",
+      "source": "h_lamp7",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_c01_fragment",
+      "text": "Tucked behind the glass of lamp 7, where only a lamplighter's hook could reach: a slip of paper, scorched brown by the flame. In pencil: 'Thurs. — the usual place.'",
+      "cardText": "Scorched slip behind lamp 7's glass: 'Thurs. — the usual place.'",
+      "clueTokens": []
+    },
+    {
+      "id": "f_arc_match",
+      "type": "evidence",
+      "source": "h_ladder_rest",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_arc_matches",
+      "text": "On the iron ladder rest under lamp 7: two burnt matches laid in a neat cross. The mark from your telegram. Hattie says nothing, but she writes it down.",
+      "cardText": "Two burnt matches laid in a cross on lamp 7's ladder rest.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_lodge_book",
+      "type": "evidence",
+      "source": "h_lodge_book",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c01_ledger",
+      "text": "The Lodge sign-out book for Monday 1 December, in the Inspector's neat hand: '5:00 L. Skerritt, Inspector, on duty. 5:30 J. Wren, St John's round. 5:35 A. Cobb, Pentonville round — key 12.'",
+      "cardText": "Lodge book: Wren out at 5:30; Alfie out at 5:35 with key 12.",
+      "clueTokens": [
+        "5:30",
+        "12"
+      ]
+    },
+    {
+      "id": "f_coat_paper",
+      "type": "evidence",
+      "source": "h_coat",
+      "variants": "all",
+      "required": true,
+      "iconByVariant": {
+        "A": "ev_c02_letter",
+        "B": "ev_c03_brother_wire",
+        "C": "ev_c01_cab_ticket"
+      },
+      "variantText": {
+        "A": "In the pocket of Wren's own coat, on his peg: a letter in his careful hand to the Vestry Clerk, ready for Monday's post. 'Sir — the Company bills the Vestry for ninety-two lamps on my round. I light eighty. I can show you where the other twelve do not stand.'",
+        "B": "In the pocket of Wren's own coat, on his peg: a letter from the Pharmaceutical Society. 'Your complaint that an unregistered person dispenses at Bramwell's, 3 Gaslight Court, will be heard on Thursday 4 December. Your attendance as witness is required.'",
+        "C": "In the pocket of Wren's own coat, on his peg: a pawn ticket — 'Three brass burners, M.G.C. Co., pledged 27 Nov. by A. Cobb.' On the back, in Wren's pencil: 'Tell Skerritt — Monday.'"
+      },
+      "variantCardText": {
+        "A": "Wren's letter to the Vestry Clerk: the Company bills for 92 lamps on his round; he lights 80.",
+        "B": "Pharmaceutical Society to Wren: inquiry on Thursday into unregistered dispensing at Bramwell's; Wren to be witness.",
+        "C": "Pawn ticket: three Company burners pledged by A. Cobb. Wren's note: 'Tell Skerritt — Monday.'"
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "Vestry",
+          "92"
+        ],
+        "B": [
+          "Thursday|thứ Năm",
+          "Bramwell"
+        ],
+        "C": [
+          "A. Cobb",
+          "Monday|thứ Hai"
+        ]
+      }
+    },
+    {
+      "id": "f_lantern",
+      "type": "evidence",
+      "source": "h_lantern",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "icon": "ev_c01_tallow_candle",
+      "variantText": {
+        "A": "The Inspector's lantern on its hook — the only one at the Lodge with green Company glass. The wick is still warm and the glass is beaded with fog: it has been out of doors this morning.",
+        "B": "The Inspector's lantern on its hook — the only one at the Lodge with green Company glass. Cold, the wick trimmed square, the glass quite dry.",
+        "C": "The Inspector's lantern on its hook — the only one at the Lodge with green Company glass. Cold, the wick trimmed square, the glass quite dry."
+      },
+      "variantCardText": {
+        "A": "Skerritt's green lantern: wick warm, glass beaded with fog — it has been outside.",
+        "B": "Skerritt's green lantern: cold and dry, wick trimmed.",
+        "C": "Skerritt's green lantern: cold and dry, wick trimmed."
+      },
+      "clueTokensByVariant": {
+        "A": [
+          "green|xanh",
+          "fog|sương"
+        ],
+        "B": [
+          "green|xanh",
+          "cold|nguội"
+        ],
+        "C": [
+          "green|xanh",
+          "cold|nguội"
+        ]
+      }
+    },
+    {
+      "id": "f_burner_tray",
+      "type": "evidence",
+      "source": "h_burners",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "icon": "ev_c01_smudge_tallow",
+      "text": "The tray of spare brass burners on the foreman's bench. The count chalked on the lid says 24. There are 21.",
+      "cardText": "Spare burner tray: chalked count 24, only 21 there.",
+      "clueTokens": [
+        "24",
+        "21"
+      ]
+    },
+    {
+      "id": "f_schedule",
+      "type": "evidence",
+      "source": "h_schedule",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "icon": "ev_c03_wire_carbon",
+      "text": "Pinned by the door: the Company's lamp schedule for the Vestry of St John. 'St John's round: 92 lamps. Certified — L. Skerritt, Inspector.'",
+      "cardText": "Lamp schedule: St John's round, 92 lamps, certified by Skerritt.",
+      "clueTokens": [
+        "92",
+        "Skerritt"
+      ]
+    },
+    {
+      "id": "f_arc_book",
+      "type": "evidence",
+      "source": "h_round_book",
+      "variants": "all",
+      "arc": true,
+      "icon": "ev_c03_ledger",
+      "text": "Wren's round book, in his pigeon-hole: eighty lamps listed in his careful hand, and seven of them — lamp 7 among them — marked with a small scratched cross. A Company stamp on the inside cover.",
+      "cardText": "Wren's round book: seven lamps marked with a small cross.",
+      "clueTokens": []
+    },
+    {
+      "id": "f_skerritt_alibi",
+      "type": "testimony",
+      "source": "skerritt",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "At the Lodge from five o'clock, checking the burner count and minding the book. I did not set foot outside until the constable's runner came at a quarter to seven.",
+      "cardText": "Skerritt: at the Lodge from 5 am until 6:45; never set foot outside.",
+      "clueTokens": [
+        "6:45",
+        "Lodge"
+      ]
+    },
+    {
+      "id": "f_skerritt_court",
+      "type": "testimony",
+      "source": "skerritt",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "Very well. I walked down to Gaslight Court at six to look at the bracket of lamp 7. Wren was up his ladder, alive and grumbling, when I left.",
+      "cardText": "Skerritt admits he was under lamp 7 at 6 am.",
+      "clueTokens": [
+        "lamp 7|đèn số 7"
+      ]
+    },
+    {
+      "id": "f_skerritt_schedules",
+      "type": "testimony",
+      "source": "skerritt",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "Every lamp on the round passes through my hands. I certify the schedule, and the Vestry pays on my signature.",
+      "cardText": "Skerritt certifies the lamp schedules the Vestry pays on.",
+      "clueTokens": [
+        "Vestry"
+      ]
+    },
+    {
+      "id": "f_quarrel",
+      "type": "testimony",
+      "source": "skerritt",
+      "variants": "all",
+      "text": "Sunday evening, under lamp 7, I heard Mrs Bramwell say to Wren — loud enough for the whole court — 'You will ruin me, Josiah.'",
+      "cardText": "Skerritt heard Bramwell tell Wren on Sunday: 'You will ruin me.'",
+      "clueTokens": [
+        "Sunday|Chủ nhật"
+      ]
+    },
+    {
+      "id": "f_skerritt_ghost",
+      "type": "testimony",
+      "source": "skerritt",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "herring": true,
+      "text": "Twelve lamps that do not stand. I have drawn the allowance for them three years. A thief, Detective — I own it. Nothing worse.",
+      "cardText": "Skerritt admits he has drawn pay for 12 lamps that don't stand, for three years.",
+      "clueTokens": [
+        "12"
+      ]
+    },
+    {
+      "id": "f_skerritt_saw_lamps",
+      "type": "testimony",
+      "source": "skerritt",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "At seven I went up to Pentonville to fetch the boy. His first four lamps were still burning in broad daylight. He had not been near them.",
+      "cardText": "Skerritt: at 7 am Alfie's first four lamps were still burning.",
+      "clueTokens": [
+        "7",
+        "four|bốn"
+      ]
+    },
+    {
+      "id": "f_bramwell_alibi",
+      "type": "testimony",
+      "source": "bramwell",
+      "variants": "all",
+      "required": [
+        "B"
+      ],
+      "text": "Abed above the shop until the constable knocked at seven. My shop does not open until eight.",
+      "cardText": "Bramwell: in bed above the shop until 7 am.",
+      "clueTokens": [
+        "7"
+      ]
+    },
+    {
+      "id": "f_bramwell_saw_lantern",
+      "type": "testimony",
+      "source": "bramwell",
+      "variants": [
+        "A"
+      ],
+      "required": [
+        "A"
+      ],
+      "text": "A clatter woke me a little after six. Through the curtain I saw a green lantern going quickly out of the court. I thought it was the Company, and went back to sleep.",
+      "cardText": "Bramwell saw a green lantern hurry out of the court just after 6.",
+      "clueTokens": [
+        "green|xanh"
+      ]
+    },
+    {
+      "id": "f_bramwell_unregistered",
+      "type": "testimony",
+      "source": "bramwell",
+      "variants": "all",
+      "herring": true,
+      "text": "Arthur's name is on that certificate, not mine. I am not registered. I have made up every bottle in that shop since he died.",
+      "cardText": "Bramwell admits she is not registered; she dispenses under her dead husband's name.",
+      "clueTokens": [
+        "registered|đăng ký"
+      ]
+    },
+    {
+      "id": "f_bramwell_savings",
+      "type": "testimony",
+      "source": "bramwell",
+      "variants": "all",
+      "herring": true,
+      "text": "Josiah told me the boy gets his Post Office book when he goes. Forty pounds. He was proud of that.",
+      "cardText": "Bramwell: Alfie inherits Wren's savings, £40.",
+      "clueTokens": [
+        "40"
+      ]
+    },
+    {
+      "id": "f_bramwell_stopper_claim",
+      "type": "testimony",
+      "source": "bramwell",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "That stopper? It went from my window a week ago. A court full of boys, Detective.",
+      "cardText": "Bramwell says the carboy stopper went missing a week ago.",
+      "clueTokens": [
+        "week|tuần"
+      ]
+    },
+    {
+      "id": "f_alfie_alibi",
+      "type": "testimony",
+      "source": "alfie",
+      "variants": "all",
+      "required": [
+        "C"
+      ],
+      "text": "Signed out at 5:35, straight up St John Street to my own round at Pentonville. Didn't come near the court till Mr Skerritt fetched me at seven.",
+      "cardText": "Alfie: out at 5:35 to his own Pentonville round; never near the court.",
+      "clueTokens": [
+        "5:35",
+        "Pentonville"
+      ]
+    },
+    {
+      "id": "f_alfie_eighty",
+      "type": "testimony",
+      "source": "alfie",
+      "variants": "all",
+      "required": [
+        "A"
+      ],
+      "text": "Uncle's round is eighty lamps. Always was. He made me count 'em with him my first week.",
+      "cardText": "Alfie: Wren's round has 80 lamps.",
+      "clueTokens": [
+        "80"
+      ]
+    },
+    {
+      "id": "f_alfie_pawned",
+      "type": "testimony",
+      "source": "alfie",
+      "variants": "all",
+      "herring": true,
+      "text": "All right — I pawned three burners. For Mum's rent. I was getting 'em back on Friday, honest.",
+      "cardText": "Alfie admits he pawned three of the Company's burners.",
+      "clueTokens": [
+        "pawned|cầm"
+      ]
+    },
+    {
+      "id": "f_alfie_saw_window",
+      "type": "testimony",
+      "source": "alfie",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "Quarter to six, going past the court, Mrs Bramwell's gas was up high and she was at the window in her apron, watching for Uncle.",
+      "cardText": "Alfie saw Bramwell at her lit window at 5:45, watching the court.",
+      "clueTokens": [
+        "5:45"
+      ]
+    },
+    {
+      "id": "f_alfie_carboys",
+      "type": "testimony",
+      "source": "alfie",
+      "variants": [
+        "B"
+      ],
+      "required": [
+        "B"
+      ],
+      "text": "Sunday evening I waited in her shop for Uncle's liniment. She polished both them big carboys while it set — stoppers and all.",
+      "cardText": "Alfie watched Bramwell polish both carboys, stoppers and all, on Sunday.",
+      "clueTokens": [
+        "Sunday|Chủ nhật"
+      ]
+    },
+    {
+      "id": "f_alfie_key_claim",
+      "type": "testimony",
+      "source": "alfie",
+      "variants": [
+        "C"
+      ],
+      "required": [
+        "C"
+      ],
+      "text": "Key twelve? I lost it last week, sir. Anyone could've picked it up.",
+      "cardText": "Alfie claims he lost lamp-key 12 last week.",
+      "clueTokens": [
+        "12",
+        "week|tuần"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t_sk_alibi",
+      "suspect": "skerritt",
+      "label": "Where were you this morning?",
+      "aliases": [
+        "where were you",
+        "this morning",
+        "alibi",
+        "at dawn",
+        "what were you doing",
+        "ở đâu",
+        "sáng nay",
+        "lúc rạng sáng"
+      ],
+      "answer": {
+        "all": "At the Lodge from five o'clock, Detective, checking the burner count and minding the book. I did not set foot outside until the constable's runner came at a quarter to seven. Per regulations."
+      },
+      "reveals": [
+        "f_skerritt_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_sk_wren",
+      "suspect": "skerritt",
+      "label": "Tell me about Josiah Wren.",
+      "aliases": [
+        "about wren",
+        "about josiah",
+        "tell me about the victim",
+        "what was he like",
+        "the lamplighter",
+        "về wren",
+        "ông wren",
+        "người thắp đèn"
+      ],
+      "answer": {
+        "all": "Thirty years on the St John's round and never a lamp missed. Reliable. Lately he had taken to counting things that were none of his concern."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_sk_enemies",
+      "suspect": "skerritt",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Enemies? A lamplighter? …Though I will say this. On Sunday evening, under lamp 7, I heard Mrs Bramwell tell him — loud enough for the whole court — 'You will ruin me, Josiah.'"
+      },
+      "reveals": [
+        "f_quarrel"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_sk_round",
+      "suspect": "skerritt",
+      "label": "About the St John's round",
+      "aliases": [
+        "the round",
+        "st john's round",
+        "how many lamps",
+        "the schedule",
+        "the vestry",
+        "your job",
+        "vòng đèn",
+        "bao nhiêu đèn",
+        "bảng kê"
+      ],
+      "answer": {
+        "all": "Every lamp on that round passes through my hands, Detective. I certify the schedule, and the Vestry pays on my signature. That is how a Company is run."
+      },
+      "reveals": [
+        "f_skerritt_schedules"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_sk_alfie",
+      "suspect": "skerritt",
+      "label": "About Alfie Cobb",
+      "aliases": [
+        "alfie",
+        "cobb",
+        "the nephew",
+        "the apprentice",
+        "about alfie",
+        "về alfie",
+        "cháu trai"
+      ],
+      "answer": {
+        "A": "Quick, cheeky, and light-fingered with his wages. At seven I went up to Pentonville to fetch him with the news — every one of his lamps out, neat as you like.",
+        "B": "Quick, cheeky, and light-fingered with his wages. At seven I went up to Pentonville to fetch him with the news — every one of his lamps out, neat as you like.",
+        "C": "At seven I went up to Pentonville to fetch him with the news. His first four lamps were still burning in broad daylight. He had not been near them."
+      },
+      "reveals": {
+        "A": [],
+        "B": [],
+        "C": [
+          "f_skerritt_saw_lamps"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_sk_bramwell",
+      "suspect": "skerritt",
+      "label": "About Mrs Bramwell",
+      "aliases": [
+        "bramwell",
+        "the chemist",
+        "chemist's shop",
+        "about mrs bramwell",
+        "về bà bramwell",
+        "dược sĩ"
+      ],
+      "answer": {
+        "all": "The chemist's widow. Keeps her late husband's name over the door and his certificate in the glass. Whether she keeps anything else of his, ask the Pharmaceutical Society."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_sk_lantern",
+      "suspect": "skerritt",
+      "label": "About your green lantern",
+      "aliases": [
+        "lantern",
+        "your lantern",
+        "green lantern",
+        "green glass",
+        "đèn lồng",
+        "đèn xanh"
+      ],
+      "answer": {
+        "A": "It has hung on that hook since I trimmed it last night. A lantern sweats in a warm room, Detective.",
+        "B": "It has hung on that hook since I trimmed it last night. The only green glass at the Lodge — an Inspector should be seen coming.",
+        "C": "It has hung on that hook since I trimmed it last night. The only green glass at the Lodge — an Inspector should be seen coming."
+      },
+      "reveals": [],
+      "requires": [
+        "f_lantern"
+      ]
+    },
+    {
+      "id": "t_br_alibi",
+      "suspect": "bramwell",
+      "label": "Where were you this morning?",
+      "aliases": [
+        "where were you",
+        "this morning",
+        "alibi",
+        "at dawn",
+        "what were you doing",
+        "ở đâu",
+        "sáng nay",
+        "lúc rạng sáng"
+      ],
+      "answer": {
+        "A": "Abed above the shop until the constable knocked at seven. My shop does not open until eight, Detective, and a widow sleeps when she can.",
+        "B": "Abed above the shop until the constable knocked at seven. My shop does not open until eight. I heard nothing. Nothing at all.",
+        "C": "Abed above the shop until the constable knocked at seven. My shop does not open until eight, Detective, and a widow sleeps when she can."
+      },
+      "reveals": [
+        "f_bramwell_alibi"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_br_heard",
+      "suspect": "bramwell",
+      "label": "Did you hear anything?",
+      "aliases": [
+        "did you hear anything",
+        "hear anything",
+        "any noise",
+        "see anything",
+        "what did you see",
+        "nghe thấy gì",
+        "có thấy gì"
+      ],
+      "answer": {
+        "A": "A clatter woke me a little after six. Through the curtain I saw a green lantern going quickly out of the court. I thought it was the Company about its business, and went back to sleep.",
+        "B": "Nothing. I sleep like the dead, Detective. A chemist learns to.",
+        "C": "A clatter a little after six, then quick, light steps running off towards St John Street. A boy's step, I thought. I went back to sleep."
+      },
+      "reveals": {
+        "A": [
+          "f_bramwell_saw_lantern"
+        ],
+        "B": [],
+        "C": []
+      },
+      "requires": []
+    },
+    {
+      "id": "t_br_wren",
+      "suspect": "bramwell",
+      "label": "Tell me about Josiah Wren.",
+      "aliases": [
+        "about wren",
+        "about josiah",
+        "tell me about the victim",
+        "what was he like",
+        "the lamplighter",
+        "về wren",
+        "ông wren",
+        "người thắp đèn"
+      ],
+      "answer": {
+        "all": "Josiah lit my lamp every evening for twelve years, and had his liniment for his knees on tick. A good, stubborn, honest man. The two go together more often than you'd think."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_br_enemies",
+      "suspect": "bramwell",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Ask Mr Skerritt how many lamps there are on the St John's round. Josiah asked him, and was not thanked for it."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_br_alfie",
+      "suspect": "bramwell",
+      "label": "About Alfie Cobb",
+      "aliases": [
+        "alfie",
+        "cobb",
+        "the nephew",
+        "the apprentice",
+        "about alfie",
+        "về alfie",
+        "cháu trai"
+      ],
+      "answer": {
+        "all": "A dear, hopeless boy. Josiah told me Alfie gets his Post Office book when he goes — forty pounds. He was so proud of that."
+      },
+      "reveals": [
+        "f_bramwell_savings"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_br_cert",
+      "suspect": "bramwell",
+      "label": "About your husband's certificate",
+      "aliases": [
+        "certificate",
+        "your husband",
+        "arthur",
+        "registered",
+        "pharmaceutical society",
+        "the society",
+        "giấy phép",
+        "chồng bà",
+        "đăng ký"
+      ],
+      "answer": {
+        "all": "Arthur's certificate. He was a fine chemist. I keep the shop as he left it."
+      },
+      "repeatAnswer": {
+        "all": "…You have a way of asking twice, Detective. Very well. Arthur's name is on that certificate, not mine. I am not registered. I have made up every bottle since he died."
+      },
+      "revealsOnRepeat": [
+        "f_bramwell_unregistered"
+      ],
+      "reveals": [],
+      "requires": [
+        "f_cert"
+      ]
+    },
+    {
+      "id": "t_br_carboys",
+      "suspect": "bramwell",
+      "label": "About the carboys in your window",
+      "aliases": [
+        "carboys",
+        "carboy",
+        "your window",
+        "the stopper",
+        "show bottles",
+        "green bottle",
+        "bình thủy tinh",
+        "cửa sổ",
+        "nút bình"
+      ],
+      "answer": {
+        "A": "Red and green — Arthur's pride. I polish them on Sunday evenings. The court children love the colours when the lamp comes on.",
+        "B": "Old glass, Detective. Things go missing in a court full of boys.",
+        "C": "Red and green — Arthur's pride. I polish them on Sunday evenings. The court children love the colours when the lamp comes on."
+      },
+      "reveals": [],
+      "requires": [
+        "f_shop_window"
+      ]
+    },
+    {
+      "id": "t_al_alibi",
+      "suspect": "alfie",
+      "label": "Where were you this morning?",
+      "aliases": [
+        "where were you",
+        "this morning",
+        "alibi",
+        "at dawn",
+        "what were you doing",
+        "ở đâu",
+        "sáng nay",
+        "lúc rạng sáng"
+      ],
+      "answer": {
+        "A": "Signed out at 5:35, sir, straight up St John Street to my own round at Pentonville. Didn't come near the court till Mr Skerritt fetched me at seven. Honest.",
+        "B": "Signed out at 5:35, straight up St John Street to my round at Pentonville. Quarter to six I went past the court — Mrs Bramwell's gas was up high and she was at the window in her apron, watching for Uncle Jos. Didn't come near the court again till Mr Skerritt fetched me at seven.",
+        "C": "Signed out at 5:35, sir, straight up St John Street to my own round at Pentonville. Didn't come near the court till Mr Skerritt fetched me at seven. Honest."
+      },
+      "reveals": {
+        "A": [
+          "f_alfie_alibi"
+        ],
+        "B": [
+          "f_alfie_alibi",
+          "f_alfie_saw_window"
+        ],
+        "C": [
+          "f_alfie_alibi"
+        ]
+      },
+      "requires": []
+    },
+    {
+      "id": "t_al_wren",
+      "suspect": "alfie",
+      "label": "Tell me about your uncle.",
+      "aliases": [
+        "about wren",
+        "about josiah",
+        "tell me about the victim",
+        "what was he like",
+        "the lamplighter",
+        "về wren",
+        "ông wren",
+        "người thắp đèn",
+        "your uncle",
+        "uncle jos",
+        "chú jos",
+        "chú của cậu"
+      ],
+      "answer": {
+        "all": "Uncle Jos got me my round, sir. His is eighty lamps — always was. He made me count 'em with him my first week. Said a lamplighter who can't count his lamps is just a man with a stick."
+      },
+      "reveals": [
+        "f_alfie_eighty"
+      ],
+      "requires": []
+    },
+    {
+      "id": "t_al_enemies",
+      "suspect": "alfie",
+      "label": "Did he have enemies?",
+      "aliases": [
+        "enemies",
+        "who hated him",
+        "who would want him dead",
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét ông ấy"
+      ],
+      "answer": {
+        "all": "Mr Skerritt rode 'im something cruel lately. Uncle kept asking how many lamps was on the round, and Mr Skerritt went red as a pillar box."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_al_bramwell",
+      "suspect": "alfie",
+      "label": "About Mrs Bramwell",
+      "aliases": [
+        "bramwell",
+        "the chemist",
+        "chemist's shop",
+        "about mrs bramwell",
+        "về bà bramwell",
+        "dược sĩ"
+      ],
+      "answer": {
+        "A": "She's kind to us, sir. Gives Uncle his liniment on tick, and the court kids a spoon of linctus for nothing.",
+        "B": "She's kind to us, sir. Sunday evening I waited in her shop for Uncle's liniment — she polished both them big carboys while it set, stoppers and all. Then her and Uncle had words outside.",
+        "C": "She's kind to us, sir. Gives Uncle his liniment on tick, and the court kids a spoon of linctus for nothing."
+      },
+      "reveals": {
+        "A": [],
+        "B": [
+          "f_alfie_carboys"
+        ],
+        "C": []
+      },
+      "requires": []
+    },
+    {
+      "id": "t_al_round",
+      "suspect": "alfie",
+      "label": "About your own round",
+      "aliases": [
+        "your round",
+        "pentonville",
+        "your lamps",
+        "your job",
+        "vòng đèn của cậu",
+        "công việc"
+      ],
+      "answer": {
+        "all": "Pentonville, sixty lamps. Uncle Jos spoke for me at the Lodge. Mr Skerritt said I'd do, if I kept my hands to myself."
+      },
+      "reveals": [],
+      "requires": []
+    },
+    {
+      "id": "t_al_burners",
+      "suspect": "alfie",
+      "label": "About the missing burners",
+      "aliases": [
+        "burners",
+        "missing burners",
+        "the tray",
+        "pawned",
+        "pawn shop",
+        "đầu đốt",
+        "cầm đồ"
+      ],
+      "answer": {
+        "all": "Dunno, sir. Burners go missing. They're only little."
+      },
+      "repeatAnswer": {
+        "all": "…All right. I pawned three. For Mum's rent. I was getting 'em back on Friday, honest."
+      },
+      "revealsOnRepeat": [
+        "f_alfie_pawned"
+      ],
+      "reveals": [],
+      "requires": [
+        "f_burner_tray"
+      ]
+    },
+    {
+      "id": "t_al_key",
+      "suspect": "alfie",
+      "label": "About your lamp-key",
+      "aliases": [
+        "lamp key",
+        "lamp-key",
+        "your key",
+        "key 12",
+        "keys",
+        "chìa khóa",
+        "chìa khoá"
+      ],
+      "answer": {
+        "A": "Key twelve, sir — fits every lantern door on my round. Right here in my pocket.",
+        "B": "Key twelve, sir — fits every lantern door on my round. Right here in my pocket.",
+        "C": "My key? Lost it last week, sir. Anyone could've picked it up. I've been borrowing."
+      },
+      "reveals": {
+        "A": [],
+        "B": [],
+        "C": [
+          "f_alfie_key_claim"
+        ]
+      },
+      "requires": [
+        "f_lodge_book"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "x_sk_glove",
+      "suspect": "skerritt",
+      "card": "f_gutter",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "That is… my glove. Very well. I walked down to Gaslight Court at six to look at the bracket of lamp 7 — it has been loose since October. Wren was up his ladder, alive and grumbling, when I left.",
+      "mood": "nervous",
+      "reveals": [
+        "f_skerritt_court"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_lantern",
+      "suspect": "skerritt",
+      "card": "f_lantern",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "A lantern sweats in a warm room, Detective. I will not be cross-examined about condensation.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_coat",
+      "suspect": "skerritt",
+      "card": "f_coat_paper",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Wren could count to eighty, I grant him. He could not read a Company schedule. The Vestry would have laughed at him.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_coat_c",
+      "suspect": "skerritt",
+      "card": "f_coat_paper",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "'Tell Skerritt — Monday.' He never told me. Had he told me, the boy would have had his notice and Wren would be alive to grumble about it.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_schedule",
+      "suspect": "skerritt",
+      "card": "f_schedule",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Ninety-two. It says ninety-two because the Company's ledger says ninety-two. I certify what I am given.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_ghost_a",
+      "suspect": "skerritt",
+      "card": "d_ghost_lamps",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Twelve lamps? Lamps are taken down and put up every month. Wren's arithmetic is not evidence, Detective.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_ghost",
+      "suspect": "skerritt",
+      "card": "d_ghost_lamps",
+      "variants": [
+        "B",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "…Very well. Twelve lamps that do not stand. I have drawn the allowance for them three years. A thief, Detective — I own it. Nothing worse.",
+      "mood": "nervous",
+      "reveals": [
+        "f_skerritt_ghost"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_eighty",
+      "suspect": "skerritt",
+      "card": "f_alfie_eighty",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Eighty? The boy cannot count past his wages.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_pole",
+      "suspect": "skerritt",
+      "card": "f_pole",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Every pole on the round has a brass hook, Detective. I fail to see why this one should interest you.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_alibi_false",
+      "suspect": "skerritt",
+      "card": "d_skerritt_alibi_false",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "The lantern is not on oath, Detective. I am.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_green",
+      "suspect": "skerritt",
+      "card": "d_green_lantern",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Mrs Bramwell sees a great many things through her curtain. Ask her what she does not see in her own shop.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_at_lamp",
+      "suspect": "skerritt",
+      "card": "d_skerritt_at_lamp",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "Six o'clock. He was at the top of his ladder. I said good morning. I said nothing else. Nothing else.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_sk_motive",
+      "suspect": "skerritt",
+      "card": "d_skerritt_motive",
+      "variants": [
+        "A"
+      ],
+      "pressure": 1,
+      "reaction": "He would have had the Vestry Clerk out with a tape measure by Christmas. Do you know what an Inspector earns, Detective? No. Nobody asks.",
+      "mood": "broken",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_cert",
+      "suspect": "bramwell",
+      "card": "f_cert",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Arthur's certificate. …You have a sharp eye. Very well — his name, not mine. I am not registered. I have made up every bottle since he died.",
+      "mood": "nervous",
+      "reveals": [
+        "f_bramwell_unregistered"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_quarrel",
+      "suspect": "bramwell",
+      "card": "f_quarrel",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Josiah wanted me to sit the Society's examination. At my age! I told him it would ruin me. That is all I meant.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_quarrel_b",
+      "suspect": "bramwell",
+      "card": "f_quarrel",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "We… quarrelled about his lamp. It shines straight into my bedroom. You will ruin my sleep, I said. My sleep.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_found",
+      "suspect": "bramwell",
+      "card": "f_found",
+      "variants": [
+        "A",
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Under my own lamp, a yard from my own step — and I slept through it. I shall never forgive myself.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_stopper",
+      "suspect": "bramwell",
+      "card": "f_gutter",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "That stopper? It went from my window a week ago. A court full of boys, Detective. Boys take things.",
+      "mood": "nervous",
+      "reveals": [
+        "f_bramwell_stopper_claim"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_window",
+      "suspect": "bramwell",
+      "card": "f_shop_window",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "The gas? I must have left it burning all night. Careless. Arthur always said I was careless with the gas.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_coat",
+      "suspect": "bramwell",
+      "card": "f_coat_paper",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "He wrote to them. Josiah wrote to the Society. Twelve years I gave him his liniment on tick.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_alibi_false",
+      "suspect": "bramwell",
+      "card": "d_bramwell_alibi_false",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A boy sees a light in a window. Am I to hang for my gas bill?",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_stopper_lie",
+      "suspect": "bramwell",
+      "card": "d_stopper_lie",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Sunday… perhaps it was Sunday. One loses count of the days, with the dispensing.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_from_shop",
+      "suspect": "bramwell",
+      "card": "d_stopper_from_shop",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "Anybody could reach in at that window. Anybody at all.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_br_motive",
+      "suspect": "bramwell",
+      "card": "d_bramwell_motive",
+      "variants": [
+        "B"
+      ],
+      "pressure": 1,
+      "reaction": "A piece of paper. Twenty years of making up Arthur's prescriptions, and they would close my door for a piece of paper.",
+      "mood": "broken",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_burners",
+      "suspect": "alfie",
+      "card": "f_burner_tray",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "…All right. I pawned three. For Mum's rent. I was getting 'em back Friday, honest, sir.",
+      "mood": "nervous",
+      "reveals": [
+        "f_alfie_pawned"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_savings",
+      "suspect": "alfie",
+      "card": "f_bramwell_savings",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "Forty pound? I never knew. I'd give every penny to have him back, sir. Every penny.",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_pole",
+      "suspect": "alfie",
+      "card": "f_pole",
+      "variants": "all",
+      "pressure": 1,
+      "reaction": "That's Uncle's pole. He taught me on that pole. Can I… can I have it, after?",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_key",
+      "suspect": "alfie",
+      "card": "f_gutter",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "Key twelve? I lost that last week, sir. Anyone could've picked it up.",
+      "mood": "nervous",
+      "reveals": [
+        "f_alfie_key_claim"
+      ],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_coat",
+      "suspect": "alfie",
+      "card": "f_coat_paper",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "He found the ticket? I was getting 'em back Friday. He knew I was.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_book",
+      "suspect": "alfie",
+      "card": "f_lodge_book",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "I sign for key twelve every morning, sir. Habit. Don't mean I had it.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_alibi_false",
+      "suspect": "alfie",
+      "card": "d_alfie_alibi_false",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "I was late, that's all! I overslept and I ran and I— I was late.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_key_lie",
+      "suspect": "alfie",
+      "card": "d_key_lie",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "So I signed for it! I sign for it every day!",
+      "mood": "angry",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_signed",
+      "suspect": "alfie",
+      "card": "d_key_signed_out",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "It was in my pocket… and then it wasn't. That's all, sir.",
+      "mood": "nervous",
+      "reveals": [],
+      "unlocksTopics": []
+    },
+    {
+      "id": "x_al_motive",
+      "suspect": "alfie",
+      "card": "d_alfie_motive",
+      "variants": [
+        "C"
+      ],
+      "pressure": 1,
+      "reaction": "He said 'Put it right, Alfie.' Just that. 'Put it right.'",
+      "mood": "broken",
+      "reveals": [],
+      "unlocksTopics": []
+    }
+  ],
+  "deductions": [
+    {
+      "id": "d_not_a_fall",
+      "pair": [
+        "f_cause",
+        "f_ladder"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "Clean palms, and a ladder laid on top of him: Wren was struck down, then dressed up as a fall."
+    },
+    {
+      "id": "d_ghost_lamps",
+      "pair": [
+        "f_schedule",
+        "f_alfie_eighty"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "The Vestry pays for 92 lamps on Wren's round. Only 80 stand."
+    },
+    {
+      "id": "d_letterboxes",
+      "pair": [
+        "f_arc_book",
+        "f_arc_slip"
+      ],
+      "variants": "all",
+      "suspect": null,
+      "result": "A note left behind lamp 7, and seven lamps marked with a cross: the marked lamps are letter-boxes."
+    },
+    {
+      "id": "d_pole_weapon",
+      "pair": [
+        "f_cause",
+        "f_pole"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": null,
+      "result": "The crescent dent fits the brass hook of Wren's own pole — and someone wiped the hook clean."
+    },
+    {
+      "id": "d_skerritt_alibi_false",
+      "pair": [
+        "f_skerritt_alibi",
+        "f_lantern"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "skerritt",
+      "result": "Skerritt says he never left the Lodge — but his lantern was out in the fog this morning."
+    },
+    {
+      "id": "d_green_lantern",
+      "pair": [
+        "f_bramwell_saw_lantern",
+        "f_lantern"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "skerritt",
+      "result": "The green lantern hurrying out of the court was Skerritt's — the only green glass at the Lodge."
+    },
+    {
+      "id": "d_skerritt_at_lamp",
+      "pair": [
+        "f_skerritt_court",
+        "f_tod"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "skerritt",
+      "result": "Skerritt was under lamp 7 at six — inside the half hour Wren died."
+    },
+    {
+      "id": "d_skerritt_motive",
+      "pair": [
+        "f_coat_paper",
+        "f_skerritt_schedules"
+      ],
+      "variants": [
+        "A"
+      ],
+      "suspect": "skerritt",
+      "result": "Wren was writing to the Vestry about twelve lamps that don't stand — and Skerritt certifies every schedule."
+    },
+    {
+      "id": "d_stopper_weapon",
+      "pair": [
+        "f_cause",
+        "f_gutter"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": null,
+      "result": "A round, smooth blow and green-stained hair: the glass stopper in the gutter was the weapon."
+    },
+    {
+      "id": "d_stopper_from_shop",
+      "pair": [
+        "f_gutter",
+        "f_shop_window"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "bramwell",
+      "result": "The stopper came from Bramwell's green carboy — the one standing open in her window."
+    },
+    {
+      "id": "d_bramwell_alibi_false",
+      "pair": [
+        "f_bramwell_alibi",
+        "f_alfie_saw_window"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "bramwell",
+      "result": "Bramwell says she slept till seven — but at 5:45 she was at her lit window, watching the court."
+    },
+    {
+      "id": "d_stopper_lie",
+      "pair": [
+        "f_bramwell_stopper_claim",
+        "f_alfie_carboys"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "bramwell",
+      "result": "The stopper 'went missing a week ago' — yet Alfie watched her polish it on Sunday."
+    },
+    {
+      "id": "d_bramwell_motive",
+      "pair": [
+        "f_coat_paper",
+        "f_cert"
+      ],
+      "variants": [
+        "B"
+      ],
+      "suspect": "bramwell",
+      "result": "Wren was to be the witness at Thursday's inquiry — and the certificate in her door belongs to a dead man."
+    },
+    {
+      "id": "d_key_weapon",
+      "pair": [
+        "f_cause",
+        "f_gutter"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": null,
+      "result": "A square-edged blow and rust in the hair: the iron lamp-key in the gutter was the weapon."
+    },
+    {
+      "id": "d_key_signed_out",
+      "pair": [
+        "f_gutter",
+        "f_lodge_book"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "alfie",
+      "result": "Key 12 left the Lodge at 5:35 this morning — signed out by Alfie Cobb."
+    },
+    {
+      "id": "d_key_lie",
+      "pair": [
+        "f_alfie_key_claim",
+        "f_lodge_book"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "alfie",
+      "result": "Alfie 'lost' key 12 last week — yet he signed it out at 5:35 this morning."
+    },
+    {
+      "id": "d_alfie_alibi_false",
+      "pair": [
+        "f_alfie_alibi",
+        "f_skerritt_saw_lamps"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "alfie",
+      "result": "Alfie says he was on his round from 5:35 — but at seven his first four lamps were still burning."
+    },
+    {
+      "id": "d_alfie_motive",
+      "pair": [
+        "f_coat_paper",
+        "f_burner_tray"
+      ],
+      "variants": [
+        "C"
+      ],
+      "suspect": "alfie",
+      "result": "Wren had found the pawn ticket for the missing burners — and meant to tell Skerritt on Monday."
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m_fraud",
+        "text": "To hide a fraud on the Vestry's lamp bills"
+      },
+      {
+        "id": "m_shop",
+        "text": "To save the shop from the Pharmaceutical Society"
+      },
+      {
+        "id": "m_theft",
+        "text": "To keep pawned Company burners from the Inspector"
+      },
+      {
+        "id": "m_savings",
+        "text": "To inherit Wren's savings"
+      }
+    ],
+    "methods": [
+      {
+        "id": "x_pole",
+        "text": "Struck with the brass hook of Wren's own lighting pole"
+      },
+      {
+        "id": "x_stopper",
+        "text": "Struck with a glass carboy stopper"
+      },
+      {
+        "id": "x_key",
+        "text": "Struck with an iron lamp-key"
+      },
+      {
+        "id": "x_fall",
+        "text": "Shaken from his ladder so that he fell"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "A",
+      "culprit": "skerritt",
+      "motive": "m_fraud",
+      "method": "x_pole",
+      "weight": 1,
+      "proof": [
+        "d_skerritt_at_lamp",
+        "d_skerritt_alibi_false",
+        "d_green_lantern",
+        "d_skerritt_motive",
+        "d_pole_weapon",
+        "f_gutter",
+        "f_lantern"
+      ],
+      "confession": "Three years of twelve lamps that nobody missed. He asked me, quite politely, why his schedule said ninety-two. On the court he told me he had written to the Vestry, and the pole was right there in his hand. I wiped the hook afterwards, Detective. I remember thinking how bright it came up."
+    },
+    {
+      "id": "B",
+      "culprit": "bramwell",
+      "motive": "m_shop",
+      "method": "x_stopper",
+      "weight": 1,
+      "proof": [
+        "d_bramwell_alibi_false",
+        "d_stopper_lie",
+        "d_stopper_from_shop",
+        "d_bramwell_motive",
+        "d_stopper_weapon",
+        "f_gutter",
+        "f_alfie_saw_window"
+      ],
+      "confession": "Arthur signed; I mixed. For twenty years. Josiah would have shut my door over a piece of paper. I went out to beg him with the stopper still in my apron from the polishing — and when he said no, I did not beg any more."
+    },
+    {
+      "id": "C",
+      "culprit": "alfie",
+      "motive": "m_theft",
+      "method": "x_key",
+      "weight": 1,
+      "proof": [
+        "d_key_lie",
+        "d_alfie_alibi_false",
+        "d_key_signed_out",
+        "d_alfie_motive",
+        "d_key_weapon",
+        "f_gutter",
+        "f_skerritt_saw_lamps"
+      ],
+      "confession": "He found the ticket in my jacket and said he'd tell Mr Skerritt on Monday. That's the sack, sir, and maybe the magistrate. I waited at the corner to beg him. He just said 'Put it right, Alfie.' I had the key in my hand… I ran so fast I forgot my own lamps."
+    }
+  ],
+  "reveal": {
+    "A": [
+      {
+        "text": "Skerritt swore he never left the Lodge. But his green lantern came back from the fog, and Bramwell saw it hurry out of the court.",
+        "cards": [
+          "d_skerritt_alibi_false",
+          "d_green_lantern"
+        ]
+      },
+      {
+        "text": "For three years he had certified twelve lamps that do not stand. Wren counted eighty and wrote to the Vestry.",
+        "cards": [
+          "d_ghost_lamps",
+          "d_skerritt_motive"
+        ]
+      },
+      {
+        "text": "At ten past six, as Wren came down from lamp 7, Skerritt snatched his pole and struck him with the brass hook. Then he wiped the hook bright and laid the ladder over him.",
+        "cards": [
+          "d_pole_weapon",
+          "d_not_a_fall"
+        ]
+      },
+      {
+        "text": "He left a grey glove in the gutter grating, and was back at the Lodge by twenty-five past six.",
+        "cards": [
+          "f_gutter",
+          "d_skerritt_at_lamp"
+        ]
+      },
+      {
+        "text": "Behind lamp 7's glass, a scorched slip: 'Thurs. — the usual place.' Seven lamps on Wren's round marked with a cross. The marked lamps are letter-boxes — and Wren knew.",
+        "cards": [
+          "f_arc_slip",
+          "d_letterboxes"
+        ]
+      },
+      {
+        "text": "Hattie closes the round book and turns it towards you. On the inside cover, in a clerk's copperplate: 'St John's round — allotted by order of the Secretary.'",
+        "cards": [
+          "f_arc_book"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "text": "Bramwell swore she slept till seven. At a quarter to six Alfie saw her at her lit window, watching for Wren.",
+        "cards": [
+          "f_alfie_saw_window",
+          "d_bramwell_alibi_false"
+        ]
+      },
+      {
+        "text": "Wren was to be the witness at Thursday's inquiry, and the certificate in her door belongs to a dead man.",
+        "cards": [
+          "f_coat_paper",
+          "d_bramwell_motive"
+        ]
+      },
+      {
+        "text": "When he came down from lamp 7 she went out to beg him — and struck him with the stopper of her green carboy, then laid his ladder over him.",
+        "cards": [
+          "d_stopper_weapon",
+          "d_not_a_fall"
+        ]
+      },
+      {
+        "text": "She dropped the stopper through the gutter grating and swore it had been gone a week. Alfie had watched her polish it on Sunday.",
+        "cards": [
+          "d_stopper_from_shop",
+          "d_stopper_lie"
+        ]
+      },
+      {
+        "text": "Behind lamp 7's glass, a scorched slip: 'Thurs. — the usual place.' Seven lamps on Wren's round marked with a cross. The marked lamps are letter-boxes — and Wren knew.",
+        "cards": [
+          "f_arc_slip",
+          "d_letterboxes"
+        ]
+      },
+      {
+        "text": "Hattie closes the round book and turns it towards you. On the inside cover, in a clerk's copperplate: 'St John's round — allotted by order of the Secretary.'",
+        "cards": [
+          "f_arc_book"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "text": "Alfie swore he was on his round from 5:35. At seven his first four lamps were still burning.",
+        "cards": [
+          "f_skerritt_saw_lamps",
+          "d_alfie_alibi_false"
+        ]
+      },
+      {
+        "text": "Wren had found the pawn ticket for the Company's missing burners, and meant to tell Skerritt on Monday.",
+        "cards": [
+          "f_coat_paper",
+          "d_alfie_motive"
+        ]
+      },
+      {
+        "text": "Alfie waited at the mouth of the court. As his uncle came down from lamp 7, he struck him with his iron lamp-key and laid the ladder over him.",
+        "cards": [
+          "d_key_weapon",
+          "d_not_a_fall"
+        ]
+      },
+      {
+        "text": "He dropped key 12 through the gutter grating and swore he had lost it last week — but the Lodge book has him signing it out at 5:35.",
+        "cards": [
+          "d_key_signed_out",
+          "d_key_lie"
+        ]
+      },
+      {
+        "text": "Behind lamp 7's glass, a scorched slip: 'Thurs. — the usual place.' Seven lamps on Wren's round marked with a cross. The marked lamps are letter-boxes — and Wren knew.",
+        "cards": [
+          "f_arc_slip",
+          "d_letterboxes"
+        ]
+      },
+      {
+        "text": "Hattie closes the round book and turns it towards you. On the inside cover, in a clerk's copperplate: 'St John's round — allotted by order of the Secretary.'",
+        "cards": [
+          "f_arc_book"
+        ]
+      }
+    ]
+  },
+  "hattieOpener": "A lamplighter spends his life making sure nobody walks in the dark, Detective. Somebody made very sure that he would.",
+  "tutorialBeats": []
+}

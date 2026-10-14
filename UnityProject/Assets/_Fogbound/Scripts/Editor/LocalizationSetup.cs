@@ -75,6 +75,23 @@ namespace Fogbound.EditorTools
                 .OrderBy(n => n)
                 .ToArray();
             foreach (var name in names) ImportTable(name);
+            RemoveStaleTables(names);
+        }
+
+        /// <summary>Drops table collections whose source JSON is gone (a renamed or deleted case, e.g. c04_sample).</summary>
+        private static void RemoveStaleTables(IReadOnlyCollection<string> names)
+        {
+            var stale = LocalizationEditorSettings.GetStringTableCollections()
+                .Where(c => !names.Contains(c.TableCollectionName))
+                .Where(c => AssetDatabase.GetAssetPath(c).StartsWith(TablesDir + "/"))
+                .ToArray();
+            foreach (var collection in stale)
+            {
+                var folder = Path.GetDirectoryName(AssetDatabase.GetAssetPath(collection))!.Replace('\\', '/');
+                // Deleting the collection's assets also drops their Addressables entries (Localization's asset hooks).
+                AssetDatabase.DeleteAsset(folder);
+                Debug.Log($"[l10n] removed stale table folder {folder}");
+            }
         }
 
         private static void ImportTable(string name)

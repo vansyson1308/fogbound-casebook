@@ -41,5 +41,23 @@ namespace Fogbound.Core
         public static readonly Rgba Oxblood = Rgba.FromHex("#7A2A2A");
         public static readonly Rgba Brass = Rgba.FromHex("#B08D57");
         public static readonly Rgba Moss = Rgba.FromHex("#5E7052");
+
+        /// <summary>WCAG 2.x contrast ratio (1..21) between two opaque colours.</summary>
+        public static double Contrast(Rgba a, Rgba b)
+        {
+            var la = Luminance(a);
+            var lb = Luminance(b);
+            return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
+        }
+
+        private static double Luminance(Rgba c)
+        {
+            static double Channel(byte v)
+            {
+                var s = v / 255.0;
+                return s <= 0.03928 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
+            }
+            return 0.2126 * Channel(c.R) + 0.7152 * Channel(c.G) + 0.0722 * Channel(c.B);
+        }
     }
 }

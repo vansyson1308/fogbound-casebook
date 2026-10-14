@@ -22,7 +22,7 @@ namespace Fogbound.Tests.PlayMode
     public class M4FlowTests
     {
         private const float Timeout = 30f;
-        private const string PackCase = "c04_sample";
+        private const string PackCase = "c04_lamplighter_1";
 
         private string _dir;
         private MockStorage _storage;
@@ -38,7 +38,7 @@ namespace Fogbound.Tests.PlayMode
             _purchases = new MockPurchases();
             _analytics = new MockAnalytics(false);
             ServiceLocator.Install(new ServiceSet(_storage, new MockAiActor(_ => null), new MockSpeech(), _purchases, new MockLeaderboard("T"),
-                new MockShare(), _analytics, new MockNotify(), new MockRemoteConfig(new DevConfig.Entry[0]), new MockPlayer("m4-player", "T", "en")));
+                new MockShare(), _analytics, new MockNotify(), new MockRemoteConfig(new[] { new DevConfig.Entry { key = RemoteKeys.ShowArtPending, value = "true" } }), new MockPlayer("m4-player", "T", "en")));
             yield return Boot();
         }
 

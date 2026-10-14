@@ -31,6 +31,8 @@ for p in sorted(glob.glob(os.path.join(root, "content", "cases", "*.json"))):
         pack = c.get("pack") or f"chapter{c['chapter']}"
         put(p, os.path.join(up, "_Fogbound", "Content", "Packs", pack, os.path.basename(p)))
         entry["pack"] = pack
+        if c.get("artPending", False):
+            entry["artPending"] = True
     index.append(entry)
 # StreamingAssets can't be listed on Android, so the game reads this index instead.
 idx = os.path.join(up, "StreamingAssets", "cases", "index.json")
