@@ -1,7 +1,7 @@
-# STATUS (updated 2026-10-14 22:30)
-Current milestone: M3 — step 1 (Chapter 1: cases 2–3, daily minis, UGS services, EN+VI)
-Next action: read docs/prompts/M3-chapter1-daily.md and start Case 2; M2 owner items below can be done in parallel.
-Milestones: M0 DONE · M1 DONE · M2 PARTIAL (code done; deploy/device BLOCKED) · M3 TODO · M4 TODO · M5 TODO
+# STATUS (updated 2026-10-15 01:00)
+Current milestone: M4 — step 1 (stores: IAP, Steam, store listings prep)
+Next action: read docs/prompts/M4-*.md and start; M2/M3 owner items below can be done in parallel.
+Milestones: M0 DONE · M1 DONE · M2 PARTIAL (deploy/device BLOCKED) · M3 PARTIAL (dashboard/uploads/device BLOCKED) · M4 TODO · M5 TODO
 
 How to work here (learned in M0):
 - Unity MCP: use the official server (`mcp__unity-official__Unity_RunCommand` / `Unity_GetConsoleLogs`). CoplayDev "MCP for Unity" did not connect; not needed.
@@ -28,7 +28,12 @@ BLOCKED (owner):
 - [M2] Run the actor eval against the deployed proxy and paste the result (or let me run it once the URL + DEV_TOKEN are in `proxy/.dev.vars`): `$env:FOGBOUND_DEV_TOKEN="<DEV_TOKEN>"; python tools/eval_actor.py --proxy https://<worker>.workers.dev`. Gates: 0 leaks, rejection < 5 %, p95 < 4 s. Extend `content/eval/c01_clockmaker.questions.jsonl` to 10 lines per suspect as you planned.
 - [M2] On an Android phone: `adb install -r UnityProject/Builds/Android/fogbound.apk`; open Case 1 → a suspect, hold the mic, ask a question in English and in Vietnamese; allow the microphone. Then `adb logcat -s Unity | findstr voice_used` and paste the line. Also refuse the permission once (Settings → Apps → reset) and confirm the mic disappears with the keyboard tip.
 - [M2] Replace placeholder SFX: drop final clips over `UnityProject/Assets/_Fogbound/Audio/Sfx/sfx_{paper,card,stamp,teacup,gasp}.wav` (same names).
-- [M3] Review the Vietnamese UI strings draft in `content/strings/vi/ui.json`.
+- [M3] Review the Vietnamese text: `content/strings/vi/ui.json`, `c01_clockmaker.json`, `c02_violinist.json`, `c03_telegram.json`, `m01…m14_*.json` (edit in place; then `python tools/validate_cases.py --strings content/strings` and `python tools/sync_content.py`).
+- [M3] UGS dashboard (cloud.unity.com, project 72da6462…): (1) Authentication → enable Anonymous sign-in; (2) Leaderboards → create `morning_edition`, sort descending, reset daily at 00:00 UTC (keep archived versions); (3) Cloud Save → no setup needed; (4) Remote Config → add keys `ai_enabled` (bool true), `ai_model_class` ("quick"), `daily_schedule` (JSON array, may be `[]`), `hint_price` (int 1), `stt_cloud` (bool false); (5) Analytics → create custom events listed in docs/reports/M1-report.md + M3 (`daily_open`, `daily_complete`, `achievement_unlocked`, `notify_optin`, `decor_bought`, `decor_placed`, `voice_used`, `voice_unavailable`). Then install the APK/AAB on a phone, solve one Morning Edition, and confirm the entry appears in the leaderboard page.
+- [M3] Store test uploads: (Android) create an upload keystore in Player Settings → Publishing Settings, rebuild with Unity menu Fogbound → Build → Android App Bundle, upload `UnityProject/Builds/Android/fogbound.aab` to Play Console → Internal testing. (iOS) copy `UnityProject/Builds/iOS` to a Mac, open `Unity-iPhone.xcodeproj`, set your team + bundle id, Product → Archive → upload to TestFlight; paste the sizes App Store Connect reports.
+- [M3] On a phone: turn on airplane mode, play today's Morning Edition to the result screen, confirm the reminder notification arrives at the chosen hour.
+
+Decisions in M3 (details in docs/reports/M3-report.md): UTC day boundary + yesterday-alive streaks; one UGS board with daily reset; rewards once per case:variant/day; local save truth + cloud mirror; icons for the on-screen grid; Pin-this-line folded into automatic testimony cards + transcript search; Sentis/Pipeline/GDK packages removed.
 
 Decisions in M2 (details in docs/reports/M2-report.md): Java/ObjC++ speech bridges; ISpeech error callback; cloud STT only on mobile behind `stt_cloud`; HLSL UI fog shader instead of Shader Graph; `ai_model_class` forwarded + logged, model stays pinned in the proxy.
 
@@ -40,7 +45,7 @@ Decisions in M0 (details in docs/reports/M0-report.md):
 - SVG sources moved to art_source/ui_svg.
 
 Known issues:
-- Transcript search / "Pin this line" (Design Bible §2.4) and Casebook card detail view not built yet — do with the M3 Casebook work.
-- APK is 127 MB (M0: 64 MB). Player builds include com.unity.ai.inference (Sentis, ~20 MB shaders + DirectML.dll), com.unity.pipeline (exp), com.unity.microsoft.gdk — strip before M4 store builds (install budget ≤ 120 MB).
-- No vi string table for c01_clockmaker yet (M3).
+- Casebook card detail view not built yet (transcript search done in M3).
+- Build report shows ~8 MB per scene texture despite ASTC overrides — audit in M4 (possible 40–60 MB saving).
+- AAB is 113 MB after removing Sentis/Pipeline/GDK (budget ≤ 120 MB).
 - bundleVersion 1.0 (set version scheme in M4).
