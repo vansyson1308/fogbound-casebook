@@ -64,8 +64,9 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         out = os.path.join(out_dir, f"{case['id']}.json")
         table = extract(case)
-        if a.lang != "en" and os.path.exists(out):
-            old = json.load(open(out, encoding="utf-8"))
+        if a.lang != "en":
+            # Translations keep existing values; anything new is marked TODO so the validator fails until translated.
+            old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {}
             table = {k: old.get(k, "TODO: " + v) for k, v in table.items()}
         json.dump(table, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(f"{out}: {len(table)} strings")

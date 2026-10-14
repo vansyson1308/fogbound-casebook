@@ -25,13 +25,15 @@ namespace Fogbound.Runtime
         private readonly List<string> _tutorialShown;
         private readonly HashSet<string> _funnel = new HashSet<string>();
         private readonly ReplyCache _replies = new ReplyCache();
+        private readonly Stopwatch _clock = Stopwatch.StartNew();
         private int _saveVersion;
         private bool _disposed;
 
-        private CaseController(GameContext ctx, CaseData data, CaseSession session, IEnumerable<string> tutorialShown)
+        private CaseController(GameContext ctx, CaseData data, CaseSession session, IEnumerable<string> tutorialShown, DailyPick daily = null)
         {
             _ctx = ctx;
             Data = data;
+            Daily = daily;
             Session = session;
             _tutorialShown = tutorialShown.ToList();
             Session.Changed += OnSessionEvent;
@@ -39,6 +41,18 @@ namespace Fogbound.Runtime
 
         public CaseData Data { get; }
         public CaseSession Session { get; private set; }
+
+        /// <summary>Today's Morning Edition when this is the daily mini (one attempt, chips only, no AI), else null.</summary>
+        public DailyPick Daily { get; }
+        public bool IsDaily => Daily != null;
+
+        /// <summary>Save slot: the case id for story cases, "me:yyyy-MM-dd" for the daily (a mini can return with another variant).</summary>
+        public string SaveKey => IsDaily ? DailySaveKey(Daily.Date) : Data.Id;
+
+        public static string DailySaveKey(string dateKey) => "me:" + dateKey;
+
+        /// <summary>The daily result recorded when the accusation closed the case (null until then).</summary>
+        public DailyResult DailyResult { get; private set; }
         public CaseState State => Session.State;
 
         /// <summary>The breakdown of the accusation that closed the case (not persisted; the save keeps the total).</summary>
@@ -71,9 +85,23 @@ namespace Fogbound.Runtime
             return controller;
         }
 
+        /// <summary>Opens today's Morning Edition: resumes today's attempt, otherwise starts the scheduled variant.</summary>
+        public static CaseController OpenDaily(GameContext ctx, CaseData data, DailyPick pick)
+        {
+            ctx.Save.Current.Cases.TryGetValue(DailySaveKey(pick.Date), out var progress);
+            var session = progress != null && progress.Cards.Count > 0
+                ? CaseSession.Resume(data, CaseProgressMapper.ToState(data.Id, progress))
+                : CaseSession.Start(data, pick.Variant);
+            var controller = new CaseController(ctx, data, session, Array.Empty<string>(), pick);
+            ctx.Services.Analytics.Event("daily_open", new Dictionary<string, object> { ["miniId"] = data.Id, ["variant"] = pick.Variant, ["number"] = pick.Number });
+            controller.ScheduleSave();
+            return controller;
+        }
+
         /// <summary>After a solve (or Unsolved): start fresh with the next variant (GDD §8.9 "Reopen case").</summary>
         public void ReopenWithNextVariant()
         {
+            if (IsDaily) throw new InvalidOperationException("The Morning Edition has one attempt per day.");
             var ids = Data.Variants.Select(v => v.Id).ToList();
             var next = ids[(ids.IndexOf(State.Variant) + 1) % ids.Count];
             Session.Changed -= OnSessionEvent;
@@ -241,7 +269,7 @@ namespace Fogbound.Runtime
 
         private Task WriteSave()
         {
-            var caseId = Data.Id;
+            var caseId = SaveKey;
             var state = State;
             return _ctx.Save.Update(d =>
             {
@@ -258,6 +286,7 @@ namespace Fogbound.Runtime
         {
             var m = mode switch { AskMode.Suggested => "suggested", AskMode.Voice => "voice", AskMode.Intent => "intent", _ => "free" };
             Funnel("first_question");
+            if (mode != AskMode.Suggested) _ = _ctx.Save.Update(d => d with { FreeQuestions = d.FreeQuestions + 1 });
             _ctx.Services.Analytics.Event("question_asked", new Dictionary<string, object> { ["caseId"] = Data.Id, ["suspect"] = suspect, ["mode"] = m });
         }
 
@@ -299,6 +328,7 @@ namespace Fogbound.Runtime
                     {
                         ["correct"] = m.Result.Correct, ["score"] = m.Result.Score?.Total ?? 0, ["questions"] = State.Questions,
                     });
+                    if (m.Result.Status != CaseStatus.InProgress) _ = Settle(m.Result);
                     break;
                 case MilestoneReached ms:
                     a.Milestone(ms.Name);
@@ -309,6 +339,97 @@ namespace Fogbound.Runtime
             }
             Changed?.Invoke(e);
         }
+
+        // ---------- rewards, daily result, achievements ----------
+
+        /// <summary>Case closed: XP/Shillings (once per variant or day), daily result + leaderboard, achievements.</summary>
+        private async Awaitable Settle(AccusationResult result)
+        {
+            var solved = result.Status == CaseStatus.Solved;
+            var score = result.Score?.Total ?? State.Score;
+            try
+            {
+                if (IsDaily)
+                {
+                    var dr = BuildDailyResult(solved, score);
+                    DailyResult = dr;
+                    var dateKey = Daily.Date;
+                    await _ctx.Save.Update(d => Progression.RewardDaily(d, dateKey, dr));
+                    _ctx.Services.Analytics.Event("daily_complete", new Dictionary<string, object>
+                    {
+                        ["number"] = Daily.Number, ["miniId"] = Data.Id, ["solved"] = solved, ["score"] = score,
+                        ["questions"] = dr.Q, ["hints"] = dr.Hints, ["seconds"] = dr.Seconds,
+                    });
+                    await SubmitDaily(dr);
+                }
+                else
+                {
+                    var caseId = Data.Id;
+                    var variant = State.Variant;
+                    await _ctx.Save.Update(d => Progression.RewardCase(d, caseId, variant, score, solved));
+                }
+                await GrantAchievements();
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogError($"[meta] settling {Data.Id} failed: {e.Message}");
+            }
+            Settled?.Invoke();
+        }
+
+        /// <summary>Raised once rewards/daily result/achievements are written after the case closes.</summary>
+        public event Action Settled;
+
+        private DailyResult BuildDailyResult(bool solved, int score)
+        {
+            var v = State.Variant;
+            var clueFacts = Data.Scenes.SelectMany(s => s.Hotspots).Where(h => h.Fact != null).Select(h => h.Fact)
+                .Where(f => Data.Fact(f) is { } fact && fact.Variants.Contains(v)).Distinct().ToArray();
+            var deductions = Data.Deductions.Where(d => d.Variants.Contains(v)).Select(d => d.Id).ToArray();
+            return new DailyResult
+            {
+                Solved = solved,
+                Score = score,
+                Q = State.Questions,
+                Hints = State.Hints,
+                Seconds = (int)_clock.Elapsed.TotalSeconds,
+                MiniId = Data.Id,
+                Variant = v,
+                Number = Daily.Number,
+                Clues = clueFacts.Count(State.Knows),
+                CluesTotal = clueFacts.Length,
+                Deductions = deductions.Count(State.Knows),
+                DeductionsTotal = deductions.Length,
+            };
+        }
+
+        private async Awaitable SubmitDaily(DailyResult r)
+        {
+            try
+            {
+                var board = DailyScheduler.LeaderboardId(Daily.Date);
+                await _ctx.Services.Leaderboard.Submit(board, DailyLeaderboard.Pack(r.Score, r.Q, r.Seconds),
+                    new LeaderboardMeta(r.Assisted, r.Q, Daily.Date));
+            }
+            catch (Exception e)
+            {
+                // Offline is fine: the result is saved locally and the daily never depends on the network.
+                UnityEngine.Debug.LogWarning($"[daily] leaderboard submit failed: {e.Message}");
+            }
+        }
+
+        private async Awaitable GrantAchievements()
+        {
+            var earned = Achievements.Earned(_ctx.Save.Current, _ctx.ContentFacts(), _ctx.TodayKey);
+            if (earned.Count == 0) return;
+            await _ctx.Save.Update(d => Achievements.Grant(d, earned));
+            foreach (var id in earned)
+                _ctx.Services.Analytics.Event("achievement_unlocked", new Dictionary<string, object> { ["id"] = id });
+            LastAchievements = earned;
+        }
+
+        /// <summary>Achievements unlocked by the accusation that closed the case (Verdict shows them).</summary>
+        public IReadOnlyList<string> LastAchievements { get; private set; } = Array.Empty<string>();
 
         public void Dispose()
         {

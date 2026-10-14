@@ -19,29 +19,50 @@ namespace Fogbound.Runtime
     {
         private readonly Dictionary<string, CaseData> _cache = new Dictionary<string, CaseData>();
         private readonly List<CaseIndexEntry> _index = new List<CaseIndexEntry>();
+        private readonly List<CaseIndexEntry> _minis = new List<CaseIndexEntry>();
 
+        /// <summary>Story cases (Case select), in chapter/order.</summary>
         public IReadOnlyList<CaseIndexEntry> Index => _index;
+
+        /// <summary>Morning Edition minis shipped in this build.</summary>
+        public IReadOnlyList<CaseIndexEntry> Minis => _minis;
 
         /// <summary>Synchronous lookup of an already-loaded case (the mock actor uses it).</summary>
         public CaseData Find(string caseId) => caseId != null && _cache.TryGetValue(caseId, out var c) ? c : null;
 
         public async Awaitable LoadIndex(CancellationToken ct)
         {
-            var json = await ReadStreamingAsset("cases/index.json", ct);
-            _index.Clear();
-            foreach (var e in JObject.Parse(json)["cases"] ?? new JArray())
+            Read(await ReadStreamingAsset("cases/index.json", ct), "cases", _index);
+            // Minis are optional in a build (none before M3); a missing index means no Morning Edition content.
+            string minis = null;
+            try
+            {
+                minis = await ReadStreamingAsset("minis/index.json", ct);
+            }
+            catch (IOException)
+            {
+                Debug.LogWarning("[content] no minis/index.json in StreamingAssets; Morning Edition has no content");
+            }
+            if (minis != null) Read(minis, "minis", _minis);
+        }
+
+        private static void Read(string json, string key, List<CaseIndexEntry> into)
+        {
+            into.Clear();
+            foreach (var e in JObject.Parse(json)[key] ?? new JArray())
             {
                 var path = (string)e["path"];
                 if (string.IsNullOrEmpty(path)) continue;
-                _index.Add(new CaseIndexEntry((string)e["id"], (int)e["chapter"], (int)e["order"], (bool)e["free"], (int)e["par"], path));
+                into.Add(new CaseIndexEntry((string)e["id"], (int)e["chapter"], (int)e["order"], (bool)e["free"], (int)e["par"], path));
             }
-            _index.Sort((a, b) => a.Chapter != b.Chapter ? a.Chapter.CompareTo(b.Chapter) : a.Order.CompareTo(b.Order));
+            into.Sort((a, b) => a.Chapter != b.Chapter ? a.Chapter.CompareTo(b.Chapter) : a.Order != b.Order ? a.Order.CompareTo(b.Order) : string.CompareOrdinal(a.Id, b.Id));
         }
 
         public async Awaitable<CaseData> Load(string caseId, CancellationToken ct)
         {
             if (_cache.TryGetValue(caseId, out var cached)) return cached;
-            var entry = _index.Find(e => e.Id == caseId) ?? throw new KeyNotFoundException($"Case '{caseId}' is not in the index.");
+            var entry = _index.Find(e => e.Id == caseId) ?? _minis.Find(e => e.Id == caseId)
+                        ?? throw new KeyNotFoundException($"Case '{caseId}' is not in the index.");
             var data = CaseLoader.FromJson(await ReadStreamingAsset(entry.Path, ct));
             _cache[caseId] = data;
             return data;

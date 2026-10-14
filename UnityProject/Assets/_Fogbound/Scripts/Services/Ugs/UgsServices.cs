@@ -1,0 +1,240 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Unity.Services.Analytics;
+using Unity.Services.Authentication;
+using Unity.Services.CloudSave;
+using Unity.Services.Core;
+using Unity.Services.Leaderboards;
+using Unity.Services.RemoteConfig;
+using UnityEngine;
+
+namespace Fogbound.Services
+{
+    /// <summary>
+    /// Unity Gaming Services bring-up for device builds: Core init + anonymous sign-in. Every UGS service below degrades
+    /// to local behaviour when this fails (offline first launch, no project link), so the game never blocks on it.
+    /// </summary>
+    public static class Ugs
+    {
+        public static bool Ready { get; private set; }
+
+        public static async Task<bool> Initialize(CancellationToken ct, int timeoutMs = 6000)
+        {
+            try
+            {
+                var init = Init();
+                if (await Task.WhenAny(init, Task.Delay(timeoutMs, ct)) != init) throw new TimeoutException("UGS init timed out");
+                await init;
+                Ready = true;
+            }
+            catch (Exception e) when (!(e is OperationCanceledException))
+            {
+                Debug.LogWarning($"[ugs] unavailable, running local-only: {e.Message}");
+                Ready = false;
+            }
+            return Ready;
+        }
+
+        private static async Task Init()
+        {
+            if (UnityServices.State != ServicesInitializationState.Initialized) await UnityServices.InitializeAsync();
+            if (!AuthenticationService.Instance.IsSignedIn) await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+    }
+
+    public sealed class UgsPlayer : IPlayer
+    {
+        private readonly string _fallbackId;
+        private readonly string _lang;
+
+        public UgsPlayer(string fallbackId, string lang)
+        {
+            _fallbackId = fallbackId;
+            _lang = lang;
+        }
+
+        public string Id => Ugs.Ready ? AuthenticationService.Instance.PlayerId : _fallbackId;
+        public string Name => Ugs.Ready && !string.IsNullOrEmpty(AuthenticationService.Instance.PlayerName) ? AuthenticationService.Instance.PlayerName : "Detective";
+        public string Lang => _lang;
+    }
+
+    /// <summary>
+    /// Local-first save with a Cloud Save mirror. DECISION: the device copy is the truth (offline play, instant
+    /// writes); every write is mirrored best-effort, and a fresh install restores from the cloud copy.
+    /// </summary>
+    public sealed class UgsStorage : IStorage
+    {
+        private readonly IStorage _local;
+
+        public UgsStorage(IStorage local) => _local = local;
+
+        public async Task<string?> Get(string key)
+        {
+            var local = await _local.Get(key);
+            if (local != null || !Ugs.Ready) return local;
+            try
+            {
+                var items = await CloudSaveService.Instance.Data.Player.LoadAsync(new HashSet<string> { key });
+                if (!items.TryGetValue(key, out var item)) return null;
+                var json = item.Value.GetAsString();
+                await _local.Set(key, json);
+                return json;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[ugs] cloud restore failed: {e.Message}");
+                return null;
+            }
+        }
+
+        public async Task Set(string key, string json)
+        {
+            await _local.Set(key, json);
+            if (Ugs.Ready) _ = Mirror(key, json);
+        }
+
+        private static async Task Mirror(string key, string json)
+        {
+            try
+            {
+                await CloudSaveService.Instance.Data.Player.SaveAsync(new Dictionary<string, object> { [key] = json });
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[ugs] cloud mirror failed: {e.Message}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// UGS Leaderboards. DECISION: every daily bucket <c>me_yyyyMMdd</c> maps to one dashboard leaderboard
+    /// <see cref="DailyBoard"/> with a daily reset at 00:00 UTC (dashboard ids can't be created per day); the date
+    /// travels in metadata and old days are archived by the reset.
+    /// </summary>
+    public sealed class UgsLeaderboard : ILeaderboard
+    {
+        public const string DailyBoard = "morning_edition";
+
+        private readonly ILeaderboard _offline;
+
+        public UgsLeaderboard(ILeaderboard offline) => _offline = offline;
+
+        public static string BoardFor(string boardId) => boardId.StartsWith("me_") ? DailyBoard : boardId;
+
+        public async Task Submit(string boardId, int score, LeaderboardMeta meta)
+        {
+            await _offline.Submit(boardId, score, meta);
+            if (!Ugs.Ready) throw new InvalidOperationException("leaderboards offline");
+            await LeaderboardsService.Instance.AddPlayerScoreAsync(BoardFor(boardId), score,
+                new AddPlayerScoreOptions { Metadata = new { assisted = meta.Assisted, questions = meta.Questions, date = meta.Date } });
+        }
+
+        public async Task<IReadOnlyList<Entry>> Top(string boardId, int n)
+        {
+            if (!Ugs.Ready) return await _offline.Top(boardId, n);
+            var page = await LeaderboardsService.Instance.GetScoresAsync(BoardFor(boardId), new GetScoresOptions { Limit = n, IncludeMetadata = true });
+            return page.Results.Select(e => new Entry(e.Rank + 1, e.PlayerName, (int)e.Score, Assisted(e.Metadata))).ToArray();
+        }
+
+        private static bool Assisted(string? metadata)
+        {
+            if (string.IsNullOrEmpty(metadata)) return false;
+            try
+            {
+                return (bool?)JObject.Parse(metadata!)["assisted"] ?? false;
+            }
+            catch (JsonException)
+            {
+                return false;
+            }
+        }
+    }
+
+    /// <summary>UGS Remote Config with in-build defaults until (or unless) the fetch succeeds.</summary>
+    public sealed class UgsRemoteConfig : IRemoteConfig
+    {
+        private struct UserAttributes { }
+        private struct AppAttributes { public string lang; }
+
+        private readonly IRemoteConfig _defaults;
+        private bool _fetched;
+
+        public UgsRemoteConfig(IRemoteConfig defaults) => _defaults = defaults;
+
+        public async Task Fetch(string lang, int timeoutMs = 3000)
+        {
+            if (!Ugs.Ready) return;
+            try
+            {
+                var fetch = RemoteConfigService.Instance.FetchConfigsAsync(new UserAttributes(), new AppAttributes { lang = lang });
+                if (await Task.WhenAny(fetch, Task.Delay(timeoutMs)) == fetch)
+                {
+                    await fetch;
+                    _fetched = true;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[ugs] remote config fetch failed: {e.Message}");
+            }
+        }
+
+        public T Get<T>(string key, T fallback)
+        {
+            if (!_fetched || !RemoteConfigService.Instance.appConfig.HasKey(key)) return _defaults.Get(key, fallback);
+            var cfg = RemoteConfigService.Instance.appConfig;
+            object? value = null;
+            if (fallback is bool b) value = cfg.GetBool(key, b);
+            else if (fallback is int i) value = cfg.GetInt(key, i);
+            else if (fallback is float f) value = cfg.GetFloat(key, f);
+            else if (typeof(T) == typeof(string)) value = cfg.GetString(key, fallback as string ?? "");
+            return value is T t ? t : _defaults.Get(key, fallback);
+        }
+    }
+
+    /// <summary>
+    /// UGS Analytics custom events (names/params of GDD §19.1; the event schema must exist in the dashboard).
+    /// Also keeps the in-memory ring of <see cref="MockAnalytics"/> for the debug overlay.
+    /// </summary>
+    public sealed class UgsAnalytics : IAnalytics
+    {
+        private readonly IAnalytics _local;
+
+        public UgsAnalytics(IAnalytics local) => _local = local;
+
+        public void Start()
+        {
+            // DECISION: no personal data is sent (anonymous player id, gameplay events only); collection starts at boot.
+            // A regional consent prompt (e.g. EU) is added with store prep in M4.
+            if (!Ugs.Ready) return;
+            var consent = UnityEngine.UnityConsent.EndUserConsent.GetConsentState();
+            consent.AnalyticsIntent = UnityEngine.UnityConsent.ConsentStatus.Granted;
+            UnityEngine.UnityConsent.EndUserConsent.SetConsentState(consent);
+        }
+
+        public void Event(string name, IDictionary<string, object>? props = null)
+        {
+            _local.Event(name, props);
+            if (!Ugs.Ready) return;
+            try
+            {
+                var e = new CustomEvent(name);
+                if (props != null)
+                    foreach (var kv in props) e.Add(kv.Key, kv.Value is bool || kv.Value is int || kv.Value is long || kv.Value is float || kv.Value is double ? kv.Value : kv.Value?.ToString());
+                AnalyticsService.Instance.RecordEvent(e);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[ugs] analytics '{name}' dropped: {ex.Message}");
+            }
+        }
+
+        public void Milestone(string name) => Event("milestone", new Dictionary<string, object> { ["name"] = name });
+    }
+}

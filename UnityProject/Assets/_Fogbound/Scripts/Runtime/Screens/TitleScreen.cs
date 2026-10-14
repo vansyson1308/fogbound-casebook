@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Fogbound.Runtime
 {
-    /// <summary>Title: Continue / Cases / Morning Edition / Office / Settings. Morning Edition and Office arrive in M3.</summary>
+    /// <summary>Title: Continue / Cases / Morning Edition / Office (the Study) / Settings.</summary>
     public sealed class TitleScreen : ScreenBase
     {
         public const string Continue = "continue";
@@ -41,9 +41,10 @@ namespace Fogbound.Runtime
                     _ = ContinueCase();
                     break;
                 case Morning:
+                    Router.Push(Context.Screens.morningEdition);
+                    break;
                 case Office:
-                    // DECISION: stubs until M3 (Morning Edition, The Study).
-                    _ = ShowComingSoon();
+                    Router.Push(Context.Screens.study);
                     break;
                 default:
                     Debug.LogWarning($"[title] unknown action '{action}'");

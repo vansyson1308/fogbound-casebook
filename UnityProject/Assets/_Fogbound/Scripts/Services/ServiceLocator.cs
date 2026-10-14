@@ -55,14 +55,40 @@ namespace Fogbound.Services
 #endif
         }
 
+        /// <summary>
+        /// Device builds (Ugs profile): UGS init + anonymous sign-in, then UGS storage mirror, leaderboards, remote
+        /// config, analytics and local notifications over the local mocks (each degrades to local when UGS is down).
+        /// Mock profile (Editor, tests): <see cref="Build"/>.
+        /// </summary>
+        public async System.Threading.Tasks.Task<ServiceSet> BuildAsync(Func<string, CaseData?> resolveCase, System.Threading.CancellationToken ct)
+        {
+            var set = Build(resolveCase);
+            if (ResolveProfile() != ServicesProfile.Ugs) return set;
+            await Ugs.Initialize(ct);
+            var config = new UgsRemoteConfig(set.Config);
+            await config.Fetch(set.Player.Lang);
+            var analytics = new UgsAnalytics(set.Analytics);
+            analytics.Start();
+            var ugs = set with
+            {
+                Storage = new UgsStorage(set.Storage),
+                Leaderboard = new UgsLeaderboard(set.Leaderboard),
+                Config = config,
+                Analytics = analytics,
+                Notify = new LocalNotify(),
+                Player = new UgsPlayer(set.Player.Id, set.Player.Lang),
+            };
+            // Speech's cloud fallback reads stt_cloud from the fetched config.
+            return ugs with { Speech = SpeechFactory.Create(ugs.Config, ugs.Ai as ITranscriber) };
+        }
+
         public ServiceSet Build(Func<string, CaseData?> resolveCase)
         {
             var profile = ResolveProfile();
-            if (profile != ServicesProfile.Mock)
+            if (profile == ServicesProfile.Steam)
             {
-                // DECISION: Ugs*/Steam* implementations arrive with M3 (UGS) and M4 (Steam). Until then every
-                // profile runs on the mocks so builds boot; the warning makes the fallback visible.
-                Debug.LogWarning($"[services] profile {profile} not implemented yet; using Mock services.");
+                // DECISION: Steam* implementations arrive with M4; Steam builds run on the local mocks until then.
+                Debug.LogWarning("[services] Steam profile not implemented yet; using local services.");
             }
             var set = BuildMock(resolveCase);
             var config = set.Config;

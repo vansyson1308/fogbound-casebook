@@ -17,7 +17,26 @@ namespace Fogbound.EditorTools
         public static string BuildsRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Builds"));
 
         [MenuItem("Fogbound/Build/Android APK", priority = 90)]
-        public static void BuildAndroid() => Build(BuildTarget.Android, Path.Combine(BuildsRoot, "Android", "fogbound.apk"));
+        public static void BuildAndroid()
+        {
+            EditorUserBuildSettings.buildAppBundle = false;
+            Build(BuildTarget.Android, Path.Combine(BuildsRoot, "Android", "fogbound.apk"));
+        }
+
+        /// <summary>Play Store upload format. Uses the keystore configured in Player Settings (debug key if none).</summary>
+        [MenuItem("Fogbound/Build/Android App Bundle (AAB)", priority = 90)]
+        public static void BuildAndroidBundle()
+        {
+            EditorUserBuildSettings.buildAppBundle = true;
+            try
+            {
+                Build(BuildTarget.Android, Path.Combine(BuildsRoot, "Android", "fogbound.aab"));
+            }
+            finally
+            {
+                EditorUserBuildSettings.buildAppBundle = false;
+            }
+        }
 
         [MenuItem("Fogbound/Build/Windows", priority = 91)]
         public static void BuildWindows() => Build(BuildTarget.StandaloneWindows64, Path.Combine(BuildsRoot, "Windows", "Fogbound.exe"));

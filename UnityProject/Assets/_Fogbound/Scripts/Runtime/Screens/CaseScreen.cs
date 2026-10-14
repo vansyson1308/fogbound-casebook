@@ -81,7 +81,11 @@ namespace Fogbound.Runtime
             if (Context.ActiveCase != _case || _case.State.Status != CaseStatus.InProgress)
             {
                 // The case was closed or finished behind us (verdict, reopen): leave cleanly.
-                if (_case.State.Status != CaseStatus.InProgress) Router.PopTo<CaseSelectScreen>();
+                if (_case.State.Status != CaseStatus.InProgress)
+                {
+                    if (_case.IsDaily) Router.PopTo<MorningEditionScreen>();
+                    else Router.PopTo<CaseSelectScreen>();
+                }
                 return;
             }
             RefreshAll();
@@ -102,10 +106,11 @@ namespace Fogbound.Runtime
             CheckTutorial(suspectOpened: _case.State.Transcript.Count > 0);
         }
 
-        public void OpenSuspect(string suspectId)
+        public void OpenSuspect(string suspectId, int turn = -1)
         {
             var screen = Router.Push(Context.Screens.suspect);
             screen.Open(suspectId);
+            if (turn >= 0) screen.ShowTurn(turn);
         }
 
         // ---------- hints ----------

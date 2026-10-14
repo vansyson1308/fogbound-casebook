@@ -6,7 +6,11 @@ using UnityEngine;
 
 namespace Fogbound.Runtime
 {
-    /// <summary>Every card by type, searchable (text, suspect, numbers), with stars; new cards pulse once.</summary>
+    /// <summary>
+    /// Every card by type, searchable (text, suspect, numbers), with stars; new cards pulse once. A search also lists
+    /// matching lines from every suspect's transcript (Design Bible §2.4); tapping one opens that suspect at the line.
+    /// DECISION: no separate "Pin this line" — facts a reply reveals are already filed as testimony cards by the engine.
+    /// </summary>
     public sealed class CasebookTab : MonoBehaviour
     {
         private static readonly string[] TypeOrder = { CardTypes.Evidence, CardTypes.Testimony, CardTypes.Report, CardTypes.Deduction };
@@ -16,6 +20,9 @@ namespace Fogbound.Runtime
         [SerializeField] private TMP_Text sectionTemplate;
         [SerializeField] private CardView cardTemplate;
         [SerializeField] private TMP_Text empty;
+        [SerializeField] private UnityEngine.UI.Button lineTemplate;
+
+        public const int MaxLines = 30;
 
         private CaseScreen _screen;
         private GameContext _ctx;
@@ -32,7 +39,7 @@ namespace Fogbound.Runtime
         {
             if (_screen == null) return;
             var c = _screen.Case;
-            UiList.Clear(content, sectionTemplate.gameObject, cardTemplate.gameObject);
+            UiList.Clear(content, sectionTemplate.gameObject, cardTemplate.gameObject, lineTemplate.gameObject);
             var query = (search.text ?? "").Trim();
             var shown = 0;
             var newOnes = c.State.NewCards.ToArray();
@@ -53,6 +60,7 @@ namespace Fogbound.Runtime
                     shown++;
                 }
             }
+            if (query.Length > 0) shown += AddLines(c, query);
             empty.gameObject.SetActive(shown == 0);
             foreach (var id in newOnes) _seen.Add(id);
         }
@@ -64,6 +72,35 @@ namespace Fogbound.Runtime
             var seen = _seen.ToArray();
             _seen.Clear();
             _screen.Case.MarkSeen(seen);
+        }
+
+        private int AddLines(CaseController c, string query)
+        {
+            var q = TextNormalizer.Normalize(query);
+            var hits = new List<(string suspect, int turn, string text)>();
+            foreach (var s in c.Data.Suspects)
+            {
+                var turn = 0;
+                foreach (var e in c.State.TranscriptOf(s.Id))
+                {
+                    var index = turn++;
+                    var qText = TranscriptText.Question(_ctx, c, e);
+                    var aText = TranscriptText.Answer(_ctx, c, e);
+                    if (aText != null && TextNormalizer.Normalize(aText).Contains(q)) hits.Add((s.Id, index, aText));
+                    else if (qText != null && TextNormalizer.Normalize(qText).Contains(q)) hits.Add((s.Id, index, qText));
+                }
+            }
+            if (hits.Count == 0) return 0;
+            var header = UiList.Add(sectionTemplate, content, "section_lines");
+            header.text = _ctx.Loc.Ui("ui.casebook.lines");
+            foreach (var (suspect, turn, text) in hits.Take(MaxLines))
+            {
+                var row = UiList.Add(lineTemplate, content, $"line_{suspect}_{turn}");
+                var name = _ctx.Loc.Get(c.Data.Id, StringKeys.SuspectName(suspect), c.Data.Suspect(suspect)?.Name);
+                row.GetComponentInChildren<TMP_Text>().text = _ctx.Loc.UiFormat("ui.casebook.line", name, text);
+                row.onClick.AddListener(() => _screen.OpenSuspect(suspect, turn));
+            }
+            return hits.Count;
         }
 
         private bool Matches(CaseController c, CardInfo info, string query)

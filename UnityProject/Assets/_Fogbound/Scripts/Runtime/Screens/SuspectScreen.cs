@@ -76,7 +76,10 @@ namespace Fogbound.Runtime
                 toast.Show(Context.Loc.Ui("ui.suspect.teaDone"));
             });
             // Never show a dead mic: hidden when no recogniser exists or the player refused the microphone.
-            mic.gameObject.SetActive(Context.VoiceAvailable);
+            mic.gameObject.SetActive(Context.VoiceAvailable && !_case.IsDaily);
+            // The Morning Edition never calls the model (Design Bible §2.6): chips and Show card only.
+            input.gameObject.SetActive(!_case.IsDaily);
+            send.gameObject.SetActive(!_case.IsDaily);
             _micIdle = mic.targetGraphic.color;
             var hold = mic.GetComponent<PressHold>();
             hold.Pressed += StartVoice;
@@ -359,29 +362,16 @@ namespace Fogbound.Runtime
             logScroll.verticalNormalizedPosition = 0f;
         }
 
-        private string QuestionText(TranscriptEntry e)
-        {
-            var data = _case.Data;
-            if (e.Source == TurnSource.Present && e.CardId != null)
-            {
-                var info = _case.Session.Card(e.CardId);
-                return Context.Loc.UiFormat(CaseSession.PresentQuestionKey, info != null ? CardView.CardText(Context, data.Id, info) : e.CardId);
-            }
-            if (e.Source == TurnSource.Chip && e.QuestionKey != null)
-                return Context.Loc.Get(data.Id, e.QuestionKey, e.QuestionText);
-            if (e.QuestionText == null) return null;
-            if (e.Source == TurnSource.IntentMatch || e.Source == TurnSource.ActorTopic)
-                return e.QuestionText + "\n" + Context.Loc.UiFormat("ui.suspect.matched", Context.Loc.Get(data.Id, e.QuestionKey, ""));
-            return e.QuestionText;
-        }
+        private string QuestionText(TranscriptEntry e) => TranscriptText.Question(Context, _case, e);
 
-        private string AnswerText(TranscriptEntry e)
+        private string AnswerText(TranscriptEntry e) => TranscriptText.Answer(Context, _case, e);
+
+        /// <summary>Scrolls the stenographer log to a turn (Casebook search jumps here).</summary>
+        public void ShowTurn(int turn)
         {
-            if (e.AnswerKey == null) return e.AnswerText;
-            if (e.AnswerKey == CaseSession.SilenceKey)
-                return Context.Loc.UiFormat(e.AnswerKey, Context.Loc.Get(_case.Data.Id, StringKeys.SuspectName(_suspect), _suspect));
-            if (e.AnswerKey.StartsWith("ui.")) return Context.Loc.Ui(e.AnswerKey);
-            return Context.Loc.Get(_case.Data.Id, e.AnswerKey, e.AnswerText);
+            var count = _case.State.TranscriptOf(_suspect).Count();
+            Canvas.ForceUpdateCanvases();
+            logScroll.verticalNormalizedPosition = count <= 1 ? 0f : 1f - turn / (float)(count - 1);
         }
 
         public override bool OnBack()

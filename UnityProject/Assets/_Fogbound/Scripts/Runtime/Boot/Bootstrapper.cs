@@ -37,7 +37,7 @@ namespace Fogbound.Runtime
                 foreach (var entry in cases.Index) await cases.Load(entry.Id, ct);
 
                 // Tests may install their own services (temp storage, scripted actor) before loading Boot.
-                var services = ServiceLocator.IsReady ? ServiceLocator.Current : locator.Build(cases.Find);
+                var services = ServiceLocator.IsReady ? ServiceLocator.Current : await locator.BuildAsync(cases.Find, ct);
                 ServiceLocator.Install(services);
 
                 var save = new SaveStore(services.Storage);
@@ -66,6 +66,7 @@ namespace Fogbound.Runtime
                 router.Init(Context);
                 router.Push(firstScreen);
                 IsBooted = true;
+                _ = DailyNotifications.Replan(Context);
             }
             catch (OperationCanceledException)
             {

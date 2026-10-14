@@ -34,6 +34,7 @@ namespace Fogbound.EditorTools
             screens.suspect = Save<SuspectScreen>(BuildSuspect(ui));
             screens.accusation = Save<AccusationScreen>(BuildAccusation(ui));
             screens.verdict = Save<VerdictScreen>(BuildVerdict(ui));
+            M3ScreenBuilder.BuildInto(ui, screens);
             EditorUtility.SetDirty(screens);
             AssetDatabase.SaveAssets();
             M0ScreenBuilder.BuildAll(); // Title/Settings + Boot scene (wires the catalogs)
@@ -436,6 +437,10 @@ namespace Fogbound.EditorTools
             section.gameObject.SetActive(false);
             var card = CardRow(ui, content);
             card.gameObject.SetActive(false);
+            var line = DynButton(ui, content, "LineTemplate", PaletteToken.Parchment, out var lineText, 130, 30);
+            lineText.textWrappingMode = TextWrappingModes.Normal;
+            lineText.alignment = TextAlignmentOptions.MidlineLeft;
+            line.gameObject.SetActive(false);
             var empty = ui.Label("Empty", panel, "ui.casebook.empty", TextRole.BodyItalic, PaletteToken.Ink, 36);
             UiFactory.Anchor(empty.rectTransform, 0.1f, 0.4f, 0.9f, 0.6f);
             UiFactory.SetRef(tab, "search", search);
@@ -443,6 +448,7 @@ namespace Fogbound.EditorTools
             UiFactory.SetRef(tab, "sectionTemplate", section);
             UiFactory.SetRef(tab, "cardTemplate", card);
             UiFactory.SetRef(tab, "empty", empty);
+            UiFactory.SetRef(tab, "lineTemplate", line);
             return tab;
         }
 
@@ -765,7 +771,11 @@ namespace Fogbound.EditorTools
             bRow.gameObject.SetActive(false);
             var buttons = UiFactory.Rect("Buttons", content);
             UiFactory.Column(buttons, 16);
+            var unlocked = ui.Text("Unlocked", content, TextRole.Card, PaletteToken.Moss, 34, TextAlignmentOptions.Center, "Achievement: First case", "achievements unlocked");
+            UiFactory.Size(unlocked, 80);
+            unlocked.transform.SetSiblingIndex(buttons.GetSiblingIndex());
             var shareB = ui.Button("Share", buttons, "ui.verdict.share", 120, TextRole.Body, 38, PaletteToken.Gaslight);
+            var shareImg = ui.Button("ShareImage", buttons, "ui.verdict.shareImage", 120, TextRole.Body, 36, PaletteToken.Mist);
             var reopen = ui.Button("Reopen", buttons, "ui.verdict.reopen", 120, TextRole.Body, 36, PaletteToken.Mist);
             var done = ui.Button("Done", buttons, "ui.verdict.done", 120, TextRole.Body, 36, PaletteToken.Parchment);
 
@@ -782,6 +792,8 @@ namespace Fogbound.EditorTools
             UiFactory.SetRef(screen, "rankBadge", badge);
             UiFactory.SetRef(screen, "rankName", rankName);
             UiFactory.SetRef(screen, "share", shareB);
+            UiFactory.SetRef(screen, "shareImage", shareImg);
+            UiFactory.SetRef(screen, "unlocked", unlocked);
             UiFactory.SetRef(screen, "reopen", reopen);
             UiFactory.SetRef(screen, "done", done);
             Watch(root);
@@ -790,7 +802,7 @@ namespace Fogbound.EditorTools
 
         // ---------------- shared ----------------
 
-        private static RectTransform Root(string name)
+        internal static RectTransform Root(string name)
         {
             var rt = UiFactory.Stretch(new GameObject(name, typeof(RectTransform)) { layer = 5 }.GetComponent<RectTransform>());
             rt.gameObject.AddComponent<CanvasGroup>();
@@ -799,9 +811,9 @@ namespace Fogbound.EditorTools
         }
 
         /// <summary>Single-tree screens: the watcher drives AdaptiveRects (no layout swap).</summary>
-        private static void Watch(RectTransform root) => root.gameObject.AddComponent<OrientationWatcher>();
+        internal static void Watch(RectTransform root) => root.gameObject.AddComponent<OrientationWatcher>();
 
-        private static T Save<T>(GameObject root) where T : Component
+        internal static T Save<T>(GameObject root) where T : Component
         {
             var path = $"{EditorPaths.ScreensRoot}/{root.name}.prefab";
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -809,7 +821,7 @@ namespace Fogbound.EditorTools
             return prefab.GetComponent<T>();
         }
 
-        private static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        internal static T LoadOrCreate<T>(string path) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset != null) return asset;

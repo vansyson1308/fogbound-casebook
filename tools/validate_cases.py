@@ -104,6 +104,33 @@ def validate_case(case, rep: Report, strings_dir: str | None):
     motives = {m["id"] for m in case["accusation"]["motives"]}
     methods = {m["id"] for m in case["accusation"]["methods"]}
 
+    # Morning Edition minis (GDD §11.2): small, free, chips-only.
+    if case.get("daily"):
+        rules = [
+            (len(case["scenes"]) == 1, f"1 scene (has {len(case['scenes'])})"),
+            (2 <= len(case["suspects"]) <= 3, f"2-3 suspects (has {len(case['suspects'])})"),
+            (case.get("par", 99) <= 12, f"par <= 12 (has {case.get('par')})"),
+            (case.get("free") is True, "free: true"),
+            (len(case["variants"]) == 3, f"3 variants (has {len(case['variants'])})"),
+            (case.get("maxAttempts") == 1, f"maxAttempts: 1 (has {case.get('maxAttempts')})"),
+        ]
+        for ok, what in rules:
+            rep.add(OK if ok else FAIL, f"{cid}: daily mini {what}")
+
+    # Art references resolve to files under the Unity Art folder (when the project is present).
+    art_root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "UnityProject", "Assets", "_Fogbound", "Art")
+    if os.path.isdir(art_root):
+        art = {os.path.splitext(f)[0] for _, _, files in os.walk(art_root) for f in files if f.endswith(".png")}
+        refs = [("scene", s.get("art")) for s in case["scenes"]]
+        refs += [("victim portrait", case.get("public", {}).get("victimPortrait"))]
+        refs += [(f"suspect {sp['id']} portrait", f"{sp['portrait']}_neutral") for sp in case["suspects"] if sp.get("portrait")]
+        for f in case["facts"]:
+            refs.append((f"fact {f['id']} icon", f.get("icon")))
+            refs += [(f"fact {f['id']} icon/{v}", i) for v, i in (f.get("iconByVariant") or {}).items()]
+        for what, ref in refs:
+            if ref and ref not in art:
+                rep.add(FAIL, f"{cid}: {what} '{ref}' has no PNG in Assets/_Fogbound/Art")
+
     for s in case["scenes"]:
         for h in s["hotspots"]:
             sh = h["shape"]
@@ -167,6 +194,17 @@ def validate_case(case, rep: Report, strings_dir: str | None):
             if not os.path.exists(path):
                 rep.add(WARN if lang != "en" else FAIL, f"{cid}: no {lang} string table at {path}"); continue
             table = json.load(open(path, encoding="utf-8"))
+            todo = [k for k, val in table.items() if isinstance(val, str) and val.startswith("TODO:")]
+            if todo: rep.add(FAIL, f"{cid}: {lang} has {len(todo)} untranslated TODO string(s), e.g. {todo[0]}")
+            if lang != "en":
+                en_path = os.path.join(strings_dir, "en", f"{cid}.json")
+                if os.path.exists(en_path):
+                    en_table = json.load(open(en_path, encoding="utf-8"))
+                    missing = sorted(set(en_table) - set(table))
+                    if missing: rep.add(FAIL, f"{cid}: {lang} is missing {len(missing)} key(s) present in en, e.g. {missing[0]}")
+                    # Likely untranslated: long values identical to English (names and short labels may legitimately match).
+                    same = [k for k, v in en_table.items() if len(v) > 24 and not k.endswith(".name") and table.get(k) == v]
+                    if same: rep.add(WARN, f"{cid}: {lang} has {len(same)} value(s) identical to en, e.g. {same[0]}")
             seen = set()
             for f in case["facts"]:
                 for var in case["variants"]:

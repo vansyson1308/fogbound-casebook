@@ -33,8 +33,16 @@ for p in sorted(glob.glob(os.path.join(root, "content", "cases", "*.json"))):
 idx = os.path.join(up, "StreamingAssets", "cases", "index.json")
 json.dump({"cases": index}, open(idx, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("→", os.path.relpath(idx, root))
-for p in glob.glob(os.path.join(root, "content", "minis", "*.json")):
+minis = []
+for p in sorted(glob.glob(os.path.join(root, "content", "minis", "*.json"))):
+    c = json.load(open(p, encoding="utf-8"))
     put(p, os.path.join(up, "StreamingAssets", "minis", os.path.basename(p)))
+    minis.append({"id": c["id"], "chapter": c.get("chapter", 0), "order": c.get("order", 0), "free": True, "par": c["par"],
+                  "path": "minis/" + os.path.basename(p)})
+midx = os.path.join(up, "StreamingAssets", "minis", "index.json")
+os.makedirs(os.path.dirname(midx), exist_ok=True)
+json.dump({"minis": minis}, open(midx, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+print("→", os.path.relpath(midx, root))
 for lang in os.listdir(os.path.join(root, "content", "strings")):
     for p in glob.glob(os.path.join(root, "content", "strings", lang, "*.json")):
         put(p, os.path.join(up, "_Fogbound", "Localization", "Source", lang, os.path.basename(p)))

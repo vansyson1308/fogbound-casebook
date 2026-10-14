@@ -35,6 +35,29 @@ namespace Fogbound.Runtime
         public Sfx Sfx { get; set; } = Sfx.Silent;
         public SettingsData Settings => Save.Current.Settings;
 
+        /// <summary>UTC clock (tests pin it to a date).</summary>
+        public Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
+
+        /// <summary>Today's Morning Edition date key (UTC day).</summary>
+        public string TodayKey => DailyScheduler.DateKey(UtcNow());
+
+        /// <summary>Today's mini + variant: Remote Config schedule when it names a shipped mini, else the date hash.</summary>
+        public DailyPick TodayPick()
+        {
+            var schedule = DailyScheduler.ParseSchedule(Services.Config.Get(RemoteKeys.DailySchedule, RemoteKeys.DailyScheduleDefault));
+            return DailyScheduler.Pick(UtcNow(), schedule, Cases.Minis.Select(m => m.Id).ToArray());
+        }
+
+        /// <summary>What achievements need to know about the shipped story cases.</summary>
+        public ContentFacts ContentFacts()
+        {
+            var stories = Cases.Index.Select(e => Cases.Find(e.Id)).Where(c => c != null).ToArray();
+            return new ContentFacts(
+                stories.ToDictionary(c => c.Id, c => c.Par),
+                stories.ToDictionary(c => c.Id, c => c.Variants.Count),
+                stories.Sum(c => c.Scenes.SelectMany(s => s.Hotspots).Count(h => h.Kind == "inkwell")));
+        }
+
         /// <summary>Set when the player refuses the mic: the mic stays hidden for the rest of this app session.</summary>
         public bool VoiceRefused { get; set; }
 
@@ -69,6 +92,17 @@ namespace Fogbound.Runtime
             return ActiveCase;
         }
 
+        /// <summary>Opens (or returns the already open) Morning Edition for <paramref name="pick"/>.</summary>
+        public async Awaitable<CaseController> OpenDaily(DailyPick pick, CancellationToken ct)
+        {
+            if (ActiveCase != null && ActiveCase.IsDaily && ActiveCase.Daily.Date == pick.Date) return ActiveCase;
+            CloseCase();
+            var data = await Cases.Load(pick.MiniId, ct);
+            await Loc.Preload(pick.MiniId);
+            ActiveCase = CaseController.OpenDaily(this, data, pick);
+            return ActiveCase;
+        }
+
         public void CloseCase()
         {
             ActiveCase?.Dispose();
@@ -77,7 +111,8 @@ namespace Fogbound.Runtime
 
         /// <summary>The case to resume from the title's Continue button, if any.</summary>
         public string InProgressCaseId() =>
-            Save.Current.Cases.Where(kv => kv.Value.Status == CaseProgressMapper.StatusName(CaseStatus.InProgress) && kv.Value.Cards.Count > 0)
+            Save.Current.Cases.Where(kv => !kv.Key.StartsWith("me:") && Cases.Index.Any(e => e.Id == kv.Key)
+                                           && kv.Value.Status == CaseProgressMapper.StatusName(CaseStatus.InProgress) && kv.Value.Cards.Count > 0)
                 .Select(kv => kv.Key).FirstOrDefault();
 
         /// <summary>Selects the Localization locale for a language code; unknown codes keep the current locale.</summary>

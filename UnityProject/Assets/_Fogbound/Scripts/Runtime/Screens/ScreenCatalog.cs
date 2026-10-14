@@ -14,5 +14,9 @@ namespace Fogbound.Runtime
         public SuspectScreen suspect;
         public AccusationScreen accusation;
         public VerdictScreen verdict;
+        public MorningEditionScreen morningEdition;
+        public StudyScreen study;
+        /// <summary>Root-level share image template (not a screen).</summary>
+        public ShareCard shareCard;
     }
 }

@@ -26,8 +26,10 @@ namespace Fogbound.Runtime
         [SerializeField] private Image rankBadge;
         [SerializeField] private TMP_Text rankName;
         [SerializeField] private Button share;
+        [SerializeField] private Button shareImage;
         [SerializeField] private Button reopen;
         [SerializeField] private Button done;
+        [SerializeField] private TMP_Text unlocked;
 
         private CaseController _case;
 
@@ -74,10 +76,35 @@ namespace Fogbound.Runtime
             BuildBreakdown(state, data, v);
 
             share.onClick.AddListener(Share);
+            shareImage.onClick.AddListener(() => _ = ShareImage());
             reopen.onClick.AddListener(Reopen);
-            done.onClick.AddListener(() => Router.PopTo<CaseSelectScreen>());
+            // The daily has one attempt: no reopen; Done returns to the front page.
+            reopen.gameObject.SetActive(!_case.IsDaily);
+            done.onClick.AddListener(Leave);
+            ShowUnlocked();
+            _case.Settled += ShowUnlocked;
             _case.Funnel("verdict_seen");
             _ = _case.Flush();
+        }
+
+        private void OnDestroy()
+        {
+            if (_case != null) _case.Settled -= ShowUnlocked;
+        }
+
+        private void ShowUnlocked()
+        {
+            if (this == null) return;
+            var earned = _case.LastAchievements;
+            unlocked.gameObject.SetActive(earned.Count > 0);
+            if (earned.Count > 0)
+                unlocked.text = Context.Loc.UiFormat("ui.verdict.unlocked", string.Join(", ", earned.Select(id => Context.Loc.Ui("ui.ach." + id))));
+        }
+
+        private void Leave()
+        {
+            if (_case.IsDaily) Router.PopTo<MorningEditionScreen>();
+            else Router.PopTo<CaseSelectScreen>();
         }
 
         private void BuildBreakdown(CaseState state, CaseData data, VariantData v)
@@ -103,12 +130,37 @@ namespace Fogbound.Runtime
 
         private void Share()
         {
+            if (_case.IsDaily && _case.DailyResult is { } dr)
+            {
+                var streakNow = DailyStats.Summarise(Context.Save.Current.Daily, _case.Daily.Date).Streak;
+                _ = Context.Services.Share.Text(ShareText.Daily(dr.Number, System.TimeSpan.FromSeconds(dr.Seconds), streakNow,
+                    dr.Clues, dr.CluesTotal, dr.Deductions, dr.DeductionsTotal, dr.Solved, dr.Hints));
+                Context.Services.Analytics.Event("share", new Dictionary<string, object> { ["type"] = "daily_grid" });
+                return;
+            }
             var data = _case.Data;
             var state = _case.State;
             var title = Context.Loc.Get(data.Id, StringKeys.CaseTitle(data.Id), data.Title);
             var rank = Context.Loc.Ui("ui.rank." + (state.Rank ?? Scoring.Rank(state.Score)));
             _ = Context.Services.Share.Text(ShareText.Story(title, rank, state.Score, state.Status == CaseStatus.Solved, state.Questions, data.Par, state.Hints));
             Context.Services.Analytics.Event("share", new Dictionary<string, object> { ["type"] = "story" });
+        }
+
+        private async Awaitable ShareImage()
+        {
+            var data = _case.Data;
+            var state = _case.State;
+            var solved = state.Status == CaseStatus.Solved;
+            var loc = Context.Loc;
+            var title = _case.IsDaily
+                ? loc.UiFormat("ui.share.dailyTitle", _case.Daily.Number)
+                : loc.Get(data.Id, StringKeys.CaseTitle(data.Id), data.Title);
+            var numbers = loc.UiFormat("ui.share.storyNumbers", state.Score, state.Questions, data.Par);
+            var png = await ShareCard.Render(Context.Screens.shareCard, Context, title,
+                loc.Ui(solved ? "ui.share.closed" : "ui.share.unsolved"), numbers, state.Rank ?? Scoring.Rank(state.Score));
+            if (png == null) return;
+            _ = Context.Services.Share.Image(png, title);
+            Context.Services.Analytics.Event("share", new Dictionary<string, object> { ["type"] = _case.IsDaily ? "daily_image" : "story_image" });
         }
 
         private void Reopen()
@@ -120,7 +172,7 @@ namespace Fogbound.Runtime
 
         public override bool OnBack()
         {
-            Router.PopTo<CaseSelectScreen>();
+            Leave();
             return true;
         }
     }

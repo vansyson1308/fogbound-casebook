@@ -23,6 +23,18 @@ namespace Fogbound.Core
         public IReadOnlyList<string> InkwellsFound { get; init; } = Array.Empty<string>();
         public SettingsData Settings { get; init; } = new SettingsData();
 
+        // M3 additions (absent in older saves → defaults).
+        /// <summary>Décor items bought (ids); placed items live in <see cref="Decor"/> (slot → item).</summary>
+        public IReadOnlyList<string> DecorOwned { get; init; } = Array.Empty<string>();
+        /// <summary>Slot of the most recently placed item — Inkwell sits there.</summary>
+        public string? LastPlacedSlot { get; init; }
+        /// <summary>Free-text questions asked over all cases (achievement counter).</summary>
+        public int FreeQuestions { get; init; }
+        public IReadOnlyList<string> Achievements { get; init; } = Array.Empty<string>();
+        /// <summary>"caseId:variant" keys already paid XP/Shillings (replays and reopens pay nothing).</summary>
+        public IReadOnlyList<string> Rewarded { get; init; } = Array.Empty<string>();
+        public NotifyPrefs Notify { get; init; } = new NotifyPrefs();
+
         public static SaveData New() => new SaveData();
     }
 
@@ -60,6 +72,15 @@ namespace Fogbound.Core
         public IReadOnlyList<string> TutorialShown { get; init; } = Array.Empty<string>();
     }
 
+    /// <summary>Local notification opt-in (offered after the first daily solve).</summary>
+    public sealed record NotifyPrefs
+    {
+        public bool Asked { get; init; }
+        public bool Enabled { get; init; }
+        /// <summary>Local hour for "The Morning Edition is out".</summary>
+        public int Hour { get; init; } = 8;
+    }
+
     public sealed record DailyProgress
     {
         public string? LastDate { get; init; }
@@ -71,6 +92,21 @@ namespace Fogbound.Core
     {
         public int Score { get; init; }
         public int Q { get; init; }
+
+        // M3 additions (absent in older saves → defaults).
+        public bool Solved { get; init; }
+        public int Hints { get; init; }
+        public int Seconds { get; init; }
+        public string MiniId { get; init; } = "";
+        public string Variant { get; init; } = "";
+        public int Number { get; init; }
+        public int Clues { get; init; }
+        public int CluesTotal { get; init; }
+        public int Deductions { get; init; }
+        public int DeductionsTotal { get; init; }
+
+        /// <summary>Hints mark a result as assisted on the leaderboard.</summary>
+        [JsonIgnore] public bool Assisted => Hints > 0;
     }
 
     public static class TextSizes
