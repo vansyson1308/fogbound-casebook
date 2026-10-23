@@ -56,6 +56,11 @@ Optional festive variants of the recurring cast for the case intro and outro: `c
 
 Also wanted: Christmas pudding and goose props, if the board or store art needs them (`ev_c05_goose`, `ev_c05_pudding_whole`). These are pack-thumbnail candidates and are not referenced by the JSON.
 
+
+### B9 concrete ids (authoritative for `tools/land_art.py`; supersedes the evidence table above)
+Scenes: `scene_c05_study_xmas` (stand-in `scene_hub_study`), `scene_c05_kitchen` (stand-in `scene_c01_workshop`). Portraits: `char_c05_crumb`←`char_c01_pymm`, `char_c05_mallow`←`char_c02_ashby`, `char_c05_honora`←`char_c03_clara`, `char_c05_kit`←`char_c03_prentice`. Engraving: `portrait_c05_crabtree`.
+Evidence (fact → icon): `f_plate` → iconByVariant A `ev_c05_pudding_plate_dry`, B/C `ev_c05_pudding_plate_moist` · `f_cup` → A/C `ev_c05_wassail_cup`, B `ev_c05_wassail_cup_syrup` · `f_glass` → A/B `ev_c05_powder_glass`, C `ev_c05_powder_glass_rinsed` · `f_coat` → `ev_c05_coat_pocket` · `f_carols` → A/C `ev_c05_carol_sheet`, B `ev_c05_carol_sheet_ring` · `f_scuttle` → A `ev_c05_spice_twist`, B `ev_c05_cork`, C `ev_c05_chemist_paper` · `f_manuscript` → `ev_c05_manuscript` · `f_tin` → A `ev_c05_emetic_tin_open`, B/C `ev_c05_emetic_tin` · `f_board` → A `ev_c05_pudding_board_crumbs`, B/C `ev_c05_pudding_board_clean` · `f_grate` → A `ev_c05_burnt_paper_letter`, B `ev_c05_burnt_paper_audit`, C `ev_c05_burnt_paper_will` · `f_basket` → `ev_c05_food_basket` · `f_tally` → `ev_c05_goose_tally`. (Fact ids are the ones in `s01_christmas.json`; if a name differs, match by meaning and fix the mapping here.)
+
 ### Audio (stand-ins)
 
 The study uses `amb_club_fire` and the kitchen uses `amb_workshop_tick`. Wanted: `amb_xmas_carols` (fire crackle with distant carollers) and `amb_kitchen_range` (range tick, kettle, ticking chronometer).

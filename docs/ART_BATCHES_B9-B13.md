@@ -1,4 +1,4 @@
-# Codex batches B9–B12 — Christmas case + Pack 1 "The Lamplighter"
+# Codex batches B9–B13 — Christmas case + Pack 1 "The Lamplighter"
 
 Run in the same Codex session/repo as B1–B8. Use the **Master task prompt**, **STYLE BLOCK** and **AVOID BLOCK** from `source-prompts.md` (sections 1–3) and the per-group specs there. Every image prompt = STYLE BLOCK + prompt below + AVOID BLOCK. Save masters as `art_masters/<group>/<id>.png`, run `tools/process_assets.py --batch <batch>`, build the contact sheet, print the id/size/KB table.
 
@@ -9,54 +9,60 @@ Source of truth for every row (hotspot notes, stand-ins, story context): `fogbou
 
 ---
 
-## B9 — Christmas case "A Christmas Poisoning" (seasonal pack, live by 20 Dec) (`s01_christmas`)
+## B9 — Christmas case "A Christmas Poisoning" (`s01_christmas`, seasonal pack, art needed by 20 Nov)
 
-### scenes (2 images)
+Same session/repo as B1–B8. Paste the Master task prompt once, then every image = **STYLE BLOCK + prompt below + AVOID BLOCK** (`source-prompts.md` §1–3). Save masters to `art_masters/<group>/<id>.png`, run `tools/process_assets.py --batch B9`, build `contact_sheets/B9.png`, print the id | size | KB | pass/fail table. 36 images.
 
-Size 1536×1024, opaque, no people, no cat (Inkwell is an overlay). Same framing rules as `scene_c01_shop`.
+### scenes — group `scenes`, 1536×1024, opaque, no people, no cat (2)
 
 | id | Prompt |
 |---|---|
-| `scene_c05_study_xmas` | The hub study, dressed for Christmas Eve: holly and ivy on the shelves, a paper chain across the case board, candles. **Must paint:** Mrs Pell's wassail bowl and blue-and-white cups on the desk; a pudding plate (holly sprig, sixpence) in front of the typewriter; a tumbler by the mantel clock; Crabtree's coat over the green wing chair; a carol sheet on the window seat by the fern; a coal scuttle; a lady's writing case on the side table. Carollers' lanterns in the frosty street outside. |
-| `scene_c05_kitchen` | No. 11's kitchen: a black range with a copper pudding pan, a dresser shelf with a labelled tin (TARTAR EMETIC), a scrubbed pudding board and knife on the table, a small grate with charred paper, a basket of brown-paper parcels, chalk tallies on the inside of the back door, a chronometer under a glass dome on a side bench, a grey shawl over a chair. Back door open on a snowy yard. Window looking onto the lane. |
+| `scene_c05_study_xmas` | The same consulting detective's study as `scene_hub_study` (desk, green wing chair, fireplace, bookshelves, tall window) dressed for Christmas Eve 1890: holly and ivy along the shelves, a paper chain across the cork case-board, candles lit. Must be visible: a wassail bowl with blue-and-white china cups on the desk; a plate with a slice of dark Christmas pudding, a holly sprig and a silver sixpence in front of the typewriter; a small tumbler beside the mantel clock; a black frock coat thrown over the green wing chair; a printed carol sheet on the window seat next to the fern; a brass coal scuttle by the hearth; a lady's leather writing case on the side table. Through the window, carol-singers' lanterns glowing in a frosty gaslit street. Warm candle and firelight, cold blue night outside. |
+| `scene_c05_kitchen` | A Victorian town-house kitchen (No. 11) on Christmas Eve, wide eye-level panorama: a black cast-iron range with a copper pudding pan steaming; a dresser whose shelf holds a japanned tin with a short hand-lettered label; a scrubbed wooden pudding board and knife on the table; a small grate with charred curling paper; a wicker basket of brown-paper parcels; chalk tally marks on the inside of the back door; a marine chronometer under a glass dome on a side bench; a grey wool shawl over a chair. The back door stands open on a snowy yard; a window looks onto a lamplit lane. Lamplight and range-glow, snow-light from the door. |
 
-### chars (16 images)
+### chars — group `chars`, generate `_neutral` 1024×1536 transparent (processed 768×1152), then `_nervous`, `_angry`, `_broken` by IMAGE EDIT of the neutral per §6 (16)
 
-Generate `_neutral` at 1024×1536 transparent (processed to 768×1152), then `_nervous`, `_angry`, `_broken` by IMAGE EDIT of the neutral PNG per section 6 of the prompt file. Standard portrait framing, ~8% headroom.
-
-| id (×4 expressions) | Prompt for `_neutral` | Nervous / broken edit notes |
+| id (×4) | Prompt for `_neutral` | `_nervous` / `_broken` edit notes |
 |---|---|---|
-| `char_c05_crumb` | Mrs Hepzibah Crumb, 60, Crabtree's cook-housekeeper. Stout, rosy, floury forearms. Mob cap with a holly sprig, a big apron over dark wool, a wooden spoon. *Broken*: apron to her eyes. |  |
-| `char_c05_mallow` | Mr Cyprian Mallow, 45, choirmaster of St Ursula's. Lean and theatrical. Long muffler, an overcoat over his cassock-black suit, a rolled carol sheet held like a baton, a carol-singer's lantern. *Broken*: muffler loosened, hand over his eyes. |  |
-| `char_c05_honora` | Mrs Honora Lisle, 40, Crabtree's widowed niece. Elegant half-mourning (grey and black), jet earrings, a pencil behind one ear she has forgotten about, a reticule. *Broken*: very still, wedding ring half off. |  |
-| `char_c05_kit` | Kit Pennick, 17, poulterer's lad from Leadenhall Market. Striped butcher's apron under a too-big jacket, flat cap, a feather on his sleeve, carol sheet in a mittened hand, red nose and ears. *Broken*: cap crushed in both hands. |  |
+| `char_c05_crumb` | Mrs Hepzibah Crumb, 60, a cook-housekeeper. Stout and rosy with floury forearms, a white mob cap with a sprig of holly tucked in, a big linen apron over dark wool, holding a wooden spoon. Warm, motherly, a little flustered. Standard three-quarter portrait framing. | Nervous: spoon clutched to her chest, eyes to the side. Broken: apron lifted to her eyes. |
+| `char_c05_mallow` | Mr Cyprian Mallow, 45, choirmaster of a parish church. Lean and theatrical, long dark hair swept back, a long striped muffler, an overcoat over a cassock-black suit, a rolled carol sheet held like a conductor's baton in one hand and a small carol-singer's lantern in the other. | Nervous: muffler pulled up, baton tapping his palm. Broken: muffler loosened, one hand over his eyes. |
+| `char_c05_honora` | Mrs Honora Lisle, 40, a widowed niece in elegant half-mourning: grey silk with black trim, jet earrings, dark hair pinned up with a pencil forgotten behind one ear, a small beaded reticule at her wrist. Composed, intelligent, watchful. | Nervous: fingers tightening on the reticule. Broken: very still, turning her wedding ring half off her finger. |
+| `char_c05_kit` | Kit Pennick, 17, a poulterer's lad from a London market: striped butcher's apron under a too-big tweed jacket, flat cap, a goose feather caught on his sleeve, a carol sheet in a mittened hand, red nose and ears from the cold. Eager, honest, out of his depth. | Nervous: cap pulled off and turned in his hands. Broken: cap crushed in both fists, head down. |
 
-### engravings (1 images)
-
-Newspaper engraving style like `portrait_c01_edwin`: 1024×1024, opaque cream paper, cross-hatched ink.
+### engravings — group `engravings`, 1024×1024, opaque cream paper, cross-hatched newspaper engraving like `portrait_c01_edwin` (1)
 
 | id | Prompt |
 |---|---|
-| `portrait_c05_crabtree` | Mr Aldous Crabtree, 72. Thin, sharp-nosed, mutton-chop whiskers, a jeweller's loupe on a ribbon, a nightcap. Newspaper engraving. |
+| `portrait_c05_crabtree` | Head-and-shoulders newspaper engraving of Mr Aldous Crabtree, 72, a retired jeweller: thin face, sharp nose, white mutton-chop whiskers, a jeweller's loupe hanging on a ribbon, a tasselled nightcap. Fine cross-hatching on cream newsprint, oval vignette, no caption. |
 
-### evidence (12 images)
-
-1024×1024 transparent, single object, 3/4 view from slightly above, light from upper-left, fills ~70%, no legible text. Pipeline exports 512 + 256.
+### evidence — group `evidence`, 1024×1024 transparent, single object, 3/4 view from slightly above, light from upper-left, fills ~70% (17)
 
 | id | Prompt |
 |---|---|
-| `ev_c05_pudding_plate` | Plate with a dark Christmas-pudding slice, a holly sprig, a silver sixpence. The variant art needs the slice's cut sides **dry and crusted** in A and **moist** in B/C. Use `iconByVariant`, or one icon if the art can stay neutral. |
-| `ev_c05_wassail_cup` | Blue-and-white china cup with roasted-apple wassail dregs. A B-variant icon should show a dark red-brown syrup under the dregs. |
-| `ev_c05_powder_glass` | Small tumbler with a chalky white ring (A/B). For C: the same tumbler rinsed and wet, droplets. |
-| `ev_c05_coat_pocket` | Black frock coat breast pocket with folded papers peeking out. |
-| `ev_c05_carol_sheet` | Printed carol sheet, 'God Rest You Merry, Gentlemen', with pencilled tempo marks. B variant: a sticky red-brown cup ring. |
-| `ev_c05_scuttle_find` | Per variant (`iconByVariant`): A a twist of brown spice paper with white grains; B a cork stamped VIN. ANTIM.; C a folded chemist's paper, TARTAR EMETIC — POISON — Pellow & Son, Strand. Suggested ids `ev_c05_spice_twist`, `ev_c05_cork`, `ev_c05_chemist_paper`. |
-| `ev_c05_manuscript` | Writing case open on a handwritten manuscript titled 'The Plum-Pudding Poisoner, by A Lady'. |
-| `ev_c05_emetic_tin` | Japanned tin, hand-lettered TARTAR EMETIC. A: open and scraped empty, with a spoon. B/C: lid on, dusty. |
-| `ev_c05_pudding_board` | Wooden board and knife. A: crumbs and a wedge-shaped print. B/C: scrubbed clean, pudding cloth. |
-| `ev_c05_burnt_paper` | Optional: three variant scraps (a Bath lodging letter, an organ fund audit page, a draft will) so `iconByVariant` can tell them apart. |
-| `ev_c05_food_basket` | Wicker basket of brown-paper parcels labelled with children's names, a sugar mouse on top. |
-| `ev_c05_goose_tally` | Chalk tally on a door plank: "Goose 14 lb / 10 lb 2 oz!! Tell master?" |
+| `ev_c05_pudding_plate_dry` | A china plate with one slice of dark Christmas pudding whose cut faces are dry and crusted, a sprig of holly and a silver sixpence beside it. |
+| `ev_c05_pudding_plate_moist` | A china plate with one slice of dark Christmas pudding, cut faces moist and glistening with suet, a sprig of holly and a silver sixpence beside it. |
+| `ev_c05_wassail_cup` | A blue-and-white willow-pattern china cup with the dregs of roasted-apple wassail: a few apple pieces and spice in a little cloudy liquid. |
+| `ev_c05_wassail_cup_syrup` | The same blue-and-white china cup, its dregs sitting over a layer of dark red-brown syrup clinging to the bottom. |
+| `ev_c05_powder_glass` | A small plain tumbler, empty, with a chalky white ring of dried residue inside near the bottom. |
+| `ev_c05_powder_glass_rinsed` | A small plain tumbler freshly rinsed and still wet, water droplets on the glass, perfectly clean inside. |
+| `ev_c05_coat_pocket` | The breast pocket of a black frock coat, close-up, with three folded papers peeking out of it. |
+| `ev_c05_carol_sheet` | A printed Victorian carol sheet with a decorative title line and musical staves, pencilled tempo marks in the margins, no legible words. |
+| `ev_c05_carol_sheet_ring` | The same printed carol sheet with a sticky dark red-brown ring where a cup stood on it. |
+| `ev_c05_spice_twist` | A twist of brown paper, opened, holding a pinch of coarse white grains, a few spilled beside it. |
+| `ev_c05_cork` | A small bottle cork with a short stamped mark burnt into its top, lying on its side. |
+| `ev_c05_chemist_paper` | A folded chemist's paper packet with a printed red "POISON" band and a small shop label, no other legible text. |
+| `ev_c05_manuscript` | A leather writing case open on a thick handwritten manuscript, the title page in a lady's hand, text illegible, a steel-nib pen laid across it. |
+| `ev_c05_emetic_tin` | A small black japanned tin with a hand-lettered paper label, lid on, dusty. |
+| `ev_c05_emetic_tin_open` | The same black japanned tin open and scraped empty, a small spoon lying in it, a dusting of white powder on the rim. |
+| `ev_c05_pudding_board_crumbs` | A scrubbed wooden board with a kitchen knife, dark pudding crumbs and a wedge-shaped damp print where a slice was cut. |
+| `ev_c05_pudding_board_clean` | A scrubbed wooden board with a kitchen knife, perfectly clean, a folded white pudding cloth beside it. |
+| `ev_c05_burnt_paper_letter` | A half-burnt scrap of a handwritten letter with charred curling edges, a faint lodging-house crest at the top, words illegible. |
+| `ev_c05_burnt_paper_audit` | A half-burnt scrap of a ruled account page with columns of figures, charred curling edges, figures illegible. |
+| `ev_c05_burnt_paper_will` | A half-burnt scrap of a legal document with a red wax seal fragment and a signature line, charred curling edges, text illegible. |
+| `ev_c05_food_basket` | A wicker basket of brown-paper parcels tied with string, small name tags on each (no legible words), a pink sugar mouse on top. |
+| `ev_c05_goose_tally` | A section of a plank door with chalk tally marks and two scrawled chalk weights, letters not legible. |
+
+Upload the processed WebP files to `fogbound-unity/UnityProject/Assets/_Fogbound/Art/` only after converting: `python fogbound-unity/tools/convert_assets.py --src assets --skip-sm`, then tell Claude Code: "B9 landed — run tools/land_art.py".
 
 
 ---
