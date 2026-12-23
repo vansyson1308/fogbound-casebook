@@ -201,6 +201,14 @@ namespace Fogbound.EditorTools
             var steam = PlayerSettings.GetScriptingDefineSymbols(named).Split(';').Where(d => d.StartsWith(SteamDefine, StringComparison.Ordinal)).ToArray();
             if (steam.Length > 0) problems.Add($"desktop define(s) on {target}: {string.Join(", ", steam)}");
 
+            var stale = UnsyncedContent(EditorPaths.RepoRoot);
+            if (stale.Count > 0)
+            {
+                var text = $"content/ and the game differ in {stale.Count} file(s), run `python tools/sync_content.py`: {string.Join(", ", stale.Take(5))}";
+                if (strict) problems.Add(text);
+                else Debug.LogWarning("[build] " + text);
+            }
+
             if (strict)
             {
                 var dev = AssetDatabase.LoadAssetAtPath<DevConfig>(EditorPaths.ConfigRoot + "/DevConfig.asset");
@@ -228,6 +236,44 @@ namespace Fogbound.EditorTools
 
             if (problems.Count > 0) Fail($"{flavor} {target} build refused:\n- " + string.Join("\n- ", problems));
             return plan;
+        }
+
+        /// <summary>
+        /// Files of content/ whose copy in the project is missing or different: the build would hold other cases than its
+        /// contentHash says. The full comparison (both directions, indexes) is content.synced in tools/release_check.py.
+        /// </summary>
+        public static List<string> UnsyncedContent(string repoRoot)
+        {
+            var content = Path.Combine(repoRoot, "content");
+            var assets = Path.Combine(repoRoot, "UnityProject", "Assets");
+            var streaming = Path.Combine(assets, "StreamingAssets");
+            var packs = Path.Combine(assets, "_Fogbound", "Content", "Packs");
+            var stale = new List<string>();
+
+            void Compare(string folder, string pattern, Func<string, string> copyOf)
+            {
+                var root = Path.Combine(content, folder);
+                if (!Directory.Exists(root)) return;
+                foreach (var file in Directory.GetFiles(root, pattern, SearchOption.AllDirectories))
+                {
+                    var name = file.Substring(root.Length + 1);
+                    var copy = copyOf(name);
+                    if (Path.GetFileName(file).StartsWith(".", StringComparison.Ordinal)) continue;
+                    if (copy == null || !File.Exists(copy) || !WithoutCarriageReturns(File.ReadAllBytes(file)).SequenceEqual(WithoutCarriageReturns(File.ReadAllBytes(copy))))
+                        stale.Add(folder + "/" + name.Replace('\\', '/'));
+                }
+            }
+
+            // A free case lives in StreamingAssets, a paid one in the folder of its pack.
+            Compare("cases", "*.json", name =>
+            {
+                var free = Path.Combine(streaming, "cases", name);
+                return File.Exists(free) || !Directory.Exists(packs) ? free : Directory.GetFiles(packs, name, SearchOption.AllDirectories).FirstOrDefault();
+            });
+            Compare("minis", "*.json", name => Path.Combine(streaming, "minis", name));
+            Compare("strings", "*.json", name => Path.Combine(assets, "_Fogbound", "Localization", "Source", name));
+            Compare("prompts", "*", name => Path.Combine(streaming, "prompts", name));
+            return stale;
         }
 
         /// <summary>
@@ -408,10 +454,13 @@ namespace Fogbound.EditorTools
             return problems;
         }
 
+        /// <summary>A number after a word (dev2) changes nothing.</summary>
+        private static readonly char[] Digits = "0123456789".ToCharArray();
+
         private static readonly string[] DevLabels =
         {
             "dev", "develop", "development", "staging", "stage", "test", "testing", "qa", "local", "localhost", "sandbox", "preview", "ngrok",
-            "trycloudflare", "invalid", "example",
+            "trycloudflare", "invalid", "example", "stg", "uat", "nip", "sslip", "loca",
         };
 
         private static void AddUrlProblem(List<string> problems, string name, string url, bool dev)
@@ -445,7 +494,7 @@ namespace Fogbound.EditorTools
             var name = host.EndsWith(workers, StringComparison.Ordinal) ? host.Substring(0, host.Length - workers.Length) : host.Substring(0, dot);
             var labels = name.Split('.', '-').ToList();
             if (tld != "dev") labels.Add(tld);
-            var bad = labels.Where(l => DevLabels.Contains(l)).Distinct().ToArray();
+            var bad = labels.Where(l => DevLabels.Contains(l.TrimEnd(Digits))).Distinct().ToArray();
             return bad.Length > 0 ? $"development host ({string.Join(", ", bad)})" : "";
         }
 

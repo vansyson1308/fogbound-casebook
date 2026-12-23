@@ -54,6 +54,20 @@ test("apple: strangers, other apps, tests and junk cost no store call", async ()
   assert.equal(s.calls.length, 0);
 });
 
+test("apple: anyone can send a notice, so it is followed only so often and leaves nothing behind when nothing changed", async () => {
+  addApple({ transactionId: "1" });
+  const h = harness(s);
+  await verify(h.c, appleBody("1"));
+  const body = await s.appleNotification({ transactionId: "1" }, { uuid: "u-2" });
+  assert.equal(await notifyApple(h.c, body), "owned");
+  assert.equal(await notifyApple(h.c, body), "owned", "not remembered: a refund that follows is still seen");
+  s.calls.length = 0;
+  h.c.mayFollowHint = async () => false;
+  assert.equal(await notifyApple(h.c, body), "retry");
+  assert.equal(s.calls.length, 0);
+  assert.ok(Number(h.rows()[0].next_check_at) <= h.c.now(), "the sweep looks at it instead");
+});
+
 test("a notice during an outage is answered retry, not remembered, and picked up by the sweep", async () => {
   addApple({ transactionId: "1" });
   const h = harness(s);

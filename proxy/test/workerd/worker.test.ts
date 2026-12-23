@@ -76,7 +76,7 @@ test("workerd: apple purchase, refund notice, revoked; an outage is 503 with Ret
 
   s.fault = { "apple.production": 503 };
   const down = await dev.call(`${COMMERCE}/verify`, appleBody("1"), { "cf-connecting-ip": "198.51.100.2" });
-  assert.deepEqual([down.status, down.body.state, down.body.reason, down.headers.get("retry-after")], [503, "retry", "store_unavailable", "30"]);
+  assert.deepEqual([down.status, down.body.state, down.body.reason, down.headers.get("retry-after")], [503, "retry", "store_unavailable", "3"]);
 });
 
 test("workerd: google push needs a genuine OIDC token; the cron sweep runs", async () => {
@@ -114,6 +114,24 @@ test("workerd: one address is limited to its quota with 429, others are not", as
   assert.deepEqual([refused.body.state, refused.body.reason], ["retry", "rate_limited"]);
   assert.ok(Number(refused.headers.get("retry-after")) > 0);
   assert.equal((await from("203.0.113.10")).status, 200);
+});
+
+test("workerd: junk from many addresses does not use up everyone's quota; reports are limited", async () => {
+  const small = await start("dev", { ...s.secrets, ...stores.vars, COMMERCE_GLOBAL_10_MIN: "2" });
+  try {
+    const from = (i: number, body: unknown) => small.call(`${COMMERCE}/verify`, body, { "cf-connecting-ip": `198.51.100.${i}` });
+    for (let i = 0; i < 5; i++) assert.equal((await from(i, { junk: 1 })).status, 200);
+    s.apple.production.set("88", { transactionId: "88" });
+    assert.equal((await from(10, appleBody("88"))).body.state, "owned");
+    assert.equal((await from(11, appleBody("88"))).body.state, "owned");
+    assert.deepEqual([(await from(12, appleBody("88"))).status, (await from(13, { junk: 1 })).status], [429, 200]);
+  } finally {
+    await small.worker.dispose();
+  }
+  const player = { ...(await session(await s.unityToken({ sub: "flooder" }))), "cf-connecting-ip": "198.51.100.40" };
+  const reports = await Promise.all(Array.from({ length: 65 }, () => dev.call("/v1/report", { reason: "x", reply: "y" }, player)));
+  assert.equal(reports.filter((r) => r.status === 200).length, 60);
+  assert.equal(reports.filter((r) => r.status === 429).length, 5);
 });
 
 test("workerd: concurrent turns cannot pass the daily budget; commerce does not touch it", async () => {

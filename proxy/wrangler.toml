@@ -167,7 +167,8 @@ ENV = "production"
 # Commerce
 APPLE_BUNDLE_ID = "com.vansyson.fogbound"
 GOOGLE_PACKAGE = "com.vansyson.fogbound"
-# "true" because App Review and TestFlight buy in Apple's sandbox. Sandbox accounts exist only where the owner makes them.
+# "true" because App Review and TestFlight buy in Apple's sandbox. Every TestFlight tester can
+# therefore own the pack for free, for good: see "Sandbox purchases in production" in docs/release/COMMERCE_SERVER.md.
 ALLOW_SANDBOX = "true"
 # OWNER DECISION before the first App Review: see "First release" in docs/release/COMMERCE_SERVER.md.
 APPLE_UNRELEASED_APP = "false"

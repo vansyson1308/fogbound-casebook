@@ -34,8 +34,8 @@ export async function turn(req: Request, env: Env, ctx: ExecutionContext, player
   if (!(await within(env, `turn:${player}`))) return json(fallbackReply(a, "rate"), 429);
 
   // Cache first: a stored reply costs nothing, so it is served even when the day's budget is gone.
-  const { line, mask } = cacheMaterial(a);
-  const key = `turn:${a.caseId}:${a.variant}:${a.suspectId}:${a.lang}:${await hmac(env.SESSION_SECRET!, `${mask}|${line}`)}`;
+  const { line, mask, system: instructions } = cacheMaterial(a);
+  const key = `turn:${a.caseId}:${a.variant}:${a.suspectId}:${a.lang}:${await hmac(env.SESSION_SECRET!, JSON.stringify([mask, line, instructions]))}`;
   const cached = await env.KV.get(key);
   if (cached) return json({ ...(JSON.parse(cached) as SuspectReply), source: "cache" });
 

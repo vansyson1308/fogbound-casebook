@@ -62,6 +62,8 @@ test("addresses are limited per IPv4 or per IPv6 /64", () => {
   assert.equal(ipBucket("2001:0db8:0:1:aaaa::1"), ipBucket("2001:db8:0:1:bbbb:cccc:dddd:eeee"));
   assert.notEqual(ipBucket("2001:db8:0:1::1"), ipBucket("2001:db8:0:2::1"));
   assert.equal(ipBucket("2001:db8::1"), "2001:db8:0:0");
+  assert.equal(ipBucket("2001:db8:7:1::1", 3), ipBucket("2001:db8:7:ffff::9", 3));
+  assert.equal(ipBucket("203.0.113.7", 3), "203.0.113.7");
   assert.equal(ipBucket(null), "none");
 });
 

@@ -3,6 +3,8 @@
  * record of (a later verify asks the store anyway), and asks the store about the rest. The store's current answer
  * decides, so delivery order does not matter. An event is remembered only after it was handled, so a failed one is
  * answered 503 and redelivered: Apple V2 retries at 1, 12, 24, 48 and 72 hours, Pub/Sub until its retention ends.
+ * Google's are authenticated. Apple's are not (the signature chain is not checked), so a forged one can at most cause a
+ * few store questions a minute about a purchase whose transaction id the sender knows, and leaves nothing in the ledger.
  */
 import { createRemoteJWKSet, customFetch, decodeJwt, errors, jwtVerify, type JWTVerifyGetKey } from "jose";
 import { filled, origins } from "../env.ts";
@@ -23,13 +25,17 @@ async function handle(c: Commerce, store: StoreName, environment: Environment, i
   if (!row) return "ignored";
   const event = await hmac(c.env.ENTITLEMENT_SECRET!, `event|${store}|${eventId}`);
   if (await shard.hasEvent(event)) return "duplicate";
+  if (store === "apple" && !(await c.mayFollowHint(id))) {
+    await shard.checkAt(id, c.now());
+    return "retry";
+  }
   const state = await recheck(c, row, { checkVoided, hinted: true });
   if (state === "retry") {
     // Do not depend on redelivery alone: the sweep picks it up too.
     await shard.checkAt(id, c.now());
     return "retry";
   }
-  await shard.addEvent(event, c.now());
+  if (store === "google" || state !== row.state) await shard.addEvent(event, c.now());
   return state;
 }
 

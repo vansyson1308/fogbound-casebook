@@ -32,7 +32,7 @@ import { ledgerConfigured } from "./commerce/identity.ts";
 import { notifyApple, notifyGoogle, notifyResponse, type NotifyOutcome } from "./commerce/notify.ts";
 import { MAX_BODY_BYTES } from "./commerce/receipt.ts";
 import { reconcile } from "./commerce/reconcile.ts";
-import { retryResponse, status, verify, type Commerce, type LedgerPort } from "./commerce/service.ts";
+import { retryResponse, status, verify, wellFormedStatus, wellFormedVerify, type Commerce, type LedgerPort } from "./commerce/service.ts";
 import type { VerifyResponse } from "./commerce/types.ts";
 import { isOn, num, type Env } from "./env.ts";
 import { bearer, hmac, ipBucket, json, parseJson, readCapped, sameSecret } from "./http.ts";
@@ -46,20 +46,37 @@ const TEN_MINUTES = 600_000;
 /** Notification bodies are small; Apple's nested signatures fit well inside this. */
 const NOTIFY_MAX_BYTES = 256 * 1024;
 
+/** Anyone can send an Apple notice, so a purchase is only looked up this often because of one. */
+const HINTS_PER_MINUTE = 3;
+
 const commerce = (env: Env): Commerce => ({
   env,
   fetch: (input, init) => fetch(input, init),
   now: () => Date.now(),
   shard: (name) => env.LEDGER.get(env.LEDGER.idFromName(`shard:${name}`)) as unknown as LedgerPort,
+  mayFollowHint: async (id) => (await env.RATE.get(env.RATE.idFromName(`hint:${id}`)).count(HINTS_PER_MINUTE, 60_000)).ok,
 });
 
-/** Counts one request against an address and a global key. The address is only ever used as a daily-salted hash. */
-async function limited(req: Request, env: Env, scope: string, secret: string, perIp: number, global: number): Promise<Hit> {
+/** One IPv6 customer often holds a whole /48, which is 65,536 of the networks counted first. */
+const NETWORK_FACTOR = 10;
+
+/** Counts one request against its address. The address is only ever used as a daily-salted hash. */
+async function limitedByAddress(req: Request, env: Env, scope: string, secret: string, perIp: number): Promise<Hit> {
   const day = new Date().toISOString().slice(0, 10);
-  const ip = await hmac(secret, `ip|${day}|${ipBucket(req.headers.get("cf-connecting-ip"))}`);
-  const mine = await env.RATE.get(env.RATE.idFromName(`${scope}:ip:${ip}`)).count(perIp, TEN_MINUTES);
-  if (!mine.ok) return mine;
-  return env.RATE.get(env.RATE.idFromName(`${scope}:global`)).count(global, TEN_MINUTES);
+  const address = req.headers.get("cf-connecting-ip");
+  const count = async (kind: string, bucket: string, limit: number): Promise<Hit> =>
+    env.RATE.get(env.RATE.idFromName(`${scope}:${kind}:${await hmac(secret, `${kind}|${day}|${bucket}`)}`)).count(limit, TEN_MINUTES);
+  const mine = await count("ip", ipBucket(address), perIp);
+  return mine.ok && address?.includes(":") ? count("net", ipBucket(address, 3), perIp * NETWORK_FACTOR) : mine;
+}
+
+/** Counts one request against everyone's total. Only for requests that would cost something: junk must not use it up. */
+const limitedGlobally = async (env: Env, scope: string, limit: number): Promise<Hit> =>
+  env.RATE.get(env.RATE.idFromName(`${scope}:global`)).count(limit, TEN_MINUTES);
+
+async function limited(req: Request, env: Env, scope: string, secret: string, perIp: number, global: number): Promise<Hit> {
+  const mine = await limitedByAddress(req, env, scope, secret, perIp);
+  return mine.ok ? limitedGlobally(env, scope, global) : mine;
 }
 
 const retryHttp = (body: VerifyResponse): Response =>
@@ -78,11 +95,17 @@ async function commerceRoute(req: Request, env: Env, path: string): Promise<Resp
   }
   const perIp = num(env.COMMERCE_PER_IP_10_MIN, 60);
   // Apple sends every notification from a few addresses, and one for a purchase we do not know costs no store call.
-  const hit = await limited(req, env, path === "notify/apple" ? "notify" : "commerce", env.ENTITLEMENT_SECRET!, path === "notify/apple" ? perIp * 50 : perIp, num(env.COMMERCE_GLOBAL_10_MIN, 6000));
-  if (!hit.ok) return retryHttp(retryResponse("", "rate_limited", hit.retryAfterSec));
+  const scope = path === "notify/apple" ? "notify" : "commerce";
+  const slowDown = (hit: Hit): Response => retryHttp(retryResponse("", "rate_limited", hit.retryAfterSec));
+  const mine = await limitedByAddress(req, env, scope, env.ENTITLEMENT_SECRET!, path === "notify/apple" ? perIp * 50 : perIp);
+  if (!mine.ok) return slowDown(mine);
+  const body = parseJson(await readCapped(req, path === "notify/apple" ? NOTIFY_MAX_BYTES : MAX_BODY_BYTES));
+  if (path === "notify/apple" ? typeof body?.signedPayload === "string" : path === "status" ? wellFormedStatus(body) : wellFormedVerify(env, body)) {
+    const all = await limitedGlobally(env, scope, num(env.COMMERCE_GLOBAL_10_MIN, 6000));
+    if (!all.ok) return slowDown(all);
+  }
 
-  if (path === "notify/apple") return notified("apple", await notifyApple(c, parseJson(await readCapped(req, NOTIFY_MAX_BYTES))));
-  const body = parseJson(await readCapped(req, MAX_BODY_BYTES));
+  if (path === "notify/apple") return notified("apple", await notifyApple(c, body));
   if (path === "status") {
     const r = await status(c, body);
     if (!r) return json({ error: "bad_request" }, 400);
@@ -130,6 +153,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
   if (!player) return json({ error: "unauthorized" }, 401);
 
   if (path === "/v1/report") {
+    const hit = await limited(req, env, "report", env.SESSION_SECRET!, 60, 3000);
+    if (!hit.ok) return json({ error: "rate" }, 429, { "retry-after": String(hit.retryAfterSec) });
     const body = parseJson(await readCapped(req, 16 * 1024)) ?? {};
     await putReport(env.KV, player, now, {
       sessionId: String(body.sessionId ?? "").slice(0, 64),

@@ -197,6 +197,8 @@ def xcode(root: Path, at: Path) -> Path:
     (raw / "build_profile.json").write_bytes(profile(root))
     (raw / "aa/settings.json").write_text("{}")
     (raw / "aa/iOS/pack_pack1_assets_all_0123.bundle").write_text("x")
+    (at.parent / "build_info.json").write_text(json.dumps({
+        "artifactSha256": rc.tree_hash(at, False), "dirty": False, "toolchain": {"unity": UNITY}, "symbols": [], "features": []}))
     return at
 
 
@@ -270,6 +272,7 @@ new StoreProduct("hints_10", ProductKind.Hints, true, Amount: 10),
         "proxy/wrangler.toml": f'[vars]\nENV = "dev"\n[env.production.vars]\nENV = "production"\nAPPLE_BUNDLE_ID = "{rc.BUNDLE_ID}"\n',
         "docs/store/listing.md": "> never write \"written by hand\"\n\n* one full cases\n* 1 daily mini-mysteries\n* Pack: `pack1_lamplighter`\n",
         "docs/release/evidence/log.txt": "proof",
+        rc.ASSETS + "/_Fogbound/Art/Scenes/scene_c01_shop.png": "png", rc.ASSETS + "/_Fogbound/Art/Scenes/scene_c04_court.png": "png",
         rc.MANIFEST_PATH: {"schema": 1, "evidence": {s.key: evidence(s, today) for s in rc.SPECS}},
         ".gitignore": "UnityProject/Builds/\n",
     }

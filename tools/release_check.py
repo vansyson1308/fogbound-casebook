@@ -141,7 +141,8 @@ def evaluate(ctx: Ctx, id: str, title: str, platform: str, scope: str, fix: str,
 
 PLACEHOLDER = re.compile(r"REPLACE_WITH|CHANGE_?ME|YOUR[-_]|\bTODO\b|\bTBD\b|<[^>]*>|example\.(com|org|net)|\bplaceholder\b", re.I)
 DEV_LABELS = {"dev", "develop", "development", "staging", "stage", "test", "testing", "qa", "local", "localhost",
-              "sandbox", "preview", "ngrok", "trycloudflare", "invalid", "example"}
+              "sandbox", "preview", "ngrok", "trycloudflare", "invalid", "example",
+              "stg", "uat", "nip", "sslip", "loca"}  # a number after a word (dev2) changes nothing
 
 
 def url_problem(url: str) -> str:
@@ -177,7 +178,7 @@ def url_problem(url: str) -> str:
     # "workers.dev" is Cloudflare's production domain; the last label is a TLD, never a hint of an environment.
     name = host.removesuffix(".workers.dev") if host.endswith(".workers.dev") else host.rpartition(".")[0]
     labels = set(re.split(r"[.\-]", name)) | ({host.rpartition(".")[2]} & {"local", "test", "invalid", "example", "localhost"})
-    bad = labels & DEV_LABELS
+    bad = {l for l in labels if l.rstrip("0123456789") in DEV_LABELS}
     return f"development host ({', '.join(sorted(bad))})" if bad else ""
 
 
@@ -190,19 +191,22 @@ def git(root: Path, *args: str) -> str | None:
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-def content_hash(root: Path) -> str:
+def tree_hash(base: Path, normalise: bool) -> str:
     """
-    SHA-256 over content/: for every file, in ordinal order of its path, "<path>\\0<sha256 of the bytes with CRLF as LF>\\n".
-    BuildScripts.TreeHash computes the same value; change both together.
+    SHA-256 over a folder: for every file, in ordinal order of its path, "<path>\\0<sha256 of the bytes>\\n"; `normalise`
+    reads CRLF as LF. BuildScripts.TreeHash computes the same value; change both together.
     """
-    base = root / "content"
     h = hashlib.sha256()
     files = sorted((p.relative_to(base).as_posix(), p) for p in base.rglob("*")
                    if p.is_file() and not p.name.startswith(".") and p.name != "Thumbs.db")
     for rel, p in files:
-        digest = hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-        h.update(f"{rel}\0{digest}\n".encode())
+        data = p.read_bytes()
+        h.update(f"{rel}\0{hashlib.sha256(data.replace(b"\r\n", b"\n") if normalise else data).hexdigest()}\n".encode())
     return h.hexdigest()
+
+
+def content_hash(root: Path) -> str:
+    return tree_hash(root / "content", True)
 
 
 def yaml_scalar(text: str, key: str) -> str | None:
@@ -285,6 +289,8 @@ SPECS: list[Spec] = [
     Spec("vi_text_review", "Vietnamese text read by a native speaker", "both", "review", "true", "Read content/strings/vi and sign off."),
     Spec("name_clearance", "Trademark and store-name search done", "both", "legal", "true", "Search the name in both stores and the trademark registers."),
     Spec("publish_approval", "Owner approved this submission", "both", "approval", "true", "The owner approves the exact build in writing."),
+    Spec("live_ai_approved", "Owner approved live AI replies in this release", "both", "approval", "true",
+         "Leave empty while AI ships switched off. A release with an AI address needs the owner's approval, a budget and a passed content review.", False),
     Spec("human_authorship", "Text and art made without generative AI (only for a 'written by hand' claim)", "both", "review", "true",
          "Leave empty unless it is true; the listing must not make the claim otherwise.", False),
     Spec("pack1_embedded_size_mb", "Measured size Pack 1 adds to the app", "both", "store_config", "number",
@@ -626,6 +632,25 @@ def check_standin_art(ctx: Ctx) -> Outcome:
     return PASS, "no Chapter 1 art id in a pack on sale"
 
 
+PICTURE = re.compile(r'"((?:scene|char|ev|portrait)_[a-z0-9_]+)"')
+
+
+def check_pictures(ctx: Ctx) -> Outcome:
+    files = {p.stem: p for p in (ctx.root / ASSETS / "_Fogbound/Art").rglob("*.png")}
+    problems, used = [], set()
+    for p in [*sorted((ctx.root / "content/cases").glob("*.json")), *sorted((ctx.root / "content/minis").glob("*.json"))]:
+        for id in sorted(set(PICTURE.findall(p.read_text(encoding="utf-8")))):
+            # A portrait is named without its mood; the neutral one must exist, the others fall back to it.
+            name = id if id in files or not id.startswith("char_") else id + "_neutral"
+            used.add(name)
+            if name not in files:
+                problems.append(f"{p.stem}: {name}")
+    empty = [n for n in sorted(used & files.keys()) if files[n].stat().st_size == 0]
+    if problems or empty:
+        return FAIL, few([*(f"no picture for {x}" for x in problems), *(f"{n}.png is empty" for n in empty)])
+    return PASS, f"{len(used)} pictures named by the cases exist (their quality needs a person)"
+
+
 PRODUCT_ID = re.compile(r"\b(?:pack\d+|seasonal|hints|decor|outfit)_[a-z0-9_]*[a-z0-9]\b")
 NOT_PRODUCTS = {"seasonal_sale", "decor_bought", "decor_placed"}  # a Remote Config key and two analytics events
 
@@ -758,6 +783,7 @@ def local_gates(ctx: Ctx) -> list[Gate]:
         g("content.vietnamese", "Every English string has Vietnamese text", check_vietnamese, "Fill the key in content/strings/vi and sync."),
         g("content.art_pending", "No pack on sale waits for art", check_art_pending, "Land the art in docs/ART_REQUESTS.md, then clear artPending.", staging=False),
         g("content.standin_art", "No pack on sale uses Chapter 1 stand-in art", check_standin_art, "Swap the ids in content/cases, or set artPending.", staging=False),
+        g("content.pictures", "Every picture a case names exists", check_pictures, "Add the PNG with tools/convert_assets.py or tools/land_art.py."),
         g("commerce.product_ids", "Product ids agree: Store.cs, Worker, docs", check_product_ids, "Store.cs is the reference; correct the others."),
         g("commerce.worker_config", "Worker production configuration", check_worker_config, "Fill the production section of proxy/wrangler.toml."),
         g("docs.placeholders", "Public documents are filled in", check_doc_placeholders, "Fill the REPLACE_WITH fields and remove the owner notes.", staging=False),
@@ -1167,6 +1193,10 @@ def is_unresolved(*values: Any) -> bool:
 CHANNELS = {"offline": ("dev", "internal", "release"), "staging": ("internal", "release"), "release": ("release",)}
 
 
+# What a build is made from, and the server it talks to. Documents and tools may change after it.
+SHIPPED_PATHS = (UNITY, "content", "proxy/src")
+
+
 def check_profile(ctx: Ctx, raw: bytes | None, build: Any, version: Any) -> Outcome:
     if raw is None:
         return FAIL, "the artifact has no build_profile.json: the shop would be closed"
@@ -1183,6 +1213,8 @@ def check_profile(ctx: Ctx, raw: bytes | None, build: Any, version: Any) -> Outc
             problems.append(f"commerceUrl {commerce!r}: {problem}")
         if ai and (problem := url_problem(ai)):
             problems.append(f"aiUrl {ai!r}: {problem}")
+        if ai and ctx.mode == "release" and recorded(ctx, "live_ai_approved") is not True:
+            problems.append("live AI is switched on (aiUrl) without evidence.live_ai_approved")
         deployed = recorded(ctx, "commerce_worker_url")
         if deployed and str(deployed).rstrip("/") != str(commerce).rstrip("/"):
             problems.append(f"commerceUrl differs from the deployed Worker on record ({deployed})")
@@ -1202,6 +1234,8 @@ def check_profile(ctx: Ctx, raw: bytes | None, build: Any, version: Any) -> Outc
         problems.append(f"commit {commit!r}")
     elif git(ctx.root, "rev-parse", "--git-dir") is not None and git(ctx.root, "merge-base", "--is-ancestor", commit, "HEAD") is None:
         problems.append(f"commit {commit[:12]} is not part of this branch")
+    elif ctx.mode == "release" and (later := git(ctx.root, "diff", "--name-only", commit, "--", *SHIPPED_PATHS)):
+        problems.append(f"not built from this tree, changed since {commit[:12]}: {few(later.splitlines(), 3)}")
     if not local and p.get("contentHash") != content_hash(ctx.root):
         problems.append("contentHash differs from content/ in this checkout: the artifact holds other cases")
     if problems:
@@ -1226,15 +1260,20 @@ def check_build_number(ctx: Ctx, platform: str, build: Any) -> Outcome:
 
 
 def check_build_info(ctx: Ctx, artifact: Path) -> Outcome:
-    path = ctx.build_info or artifact.parent / "build_info.json"
+    """`artifact` is the Android file, or the folder of the exported Xcode project before Xcode has touched it."""
+    folder = artifact.is_dir()
+    path = (None if folder else ctx.build_info) or artifact.parent / "build_info.json"
     if not path.is_file():
         return UNKNOWN, f"{path.name} is not next to the artifact"
     info = json.loads(path.read_text(encoding="utf-8-sig"))
     problems = []
-    with artifact.open("rb") as f:
-        actual = hashlib.file_digest(f, "sha256").hexdigest()
+    if folder:
+        actual = tree_hash(artifact, False)
+    else:
+        with artifact.open("rb") as f:
+            actual = hashlib.file_digest(f, "sha256").hexdigest()
     if info.get("artifactSha256") != actual:
-        problems.append("artifactSha256 does not match the file")
+        problems.append("artifactSha256 does not match " + ("the project: it was changed after the export (check it before opening it in Xcode)" if folder else "the file"))
     if info.get("dirty") is not False and ctx.mode == "release":
         problems.append("built from a working tree with uncommitted changes")
     unity = yaml_scalar(ctx.text(UNITY + "/ProjectSettings/ProjectVersion.txt"), "m_EditorVersion")
@@ -1242,7 +1281,7 @@ def check_build_info(ctx: Ctx, artifact: Path) -> Outcome:
         problems.append(f"built with Unity {(info.get('toolchain') or {}).get('unity')!r}, the project is {unity}")
     if ctx.mode != "offline" and info.get("features") != []:
         problems.append(f"optional features: {info.get('features', 'not recorded')}")
-    if ctx.mode == "release" and not info.get("symbols"):
+    if ctx.mode == "release" and not folder and not info.get("symbols"):  # Xcode makes the iOS symbols
         problems.append("no native symbols were produced")
     return (FAIL, few(problems)) if problems else (PASS, f"sha256 {actual[:16]}…, Unity {unity}")
 
@@ -1490,6 +1529,7 @@ def ios_gates(ctx: Ctx) -> list[Gate]:
         return evaluate(ctx, "ios." + id, title, "ios", "artifact", fix, run)
 
     return [
+        g("build_info", "Project matches its build record", lambda: check_build_info(ctx, root), "Export again; keep build_info.json next to the project folder."),
         g("profile", "Build profile", profile, "Rebuild with the FOGBOUND_*_URL variables of docs/release/BUILD_KIT.md."),
         g("bundle_id", "Bundle id", bundle, "Player Settings > Identification."),
         g("build_number", "Build number is new to App Store Connect", lambda: check_build_number(ctx, "ios", build()), "Set FOGBOUND_BUILD_NUMBER above the highest one."),

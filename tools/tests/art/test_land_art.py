@@ -265,9 +265,10 @@ class Landing(Bench):
     def test_christmas(self):
         ids = [r.id for r in land_art.read_requests(self.root, []).values() if r.case == "s01_christmas"]
         self.deliver(ids)
-        out = self.ok()
-        self.assertNotIn("artPending", self.case("s01_christmas"))
-        self.assertNotIn("ready for sale", out)
+        self.assertNotIn("ready for sale", self.ok())
+        self.assertTrue(self.case("s01_christmas")["artPending"], "off sale until its hotspots are confirmed")
+        self.assertIn("xmas ready for sale", self.ok("--hotspots-confirmed"))
+        self.assertFalse(self.case("s01_christmas")["artPending"])
         for spot in ("h_mantel_glass", "h_window_seat", "h_side_table"):
             self.assertFalse({"overlay", "overlayByVariant"} & set(self.hotspot("s01_christmas", spot)), f"{spot} is painted now")
         self.assertEqual("ev_c05_goose_tally", self.fact("s01_christmas", "f_slate")["icon"])

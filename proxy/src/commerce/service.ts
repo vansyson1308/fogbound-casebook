@@ -23,6 +23,8 @@ export interface LedgerPort {
 export interface Commerce extends StoreIo {
   env: Env;
   shard: (name: string) => LedgerPort;
+  /** Whether an unauthenticated notice may cause a store question about this purchase now. */
+  mayFollowHint: (entitlementId: string) => Promise<boolean>;
 }
 
 /** An id is 43 base64url characters of an HMAC, so its first character spreads rows evenly over 64 shards. */
@@ -33,12 +35,14 @@ export const shardOf = (c: Commerce, id: string): LedgerPort => c.shard(id[0]);
 const OWNED_FRESH_MS = 6 * 3600_000;
 const REVOKED_FRESH_MS = 5 * 60_000;
 
-const RETRY_SEC: Partial<Record<Reason, number>> = { not_configured: 300, store_unavailable: 30 };
+/** Short: the game waits at most 8 seconds for a paying player before it leaves the order to the next launch. */
+const STORE_RETRY_SEC = 3;
+const RETRY_SEC: Partial<Record<Reason, number>> = { not_configured: 300, store_unavailable: STORE_RETRY_SEC };
 export const retryResponse = (productId: string, reason: Reason, sec?: number): VerifyResponse => ({
   state: "retry",
   productId,
   reason,
-  retryAfterSec: Math.min(3600, Math.max(5, Math.ceil(sec ?? RETRY_SEC[reason] ?? 30))),
+  retryAfterSec: Math.min(3600, Math.max(1, Math.ceil(sec ?? RETRY_SEC[reason] ?? 30))),
 });
 
 export function ask(c: Commerce, store: StoreName, identity: string, opts: { known?: Environment; checkVoided?: boolean } = {}): Promise<StoreAnswer> {
@@ -119,13 +123,23 @@ export async function recheck(c: Commerce, row: EntitlementRow, opts: { checkVoi
 
 export type StatusResult = { items: StatusItem[] } | { state: "retry"; reason: Reason; retryAfterSec: number } | null;
 
+export function wellFormedStatus(body: Record<string, unknown> | null): boolean {
+  const ids = body?.entitlementIds;
+  return Array.isArray(ids) && ids.length >= 1 && ids.length <= 10 && ids.every((i) => typeof i === "string" && i.length <= 128);
+}
+
+/** Whether verify would ask a store: a readable request for a product on sale. */
+export function wellFormedVerify(env: Env, body: Record<string, unknown> | null): boolean {
+  const req = parseVerify(body, isDev(env));
+  return req !== null && isSupportedProduct(req.productId);
+}
+
 /** Null when the request is malformed. */
 export async function status(c: Commerce, body: Record<string, unknown> | null): Promise<StatusResult> {
-  const ids = body?.entitlementIds;
-  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 10 || ids.some((i) => typeof i !== "string" || i.length > 128)) return null;
+  if (!wellFormedStatus(body)) return null;
   if (!ledgerConfigured(c.env)) return { state: "retry", reason: "not_configured", retryAfterSec: 300 };
-  const items = await Promise.all((ids as string[]).map((id) => item(c, id)));
-  if (items.some((i) => i === null)) return { state: "retry", reason: "store_unavailable", retryAfterSec: 30 };
+  const items = await Promise.all((body!.entitlementIds as string[]).map((id) => item(c, id)));
+  if (items.some((i) => i === null)) return { state: "retry", reason: "store_unavailable", retryAfterSec: STORE_RETRY_SEC };
   return { items: items as StatusItem[] };
 }
 

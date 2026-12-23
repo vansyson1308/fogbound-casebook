@@ -52,7 +52,7 @@ Lệnh dựng từng bản nằm trong `BUILD_KIT.md`.
 | C2 | Tài khoản Google Play | play.google.com/console | Kiểm tra loại tài khoản: tài khoản cá nhân mở sau 13/11/2023 phải có 12 người thử trong 14 ngày | Trang chủ Console | **Hai tuần** |
 | C3 | Hợp đồng bán hàng, thuế, ngân hàng | App Store Connect > Business; Play Console > Payments profile | Đăng ký mức phí 15% ở cả hai nơi | Trạng thái, che số tài khoản | Chờ duyệt |
 | C4 | Đăng trang chính sách, trang xóa dữ liệu, trang hỗ trợ | Tên miền của anh | Nội dung trong `docs/store` sau khi có A4, A5 | Ba địa chỉ https | - |
-| C5 | Máy chủ mua hàng | Cloudflare | Các bước ở `COMMERCE_SERVER.md`, mục "Deploy". Bản thử trước, bản chính sau | Trang `/healthz` | - |
+| C5 | Máy chủ mua hàng | Cloudflare | Các bước ở `COMMERCE_SERVER.md`, mục "Deploy". Bản thử trước, bản chính sau. Đặt máy chủ chính trên tên miền riêng và thêm một luật giới hạn truy cập (mục "Flood protection") | Trang `/healthz` | - |
 | C6 | Sao lưu `ENTITLEMENT_SECRET` | Trình quản lý mật khẩu | Không bao giờ đổi | Chỉ ghi "đã sao lưu" | Cùng lúc C5 |
 | C7 | Unity Dashboard | cloud.unity.com | Khai các sự kiện trong `docs/TELEMETRY.md`; tắt lưu trữ của bảng xếp hạng ngày; đăng lịch Nhật báo (tệp hiện có hết ngày 29/1/2027) | Ảnh màn hình | - |
 

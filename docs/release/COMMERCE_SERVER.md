@@ -30,7 +30,8 @@ Code: `proxy/`. Contract with the client: `docs/release/COMMERCE_CONTRACT.md`. W
 | Store does not know it and neither do we | `rejected` / `unknown_transaction` |
 | Wrong app, wrong product, not a non-consumable, product not sold | `rejected` |
 | Ledger or limiter unavailable | `retry`; nothing is granted without a ledger row |
-| Too many requests | 429 `retry` / `rate_limited`: 60 per address and 6000 in total per 10 minutes. A flood can delay purchases, never refuse them |
+| Too many requests | 429 `retry` / `rate_limited`: 60 per address (600 per IPv6 /48) and 6000 in total per 10 minutes. Junk counts only against its own address. A flood of well-formed requests from many addresses can still use up the total: purchases then wait. If that lasts, it costs sales, because Google refunds a purchase that is not acknowledged within 3 days. See "Flood protection" |
+| Many Apple notices about one purchase | At most 3 store questions a minute, then 503 and the hourly sweep looks at it. The notices are not authenticated |
 | `LEDGER_KEY` lost | status: `unknown`; a new verify repairs the row |
 | `ENTITLEMENT_SECRET` lost | Old ids read `unknown`; players keep what is on the device and get new ids on restore |
 
@@ -52,12 +53,20 @@ Set per environment with `npx wrangler secret put <NAME> --env staging|productio
 | Name | What |
 |---|---|
 | `ENTITLEMENT_SECRET` | `openssl rand -hex 32`. Keep a backup. **Never rotate it** |
-| `LEDGER_KEY` | `openssl rand -base64 32`. To rotate: move the old value to `LEDGER_KEY_PREVIOUS` for 70 days while the sweep re-encrypts, then remove it |
+| `LEDGER_KEY` | `openssl rand -base64 32`. To rotate: move the old value to `LEDGER_KEY_PREVIOUS` for 70 days while the sweep re-encrypts, then remove it. The sweep checks at most 40 rows an hour (about 960 a day, 67,000 in 70 days). With more purchases than about 57,000, raise `RECONCILE_MAX_CHECKS` first or keep the old key longer: a row sealed with a removed key reads `unknown` until its owner restores |
 | `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | App Store Connect, Users and Access, in-app purchase key; the `.p8` text |
 | `GOOGLE_SERVICE_ACCOUNT` | JSON key of a service account with the "View financial data" permission in Play Console |
 | `GOOGLE_PUSH_SERVICE_ACCOUNT` | E-mail of the account that signs the Pub/Sub push |
 | `SESSION_SECRET`, `ADMIN_TOKEN` | `openssl rand -hex 32` each. Only for sessions, reports and the review export |
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPGRAM_API_KEY` | Only if AI is ever switched on |
+
+## Flood protection
+
+The limits above run inside the Worker, so every request still reaches it. Before the first release add one rate-limiting rule in the Cloudflare dashboard (Security, WAF) on the Worker's own domain: path starts with `/v1/commerce/verify` or `/v1/commerce/status`, more than 100 requests in 10 seconds from one address, block for 10 seconds. A `workers.dev` address cannot have such rules; it needs a custom domain. Watch for `rate_limited` answers in the logs and raise `COMMERCE_GLOBAL_10_MIN` when real traffic comes near it.
+
+## Sandbox purchases in production
+
+`ALLOW_SANDBOX="true"` is needed because App Review buys in Apple's sandbox against the production Worker. The same switch accepts every TestFlight tester's free purchase. Such a right is recorded as `sandbox` and lasts. It opens Pack 1 in the public version too when the tester restores with the same sandbox account. That is acceptable for a small group of invited testers and is why a public TestFlight link is not advised. To end it, set the switch to `"false"` once no version is in review; rights already on a device stay.
 
 ## Deploy (owner)
 

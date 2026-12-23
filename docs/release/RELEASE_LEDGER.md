@@ -15,9 +15,9 @@ One line per check, with what it proves. Update it at every candidate build. "No
 
 | Check | Command | Baseline | Now |
 |---|---|---|---|
-| Rules engine and purchases | `dotnet test tools/core.csproj` | 362 pass | 1109 pass |
+| Rules engine and purchases | `dotnet test tools/core.csproj` | 362 pass | 1112 pass |
 | Content | `python tools/validate_cases.py --strings content/strings` | 0 failures | 27 files, 0 failures |
-| Worker | `npm run typecheck`, `npm test` in `proxy/` | 12 pass | 71 pass, 10 of them in Cloudflare's own runtime |
+| Worker | `npm run typecheck`, `npm test` in `proxy/` | 12 pass | 73 pass, 11 of them in Cloudflare's own runtime |
 | Release gates and their tests | `python -m unittest discover -s tools/tests/release` | none | 28 pass |
 | Art pipeline | `python -m unittest discover -s tools/tests/art` | none | 30 pass |
 | Store texts | `python tools/check_listing.py` | none | 41 fields, 0 failures, 4 owner values open |
@@ -39,7 +39,22 @@ One line per check, with what it proves. Update it at every candidate build. "No
 | 5 Privacy and rights | drafts and in-app controls written | Owner and legal facts; traffic capture; origin of 175 pictures |
 | 6 Builds | scripts and gates written | Run them on the owner's PC and a Mac |
 | 7 Offer, store kit, economics | written | Approve price and countries; new screenshots |
-| 8 Independent check | in progress | Repeat on the final binary |
+| 8 Independent check | done on the source code: 25 faults found and answered, see below | Repeat on the final binary |
+
+## Independent check of the source code
+
+Two reviewers who had not written the code looked for faults. The client review found 11, the server and gate review 14. All 25 were
+fixed or, where no code can fix them, written down. The ones that mattered most:
+
+- `com.unity.mobile.notifications` had lost its place in the package list, so phone builds would not have compiled.
+- Deleting data could write the save again afterwards, and reported success before Unity had taken the request.
+- A failed or lost connection to the store was taken for a working one, so buying and restoring could stay stuck.
+- Anyone could put their own text into the stored AI answers of other players. (AI is off in this release.)
+- A release could be approved although the game had changed after the build, or with live AI switched on.
+- This ledger said that the art pipeline tests passed; one failed. The test was out of date and is corrected.
+
+Accepted, not fixed: TestFlight testers keep a free Pack 1, and a large flood can delay purchases (`COMMERCE_SERVER.md`).
+Not covered: the Steam build, and how the changed answer matcher behaves in the two Unity-only test groups `VoiceFlowTests` and `TrustFlowTests`.
 
 ## Risks, worst first
 

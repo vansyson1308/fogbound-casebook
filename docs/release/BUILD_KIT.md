@@ -29,7 +29,7 @@ All checks run before the build and are reported together. Settings the build ch
 | Variable | Needed for |
 |---|---|
 | `FOGBOUND_COMMERCE_URL` | Internal, Release. The production Worker, no path at the end |
-| `FOGBOUND_AI_URL` | optional. Empty means live AI is off and suspects answer from the script |
+| `FOGBOUND_AI_URL` | optional. Empty means live AI is off and suspects answer from the script. A release with an address needs `live_ai_approved` in `release_manifest.json` |
 | `FOGBOUND_PRIVACY_URL`, `FOGBOUND_SUPPORT_URL` | Release. The public pages behind the Privacy and Support buttons. The first must be the `privacy_policy_url` in `release_manifest.json` |
 | `FOGBOUND_FEATURES` | optional, Dev only: `voice`, `gamecenter` or `voice,gamecenter` |
 | `FOGBOUND_BUILD_NUMBER` | optional. Default: number of git commits |
@@ -101,6 +101,10 @@ python tools/release_check.py release --aab <aab> --xcode-project <xcode folder>
 
 Exit code 1 means a gate blocks. `staging` is enough for a test track. `release` needs every entry of
 `release_manifest.json`: value, evidence (https link or a file in the repository), date, and the person who checked.
+
+Run the check on the Xcode project **before opening it in Xcode**: Xcode changes files, and the project then no longer matches its
+record. Commit evidence after the build if you like, but nothing under `UnityProject/`, `content/` or `proxy/src/`: a release
+must come from the tree that is checked.
 
 `build_info.json` next to the artifact records commit, version, content hash, Unity version, the hash of
 `packages-lock.json`, SHA-256, and `packBytes`, the measured size of Pack 1. That size is unknown until the final art lands.

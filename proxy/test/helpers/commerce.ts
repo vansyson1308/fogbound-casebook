@@ -23,6 +23,7 @@ export function harness(stores: Stores, vars: Partial<Env> = {}) {
     env,
     fetch: stores.fetch,
     now: () => Date.now() + offset,
+    mayFollowHint: async () => true,
     shard(name) {
       if (!cores.has(name)) {
         dbs.set(name, sqlite());

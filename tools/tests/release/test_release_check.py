@@ -36,7 +36,7 @@ class Project:
         self.out = at / "out"
         self.out.mkdir()
         self.artifact = fakes.android(self.root, self.out / "fogbound.aab")
-        self.xcode = fakes.xcode(self.root, at / "xcode")
+        self.xcode = fakes.xcode(self.root, at / "ios/xcode")
 
     def edit(self, rel: str, old: str, new: str) -> None:
         p = self.root / rel
@@ -48,6 +48,11 @@ class Project:
         p = self.root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding="utf-8")
+
+    def commit(self, rel: str, text: str) -> None:
+        self.write(rel, text)
+        for args in (("add", "-A"), ("-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-qm", "later")):
+            subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True)
 
     def evidence(self, key: str, **changes) -> None:
         p = self.root / rc.MANIFEST_PATH
@@ -144,6 +149,11 @@ GATES = {
         ("Chapter 1 art", lambda p: both(p, "scene_c04_court", "scene_c02_stairs"), "fail"),
         ("flagged", lambda p: both(p, '"scene_c04_court"', '"scene_c02_stairs"}], "artPending": true, "x": [{"a": "b"'), "blocked"),
     ],
+    "content.pictures": [
+        ("deleted", lambda p: (p.root / rc.ASSETS / "_Fogbound/Art/Scenes/scene_c04_court.png").unlink(), "fail"),
+        ("empty", lambda p: p.write(rc.ASSETS + "/_Fogbound/Art/Scenes/scene_c01_shop.png", ""), "fail"),
+        ("a new id without a picture", lambda p: both(p, "scene_c04_court", "scene_c04_yard"), "fail"),
+    ],
     "commerce.product_ids": [
         ("Worker has another id", lambda p: p.edit("proxy/src/catalog.ts", "hints_10", "hints_20"), "fail"),
         ("Worker lacks the pack", lambda p: p.edit("proxy/src/catalog.ts", "  pack1_lamplighter: { enabled: true },", ""), "fail"),
@@ -185,6 +195,9 @@ GATES = {
         ("localhost", sign(prof={"commerceUrl": "https://localhost"}), "fail"),
         ("dev host", sign(prof={"commerceUrl": "https://fogbound-dev.acme.workers.dev"}), "fail"),
         ("placeholder", sign(prof={"aiUrl": "https://ai.REPLACE_WITH_DOMAIN"}), "fail"),
+        ("live AI nobody approved", lambda p: (p.rebuild(prof={"aiUrl": "https://ai.fogbound.acme.com"}), p.evidence("live_ai_approved", value=None)), "fail"),
+        ("the game changed after the build", lambda p: p.commit(rc.CONFIG + "/New.asset", "x"), "fail"),
+        ("the server changed after the build", lambda p: p.commit("proxy/src/new.ts", "x"), "fail"),
         ("not the deployed Worker", sign(prof={"commerceUrl": "https://other.acme.com"}), "fail"),
         ("other build", sign(prof={"build": 56}), "fail"),
         ("other version", sign(prof={"version": "1.0.56"}), "fail"),
@@ -236,6 +249,12 @@ GATES = {
     "android.pack1": [("remote", sign(pack=False), "fail")],
     "ios.profile": [("missing", lambda p: (p.xcode / "Data/Raw/build_profile.json").unlink(), "fail"),
                     ("internal", lambda p: (p.xcode / "Data/Raw/build_profile.json").write_bytes(fakes.profile(p.root, channel="internal")), "fail")],
+    "ios.build_info": [
+        ("changed after the export", lambda p: p.plist(CFBundleName="x"), "fail"),
+        ("dirty tree", lambda p: p.edit_info(at=p.xcode.parent, dirty=True), "fail"),
+        ("other Unity", lambda p: p.edit_info(at=p.xcode.parent, toolchain={"unity": "6000.0.1f1"}), "fail"),
+        ("no record", lambda p: (p.xcode.parent / "build_info.json").unlink(), "unknown"),
+    ],
     "ios.bundle_id": [("other app", lambda p: p.plist(CFBundleIdentifier="com.x"), "fail")],
     "ios.build_number": [("used", lambda p: p.evidence("store_highest_build_ios", value=100), "fail"), ("not a number", lambda p: p.plist(CFBundleVersion="1.0"), "unknown")],
     "ios.usage_strings": [
@@ -260,8 +279,8 @@ GATES = {
 }
 
 
-def _edit_info(self: Project, **changes) -> None:
-    p = self.out / "build_info.json"
+def _edit_info(self: Project, at: Path | None = None, **changes) -> None:
+    p = (at or self.out) / "build_info.json"
     p.write_text(json.dumps({**json.loads(p.read_text()), **changes}))
 
 
@@ -486,13 +505,13 @@ class Decoders(unittest.TestCase):
 
 class Urls(unittest.TestCase):
     def test_production_addresses(self):
-        for url in ("https://fogbound.acme.workers.dev", "https://api.fogbound.game/v1", "https://attest.com", "https://foo.dev", "https://a.com:443"):
+        for url in ("https://fogbound.acme.workers.dev", "https://api.fogbound.game/v1", "https://attest.com", "https://foo.dev", "https://devon.com", "https://v2.acme.com", "https://a.com:443"):
             self.assertEqual("", rc.url_problem(url), url)
 
     def test_refused_addresses(self):
         for url in ("", " ", "acme.com", "http://acme.com", "https://localhost", "https://127.0.0.1", "https://[::1]", "https://10.0.0.8", "https://acme.local", "https://x.test",
                     "https://staging.acme.com", "https://api-dev.acme.com", "https://dev.acme.workers.dev", "https://a.ngrok.app", "https://example.com", "https://your-domain.com",
-                    "https://cdn.REPLACE_WITH_DOMAIN", "https://u:p@acme.com", "https://acme.com:8443", "https://acme.com?a=1", "https://ac me.com", None):
+                    "https://cdn.REPLACE_WITH_DOMAIN", "https://u:p@acme.com", "https://acme.com:8443", "https://dev2.acme.com", "https://api-uat.acme.com", "https://stg.acme.com", "https://1-2-3-4.nip.io", "https://x.loca.lt", "https://acme.com?a=1", "https://ac me.com", None):
             self.assertNotEqual("", rc.url_problem(url), url)
 
 
