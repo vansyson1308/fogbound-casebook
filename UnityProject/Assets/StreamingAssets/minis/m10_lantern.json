@@ -237,7 +237,7 @@
   "topics": [
     {
       "id": "t_re_where", "suspect": "reek", "label": "Where were you during the show?",
-      "aliases": ["where were you", "during the show", "interval", "alibi", "ở đâu", "lúc diễn"],
+      "aliases": ["where were you", "during the show", "interval", "alibi", "anh ở đâu", "anh đã ở đâu", "anh đang ở đâu", "đêm qua", "lúc diễn"],
       "answer": { "all": "Up on the fly floor from curtain-up to curtain-down, guv. Never went near the river door." },
       "reveals": ["f_reek_alibi"],
       "requires": []
@@ -255,7 +255,7 @@
     },
     {
       "id": "t_as_where", "suspect": "ashby", "label": "Where were you during the show?",
-      "aliases": ["where were you", "during the show", "interval", "alibi", "ở đâu", "lúc diễn"],
+      "aliases": ["where were you", "during the show", "interval", "alibi", "ông ở đâu", "ông đã ở đâu", "ông đang ở đâu", "đêm qua", "lúc diễn"],
       "answer": { "all": "On the podium all evening, my dear Detective, and in my room for the interval, receiving compliments. There were a great many." },
       "reveals": ["f_ashby_alibi"],
       "requires": []
@@ -280,7 +280,7 @@
     },
     {
       "id": "t_ro_where", "suspect": "rosa", "label": "Where were you during the show?",
-      "aliases": ["where were you", "during the show", "interval", "alibi", "ở đâu", "lúc diễn"],
+      "aliases": ["where were you", "during the show", "interval", "alibi", "cô ở đâu", "cô đã ở đâu", "cô đang ở đâu", "đêm qua", "lúc diễn"],
       "answer": { "all": "In the pit all evening, chérie, and in the band room for the interval, eating peppermints. I never left it." },
       "reveals": ["f_rosa_alibi"],
       "requires": []

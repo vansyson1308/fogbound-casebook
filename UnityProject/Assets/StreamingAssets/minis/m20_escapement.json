@@ -217,7 +217,7 @@
   "topics": [
     {
       "id": "t_lo_where", "suspect": "lottie", "label": "Where were you from eight to nine?",
-      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ở đâu", "sáng nay"],
+      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "cô ở đâu", "cô đã ở đâu", "cô đang ở đâu", "đêm qua", "sáng nay"],
       "answer": { "all": "I left it ticking at eight and went up to dress. I didn't come down till nine. Then I found it dead." },
       "reveals": ["f_lottie_alibi"],
       "requires": []
@@ -238,7 +238,7 @@
     },
     {
       "id": "t_py_where", "suspect": "pymm", "label": "Where were you from eight to nine?",
-      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ở đâu", "sáng nay"],
+      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "bà ở đâu", "bà đã ở đâu", "bà đang ở đâu", "đêm qua", "sáng nay"],
       "answer": { "all": "I let Mr Crane in at a quarter past eight, sir, did the workshop coals at twenty past and went back to my kitchen. I never touched Miss Lottie's dome. I wouldn't know how." },
       "reveals": ["f_pymm_alibi"],
       "requires": []
@@ -256,7 +256,7 @@
     },
     {
       "id": "t_cr_where", "suspect": "crane", "label": "Where were you from eight to nine?",
-      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ở đâu", "sáng nay"],
+      "aliases": ["where were you", "eight to nine", "this morning", "alibi", "ông ở đâu", "ông đã ở đâu", "ông đang ở đâu", "đêm qua", "sáng nay"],
       "answer": { "all": "Mrs Pymm sat me by the stove at a quarter past eight, my friend, and I read my paper. I never laid a finger on the young lady's dome." },
       "reveals": ["f_crane_alibi"],
       "requires": []

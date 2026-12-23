@@ -456,7 +456,7 @@
           "9:32"
         ],
         "C": [
-          "aconite|phụ tử",
+          "aconite|ô đầu",
           "10"
         ]
       }
@@ -574,7 +574,7 @@
           "harmless|vô hại"
         ],
         "C": [
-          "aconite|phụ tử"
+          "aconite|ô đầu"
         ]
       }
     },
@@ -839,6 +839,9 @@
       "id": "f_vane_saw_cable",
       "type": "testimony",
       "source": "vane",
+      "required": [
+        "B"
+      ],
       "variants": [
         "B"
       ],
@@ -853,6 +856,9 @@
       "id": "f_vane_tin",
       "type": "testimony",
       "source": "vane",
+      "required": [
+        "C"
+      ],
       "variants": [
         "C"
       ],
@@ -892,6 +898,9 @@
       "id": "f_cecily_moved",
       "type": "testimony",
       "source": "cecily",
+      "required": [
+        "A"
+      ],
       "variants": [
         "A"
       ],
@@ -920,6 +929,9 @@
       "id": "f_cecily_marriage",
       "type": "testimony",
       "source": "cecily",
+      "required": [
+        "A"
+      ],
       "variants": "all",
       "herring": true,
       "variantText": {
@@ -990,6 +1002,9 @@
       "id": "f_hallam_saw_cecily",
       "type": "testimony",
       "source": "hallam",
+      "required": [
+        "A"
+      ],
       "variants": [
         "A"
       ],
@@ -1003,6 +1018,9 @@
       "id": "f_hallam_at_chair",
       "type": "testimony",
       "source": "hallam",
+      "required": [
+        "B"
+      ],
       "variants": [
         "B"
       ],
@@ -1030,6 +1048,9 @@
       "id": "f_hallam_works",
       "type": "testimony",
       "source": "hallam",
+      "required": [
+        "B"
+      ],
       "variants": "all",
       "text": "My works are at Vauxhall — dynamos, arc lamps, the future. Mortgaged to the hilt, I'll not pretend otherwise.",
       "cardText": "Hallam's Vauxhall works are mortgaged to the hilt.",
@@ -1062,10 +1083,16 @@
         "what did you do",
         "when the lights went out",
         "when the gas went out",
-        "ở đâu",
+        "ông ở đâu",
+        "ông đã ở đâu",
+        "ông đang ở đâu",
+        "đêm qua",
         "lúc tắt đèn",
         "trong bóng tối",
-        "lúc đèn tắt"
+        "lúc đèn tắt",
+        "xuống hầm lúc nào",
+        "khi đèn tắt",
+        "đèn tắt"
       ],
       "answer": {
         "A": "I sat at the chairman's left through dinner. At 9:20 I took the lantern and went down to the meter room, as the programme directs. On the bell at 9:30 I turned the main cock off; at 9:32, on again. I came up when the hall was lit.",
@@ -1097,7 +1124,15 @@
         "about the chairman",
         "about kettering",
         "về ngài horace",
-        "ông chủ tịch"
+        "ông chủ tịch",
+        "ngài horace là người thế nào",
+        "ngài horace là người ra sao",
+        "nghĩ sao về ngài horace",
+        "về ông chủ tịch",
+        "ông chủ tịch là người thế nào",
+        "ông chủ tịch là người ra sao",
+        "nghĩ sao về ông chủ tịch",
+        "what kind of chairman"
       ],
       "answer": {
         "all": "Horace Kettering chaired this Company for twenty years, Detective. I kept his minutes for all twenty. He was a man who liked to be seen switching things on."
@@ -1115,7 +1150,20 @@
         "who would want him dead",
         "anyone wish him harm",
         "kẻ thù",
-        "ai ghét ông ấy"
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "Mr Hallam, whose works the chairman found… inconvenient. Miss Kettering, who has argued with her father since she could talk. I merely record, Detective."
@@ -1134,7 +1182,10 @@
         "the toast in the dark",
         "the main cock",
         "chương trình",
-        "nâng ly"
+        "nâng ly",
+        "màn nâng ly",
+        "nâng ly trong bóng tối",
+        "năm mươi năm ánh sáng"
       ],
       "answer": {
         "all": "The programme was mine. Fifty years of light: the hall drinks in darkness, the gas returns, and the chairman lights the first jet with his own taper. Theatre, Detective. Horace adored theatre."
@@ -1152,12 +1203,15 @@
         "lozenges",
         "his tin",
         "blackcurrant",
-        "kẹo ngậm"
+        "kẹo ngậm",
+        "hộp kẹo",
+        "viên kẹo",
+        "lý chua đen"
       ],
       "answer": {
         "A": "I set his tin by his plate at a quarter past nine, as I have before every speech for twenty years. Blackcurrant. He was fond of them.",
         "B": "I set his tin by his plate at a quarter past nine, as I have before every speech for twenty years. Blackcurrant. He was fond of them.",
-        "C": "The chairman's pastilles were his own affair, Detective. I was below by then. I told you so."
+        "C": "The chairman's pastilles were his own affair, Detective. After twenty years one stops noticing a tin."
       },
       "reveals": [],
       "requires": [
@@ -1176,7 +1230,10 @@
         "special allowances",
         "marked lamps",
         "phụ cấp",
-        "người thắp đèn"
+        "người thắp đèn",
+        "vòng đèn",
+        "phụ cấp đặc biệt",
+        "ngọn đèn bị đánh dấu"
       ],
       "answer": {
         "all": "The Secretary's office sets the rounds, Detective. It is dull work, and I am a dull man."
@@ -1205,7 +1262,11 @@
         "matchbox",
         "crossed matches",
         "burnt matches",
-        "que diêm"
+        "que diêm",
+        "hộp diêm",
+        "diêm đã cháy",
+        "hai que diêm",
+        "diêm bắt chéo"
       ],
       "answer": {
         "all": "One strikes a match, and one puts it back. Waste not, Detective. My father was a lamplighter; he taught me the value of a light."
@@ -1228,10 +1289,15 @@
         "what did you do",
         "when the lights went out",
         "when the gas went out",
-        "ở đâu",
+        "cô ở đâu",
+        "cô đã ở đâu",
+        "cô đang ở đâu",
+        "đêm qua",
         "lúc tắt đèn",
         "trong bóng tối",
-        "lúc đèn tắt"
+        "lúc đèn tắt",
+        "khi đèn tắt",
+        "đèn tắt"
       ],
       "answer": {
         "all": "At my end of the head table. When the gas went out I sat with my hands in my lap and didn't stir till the light came back. And then I saw Papa."
@@ -1255,7 +1321,14 @@
         "ông chủ tịch",
         "your father",
         "papa",
-        "cha cô"
+        "cha cô",
+        "về cha cô",
+        "cha cô là người thế nào",
+        "cha cô là người ra sao",
+        "nghĩ sao về cha cô",
+        "ngài horace là người thế nào",
+        "ngài horace là người ra sao",
+        "nghĩ sao về ngài horace"
       ],
       "answer": {
         "all": "Papa was the Company. Fifty years of gas, and he'd have lit every lamp in London himself if they'd let him. He was impossible. I loved him."
@@ -1273,7 +1346,20 @@
         "who would want him dead",
         "anyone wish him harm",
         "kẻ thù",
-        "ai ghét ông ấy"
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "Mr Hallam hated him — Papa called electricity 'a conjuring trick for Americans'. And Mr Vane… nobody ever knows what Mr Vane thinks."
@@ -1291,7 +1377,12 @@
         "near your father",
         "his plate",
         "anyone near him",
-        "ai lại gần"
+        "ai lại gần",
+        "lại gần chỗ",
+        "đến gần đĩa",
+        "gần đĩa của cha cô",
+        "gần chỗ của cha cô",
+        "đến gần cha cô"
       ],
       "answer": {
         "all": "Only Mr Vane. At a quarter past nine he set Papa's pastille tin by his plate — he always does before a speech. Papa took one at twenty past and pulled a face, as he always does."
@@ -1314,7 +1405,12 @@
         "your husband",
         "marriage",
         "chồng",
-        "album ảnh"
+        "album ảnh",
+        "chàng trai trong ảnh",
+        "người trong ảnh",
+        "cuốn album",
+        "kết hôn",
+        "hôn nhân"
       ],
       "answer": {
         "all": "My photographs. I take them myself. That's all, Detective."
@@ -1343,7 +1439,12 @@
         "chemicals",
         "cyanide",
         "nhiếp ảnh",
-        "phòng tối"
+        "phòng tối",
+        "chụp ảnh",
+        "tráng ảnh",
+        "tráng phim",
+        "xyanua",
+        "hoá chất"
       ],
       "answer": {
         "A": "I develop my own plates. Of course I keep cyanide of potassium — every photographer does. I… haven't looked at the bottle lately.",
@@ -1368,10 +1469,15 @@
         "what did you do",
         "when the lights went out",
         "when the gas went out",
-        "ở đâu",
+        "ông ở đâu",
+        "ông đã ở đâu",
+        "ông đang ở đâu",
+        "đêm qua",
         "lúc tắt đèn",
         "trong bóng tối",
-        "lúc đèn tắt"
+        "lúc đèn tắt",
+        "khi đèn tắt",
+        "đèn tắt"
       ],
       "answer": {
         "A": "By the service door, minding my cable — I'd my arc lamp ready to strike the moment the toast was done. Never went near the head table. Odd thing, mind: when the gas came up, Miss Kettering was only just sitting down at her end, breathless, like she'd hurried.",
@@ -1403,7 +1509,15 @@
         "about the chairman",
         "about kettering",
         "về ngài horace",
-        "ông chủ tịch"
+        "ông chủ tịch",
+        "ngài horace là người thế nào",
+        "ngài horace là người ra sao",
+        "nghĩ sao về ngài horace",
+        "về ông chủ tịch",
+        "ông chủ tịch là người thế nào",
+        "ông chủ tịch là người ra sao",
+        "nghĩ sao về ông chủ tịch",
+        "what kind of chairman"
       ],
       "answer": {
         "all": "Sir Horace Kettering? A great man — for 1840. He'd have kept London in gaslight till the Thames caught fire."
@@ -1421,7 +1535,20 @@
         "who would want him dead",
         "anyone wish him harm",
         "kẻ thù",
-        "ai ghét ông ấy"
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "Every lamplighter he laid off, every director he outvoted. And that Secretary of his — a cold fish, Detective. Counts his matches."
@@ -1441,7 +1568,10 @@
         "mortgage",
         "debts",
         "xưởng",
-        "thế chấp"
+        "thế chấp",
+        "xưởng của ông",
+        "nợ nần",
+        "tiền bạc"
       ],
       "answer": {
         "all": "Vauxhall — dynamos, arc lamps, the future, man! Mortgaged to the hilt, I'll not pretend otherwise. Electric light doesn't come cheap. Not yet."
@@ -1461,7 +1591,11 @@
         "vane go down",
         "cellar stair",
         "saw vane",
-        "thư ký"
+        "thư ký",
+        "ông vane",
+        "ông thư ký",
+        "xuống hầm",
+        "cầu thang hầm"
       ],
       "answer": {
         "all": "Aye — at 9:20 by my watch, through the service door with his lantern, down the cellar stair. Never a word, never a hurry."
@@ -1482,7 +1616,11 @@
         "electric lamp",
         "arc lamp",
         "dây điện",
-        "dây cáp"
+        "dây cáp",
+        "sợi cáp",
+        "sợi dây",
+        "máy phát điện",
+        "đèn hồ quang"
       ],
       "answer": {
         "A": "Three hundred pounds of copper, that cable, out to my dynamo in the yard. The end's capped — I'm not a fool, Detective.",
@@ -1506,10 +1644,15 @@
         "meter boy",
         "o.h.",
         "tờ giấy",
-        "đồng nửa crown"
+        "đồng nửa crown",
+        "mẩu giấy",
+        "nửa crown",
+        "năm phút",
+        "thằng bé trông đồng hồ",
+        "bribe"
       ],
       "answer": {
-        "all": "Not my hand. Plenty of O.H.s in London."
+        "all": "A scrap of paper and half a crown. Is that what the police chase nowadays? Ask me about the lamp."
       },
       "repeatAnswer": {
         "all": "…All right — the note's mine. I left the meter boy half a crown to keep the gas off five minutes, not two, so my arc lamp would blaze alone in front of the whole board. Vane sent the boy off and turned the cock himself."

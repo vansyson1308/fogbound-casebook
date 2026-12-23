@@ -235,6 +235,9 @@
       "id": "f_m04_rosa_tableau",
       "type": "testimony",
       "source": "rosa",
+      "required": [
+        "B"
+      ],
       "variants": "all",
       "text": "Mr Ashby wants me to play a barcarolle standing up in that leaky tub, on the Thames, in November. I told him I'd sooner play in a coal hole.",
       "cardText": "Rosa dreads playing the river tableau standing in the skiff.",
@@ -255,7 +258,7 @@
       "id": "t_m04_reek_night",
       "suspect": "reek",
       "label": "Where were you last night?",
-      "aliases": ["where were you", "last night", "alibi", "midnight", "the knot", "tối qua", "ở đâu"],
+      "aliases": ["where were you", "last night", "alibi", "midnight", "the knot", "tối qua", "anh ở đâu", "anh đã ở đâu", "anh đang ở đâu", "đêm qua"],
       "answer": {
         "A": "Tied her fast at midnight, guv — round turn and two half hitches. That knot never slips. Then home.",
         "B": "Tied her fast at midnight, guv. Bit after, I saw a lady with a violin case going down the stairs. Thought it odd, at that hour. Then home.",
@@ -290,7 +293,7 @@
       "id": "t_m04_rosa_night",
       "suspect": "rosa",
       "label": "Where were you last night?",
-      "aliases": ["where were you", "last night", "alibi", "midnight", "tối qua", "ở đâu"],
+      "aliases": ["where were you", "last night", "alibi", "midnight", "tối qua", "cô ở đâu", "cô đã ở đâu", "cô đang ở đâu", "đêm qua"],
       "answer": {
         "A": "I left by the stage door at midnight and watched Reek tie up that wretched boat. Some fiddly knot — very quick. Then a cab to Lambeth.",
         "B": "Home in my lodgings in Lambeth by eleven, chérie, and fast asleep. I am a second violin, not an owl.",

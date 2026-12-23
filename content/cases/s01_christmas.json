@@ -6,6 +6,7 @@
   "title": "A Christmas Poisoning",
   "free": false,
   "pack": "xmas",
+  "artPending": true,
   "par": 32,
   "difficulty": 3,
   "maxAttempts": 3,
@@ -607,15 +608,15 @@
       "clueTokensByVariant": {
         "A": [
           "9:40",
-          "Bath"
+          "Bath letter gone|lá thư Bath đã mất"
         ],
         "B": [
           "9:40",
-          "organ|đàn organ"
+          "audit gone|đàn organ đã mất"
         ],
         "C": [
           "9:40",
-          "will|di chúc"
+          "will gone|di chúc mới đã mất"
         ]
       }
     },
@@ -987,6 +988,9 @@
       "id": "f_honora_strand",
       "type": "testimony",
       "source": "honora",
+      "required": [
+        "C"
+      ],
       "variants": "all",
       "text": "I came up from Kent on Tuesday and spent the afternoon in the Strand buying Uncle's Christmas gloves. He says they are the wrong size.",
       "cardText": "Honora shopped in the Strand on Tuesday 23 December.",
@@ -1123,12 +1127,17 @@
         "tonight",
         "alibi",
         "what did you do",
-        "ở đâu",
+        "bà ở đâu",
+        "bà đã ở đâu",
+        "bà đang ở đâu",
+        "đêm qua",
         "tối nay",
         "tối qua",
         "the pudding",
         "who cut the pudding",
-        "bánh pudding"
+        "bánh pudding",
+        "ai cắt bánh",
+        "cắt bánh"
       ],
       "answer": {
         "all": "On my feet, sir, all evening. I carried the goose over at seven, and the pudding over whole at ten to nine. Set it alight at the table, and cut it fresh at the sideboard — the master's slice first, the one under the holly, for luck, same as every year."
@@ -1148,7 +1157,15 @@
         "what is he like",
         "the old gentleman",
         "ông crabtree",
-        "về ông ấy"
+        "về ông ấy",
+        "về ông crabtree",
+        "ông crabtree là người thế nào",
+        "ông crabtree là người ra sao",
+        "nghĩ sao về ông crabtree",
+        "về ông chủ",
+        "ông chủ là người thế nào",
+        "ông chủ là người ra sao",
+        "nghĩ sao về ông chủ"
       ],
       "answer": {
         "all": "Twenty-six years I've cooked for him, sir. He counts the coals and weighs the sugar, and he's never once said the gravy was good. But he eats it. Every drop."
@@ -1166,7 +1183,21 @@
         "wish him harm",
         "who hated him",
         "kẻ thù",
-        "ai muốn hại"
+        "ai muốn hại",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "Miss Honora's been waiting on his money ten years, sir, and Mr Mallow's gone white as a pudding cloth every time the organ fund's mentioned. I'm only saying."
@@ -1188,7 +1219,10 @@
         "lời tuyên bố",
         "bath",
         "turned off",
-        "another kitchen"
+        "another kitchen",
+        "bài diễn văn",
+        "gian bếp khác",
+        "đuổi việc"
       ],
       "answer": {
         "A": "'Find another kitchen.' At sixty, sir, in front of company. Well. I daresay Bath has cooks.",
@@ -1210,7 +1244,10 @@
         "emetic",
         "poison",
         "your dresser",
-        "thuốc gây nôn"
+        "thuốc gây nôn",
+        "antimon",
+        "tủ bát",
+        "hộp thuốc"
       ],
       "answer": {
         "A": "There's a tin in my dresser for the master's bilious turns, sir. I've the only key, and it's not been opened since Michaelmas.",
@@ -1234,7 +1271,11 @@
         "digestive powder",
         "who mixed",
         "the glass",
-        "bột tiêu hoá"
+        "bột tiêu hoá",
+        "ai pha bột",
+        "pha bột",
+        "cốc pha bột",
+        "bột thuốc"
       ],
       "answer": {
         "A": "Miss Honora, sir. She's mixed it every night since she came. Tonight too — a quarter past nine, at the mantel.",
@@ -1258,7 +1299,10 @@
         "the children",
         "sugar mouse",
         "larder",
-        "giỏ"
+        "giỏ",
+        "gói đồ ăn",
+        "lũ trẻ",
+        "chuột đường"
       ],
       "answer": {
         "all": "Odds and ends, sir. Scraps. For nobody in particular."
@@ -1284,12 +1328,17 @@
         "tonight",
         "alibi",
         "what did you do",
-        "ở đâu",
+        "ông ở đâu",
+        "ông đã ở đâu",
+        "ông đang ở đâu",
+        "đêm qua",
         "tối nay",
         "tối qua",
         "the wassail",
         "who poured",
-        "the bowl"
+        "the bowl",
+        "ai múc rượu",
+        "ai rót rượu"
       ],
       "answer": {
         "all": "At supper from seven, my dear Detective. At twenty to nine I went out to marshal the carollers, and we gave the lane three carols under the lamp — a quarter to nine till nine, a little sharp in the tenors. At five past nine I ladled the wassail and handed every cup round straight off the ladle, in front of everyone. A choirmaster's privilege."
@@ -1309,7 +1358,11 @@
         "what is he like",
         "the old gentleman",
         "ông crabtree",
-        "về ông ấy"
+        "về ông ấy",
+        "về ông crabtree",
+        "ông crabtree là người thế nào",
+        "ông crabtree là người ra sao",
+        "nghĩ sao về ông crabtree"
       ],
       "answer": {
         "all": "A man with the soul of a metronome, my dear Detective. Tick, tock, and not one note of music in him. He has been churchwarden at St Ursula's for twenty years, and he audits the hymn books."
@@ -1327,7 +1380,21 @@
         "wish him harm",
         "who hated him",
         "kẻ thù",
-        "ai muốn hại"
+        "ai muốn hại",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "His niece has been waiting in the wings for ten years, and his cook was told to find another kitchen. I merely observe."
@@ -1348,7 +1415,10 @@
         "bài phát biểu",
         "lời tuyên bố",
         "the vicar",
-        "sixty pounds"
+        "sixty pounds",
+        "bài diễn văn",
+        "cha xứ",
+        "sáu mươi bảng"
       ],
       "answer": {
         "A": "'Eh, Mr Mallow?' Before the whole table! A vulgar coda to a vulgar supper.",
@@ -1370,7 +1440,11 @@
         "antimonial wine",
         "cough",
         "bottle",
-        "thuốc"
+        "thuốc",
+        "rượu antimon",
+        "antimon",
+        "thuốc ho",
+        "chai thuốc"
       ],
       "answer": {
         "A": "Antimonial wine, for the choirboys' coughs — every choirmaster keeps a bottle. Mine is in my coat on your hall stand, nearly full.",
@@ -1393,7 +1467,10 @@
         "the organ",
         "the money",
         "sixty",
-        "quỹ"
+        "quỹ",
+        "quỹ đàn organ",
+        "đàn organ",
+        "tiền quỹ"
       ],
       "answer": {
         "all": "The organ fund is a matter between me, the Vicar and the Almighty, my dear Detective. In roughly that order."
@@ -1418,7 +1495,9 @@
         "carol singers",
         "the choir",
         "singing",
-        "thánh ca"
+        "thánh ca",
+        "hợp xướng",
+        "đoàn hát"
       ],
       "answer": {
         "all": "Twelve voices, two lanterns and young Kit Pennick, who sings like a cart going over cobbles. We do Fogmoor Lane every Christmas Eve, and Mrs Pell gives us wassail."
@@ -1436,12 +1515,17 @@
         "tonight",
         "alibi",
         "what did you do",
-        "ở đâu",
+        "bà ở đâu",
+        "bà đã ở đâu",
+        "bà đang ở đâu",
+        "đêm qua",
         "tối nay",
         "tối qua",
         "his powder",
         "the mantel",
-        "stomach powder"
+        "stomach powder",
+        "pha bột",
+        "bột tiêu hoá"
       ],
       "answer": {
         "A": "At table from seven, Detective, listening to Uncle disinherit me between the goose and the stuffing. At a quarter past nine I mixed his powder at the mantel, as I do every night, and went back to my seat by the fire.",
@@ -1465,7 +1549,15 @@
         "ông crabtree",
         "về ông ấy",
         "your uncle",
-        "chú của bà"
+        "chú của bà",
+        "về ông crabtree",
+        "ông crabtree là người thế nào",
+        "ông crabtree là người ra sao",
+        "nghĩ sao về ông crabtree",
+        "về chú bà",
+        "chú bà là người thế nào",
+        "chú bà là người ra sao",
+        "nghĩ sao về chú bà"
       ],
       "answer": {
         "all": "Uncle Aldous winds his chronometers on the hour and his relations once a year. I have fetched his slippers for ten years, Detective. He calls it my 'expectations'."
@@ -1483,7 +1575,21 @@
         "wish him harm",
         "who hated him",
         "kẻ thù",
-        "ai muốn hại"
+        "ai muốn hại",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "In a novel I should say the cook, who was turned off, or the choirmaster, who was found out. In life, Detective, I suspect everyone who has ever eaten his goose."
@@ -1500,7 +1606,11 @@
         "who served",
         "the cup",
         "the bowl",
-        "rượu wassail"
+        "rượu wassail",
+        "ai rót rượu",
+        "ai múc rượu",
+        "chén rượu",
+        "wassail của ông ấy"
       ],
       "answer": {
         "A": "Mr Mallow, with a great flourish, straight off the ladle. He does it every year. He hums.",
@@ -1526,7 +1636,11 @@
         "your journey",
         "shopping",
         "kent",
-        "the strand"
+        "the strand",
+        "đến london",
+        "phố strand",
+        "mua sắm",
+        "chuyến đi"
       ],
       "answer": {
         "all": "On Tuesday, from Kent. I spent the afternoon in the Strand buying Uncle's Christmas gloves. He says they are the wrong size. He would."
@@ -1552,7 +1666,10 @@
         "the will",
         "one shilling",
         "inheritance",
-        "di chúc"
+        "di chúc",
+        "bài diễn văn",
+        "một shilling",
+        "thừa kế"
       ],
       "answer": {
         "A": "The Chronometer Makers' Benevolent Fund. I hope they enjoy his slippers.",
@@ -1574,7 +1691,10 @@
         "writing case",
         "poisoner",
         "your story",
-        "bản thảo"
+        "bản thảo",
+        "truyện của bà",
+        "hộp đồ viết",
+        "bà viết gì"
       ],
       "answer": {
         "all": "A lady may keep a writing case, Detective. Its contents are her own affair."
@@ -1600,7 +1720,10 @@
         "tonight",
         "alibi",
         "what did you do",
-        "ở đâu",
+        "cậu ở đâu",
+        "cậu đã ở đâu",
+        "cậu đang ở đâu",
+        "đêm qua",
         "tối nay",
         "tối qua",
         "the goose",
@@ -1624,7 +1747,11 @@
         "what is he like",
         "the old gentleman",
         "ông crabtree",
-        "về ông ấy"
+        "về ông ấy",
+        "về ông crabtree",
+        "ông crabtree là người thế nào",
+        "ông crabtree là người ra sao",
+        "nghĩ sao về ông crabtree"
       ],
       "answer": {
         "all": "He tips a farthing, sir. A farthing! And he counts the change twice."
@@ -1642,7 +1769,21 @@
         "wish him harm",
         "who hated him",
         "kẻ thù",
-        "ai muốn hại"
+        "ai muốn hại",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "Dunno, sir. Half the lane, if you ask the lane. But they're nice about it, mostly."
@@ -1660,7 +1801,10 @@
         "kitchen window",
         "what did you see",
         "twenty to nine",
-        "cửa sổ bếp"
+        "cửa sổ bếp",
+        "thấy gì khi đi lên ngõ",
+        "đi lên ngõ",
+        "nhìn vào bếp"
       ],
       "answer": {
         "A": "Comin' up the lane at twenty to nine I looked in No. 11's kitchen window, sir — always do, it's warm. Mrs Crumb was at the board, cuttin' a slice out of the pudding and pushin' it back in under the holly.",
@@ -1685,7 +1829,11 @@
         "after nine thirty",
         "the coat",
         "next door",
-        "sau khi"
+        "sau khi",
+        "sau khi ông ấy ốm",
+        "khiêng lên lầu",
+        "áo khoác",
+        "sang nhà bên"
       ],
       "answer": {
         "A": "They carried him up at 9:40 and Mrs Pell told me to mind the fire. Mrs Crumb went through his coat on the chair 'for the door key' and ran next door at a quarter to ten to warm his bed.",
@@ -1709,7 +1857,9 @@
         "weight",
         "smallest goose",
         "leadenhall",
-        "con ngỗng"
+        "con ngỗng",
+        "mười bốn cân",
+        "đánh tráo"
       ],
       "answer": {
         "all": "Lovely bird, sir. Best in Leadenhall. Fourteen pound if it was an ounce."
@@ -1805,7 +1955,7 @@
         "C"
       ],
       "pressure": 0,
-      "reaction": "Near full, like I said. Nobody's been at my dresser, sir.",
+      "reaction": "Near full, as you see. Nobody's been at my dresser, sir.",
       "mood": "neutral",
       "reveals": [],
       "unlocksTopics": []
@@ -2165,7 +2315,7 @@
         "B"
       ],
       "pressure": 0,
-      "reaction": "Uncle's powder glass. I mix it at the mantel every night, Detective. I have told you so.",
+      "reaction": "Uncle's powder glass. I mix it at the mantel every night, Detective. I make no secret of it.",
       "mood": "neutral",
       "reveals": [],
       "unlocksTopics": []
