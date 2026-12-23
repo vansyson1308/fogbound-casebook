@@ -1,5 +1,7 @@
 # Launch kit - first release
 
+**The first release is free.** Steps F7b to F11 of the funnel, answers M1 to M4 and every check about payments wait for Pack 1 (`SELLING_PACK1.md`). What this release should teach us is F7: how many players finish Chapter 1. That number decides whether 105 more pictures are worth their price.
+
 Nothing in this file has been switched on. Publishing, prices, storefronts and posts all need the owner's approval.
 
 ## 1. Funnel
@@ -52,14 +54,14 @@ Reasons to start small: Google cannot halt the **first** release on a track, and
 
 Owner of each check: the person on duty, named before launch. No name, no launch.
 
-**Before pressing release:** gates in `POLICY_MATRIX.md` section A closed; one real or sandbox purchase, restore, refund and deletion done on the store build on each platform; `daily_schedule` published. The schedule file in the repo ends on **29 January 2027**: extend it first. Someone has rehearsed `ROLLBACK_RUNBOOK.md`.
+**Before pressing release:** gates in `POLICY_MATRIX.md` section A closed; one deletion done on the store build on each platform (when selling: also a purchase, restore and refund); `daily_schedule` published. The schedule file in the repo ends on **29 January 2027**: extend it first. Someone has rehearsed `ROLLBACK_RUNBOOK.md`.
 
 | When | Look at | Act if |
 |---|---|---|
-| **Launch, first 2 hours** | Store page in each country, price and product visible; install from the store on both phones; free case, purchase, restore; Worker `/healthz` and error count | Any payment without a pack, or a crash at start: runbook R1 or R2 |
-| **24 hours** | Crashes and ANRs in both consoles; F1-F4; `purchase_not_completed` by status; Worker `retry` and `rejected` counts; unanswered mail; first reviews | A buyer without access: solve that before anything else |
-| **72 hours** | **Google acknowledgement:** no order unacknowledged or automatically refunded; refunds against sales; store orders against ledger rows; F5, F6; daily board loads | One automatic refund for missing acknowledgement: stop sales (R2) and fix |
-| **Day 7** | F7-F12 in counts; real rates into `tools/economics.py`; list of the five most common complaints; storefront stage decision | Decide: continue, fix, or stop. Write down why |
+| **Launch, first 2 hours** | Store page in each country; install from the store on both phones; first case, daily, delete my data. When selling: price, product, purchase, restore, Worker `/healthz` | A crash at start: runbook R5. When selling, a payment without a pack: R1 or R2 |
+| **24 hours** | Crashes and ANRs in both consoles; F1-F4; unanswered mail; first reviews. When selling: `purchase_not_completed` by status, Worker `retry` and `rejected` counts | A crash above 1 % of sessions (house rule). When selling, a buyer without access: solve that before anything else |
+| **72 hours** | F5, F6; daily board loads. When selling, **Google acknowledgement:** no order unacknowledged or automatically refunded; refunds against sales; store orders against ledger rows | Fewer than half of the openers finish case 1 (house rule): look at F2-F5 first. When selling, one automatic refund for missing acknowledgement: stop sales (R2) and fix |
+| **Day 7** | F7 and F12 in counts, into `tools/economics.py`; list of the five most common complaints; storefront stage decision | Decide: continue, fix, or stop. Write down why |
 
 ## 4. Support answers
 

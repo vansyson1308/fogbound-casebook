@@ -28,7 +28,7 @@ What Google asks of such a question (https://support.google.com/googleplay/andro
 |---|---|---|---|
 | `ui.settings.analytics` | Share anonymous play statistics | Share play statistics | Chia sẻ thống kê chơi |
 | `ui.settings.privacy` | Mentions our server and Deepgram | Your own questions are matched on this device and stay on it. They are not sent to us, to an AI company or to the cloud copy. | Câu hỏi của ngài được so khớp và lưu ngay trên máy này. Chúng không được gửi tới chúng tôi, tới công ty AI hay vào bản sao đám mây. |
-| `ui.settings.deleteAsk` | Mentions "your questions kept on our server" | Delete your progress, its cloud copy and your player account? This cannot be undone. Anything you bought can be restored in the shop. | Xóa tiến trình, bản sao trên đám mây và tài khoản người chơi của ngài? Không thể hoàn tác. Các món đã mua có thể khôi phục trong cửa hàng. |
+| `ui.settings.deleteAsk` | Mentions "your questions kept on our server" | Delete your progress, its cloud copy and your player account? This cannot be undone. | Xóa tiến trình, bản sao trên đám mây và tài khoản người chơi của ngài? Không thể hoàn tác. |
 | `ui.settings.aiReplies` | Own questions (AI) | **Row absent**: no AI address in the build profile | **Không có dòng này**: hồ sơ bản dựng không có địa chỉ AI |
 | `ui.consent.*` | AI consent sheet | **Not reachable** in this release | **Không hiện** trong bản này |
 | `ui.settings.policy` (new) | - | Privacy policy | Chính sách quyền riêng tư |

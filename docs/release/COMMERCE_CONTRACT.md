@@ -1,5 +1,7 @@
 # Commerce contract — client ⇄ Worker (single source of truth)
 
+**Not used in the first release, which is free.** Everything here waits for Pack 1: `SELLING_PACK1.md`.
+
 Owner of this file: the integrator. Client code: `Fogbound.Core/Commerce`, `Fogbound.Services/Commerce`. Server code: `proxy/src/commerce/`.
 Commerce is independent of AI: no `IAiActor`, no AI consent, no AI quota, no model key is involved.
 

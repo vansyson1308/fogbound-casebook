@@ -61,7 +61,7 @@ The question wording could not be opened here. Prepared facts:
 | Language | Mild at most |
 | Users interact or share content with each other | No chat. Generated names and scores are visible on a daily board |
 | Shares location | No |
-| Digital purchases | Yes |
+| Digital purchases | No (yes from the version that sells Pack 1) |
 
 Copy the certificate and the regional ratings here when they are issued: `not issued yet`.
 

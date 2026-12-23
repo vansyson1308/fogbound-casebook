@@ -1,5 +1,7 @@
 # Commerce report
 
+**Not used in the first release, which is free.** Everything here waits for Pack 1: `SELLING_PACK1.md`.
+
 State on 23 December 2026. **No real or sandbox purchase has been made.** Everything marked "simulated" ran against scripted stores.
 
 ## Before and after

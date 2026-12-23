@@ -2,6 +2,8 @@
 
 Status: **written from code and store documentation, not rehearsed.** Rehearse R1-R4 on staging and a test track before launch and write the date next to each heading.
 
+**The first release is free and uses no server of ours:** R1, R2 and every line about payments apply from the version that sells Pack 1.
+
 **The rule above all others:** whatever we stop, people who paid keep what they paid for, and "Restore purchases" keeps working.
 
 ## What can be undone

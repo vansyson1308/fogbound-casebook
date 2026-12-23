@@ -1,5 +1,7 @@
 # Commerce server (Cloudflare Worker)
 
+**Not used in the first release, which is free.** Everything here waits for Pack 1: `SELLING_PACK1.md`.
+
 Code: `proxy/`. Contract with the client: `docs/release/COMMERCE_CONTRACT.md`. Written 2026-12-23. **Nothing here has been deployed and no real store has been contacted.**
 
 ## How it works

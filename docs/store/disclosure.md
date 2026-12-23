@@ -1,5 +1,7 @@
 # Store disclosure answers - first release
 
+This release sells nothing and holds no store package. What changes with the first sale: `docs/release/SELLING_PACK1.md`.
+
 Draft answers from the code on 2026-12-23. The person who submits must compare them with the traffic check (`docs/release/DATA_MAP.md` section 5) first. Where two readings are possible, the answer that declares more is used. Rows marked `[code]` rest on changes that are implemented in code, not yet observed on a device (`DATA_MAP.md` section 3).
 
 ## 1. Apple: App Privacy
@@ -11,9 +13,9 @@ Draft answers from the code on 2026-12-23. The person who submits must compare t
 | User ID | Yes | Yes | No | App Functionality, Analytics | D1, D7 |
 | Gameplay Content | Yes | Yes | No | App Functionality | D2, D7 |
 | Coarse Location | Yes: Unity's manifests list it | Yes | No | App Functionality, Analytics | D1, D2, D6-D8 |
-| Purchase History | Yes | Yes | **See below** | App Functionality; Analytics (Unity IAP always; our `purchase` events if allowed) | D9, D10, D13, D5 |
+| Purchase History | **No** `[code]`: nothing can be bought. Unity's Analytics manifest still lists it, see below | - | **See below** | - | D6 |
 | Product Interaction | Yes, if the player allows statistics | Yes | No | Analytics | D5 |
-| Device ID | Yes: Unity's Analytics and Remote Config manifests list it, and Unity IAP sends it | Yes | **See below** | App Functionality, Analytics | D6, D8 |
+| Device ID | Yes: Unity's Analytics and Remote Config manifests list it | Yes | **See below** | App Functionality, Analytics | D6, D8 |
 | Performance Data, Other Diagnostic Data, Other Data Types | Yes: the Analytics manifest lists them | Yes | No | Analytics | D6, D18 |
 | Crash Data | Check: the Authentication and Remote Config manifests list it, not linked | No | No | App Functionality | D1, D8 |
 | Email Address, Other Contact Info, Customer Support | Check: the Authentication manifest lists them for sign-in methods we do not use | - | No | - | D1 |
@@ -36,19 +38,19 @@ Definitions read on 2026-12-23 at https://support.google.com/googleplay/android-
 | Approximate location | Yes, inferred from the IP address according to Unity's manifests | No | Required | App functionality, Analytics | D1, D6-D8 |
 | Other actions (Google's example: gameplay) | Yes | No | Required | App functionality | D2, D7 |
 | App interactions | Yes | No | Optional: the game asks first `[code]` | Analytics | D5 |
-| Purchase history | Yes | No | Optional: only buyers | App functionality; Fraud prevention, security and compliance; Analytics | D9, D10, D13 |
-| Device or other IDs | Yes: Unity's manifests list a device id | No | Required (Remote Config runs without a choice) | App functionality, Analytics | D6, D8, D13 |
-| Diagnostics, Other app performance data | Yes: the Analytics manifest lists them; Unity IAP sends device model, OS version, disk size and boot time | No | Required, because of Unity IAP | Analytics | D6, D18 |
+| Purchase history | **No** `[code]`: nothing can be bought | - | - | - | D9, D10 |
+| Device or other IDs | Yes: Unity's manifests list a device id | No | Required (Remote Config runs without a choice) | App functionality, Analytics | D6, D8 |
+| Diagnostics, Other app performance data | Yes: the Analytics manifest lists them | No | Optional: the game asks first `[code]`. Check the engine's own statistics (D18) in the capture | Analytics | D6, D18 |
 | Crash logs | Check | - | - | - | D1, D8 |
 | Other user-generated content (typed questions) | **No** `[code]`: processed and kept on the device only | - | - | - | D3 |
 | Voice or sound recordings | **No** `[code]`: no microphone in this release | - | - | - | D4 |
 | Name, email, precise location, contacts, messages, photos, health, payment details | No | - | - | - | Not in code |
 
 - Encrypted in transit: yes by design (HTTPS); confirm in the capture.
-- Deletion questions (all developers answer them): in the app, and at `https://REPLACE_WITH_DOMAIN/delete`. Kept: purchase record; daily board rows until the reset or archive removes them.
+- Deletion questions (all developers answer them): in the app, and at `https://REPLACE_WITH_DOMAIN/delete`. Kept: daily board rows until the reset or archive removes them.
 - If the traffic check shows less than a manifest lists, a row may be removed. Write down the capture that proves it.
-- Unity publishes a declaration for each service we use, including one for IAP 5.4 and later. Read each before submitting (matrix row G8).
-- **Unity IAP 5.4.4 sends device ids at every sign-in, and purchase details with each sale, without waiting for a choice** (`DATA_MAP.md` D13, read in the package source). So Device ID, Purchase History and technical data are collected and *not* optional, on both stores.
+- Unity publishes a declaration for each service we use. Read each before submitting (matrix row G8).
+- **Unity IAP is not in this release** (`DATA_MAP.md` D13), so nothing is sent about purchases and no device id leaves through it.
 
 ## 3. Use of AI
 
@@ -72,7 +74,7 @@ Neither option claims that a person wrote the text. Design Bible section 2.9 sti
 | Question | Draft answer |
 |---|---|
 | Ads | No |
-| In-app purchases | Yes: one non-consumable |
+| In-app purchases | No |
 | Real-money gambling, simulated gambling, loot boxes | No. Wagers and cards appear only in story text |
 | Chat between players, user profiles | No. The daily board shows generated names only |
 | Encryption (Apple) | Standard HTTPS and operating-system encryption, as far as the code shows. Owner answers |
@@ -85,7 +87,7 @@ Neither option claims that a person wrote the text. Design Bible section 2.9 sti
 
 - Bản này không gọi AI trực tiếp. Lời nghi phạm được viết sẵn; câu người chơi gõ được so khớp ngay trên máy.
 - AI có hỗ trợ viết mã và viết chữ. Nguồn gốc từng bức tranh chưa được chứng minh trong kho mã, vì vậy không bao giờ quảng cáo "vẽ tay", "do người làm" hay "không dùng AI".
-- Phải khai: mã người chơi, vị trí gần đúng (Unity suy ra từ IP), nội dung chơi, lịch sử mua, mã thiết bị, dữ liệu kỹ thuật, và tương tác trong ứng dụng khi người chơi đồng ý. Câu người chơi gõ và giọng nói không phải khai trong bản này, vì câu gõ chỉ nằm trên máy và bản này không có micro (đã có trong mã, chưa quan sát trên thiết bị).
+- Phải khai: mã người chơi, vị trí gần đúng (Unity suy ra từ IP), nội dung chơi, mã thiết bị, dữ liệu kỹ thuật, và tương tác trong ứng dụng khi người chơi đồng ý. Câu người chơi gõ và giọng nói không phải khai trong bản này, vì câu gõ chỉ nằm trên máy và bản này không có micro (đã có trong mã, chưa quan sát trên thiết bị).
 - Mục "theo dõi" của Apple **còn mở**: gói thống kê của Unity tự đánh dấu mã thiết bị và lịch sử mua là dùng để theo dõi. Phải làm rõ với Unity trước khi trả lời "Không". Trò chơi không có quảng cáo.
 - Trước khi điền biểu mẫu trên hai cửa hàng, phải chạy phép kiểm tra lưu lượng mạng trong `docs/release/DATA_MAP.md`.
 

@@ -2,6 +2,8 @@
 
 Cập nhật ngày 23/12/2026. **Chưa có bản nào sẵn sàng gửi lên cửa hàng.**
 
+**Bản đầu ra mắt miễn phí**, không bán gì và không có phần mua hàng bên trong.
+
 **Anh Sơn bắt đầu ở đây:** [OWNER_ACTIONS.vi.md](OWNER_ACTIONS.vi.md)
 
 | Cần biết | Tài liệu |
@@ -9,7 +11,8 @@ Cập nhật ngày 23/12/2026. **Chưa có bản nào sẵn sàng gửi lên c�
 | Đã kiểm tra gì, còn thiếu gì, rủi ro | [RELEASE_LEDGER.md](RELEASE_LEDGER.md) |
 | Cách dựng bản Android và iOS | [BUILD_KIT.md](BUILD_KIT.md) |
 | Vụ án nào giải được, bằng ngôn ngữ nào | [PLAYABILITY.md](PLAYABILITY.md) |
-| Mua hàng: trước, sau, các tình huống | [COMMERCE_REPORT.md](COMMERCE_REPORT.md) |
+| Khi nào bán Gói 1 thì bật lại thế nào | [SELLING_PACK1.md](SELLING_PACK1.md) |
+| Mua hàng (để dành cho Gói 1): trước, sau, các tình huống | [COMMERCE_REPORT.md](COMMERCE_REPORT.md) |
 | Quy ước giữa game và máy chủ; triển khai máy chủ | [COMMERCE_CONTRACT.md](COMMERCE_CONTRACT.md), [COMMERCE_SERVER.md](COMMERCE_SERVER.md) |
 | Tranh, phông chữ, âm thanh: còn thiếu và nguồn gốc | [ART_MANIFEST.md](ART_MANIFEST.md) |
 | Luật của hai cửa hàng, dữ liệu người chơi | [POLICY_MATRIX.md](POLICY_MATRIX.md), [DATA_MAP.md](DATA_MAP.md) |

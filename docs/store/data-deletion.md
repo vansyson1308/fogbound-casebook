@@ -29,11 +29,7 @@ We answer within REPLACE_WITH_RESPONSE_TIME.
 | Data | Why | What you can do |
 |---|---|---|
 | Daily board entries (generated name, score, number of questions, date) | The game cannot delete them. They leave the board at the daily reset | Write to us with your player code |
-| Purchase record: scrambled code, product, status, dates, encrypted store reference | So purchases can be restored and refunds work | Kept while the purchase is valid, and 400 days after a refund. Write to us with questions |
-| Purchase history at Apple or Google | Kept by the store | Ask the store |
 | Emails you sent us | Needed to answer you | Write to us |
-
-What you bought stays yours: open **The Shop** and tap **Restore purchases**, signed in with the same store account.
 
 ---
 
@@ -65,8 +61,5 @@ Chúng tôi trả lời trong REPLACE_WITH_RESPONSE_TIME.
 | Dữ liệu | Lý do | Bạn có thể làm gì |
 |---|---|---|
 | Dòng trên bảng xếp hạng ngày (tên tạo tự động, điểm, số câu hỏi, ngày) | Trò chơi không thể xóa. Chúng rời khỏi bảng khi bảng được làm mới mỗi ngày | Viết cho chúng tôi kèm mã người chơi |
-| Bản ghi mua hàng: mã đã xáo trộn, sản phẩm, trạng thái, ngày tháng, mã giao dịch của cửa hàng đã mã hóa | Để khôi phục giao dịch và hoàn tiền | Lưu khi giao dịch còn hiệu lực, và 400 ngày sau khi hoàn tiền. Có thắc mắc thì viết cho chúng tôi |
-| Lịch sử mua hàng tại Apple hoặc Google | Cửa hàng lưu giữ | Yêu cầu cửa hàng |
 | Email bạn đã gửi | Cần để trả lời bạn | Viết cho chúng tôi |
 
-Món đã mua vẫn là của bạn: mở **Cửa hàng** và chạm **Khôi phục giao dịch**, đăng nhập đúng tài khoản cửa hàng đã mua.

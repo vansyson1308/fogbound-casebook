@@ -1,5 +1,7 @@
 # Economics of the first release
 
+**The first release is free and earns nothing.** This model is for the version that sells Pack 1.
+
 A model to edit, not a forecast. There is no market data in it: a number is either a published rule, a target from our own documents, an open owner decision, or an assumption with nothing behind it. The script labels each one.
 
 ```

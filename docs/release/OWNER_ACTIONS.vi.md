@@ -2,6 +2,8 @@
 
 Cập nhật 23/12/2026. Mọi việc khác đã được làm hoặc đã có sẵn lệnh.
 
+**Đã quyết định (23/12/2026): ra mắt miễn phí trước.** Bản này không bán gì, không cần máy chủ, không cần hợp đồng thanh toán. Những việc chỉ dành cho lúc bán Gói 1 nằm ở mục F, chưa cần làm.
+
 **Cách ghi bằng chứng:** điền vào `docs/release/release_manifest.json` (giá trị, liên kết hoặc tên tệp, ngày, người kiểm tra). Che email, mã giao dịch và số tiền trước khi chụp màn hình. Không gửi mật khẩu, tệp khóa hay mã xác nhận cho ai, kể cả trong khung chat.
 
 **Làm song song được:** nhóm A, B và C không chờ nhau. Nhóm D cần A và B. Nhóm E cần D.
@@ -10,13 +12,10 @@ Cập nhật 23/12/2026. Mọi việc khác đã được làm hoặc đã có s
 
 | # | Việc | Đề xuất | Mở khóa |
 |---|---|---|---|
-| A1 | Ra mắt miễn phí trước, hay đợi đủ Gói 1 | **Miễn phí trước**: c01-c03 và Nhật báo Buổi sáng đã đủ nội dung, còn Gói 1 thiếu 105 bức tranh. Phiên bản này không có doanh thu | Toàn bộ lịch |
-| A2 | Giá Gói 1 | 3,99 USD | Tạo sản phẩm ở D |
-| A3 | Các nước mở bán | New Zealand và Úc, rồi Canada, rồi Mỹ. Chưa chọn Việt Nam (câu hỏi giấy phép trò chơi), EU và Anh | Biểu mẫu cửa hàng |
-| A4 | Tên và địa chỉ đứng ra phát hành, email hỗ trợ, tên miền | Có thể sẽ hiện công khai, nên dùng địa chỉ anh chấp nhận công khai | Các chỗ `REPLACE_WITH_*` trong `docs/store` |
-| A5 | Độ tuổi tối thiểu, thời gian giữ dữ liệu mua hàng | Trong mã hiện giữ đến khi hoàn tiền, cộng 400 ngày. Nên hỏi luật sư | Chính sách quyền riêng tư |
-| A6 | Nguồn gốc và quyền dùng 175 bức tranh, và cách khai việc dùng AI | Ghi vào `ART_MANIFEST.md`; chọn cách A hoặc B trong `docs/store/disclosure.md` | Khai báo với cửa hàng |
-| A7 | Gói mua hàng của Unity tự gửi mã thiết bị và chi tiết mua cho Unity, không chờ người chơi đồng ý | Hỏi hỗ trợ Unity cách tắt cho dự án này. Chính sách và khai báo đã ghi đúng điều đó | Trả lời phần quyền riêng tư |
+| A1 | Các nước phát hành | New Zealand và Úc, rồi Canada, rồi Mỹ. Chưa chọn Việt Nam (câu hỏi giấy phép trò chơi), EU và Anh | Biểu mẫu cửa hàng |
+| A2 | Tên và địa chỉ đứng ra phát hành, email hỗ trợ, tên miền | Có thể sẽ hiện công khai, nên dùng địa chỉ anh chấp nhận công khai | Các chỗ `REPLACE_WITH_*` trong `docs/store` |
+| A3 | Độ tuổi tối thiểu, thời gian giữ email hỗ trợ | Nên hỏi luật sư | Chính sách quyền riêng tư |
+| A4 | Nguồn gốc và quyền dùng 175 bức tranh, và cách khai việc dùng AI | Ghi vào `ART_MANIFEST.md`; chọn cách A hoặc B trong `docs/store/disclosure.md` | Khai báo với cửa hàng |
 
 ## B. Trên máy tính của anh (Unity 6000.3.25f1)
 
@@ -50,24 +49,17 @@ Lệnh dựng từng bản nằm trong `BUILD_KIT.md`.
 | C0 | GitHub không chạy kiểm tra tự động: tài khoản có khoản thanh toán lỗi hoặc hết hạn mức | github.com > Settings > Billing and licensing | Sửa thẻ hoặc nâng hạn mức, rồi bấm "Re-run all jobs" | Dấu xanh trên pull request | - |
 | C1 | Tài khoản Apple Developer | developer.apple.com > Account | 99 USD mỗi năm | Trạng thái "Active" | Chờ duyệt |
 | C2 | Tài khoản Google Play | play.google.com/console | Kiểm tra loại tài khoản: tài khoản cá nhân mở sau 13/11/2023 phải có 12 người thử trong 14 ngày | Trang chủ Console | **Hai tuần** |
-| C3 | Hợp đồng bán hàng, thuế, ngân hàng | App Store Connect > Business; Play Console > Payments profile | Đăng ký mức phí 15% ở cả hai nơi | Trạng thái, che số tài khoản | Chờ duyệt |
-| C4 | Đăng trang chính sách, trang xóa dữ liệu, trang hỗ trợ | Tên miền của anh | Nội dung trong `docs/store` sau khi có A4, A5 | Ba địa chỉ https | - |
-| C5 | Máy chủ mua hàng | Cloudflare | Các bước ở `COMMERCE_SERVER.md`, mục "Deploy". Bản thử trước, bản chính sau. Đặt máy chủ chính trên tên miền riêng và thêm một luật giới hạn truy cập (mục "Flood protection") | Trang `/healthz` | - |
-| C6 | Sao lưu `ENTITLEMENT_SECRET` | Trình quản lý mật khẩu | Không bao giờ đổi | Chỉ ghi "đã sao lưu" | Cùng lúc C5 |
-| C7 | Unity Dashboard | cloud.unity.com | Khai các sự kiện trong `docs/TELEMETRY.md`; tắt lưu trữ của bảng xếp hạng ngày; đăng lịch Nhật báo (tệp hiện có hết ngày 29/1/2027) | Ảnh màn hình | - |
+| C3 | Đăng trang chính sách, trang xóa dữ liệu, trang hỗ trợ | Tên miền của anh | Nội dung trong `docs/store` sau khi có A2, A3 | Ba địa chỉ https | - |
+| C4 | Unity Dashboard | cloud.unity.com | Khai các sự kiện trong `docs/TELEMETRY.md`; tắt lưu trữ của bảng xếp hạng ngày; đăng lịch Nhật báo (tệp hiện có hết ngày 29/1/2027) | Ảnh màn hình | - |
 
-## D. Trên hai cửa hàng (sau A và B; bản có Gói 1 cần thêm C5)
+## D. Trên hai cửa hàng (sau A và B)
 
 | # | Việc | Ở đâu | Bằng chứng |
 |---|---|---|---|
 | D1 | Tạo ứng dụng, điền chữ từ `docs/store/listing.md` | App Store Connect > Apps; Play Console > Create app | Ảnh màn hình |
-| D2 | Độ tuổi, quyền riêng tư, mã hóa | Trả lời theo `age-rating.md` và `disclosure.md` | Ngày gửi |
-| D3 | Tạo sản phẩm `pack1_lamplighter`, loại mua một lần, không tiêu hao | In-App Purchases; Monetize > Products | Trạng thái sản phẩm |
-| D4 | Tải bản Internal lên thử nội bộ và TestFlight | BUILD_KIT | Số bản dựng |
-| D5 | Mua thử, khôi phục, hoàn tiền trên từng nền tảng | Bảy bước ở `COMMERCE_REPORT.md`, "The decisive test" | Sáu mục `sandbox_*` |
-| D6 | Mời năm người chưa từng chơi, không gợi ý cho họ | `PLAYTEST_SCRIPT.md` | Phiếu ghi |
-
-Nếu ra mắt miễn phí trước thì bỏ D3 và D5, và dùng phần ghi chú "free only" trong `listing.md`.
+| D2 | Độ tuổi, quyền riêng tư, mã hóa. Mục "In-app purchases" trả lời **không** | Trả lời theo `age-rating.md` và `disclosure.md` | Ngày gửi |
+| D3 | Tải bản Internal lên thử nội bộ và TestFlight | BUILD_KIT | Số bản dựng |
+| D4 | Mời năm người chưa từng chơi, không gợi ý cho họ | `PLAYTEST_SCRIPT.md` | Phiếu ghi |
 
 ## E. Trước khi phát hành
 
@@ -75,6 +67,19 @@ Nếu ra mắt miễn phí trước thì bỏ D3 và D5, và dùng phần ghi ch
 |---|---|---|
 | E1 | Một người Việt đọc hết `content/strings/vi` | Máy chỉ kiểm được là đủ chữ, không biết câu có hay không |
 | E2 | Tra tên "Fogbound Casebook" ở hai cửa hàng và sổ nhãn hiệu | - |
-| E3 | Tranh Gói 1: 105 bức theo `docs/ART_BATCHES_B9-B13.md`, rồi chạy `tools/land_art.py` | Chỉ cần khi bán Gói 1 |
-| E4 | Chụp lại ảnh cửa hàng từ bản cuối, cả iPad 13 inch | Ảnh cũ không còn đúng giao diện |
-| E5 | Đồng ý bằng văn bản cho đúng số bản dựng rồi mới gửi duyệt | Mục `publish_approval` |
+| E3 | Chụp lại ảnh cửa hàng từ bản cuối, cả iPad 13 inch | Ảnh cũ không còn đúng giao diện |
+| E4 | Đồng ý bằng văn bản cho đúng số bản dựng rồi mới gửi duyệt | Mục `publish_approval` |
+
+## F. Để dành cho lúc bán Gói 1 (chưa cần làm)
+
+Các bước bật lại nằm trong `SELLING_PACK1.md`. Nên xem số liệu bản miễn phí trước: có bao nhiêu người chơi hết Chương 1.
+
+| # | Việc | Ghi chú |
+|---|---|---|
+| F1 | Tranh Gói 1: 105 bức theo `docs/ART_BATCHES_B9-B13.md`, rồi chạy `tools/land_art.py` | Việc lâu nhất |
+| F2 | Duyệt giá, đề xuất 3,99 USD | - |
+| F3 | Hợp đồng bán hàng, thuế, ngân hàng ở hai cửa hàng, đăng ký mức phí 15% | Phải chờ duyệt |
+| F4 | Máy chủ mua hàng trên Cloudflare, sao lưu `ENTITLEMENT_SECRET` | `COMMERCE_SERVER.md`, mục "Deploy" |
+| F5 | Hỏi Unity cách tắt việc gói mua hàng tự gửi mã thiết bị | `DATA_MAP.md`, dòng D13 |
+| F6 | Tạo sản phẩm `pack1_lamplighter`, loại mua một lần, không tiêu hao | In-App Purchases; Monetize > Products |
+| F7 | Mua thử, khôi phục, hoàn tiền trên từng nền tảng | `COMMERCE_REPORT.md`, "The decisive test" |

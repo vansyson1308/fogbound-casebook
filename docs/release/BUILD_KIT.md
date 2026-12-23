@@ -6,13 +6,17 @@ Run every command in PowerShell from the repository root, with the Unity Editor 
 $U = "C:\Program Files\Unity\Hub\Editor\6000.3.25f1\Editor\Unity.exe"
 ```
 
+**This release is free.** Leave `FOGBOUND_COMMERCE_URL` empty: Internal and Release builds refuse it while `com.unity.purchasing` is not in `Packages/manifest.json`. Selling: `SELLING_PACK1.md`.
+
 ## Configurations
 
 | | Dev | Internal | Release |
 |---|---|---|---|
 | For | your own phone | Play internal testing, TestFlight | store submission |
 | Unity development build | yes | no | no |
-| Commerce URL | optional; without one the shop is scripted | required, https | required, https |
+| Commerce URL, free release | must be empty; the shop is scripted | must be empty; no shop | must be empty; no shop |
+| Commerce URL, release that sells | optional; without one the shop is scripted | required, https | required, https |
+| Paid cases | inside | only in a release that sells | only in a release that sells |
 | Privacy and support pages | optional; the game hides an empty one | same as Dev | required, https |
 | Voice, Game Center | only if asked for in `FOGBOUND_FEATURES` | refused | refused |
 | Signing (Android) | debug key if no keystore is set | upload key | upload key |
@@ -28,7 +32,7 @@ All checks run before the build and are reported together. Settings the build ch
 
 | Variable | Needed for |
 |---|---|
-| `FOGBOUND_COMMERCE_URL` | Internal, Release. The production Worker, no path at the end |
+| `FOGBOUND_COMMERCE_URL` | Only a release that sells: Internal, Release. The production Worker, no path at the end |
 | `FOGBOUND_AI_URL` | optional. Empty means live AI is off and suspects answer from the script. A release with an address needs `live_ai_approved` in `release_manifest.json` |
 | `FOGBOUND_PRIVACY_URL`, `FOGBOUND_SUPPORT_URL` | Release. The public pages behind the Privacy and Support buttons. The first must be the `privacy_policy_url` in `release_manifest.json` |
 | `FOGBOUND_FEATURES` | optional, Dev only: `voice`, `gamecenter` or `voice,gamecenter` |
@@ -51,7 +55,6 @@ Version = major.minor from Player Settings + build number, for example `1.0.57`.
 ## Android
 
 ```powershell
-$env:FOGBOUND_COMMERCE_URL = "https://<production worker>"
 $env:FOGBOUND_PRIVACY_URL = "https://<privacy page>"          # Release; for iOS too
 $env:FOGBOUND_SUPPORT_URL = "https://<support page>"          # Release; for iOS too
 $env:FOGBOUND_KEYSTORE = "D:\keys\fogbound-upload.keystore"   # and the three other key variables
@@ -107,7 +110,7 @@ record. Commit evidence after the build if you like, but nothing under `UnityPro
 must come from the tree that is checked.
 
 `build_info.json` next to the artifact records commit, version, content hash, Unity version, the hash of
-`packages-lock.json`, SHA-256, and `packBytes`, the measured size of Pack 1. That size is unknown until the final art lands.
+`packages-lock.json`, SHA-256, `sells` (false for a free release) and `packBytes`, the measured size of Pack 1 (null when it is left out).
 
 ## Symbols
 
@@ -117,7 +120,7 @@ must come from the tree that is checked.
 
 ## Packs
 
-Pack 1 is inside the app; buyers download nothing. The Christmas pack is left out, and there is no remote catalog, while
+A free release holds no paid pack. In a release that sells, Pack 1 is inside the app; buyers download nothing. The Christmas pack is left out, and there is no remote catalog, while
 `PackPaths.DefaultCdnBase` is a placeholder. To go back to remote packs: remove the pack from `PackBuilder.EmbeddedPacks`,
 set a real `DefaultCdnBase`, run Build Pack Groups, and follow `tools/publish_pack.md`.
 

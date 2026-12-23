@@ -3,12 +3,7 @@
 Status: draft. Nothing here has been submitted. `python tools/check_listing.py` reads the marked fields and checks lengths, forbidden claims, counts and button names.
 Order of work: fill the values in `disclosure.md` section 6, replace the screenshots, run the checker with `--strict`, then copy each field into the console.
 
-**Two ways to launch, owner's choice**
-
-- **Route A (all texts below):** submit when Pack 1 has its final art. The version and the product go to review together.
-- **Route B:** launch free first. Remove the paragraph between `[PACK]` and `[/PACK]` from the full descriptions, use the "free only" review notes in section 7 and leave the product unsubmitted. The pack then arrives with a later version, and that first product still has to be submitted together with a version.
-
-The markers `[PACK]` and `[/PACK]` are removed by hand before pasting. No price appears in any text; the store shows it.
+**Everything in this release is free** (owner's decision, 23 December 2026). Nothing is sold, so no in-app product is created or submitted, and no text here mentions one. The texts for the first pack wait in `listing-pack1.md`; `docs/release/SELLING_PACK1.md` says when and how to use them.
 
 ## 1. Names
 
@@ -86,11 +81,6 @@ FREE TO PLAY
 - Each case has three versions with a different culprit, so you can open it again.
 - The Morning Edition: a short mystery for each day, with a daily ranking.
 
-[PACK]
-THE LAMPLIGHTER (SOLD SEPARATELY)
-Three connected cases follow a trail of crossed matches: The Lamplighter's Round, The Gasworks Ghost and The Last Light. It is one purchase inside the app, with no subscription.
-[/PACK]
-
 GOOD TO KNOW
 - Suggested questions are enough to solve every case.
 - You can also type a question. The game matches it to the topics written for that suspect.
@@ -117,11 +107,6 @@ CHƠI MIỄN PHÍ
 - Mỗi vụ có ba phiên bản với thủ phạm khác nhau, nên bạn có thể mở lại.
 - Báo Buổi Sáng: mỗi ngày một bí ẩn ngắn, kèm bảng xếp hạng trong ngày.
 
-[PACK]
-NGƯỜI THẮP ĐÈN (BÁN RIÊNG)
-Ba vụ án nối tiếp theo dấu những que diêm bắt chéo: Vòng Đèn Của Người Thắp Đèn, Bóng Ma Nhà Máy Khí và Ngọn Đèn Cuối Cùng. Mua một lần ngay trong ứng dụng, không có thuê bao.
-[/PACK]
-
 NÊN BIẾT
 - Chỉ cần câu hỏi gợi ý là đủ để giải mọi vụ án.
 - Bạn cũng có thể gõ câu hỏi. Trò chơi so nó với các chủ đề viết sẵn cho nghi phạm đó.
@@ -134,30 +119,7 @@ Truyện kể về án mạng và có nhắc đến thuốc độc, rượu và 
 
 ## 5. In-app purchase
 
-Product id `pack1_lamplighter`, non-consumable. Proposed US base price 3.99 USD, **not approved by the owner**.
-
-<!-- field: iap.name.en -->
-```
-The Lamplighter
-```
-<!-- field: iap.name.vi -->
-```
-Người Thắp Đèn
-```
-<!-- field: iap.desc.en -->
-```
-Three connected cases. One-time purchase.
-```
-<!-- field: iap.desc.vi -->
-```
-Ba vụ án nối tiếp nhau. Chỉ mua một lần.
-```
-<!-- field: iap.review.en -->
-```
-Non-consumable. Unlocks three story cases that ship inside the app: The Lamplighter's Round, The Gasworks Ghost and The Last Light.
-Path: on the title screen tap "Office", then "Shop". Tap the "Buy" button on The Lamplighter. Then go back to the title screen, tap "Cases" and scroll below Chapter 1.
-"Restore purchases" is on the same shop screen.
-```
+None in this release.
 
 ## 6. Release notes
 
@@ -174,61 +136,39 @@ Bản phát hành đầu tiên: ba vụ án trọn vẹn trong Chương 1 và B�
 
 ## 7. Notes for the reviewer
 
-Route A, shortest honest path. Every name in double quotes is a button or label in the game.
+Every name in double quotes is a button or label in the game.
 
 <!-- field: review.notes.en -->
 ```
 No sign-in is needed. Contact: REPLACE_WITH_REVIEW_CONTACT. Build: REPLACE_WITH_BUILD.
 
 WHAT IT IS
-A single-player detective story. Three cases and a daily mystery are free. One non-consumable, pack1_lamplighter, unlocks three more cases that are already inside the app.
-
-FIND AND BUY THE PACK
-1. Title screen: tap "Office".
-2. In "The Study" tap "Shop".
-3. In "The Shop" find "The Lamplighter" and tap its "Buy" button. The store's payment sheet opens.
-4. The app checks the purchase with our server, so please stay online. The shop then shows "Owned".
-Other way in: title screen, "Cases", scroll below Chapter 1, tap a door marked "Locked" / "Available in the shop".
+A single-player detective story: three cases and a daily mystery. Everything in this version is free. Nothing is sold and there is no advertising.
 
 PLAY IT
-Go back to the title screen, tap "Cases", scroll below Chapter 1 and open The Lamplighter's Round. Chapter 1 does not have to be finished first. Tap "Take the case" after the briefing. Inside a case use the tabs "Scene", "Suspects", "Casebook" and "Board", and "Accuse" to finish.
-
-RESTORE
-Delete and reinstall the app, or use a second device with the same sandbox account. Title screen, "Office", "Shop", "Restore purchases".
+From the title screen tap "Cases" and open the first case, or tap "Morning Edition" for the daily mystery. Tap "Take the case" after the briefing. Inside a case use the tabs "Scene", "Suspects", "Casebook" and "Board", and "Accuse" to finish. "Office" on the title screen shows a room you can furnish with shillings. Shillings are earned by playing and cannot be bought.
 
 DELETE DATA
-Title screen, "Settings", "Delete my data", "Delete everything". The app creates an anonymous player account automatically; this deletes it. A purchase can be restored afterwards.
+Title screen, "Settings", "Delete my data", "Delete everything". The app creates an anonymous player account automatically; this deletes it.
 
 NO LIVE AI
 Suspects speak lines written in advance. A typed question is matched on the device to those lines. The words typed stay on the device. The app does not use the microphone.
 
 CONTENT
-The stories describe murder in text and mention poison, alcohol and tobacco. There is no gore, no gambling and no advertising. The Morning Edition shows a daily ranking with generated names.
-```
-<!-- field: review.notes.freeonly.en -->
-```
-No sign-in is needed. Contact: REPLACE_WITH_REVIEW_CONTACT. Build: REPLACE_WITH_BUILD.
-
-A single-player detective story. Everything in this version is free; nothing is sold. From the title screen tap "Cases" and open the first case, or tap "Morning Edition" for the daily mystery. Inside a case use "Scene", "Suspects", "Casebook" and "Board", and "Accuse" to finish.
-
-To delete the anonymous player account and its data: title screen, "Settings", "Delete my data", "Delete everything".
-
-Suspects speak lines written in advance. A typed question is matched on the device to those lines, and the words typed stay on the device. The app does not use the microphone. The stories describe murder in text and mention poison, alcohol and tobacco. There is no gore, no gambling and no advertising.
+The stories describe murder in text and mention poison, alcohol and tobacco. There is no gore and no gambling. The Morning Edition shows a daily ranking with generated names.
 ```
 
 Conditions that must be true before the notes are sent (they are promises to the reviewer):
 
-- [ ] The pack is visible in the shop: `artPending` is off for c04-c06 and the product is ready in both consoles.
-- [ ] The production Worker is deployed and accepts sandbox purchases (`ALLOW_SANDBOX=true`), because reviewers buy in the sandbox.
-- [ ] Buy, restore and delete were each done once on the submitted build, on a real device.
+- [ ] "Office" shows no "Shop" button and "Cases" shows no locked door (implemented in code, not yet observed on a device).
+- [ ] Play and delete were each done once on the submitted build, on a real device.
 - [ ] No screen shows AI, a microphone or a sign-in sheet, and the traffic check shows no AI request and no typed words (implemented in code, not yet observed on a device).
 - [ ] Settings shows the privacy policy, help and player code, and both links open the live pages.
 - [ ] The final art was checked: "no gore" is so far confirmed for the text only.
-- [ ] On route B, the shop does not show an empty or broken page.
 
 ## 8. Screenshots: six, in this order
 
-Take them from the **release build** with real cases, in both languages, at 1290x2796 for iPhone, the 13-inch iPad size, and phone size for Google Play. The files now in `docs/store/assets/screenshots/` are from 15 October 2026 and show an older interface: do not submit them. Do not show a pack case unless its caption says that it is sold separately, and do not show the solution of a case.
+Take them from the **release build** with real cases, in both languages, at 1290x2796 for iPhone, the 13-inch iPad size, and phone size for Google Play. The files now in `docs/store/assets/screenshots/` are from 15 October 2026 and show an older interface: do not submit them. Show cases 1 to 3 only, and never the solution of a case.
 
 | # | Screen | What must be visible |
 |---|---|---|
@@ -299,7 +239,7 @@ Screen recording of the release build only, portrait, up to 30 frames per second
 | 7-10 s | Show a clue card; the answer changes | Show the evidence. / Đưa chứng cứ. |
 | 10-14 s | Board: join two cards; the deduction appears | Find what doesn't fit. / Tìm điều không khớp. |
 | 14-17 s | Accusation, step 1 of 4; the finger stops above the choice | Who did it? / Ai là thủ phạm? |
-| 17-20 s | Morning Edition headline, then the title screen | Three cases free. / Ba vụ án miễn phí. |
+| 17-20 s | Morning Edition headline, then the title screen | Free to play. / Chơi miễn phí. |
 
 Do not show the moment that reveals the culprit. The first shot is also the poster frame: choose one with a visible clue.
 
