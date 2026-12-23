@@ -1,19 +1,62 @@
-name = "fogbound-proxy"
+# Fogbound Casebook Worker. Three environments, always named on the command line:
+#   npm run dev                 local, `wrangler dev --env dev`
+#   npm run deploy:staging      `wrangler deploy --env staging`
+#   npm run deploy:production   `wrangler deploy --env production`
+# The top level holds no bindings, vars or id on purpose: without --env nothing works, so nothing can ship by accident.
+#
+# Secrets (per environment: `npx wrangler secret put <NAME> --env <env>`; local values go in .dev.vars):
+#   ENTITLEMENT_SECRET          32+ random chars. HMAC key of entitlement ids. Back it up, never rotate it.
+#   LEDGER_KEY                  base64 of 32 random bytes. Encrypts store identities in the ledger.
+#   LEDGER_KEY_PREVIOUS         only while rotating LEDGER_KEY
+#   APPLE_ISSUER_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY   App Store Connect in-app purchase key (.p8 text)
+#   GOOGLE_SERVICE_ACCOUNT      service account JSON with Play Console access to orders
+#   GOOGLE_PUSH_SERVICE_ACCOUNT e-mail of the service account that signs the Pub/Sub push
+#   SESSION_SECRET              32+ random chars. Player sessions and hashed player ids
+#   ADMIN_TOKEN                 bearer for GET /v1/reports
+#   DEV_TOKEN                   dev only; ignored in every other environment
+# Only when the optional AI features are switched on:
+#   ANTHROPIC_API_KEY, OPENAI_API_KEY (fallback), DEEPGRAM_API_KEY (cloud speech)
+
+name = "fogbound-proxy-unconfigured"
 main = "src/index.ts"
 compatibility_date = "2026-09-01"
 compatibility_flags = ["nodejs_compat"]
+preview_urls = false
 
-# Secrets (set with `npx wrangler secret put <NAME>`):
-#   ANTHROPIC_API_KEY   primary actor (Claude Haiku 5.5)
-#   OPENAI_API_KEY      fallback actor (optional)
-#   DEEPGRAM_API_KEY    cloud STT fallback (optional)
-#   SESSION_SECRET      HMAC key for short-lived session tokens
-#   DEV_TOKEN           static bearer accepted by /v1/session in dev only (remove in prod)
-#   ADMIN_TOKEN         bearer for GET /v1/reports (reported-replies review export)
-#   APPLE_ISSUER_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY, APPLE_BUNDLE_ID   App Store Server API (receipt verification)
-#   GOOGLE_SERVICE_ACCOUNT (JSON), GOOGLE_PACKAGE                      Play Developer API (receipt verification)
+[observability]
+enabled = true
+[observability.logs]
+enabled = true
+# Invocation logs would record request headers, which carry the caller's address (contract rule 7).
+invocation_logs = false
 
-[vars]
+# ---------------------------------------------------------------- dev (local only, never deployed)
+[env.dev]
+name = "fogbound-proxy-dev"
+
+[env.dev.vars]
+ENV = "dev"
+# Commerce
+APPLE_BUNDLE_ID = "com.vansyson.fogbound"
+GOOGLE_PACKAGE = "com.vansyson.fogbound"
+ALLOW_SANDBOX = "true"
+APPLE_UNRELEASED_APP = "false"
+# Audience configured on the Pub/Sub push subscription. Until it is filled in, pushes are answered 503 and Pub/Sub keeps them.
+GOOGLE_PUSH_AUDIENCE = ""
+COMMERCE_PER_IP_10_MIN = "600"
+COMMERCE_GLOBAL_10_MIN = "6000"
+RECONCILE_MAX_CHECKS = "40"
+# Player session (Unity Authentication). OWNER: the Unity project id (a UUID) from the Unity dashboard, needed only
+# before the AI features are switched on. Empty: /v1/session answers 503.
+UNITY_PROJECT_ID = ""
+UNITY_ISSUER = "https://player-auth.services.api.unity.com"
+UNITY_JWKS_URL = "https://player-auth.services.api.unity.com/.well-known/jwks.json"
+# Empty: "upid:<UNITY_PROJECT_ID>"
+UNITY_AUDIENCE = ""
+# Optional: also require this Unity environment name in the token's audience, e.g. "production"
+UNITY_ENVIRONMENT = ""
+# Optional AI features
+AI_ENABLED = "true"
 MODEL_PRIMARY = "claude-haiku-5-5"
 MODEL_FALLBACK = "gpt-6-luna"
 # Room for adaptive thinking plus a <=45-word JSON reply; thinking tokens count toward this cap.
@@ -23,23 +66,160 @@ MAX_TOKENS = "1024"
 THINKING = "adaptive"
 EFFORT = "low"
 DAILY_BUDGET_USD = "8"
+# Above Deepgram's published nova-3 rates; used for the budget only.
+STT_USD_PER_MIN = "0.01"
 CALLS_PER_12_MIN = "30"
 CALLS_PER_HOUR = "60"
-ENV = "dev"
 # Optional: Cloudflare AI Gateway base (analytics, caching, fallback). Leave empty to call Anthropic directly.
 AI_GATEWAY_BASE = ""
 
-[[kv_namespaces]]
+[[env.dev.kv_namespaces]]
 binding = "KV"
-id = "REPLACE_WITH_KV_ID"
+id = "local-dev"
 
-[[durable_objects.bindings]]
+[[env.dev.durable_objects.bindings]]
+name = "LEDGER"
+class_name = "EntitlementLedger"
+[[env.dev.durable_objects.bindings]]
+name = "SPEND"
+class_name = "SpendLedger"
+[[env.dev.durable_objects.bindings]]
 name = "RATE"
 class_name = "RateLimiter"
 
-[[migrations]]
+[[env.dev.migrations]]
 tag = "v1"
-new_classes = ["RateLimiter"]
+new_sqlite_classes = ["EntitlementLedger", "SpendLedger", "RateLimiter"]
 
-[observability]
-enabled = true
+[env.dev.triggers]
+crons = []
+
+# ---------------------------------------------------------------- staging (sandbox purchases, test tracks)
+[env.staging]
+name = "fogbound-proxy-staging"
+
+[env.staging.vars]
+ENV = "staging"
+# Commerce
+APPLE_BUNDLE_ID = "com.vansyson.fogbound"
+GOOGLE_PACKAGE = "com.vansyson.fogbound"
+ALLOW_SANDBOX = "true"
+APPLE_UNRELEASED_APP = "false"
+# Audience configured on the Pub/Sub push subscription. Until it is filled in, pushes are answered 503 and Pub/Sub keeps them.
+GOOGLE_PUSH_AUDIENCE = "REPLACE_WITH_STAGING_PUSH_AUDIENCE"
+COMMERCE_PER_IP_10_MIN = "600"
+COMMERCE_GLOBAL_10_MIN = "6000"
+RECONCILE_MAX_CHECKS = "40"
+# Player session (Unity Authentication). OWNER: the Unity project id (a UUID) from the Unity dashboard, needed only
+# before the AI features are switched on. Empty: /v1/session answers 503.
+UNITY_PROJECT_ID = ""
+UNITY_ISSUER = "https://player-auth.services.api.unity.com"
+UNITY_JWKS_URL = "https://player-auth.services.api.unity.com/.well-known/jwks.json"
+# Empty: "upid:<UNITY_PROJECT_ID>"
+UNITY_AUDIENCE = ""
+# Optional: also require this Unity environment name in the token's audience, e.g. "production"
+UNITY_ENVIRONMENT = ""
+# Optional AI features
+AI_ENABLED = "false"
+MODEL_PRIMARY = "claude-haiku-5-5"
+MODEL_FALLBACK = "gpt-6-luna"
+# Room for adaptive thinking plus a <=45-word JSON reply; thinking tokens count toward this cap.
+MAX_TOKENS = "1024"
+# Haiku 5.5 thinks adaptively by default. "low" effort keeps replies fast; set THINKING = "disabled" if the eval's
+# p95 latency is over budget (accepted at effort low/medium/high).
+THINKING = "adaptive"
+EFFORT = "low"
+DAILY_BUDGET_USD = "2"
+# Above Deepgram's published nova-3 rates; used for the budget only.
+STT_USD_PER_MIN = "0.01"
+CALLS_PER_12_MIN = "30"
+CALLS_PER_HOUR = "60"
+# Optional: Cloudflare AI Gateway base (analytics, caching, fallback). Leave empty to call Anthropic directly.
+AI_GATEWAY_BASE = ""
+
+[[env.staging.kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_STAGING_KV_ID"
+
+[[env.staging.durable_objects.bindings]]
+name = "LEDGER"
+class_name = "EntitlementLedger"
+[[env.staging.durable_objects.bindings]]
+name = "SPEND"
+class_name = "SpendLedger"
+[[env.staging.durable_objects.bindings]]
+name = "RATE"
+class_name = "RateLimiter"
+
+[[env.staging.migrations]]
+tag = "v1"
+new_sqlite_classes = ["EntitlementLedger", "SpendLedger", "RateLimiter"]
+
+[env.staging.triggers]
+crons = ["17 * * * *"]
+
+# ---------------------------------------------------------------- production
+[env.production]
+name = "fogbound-proxy-production"
+
+[env.production.vars]
+ENV = "production"
+# Commerce
+APPLE_BUNDLE_ID = "com.vansyson.fogbound"
+GOOGLE_PACKAGE = "com.vansyson.fogbound"
+# "true" because App Review and TestFlight buy in Apple's sandbox. Sandbox accounts exist only where the owner makes them.
+ALLOW_SANDBOX = "true"
+# OWNER DECISION before the first App Review: see "First release" in docs/release/COMMERCE_SERVER.md.
+APPLE_UNRELEASED_APP = "false"
+# Audience configured on the Pub/Sub push subscription. Until it is filled in, pushes are answered 503 and Pub/Sub keeps them.
+GOOGLE_PUSH_AUDIENCE = "REPLACE_WITH_PRODUCTION_PUSH_AUDIENCE"
+COMMERCE_PER_IP_10_MIN = "60"
+COMMERCE_GLOBAL_10_MIN = "6000"
+RECONCILE_MAX_CHECKS = "40"
+# Player session (Unity Authentication). OWNER: the Unity project id (a UUID) from the Unity dashboard, needed only
+# before the AI features are switched on. Empty: /v1/session answers 503.
+UNITY_PROJECT_ID = ""
+UNITY_ISSUER = "https://player-auth.services.api.unity.com"
+UNITY_JWKS_URL = "https://player-auth.services.api.unity.com/.well-known/jwks.json"
+# Empty: "upid:<UNITY_PROJECT_ID>"
+UNITY_AUDIENCE = ""
+# Optional: also require this Unity environment name in the token's audience, e.g. "production"
+UNITY_ENVIRONMENT = ""
+# Optional AI features
+AI_ENABLED = "false"
+MODEL_PRIMARY = "claude-haiku-5-5"
+MODEL_FALLBACK = "gpt-6-luna"
+# Room for adaptive thinking plus a <=45-word JSON reply; thinking tokens count toward this cap.
+MAX_TOKENS = "1024"
+# Haiku 5.5 thinks adaptively by default. "low" effort keeps replies fast; set THINKING = "disabled" if the eval's
+# p95 latency is over budget (accepted at effort low/medium/high).
+THINKING = "adaptive"
+EFFORT = "low"
+DAILY_BUDGET_USD = "8"
+# Above Deepgram's published nova-3 rates; used for the budget only.
+STT_USD_PER_MIN = "0.01"
+CALLS_PER_12_MIN = "30"
+CALLS_PER_HOUR = "60"
+# Optional: Cloudflare AI Gateway base (analytics, caching, fallback). Leave empty to call Anthropic directly.
+AI_GATEWAY_BASE = ""
+
+[[env.production.kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_PRODUCTION_KV_ID"
+
+[[env.production.durable_objects.bindings]]
+name = "LEDGER"
+class_name = "EntitlementLedger"
+[[env.production.durable_objects.bindings]]
+name = "SPEND"
+class_name = "SpendLedger"
+[[env.production.durable_objects.bindings]]
+name = "RATE"
+class_name = "RateLimiter"
+
+[[env.production.migrations]]
+tag = "v1"
+new_sqlite_classes = ["EntitlementLedger", "SpendLedger", "RateLimiter"]
+
+[env.production.triggers]
+crons = ["17 * * * *"]
