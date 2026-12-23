@@ -24,6 +24,8 @@ namespace Fogbound.Core
             {
                 if (IsDone(c, s, a)) continue;
                 if ((a.Kind == PlanActionKind.Ask || a.Kind == PlanActionKind.Present) && s.IsLocked(a.Suspect)) continue;
+                // A pair the player cannot pin yet (a card is still out of reach) is no help.
+                if (a.Kind == PlanActionKind.Link && !(s.Knows(a.Target) && a.Second != null && s.Knows(a.Second))) continue;
                 return a.Kind switch
                 {
                     PlanActionKind.Collect => new HintTarget(HintKind.Scene, a, null),

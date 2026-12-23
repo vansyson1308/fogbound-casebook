@@ -54,10 +54,20 @@ namespace Fogbound.Tests.Core
         [TestCase(true, 9, 0, HintAccess.Free)]
         public void Should_GiveThreeFreeHintsThenSpendOwned_When_StoryCase(bool daily, int used, int owned, HintAccess expected)
         {
-            Assert.AreEqual(expected, HintPolicy.Check(daily, used, owned));
+            Assert.AreEqual(expected, HintPolicy.Check(daily, used, owned, bundleOnSale: true));
         }
 
-        [TestCase(0, 50, 1, 999, int.MaxValue)]
+        [Test]
+        public void Should_KeepEveryHintFree_When_NoBundleIsOnSale()
+        {
+            Assert.IsFalse(StoreCatalog.HintsOnSale);
+            Assert.AreEqual(HintAccess.Free, HintPolicy.Check(false, 40, 0, StoreCatalog.HintsOnSale));
+        }
+
+        [TestCase(0, 50, 1, 0, 0)]
+        [TestCase(-5, 50, 3, 0, 0)]
+        [TestCase(100000, 50, 1, 0, InterrogationBudget.Ceiling)]
+        [TestCase(int.MaxValue, int.MaxValue, 9, 0, InterrogationBudget.Ceiling)]
         [TestCase(200, 50, 0, 0, 200)]
         [TestCase(200, 50, 1, 120, 130)]
         [TestCase(200, 50, 2, 400, 0)]
@@ -67,9 +77,21 @@ namespace Fogbound.Tests.Core
         }
 
         [Test]
-        public void Should_ListSeasonalCaseOnlyDuringSale_When_NotOwned()
+        public void Should_SellOnlyTheLamplighter_When_FirstRelease()
         {
-            var xmas = StoreCatalog.Find("seasonal_xmas")!;
+            CollectionAssert.AreEqual(new[] { "pack1_lamplighter" }, StoreCatalog.Products.Where(p => p.OnSale).Select(p => p.Id).ToArray());
+            foreach (var p in StoreCatalog.Products.Where(p => !p.OnSale))
+            {
+                Assert.IsFalse(StoreCatalog.Listed(p, p.Grant, owned: false), $"{p.Id}: a remote sale flag cannot put it in the shop");
+                Assert.IsTrue(StoreCatalog.Listed(p, "", owned: true), $"{p.Id}: an existing owner keeps it");
+            }
+            Assert.IsFalse(StoreCatalog.Products.Single(p => p.OnSale).Consumable);
+        }
+
+        [Test]
+        public void Should_ListSeasonalCaseOnlyDuringSale_When_ItIsReleased()
+        {
+            var xmas = StoreCatalog.Find("seasonal_xmas")! with { OnSale = true };
             Assert.IsFalse(StoreCatalog.Listed(xmas, "", owned: false));
             Assert.IsTrue(StoreCatalog.Listed(xmas, StoreCatalog.Xmas, owned: false));
             Assert.IsTrue(StoreCatalog.Listed(xmas, "", owned: true), "owners keep it after the sale");

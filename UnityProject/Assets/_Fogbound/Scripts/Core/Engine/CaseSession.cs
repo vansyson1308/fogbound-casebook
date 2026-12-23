@@ -56,8 +56,12 @@ namespace Fogbound.Core
             t.Variants.Contains(State.Variant) &&
             (State.UnlockedTopics.Contains(t.Id) || UnlockGraph.TopicRequirementsMet(t, State.Knows));
 
-        /// <summary>Accuse button glows: a culprit-breaking deduction is in the Casebook, or a suspect broke.</summary>
-        public bool AccuseReady => TutorialRules.CulpritDeductionMade(Case, State) || State.Broken.Count > 0;
+        /// <summary>
+        /// Accuse button glows: a culprit-breaking deduction is in the Casebook, or the culprit broke. An innocent who
+        /// breaks under Pressure must not look like a solved case.
+        /// </summary>
+        public bool AccuseReady => TutorialRules.CulpritDeductionMade(Case, State)
+                                   || (Case.Variant(State.Variant) is { } v && State.Broken.Contains(v.Culprit));
 
         public bool HasHunch => State.Status == CaseStatus.InProgress && HintEngine.Hunch(Case, State);
 

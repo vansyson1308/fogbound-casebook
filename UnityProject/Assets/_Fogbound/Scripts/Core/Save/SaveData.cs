@@ -39,6 +39,13 @@ namespace Fogbound.Core
         public IReadOnlyList<string> OwnedPacks { get; init; } = Array.Empty<string>();
         public NotifyPrefs Notify { get; init; } = new NotifyPrefs();
 
+        // Release additions.
+        /// <summary>Verified store rights by product id. Holds an opaque id only: never a receipt or a store transaction id.</summary>
+        public IReadOnlyDictionary<string, EntitlementRecord> Entitlements { get; init; } = new Dictionary<string, EntitlementRecord>();
+
+        /// <summary>Packs whose one-time invitation has been shown. It is never shown twice; the shop stays open.</summary>
+        public IReadOnlyList<string> OffersSeen { get; init; } = Array.Empty<string>();
+
         public static SaveData New() => new SaveData();
     }
 
@@ -129,8 +136,13 @@ namespace Fogbound.Core
         public bool AccessibleFont { get; init; }
         /// <summary>The player accepted that typed/spoken questions go to our server and a third-party model.</summary>
         public bool AiConsent { get; init; }
-        /// <summary>Share anonymous play statistics (gameplay events only). On by default; Settings can turn it off.</summary>
-        public bool Analytics { get; init; } = true;
+        /// <summary>Share play statistics (gameplay events only). Off until the player says yes.</summary>
+        public bool Analytics { get; init; }
+        /// <summary>The player has answered the statistics question (either way). Older saves were never asked.</summary>
+        public bool AnalyticsAsked { get; init; }
+
+        /// <summary>The only value that may start collection.</summary>
+        [JsonIgnore] public bool AnalyticsAllowed => Analytics && AnalyticsAsked;
     }
 
     public sealed class SaveFormatException : Exception
