@@ -15,6 +15,7 @@ namespace Fogbound.EditorTools
         {
 #if UNITY_IOS
             if (report.summary.platform != UnityEditor.BuildTarget.iOS) return;
+            if (!FeatureBuildSteps.Has(BuildScripts.GameCenterDefine, NamedBuildTarget.iOS)) return;
             var root = report.summary.outputPath;
             var projPath = UnityEditor.iOS.Xcode.PBXProject.GetPBXProjectPath(root);
             var proj = new UnityEditor.iOS.Xcode.PBXProject();

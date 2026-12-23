@@ -1,4 +1,5 @@
 #nullable enable
+#if FOGBOUND_VOICE || UNITY_EDITOR
 using System;
 using UnityEngine;
 using UnityEngine.Android;
@@ -93,3 +94,4 @@ namespace Fogbound.Services
         }
     }
 }
+#endif

@@ -39,12 +39,14 @@ namespace Fogbound.Runtime
 
         private async Awaitable RefreshAsync()
         {
-            if (string.IsNullOrEmpty(key)) return;
+            var wanted = key;
+            if (string.IsNullOrEmpty(wanted)) return;
             try
             {
-                var value = await LocalizationSettings.StringDatabase.GetLocalizedStringAsync(table, key).Task;
+                var value = await LocalizationSettings.StringDatabase.GetLocalizedStringAsync(table, wanted).Task;
                 destroyCancellationToken.ThrowIfCancellationRequested();
-                if (!string.IsNullOrEmpty(value)) GetComponent<TMP_Text>().text = value;
+                // The key may have changed (or been cleared for a runtime text) while the table loaded.
+                if (wanted == key && !string.IsNullOrEmpty(value)) GetComponent<TMP_Text>().text = value;
             }
             catch (OperationCanceledException)
             {

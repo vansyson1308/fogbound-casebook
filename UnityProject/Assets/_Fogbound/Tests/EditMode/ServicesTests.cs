@@ -148,12 +148,34 @@ namespace Fogbound.Tests.EditMode
         }
 
         [Test]
-        public void Should_SucceedAndRemember_When_BuyingNonConsumable()
+        public void Should_WriteTheRightBeforeSuccess_When_BuyingNonConsumable()
         {
+            var save = new SaveStore(new MockStorage(_dir));
+            save.Load().GetAwaiter().GetResult();
             var shop = new MockPurchases();
-            Assert.IsTrue(shop.Buy("pack1_lamplighter").GetAwaiter().GetResult().Success);
-            Assert.IsFalse(shop.Buy("nope").GetAwaiter().GetResult().Success);
-            CollectionAssert.AreEqual(new[] { "pack1_lamplighter" }, shop.Owned().GetAwaiter().GetResult().ToArray());
+            shop.Attach(new SaveJournal(() => save.Current, save.Update));
+            Assert.IsTrue(shop.Buy("pack1_lamplighter", CancellationToken.None).GetAwaiter().GetResult().Success);
+            Assert.IsFalse(shop.Buy("nope", CancellationToken.None).GetAwaiter().GetResult().Success);
+
+            var reloaded = new SaveStore(new MockStorage(_dir)).Load().GetAwaiter().GetResult();
+            Assert.IsTrue(Entitlements.Owns(reloaded, "pack1_lamplighter"), "on disk when Buy returns");
+        }
+
+        [TestCase(BuildChannel.Release)]
+        [TestCase(BuildChannel.Internal)]
+        public void Should_HaveNoTill_When_BuildNamesNoCommerceServer(BuildChannel channel)
+        {
+            var locator = ScriptableObject.CreateInstance<ServiceLocator>();
+            try
+            {
+                var set = locator.Build(new BuildProfile(channel), _ => null);
+                Assert.IsNotInstanceOf<MockPurchases>(set.Purchases, "a player build never pretends to sell");
+                Assert.IsFalse(set.Purchases.Configured);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(locator);
+            }
         }
 
         [Test]
@@ -191,8 +213,8 @@ namespace Fogbound.Tests.EditMode
             try
             {
                 Assert.AreEqual(ServicesProfile.Mock, locator.ResolveProfile());
-                var set = locator.Build(_ => null);
-                Assert.IsInstanceOf<MockStorage>(set.Storage);
+                var set = locator.Build(new BuildProfile(BuildChannel.Dev), _ => null);
+                Assert.IsInstanceOf<LocalStorage>(set.Storage);
                 Assert.IsFalse(string.IsNullOrEmpty(set.Player.Id));
                 ServiceLocator.Install(set);
                 Assert.AreSame(set, ServiceLocator.Current);

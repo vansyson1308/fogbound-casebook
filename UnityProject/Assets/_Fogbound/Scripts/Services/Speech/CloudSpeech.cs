@@ -1,4 +1,5 @@
 #nullable enable
+#if FOGBOUND_VOICE || UNITY_EDITOR
 using System;
 using System.IO;
 using System.Threading;
@@ -10,7 +11,7 @@ namespace Fogbound.Services
     /// Cloud fallback (Remote Config <c>stt_cloud</c>): records 16 kHz mono with <see cref="Microphone"/> while the mic is
     /// held, then sends one WAV to the proxy's /v1/stt. No partial results; at most <see cref="MaxSeconds"/> of audio.
     /// </summary>
-    public sealed class CloudSpeech : ISpeech
+    public sealed class CloudSpeech : ISpeech, ICloudSpeech
     {
         public const int SampleRate = 16000;
         public const int MaxSeconds = 15;
@@ -109,3 +110,4 @@ namespace Fogbound.Services
         }
     }
 }
+#endif

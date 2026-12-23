@@ -46,7 +46,7 @@ namespace Fogbound.Runtime
             _case = Context.ActiveCase;
             previous.onClick.AddListener(() => Go(_step - 1));
             next.onClick.AddListener(() => Go(_step + 1));
-            seal.onClick.AddListener(Seal);
+            seal.onClick.AddListener(Review);
             close.onClick.AddListener(Router.Pop);
             keep.onClick.AddListener(Router.Pop);
             resultPanel.SetActive(false);
@@ -123,6 +123,32 @@ namespace Fogbound.Runtime
             img.enabled = image != null;
             b.GetComponent<Image>().color = chosen ? Context.Theme.gaslight : Context.Theme.parchment;
             b.onClick.AddListener(() => Choose(id));
+        }
+
+        /// <summary>
+        /// Reads the whole accusation back before an attempt is spent. Thin evidence is said here, as advice; a wrong
+        /// conclusion is only ever said after sealing.
+        /// </summary>
+        private void Review()
+        {
+            var data = _case.Data;
+            string Card(string id) => CardView.CardText(Context, data.Id, _case.Session.Card(id));
+            var motive = data.Accusation.Motives.First(m => m.Id == _why);
+            var method = data.Accusation.Methods.First(m => m.Id == _how);
+            var text = Context.Loc.UiFormat("ui.accuse.review",
+                Context.Loc.Get(data.Id, StringKeys.SuspectName(_who), data.Suspect(_who).Name),
+                Context.Loc.Get(data.Id, StringKeys.Motive(_why), motive.Text),
+                Context.Loc.Get(data.Id, StringKeys.Method(_how), method.Text),
+                Card(_proof[0]), Card(_proof[1]));
+            if (!_case.Session.AccuseReady) text = Context.Loc.Ui("ui.accuse.thin") + "\n\n" + text;
+            Ask(new DialogText
+            {
+                Body = text + "\n\n" + Context.Loc.UiFormat("ui.accuse.attempts", _case.Session.AttemptsLeft),
+                Yes = Context.Loc.Ui("ui.accuse.seal"), No = Context.Loc.Ui("ui.accuse.lookAgain"), Tall = true,
+            }, yes =>
+            {
+                if (yes) Seal();
+            });
         }
 
         private void Seal()

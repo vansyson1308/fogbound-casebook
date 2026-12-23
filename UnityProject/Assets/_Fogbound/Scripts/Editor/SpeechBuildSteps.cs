@@ -22,6 +22,7 @@ namespace Fogbound.EditorTools
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
+            if (!FeatureBuildSteps.Has(BuildScripts.VoiceDefine, UnityEditor.Build.NamedBuildTarget.Android)) return;
             var manifest = Path.Combine(path, "src", "main", "AndroidManifest.xml");
             if (!File.Exists(manifest))
             {
@@ -64,6 +65,7 @@ namespace Fogbound.EditorTools
         /// <summary>Unity refuses an iOS build that uses Microphone without this Player Setting.</summary>
         public void OnPreprocessBuild(BuildReport report)
         {
+            if (!FeatureBuildSteps.Has(BuildScripts.VoiceDefine, UnityEditor.Build.NamedBuildTarget.iOS)) return;
             if (report.summary.platform == UnityEditor.BuildTarget.iOS && string.IsNullOrEmpty(UnityEditor.PlayerSettings.iOS.microphoneUsageDescription))
                 UnityEditor.PlayerSettings.iOS.microphoneUsageDescription = MicUsage;
         }
@@ -72,6 +74,7 @@ namespace Fogbound.EditorTools
         {
 #if UNITY_IOS
             if (report.summary.platform != UnityEditor.BuildTarget.iOS) return;
+            if (!FeatureBuildSteps.Has(BuildScripts.VoiceDefine, UnityEditor.Build.NamedBuildTarget.iOS)) return;
             var root = report.summary.outputPath;
             var plistPath = Path.Combine(root, "Info.plist");
             var plist = new UnityEditor.iOS.Xcode.PlistDocument();

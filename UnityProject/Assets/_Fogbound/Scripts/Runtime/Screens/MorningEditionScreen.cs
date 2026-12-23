@@ -58,6 +58,8 @@ namespace Fogbound.Runtime
             back.onClick.AddListener(Router.Pop);
             play.onClick.AddListener(() => _ = PlayToday());
             share.onClick.AddListener(ShareGrid);
+            share.gameObject.SetActive(Context.Services.Share.Available);
+            shareImage.gameObject.SetActive(Context.Services.Share.Images);
             shareImage.onClick.AddListener(() => _ = ShareImage());
             notifyYes.onClick.AddListener(() => _ = AnswerNotify(true));
             notifyNo.onClick.AddListener(() => _ = AnswerNotify(false));

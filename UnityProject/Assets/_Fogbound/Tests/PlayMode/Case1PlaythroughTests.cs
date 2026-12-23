@@ -129,6 +129,8 @@ namespace Fogbound.Tests.PlayMode
             yield return null;
             if (capture) yield return Shot("Accusation_portrait_390x844", portrait: true);
             Click(Find<Button>(accuse, "Seal"));
+            yield return Until(() => accuse.Question != null, "the accusation is read back first");
+            Click(accuse.Question.Yes);
             yield return Until(() => Router.Top is VerdictScreen, "verdict");
 
             var state = Ctx.ActiveCase.State;

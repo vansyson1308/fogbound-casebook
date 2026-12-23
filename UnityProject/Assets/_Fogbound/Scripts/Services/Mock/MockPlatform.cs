@@ -36,6 +36,9 @@ namespace Fogbound.Services
     /// <summary>Logs shares to the console; images are written to the temporary cache so they can be inspected.</summary>
     public sealed class MockShare : IShare
     {
+        public bool Available => true;
+        public bool Images => true;
+
         public Task Text(string t)
         {
             Debug.Log($"[share] {t}");

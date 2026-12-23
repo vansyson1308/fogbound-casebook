@@ -17,7 +17,7 @@ namespace Fogbound.Tests.PlayMode
 {
     /// <summary>
     /// M4 on mock services: buy the pack in the shop → it downloads (Addressables) → its case is playable to a correct
-    /// verdict; story hints past the free three need the bundle; "Delete my data" wipes the save and restarts.
+    /// verdict; hints stay free while no bundle is sold; cancelled and waiting purchases open nothing; "Delete my data" wipes the save and restarts.
     /// </summary>
     public class M4FlowTests
     {
@@ -107,7 +107,7 @@ namespace Fogbound.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Should_SellHintsOnlyPastTheFreeThree_When_StoryCase()
+        public IEnumerator Should_KeepHintsFree_When_NoHintBundleIsSold()
         {
             var ctx = _boot.Context;
             var opened = false;
@@ -118,14 +118,64 @@ namespace Fogbound.Tests.PlayMode
             }
             _ = OpenIt();
             yield return Until(() => opened);
-            var c = ctx.ActiveCase;
-            for (var i = 0; i < HintPolicy.FreePerCase; i++) Assert.IsTrue(c.Hint(1).Ok, "free hint " + i);
-            Assert.AreEqual(CommandError.HintsExhausted, c.Hint(1).Error);
+            for (var i = 0; i < HintPolicy.FreePerCase + 2; i++) Assert.IsTrue(ctx.ActiveCase.Hint(1).Ok, "hint " + i);
+        }
 
-            var buy = ctx.Shop.Buy("hints_10");
-            yield return Until(() => buy.IsCompleted && ctx.Save.Current.HintsOwned == 10);
-            Assert.IsTrue(c.Hint(1).Ok);
-            yield return Until(() => ctx.Save.Current.HintsOwned == 9);
+        [UnityTest]
+        public IEnumerator Should_SayWhatHappened_When_PurchaseIsCancelledOrWaits()
+        {
+            var ctx = _boot.Context;
+            _boot.Router.Push(ctx.Screens.shop);
+            yield return Until(() => _boot.Router.Top is ShopScreen { Loaded: true });
+            Button Buy() => Find<Transform>(_boot.Router.Top, "pack1_lamplighter").Find("Buy").GetComponent<Button>();
+
+            _purchases.FailNext = "cancelled";
+            Click(Buy());
+            yield return Until(() => Buy().interactable);
+            Assert.IsEmpty(ctx.Save.Current.OwnedPacks);
+            Assert.IsTrue(_analytics.Recent.Any(e => e.Name == "purchase_not_completed" && Equals(e.Props["status"], "cancelled")));
+
+            _purchases.DeferNext = true;
+            Click(Buy());
+            yield return Until(() => _analytics.Recent.Any(e => e.Name == "purchase_not_completed" && Equals(e.Props["status"], "deferred")));
+            Assert.IsEmpty(ctx.Save.Current.OwnedPacks, "nothing opens before the money arrives");
+            Assert.IsFalse(_analytics.Recent.Any(e => e.Name == "purchase"));
+        }
+
+        [UnityTest]
+        public IEnumerator Should_BringPackBack_When_DataDeletedAndPurchasesRestored()
+        {
+            var ctx = _boot.Context;
+            var buy = ctx.Shop.Buy("pack1_lamplighter", default);
+            yield return Until(() => buy.IsCompleted && ctx.Shop.Packs.IsInstalled(StoreCatalog.Pack1));
+            var forget = ctx.Save.Save(SaveData.New());
+            yield return Until(() => forget.IsCompleted);
+            var restore = ctx.Shop.Restore(default);
+            yield return Until(() => restore.IsCompleted);
+            Assert.AreEqual(RestoreStatus.Restored, restore.Result.Status);
+            CollectionAssert.Contains(ctx.Save.Current.OwnedPacks.ToArray(), StoreCatalog.Pack1);
+            Assert.AreEqual(1, _analytics.Recent.Count(e => e.Name == "purchase"), "a restore is not a sale");
+        }
+
+        [UnityTest]
+        public IEnumerator Should_InviteOnce_When_FreeArcIsComplete()
+        {
+            var ctx = _boot.Context;
+            var closed = ctx.FreeCases.ToDictionary(id => id, _ => new CaseProgress { Variant = "A", VariantsSolved = new[] { "A" } });
+            var seed = ctx.Save.Update(d => d with { Cases = closed });
+            yield return Until(() => seed.IsCompleted);
+            Click(Menu(TitleScreen.Cases));
+            yield return Until(() => _boot.Router.Top is CaseSelectScreen { Question: { } });
+            StringAssert.Contains(MockPurchases.Prices["pack1_lamplighter"], _boot.Router.Top.Question.Body.text, "the price is in the invitation");
+            yield return Capture("Offer_portrait_360x640.jpg", 360, 640);
+            Click(_boot.Router.Top.Question.No);
+            yield return null;
+            _boot.Router.Pop();
+            yield return null;
+            Click(Menu(TitleScreen.Cases));
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.IsNull(_boot.Router.Top.Question, "asked once");
+            Assert.AreEqual(1, _analytics.Recent.Count(e => e.Name == "offer_view"));
         }
 
         [UnityTest]
@@ -140,7 +190,10 @@ namespace Fogbound.Tests.PlayMode
             yield return Capture("Settings_portrait_390x844.jpg", 390, 844);
             Click(Find<Button>(settings, "DeleteData"));
             Assert.IsTrue(settings.DeleteAsking);
-            Click(Find<Button>(settings, "Confirm"));
+            Click(Find<Button>(settings.DialogTemplate.transform, "Confirm"));
+            yield return Until(() => settings.Question != null);
+            Assert.AreEqual(0, _boot.Context.Save.Current.Xp);
+            Click(settings.Question.Yes);
             yield return Until(() => _boot == null);
             _boot = null;
             yield return Until(() => UnityEngine.Object.FindFirstObjectByType<Bootstrapper>() is { IsBooted: true });

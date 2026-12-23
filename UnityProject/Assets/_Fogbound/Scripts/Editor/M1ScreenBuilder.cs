@@ -190,20 +190,16 @@ namespace Fogbound.EditorTools
             row.padding = new RectOffset(16, 16, 10, 10);
             var back = ui.Button("Back", bar.transform, "ui.case.back", TopBar - 20, TextRole.Body, 34);
             UiFactory.Size(back, TopBar - 20, 0, 180);
-            var title = ui.Text("Title", bar.transform, TextRole.Title, PaletteToken.Parchment, 48, TextAlignmentOptions.MidlineLeft, "The Clockmaker's Last Hour", "case title");
-            // One line, never broken mid-word: shrink to half size, then ellipsis (QC M6: "Clockmaker' / s").
-            title.textWrappingMode = TextWrappingModes.NoWrap;
-            title.overflowMode = TextOverflowModes.Ellipsis;
-            title.enableAutoSizing = true;
-            title.GetComponent<ThemedText>().minSizeRatio = 0.5f;
-            title.GetComponent<ThemedText>().Apply(ui.Theme, new Fogbound.Core.SettingsData());
-            UiFactory.Size(title, -1, 1, 0);
+            var title = ui.Text("Title", bar.transform, TextRole.Title, PaletteToken.Parchment, CaseScreen.TitleMaxSize, TextAlignmentOptions.MidlineLeft, "The Clockmaker's Last Hour", "case title");
             var questions = ui.Text("Questions", bar.transform, TextRole.Card, PaletteToken.Gaslight, 30, TextAlignmentOptions.Center, "Questions 0 / 22", "question counter");
             questions.enableAutoSizing = true;
             questions.fontSizeMin = 18;
             questions.fontSizeMax = 30;
             questions.textWrappingMode = TextWrappingModes.NoWrap;
-            UiFactory.Size(questions, -1, 0, 300);
+            // Title over counter (portrait) / side by side (landscape), 18 → 12 pt before any ellipsis (QC M7).
+            CaseScreen.ArrangeTopBar(title, questions, back);
+            title.GetComponent<ThemedText>().minSizeRatio = CaseScreen.TitleMinSize / CaseScreen.TitleMaxSize;
+            title.GetComponent<ThemedText>().Apply(ui.Theme, new Fogbound.Core.SettingsData());
             var hint = ui.Image("Hint", bar.transform, UiFactory.Sprite(Chars("char_hattie_neutral")));
             hint.preserveAspect = true;
             hint.raycastTarget = true;
@@ -581,19 +577,9 @@ namespace Fogbound.EditorTools
             edge.fillCenter = false; // frame only: the card's parchment centre would hide the portrait
             edge.pixelsPerUnitMultiplier = 2f; // thinner card edge at portrait size
             UiFactory.Stretch(edge.rectTransform);
-            var cracks = new Object[3];
-            for (var i = 0; i < 3; i++)
-            {
-                var crack = ui.Image("Crack" + i, frame.transform, null, PaletteToken.Oxblood);
-                var crt = crack.rectTransform;
-                crt.anchorMin = crt.anchorMax = new Vector2(1, 1);
-                // Hairline cracks fanning from the top-right corner of the glass, one per Pressure point.
-                crt.sizeDelta = new Vector2(6, 150 + i * 30);
-                crt.pivot = new Vector2(0.5f, 1f);
-                crt.anchoredPosition = new Vector2(-18 - i * 10, -14);
-                crt.localRotation = Quaternion.Euler(0, 0, -20 - i * 22);
-                cracks[i] = crack;
-            }
+            // The clipping window, the 8 % headroom fit and the Pressure cracks belong to PortraitView (same code at runtime).
+            portraitView.edge = edge;
+            portraitView.Layout();
             var role = ui.Text("Role", portraitPanel, TextRole.BodyItalic, PaletteToken.Ink, 34, TextAlignmentOptions.TopLeft, "niece and apprentice", "suspect role");
             UiFactory.Adaptive(role, new Vector2(0.48f, 0.62f), new Vector2(0.97f, 0.98f), new Vector2(0.06f, 0.24f), new Vector2(0.94f, 0.35f));
             role.enableAutoSizing = true;
@@ -693,7 +679,6 @@ namespace Fogbound.EditorTools
             UiFactory.SetRef(screen, "cupTemplate", cupTemplate);
             UiFactory.SetRef(screen, "cupFull", UiFactory.Sprite(Ui("ui_teacup_full")));
             UiFactory.SetRef(screen, "cupEmpty", UiFactory.Sprite(Ui("ui_teacup_empty")));
-            UiFactory.SetRefs(screen, "cracks", cracks);
             UiFactory.SetRef(screen, "statusTag", tag);
             UiFactory.SetRef(screen, "tea", tea);
             UiFactory.SetRef(screen, "logScroll", logScroll);

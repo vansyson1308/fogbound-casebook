@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Fogbound.Core;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Unity.Services.Analytics;
@@ -16,6 +17,8 @@ using UnityEngine;
 
 namespace Fogbound.Services
 {
+    using SaveData = Fogbound.Core.SaveData;
+
     /// <summary>
     /// Unity Gaming Services bring-up for device builds: Core init + anonymous sign-in. Every UGS service below degrades
     /// to local behaviour when this fails (offline first launch, no project link), so the game never blocks on it.
@@ -24,8 +27,16 @@ namespace Fogbound.Services
     {
         public static bool Ready { get; private set; }
 
+        /// <summary>This build belongs to a Unity project. Without one nothing ever leaves the device through UGS.</summary>
+        public static bool Linked => !string.IsNullOrEmpty(Application.cloudProjectId);
+
+        /// <summary>After the account is deleted: nothing more is sent until the next <see cref="Initialize"/>.</summary>
+        internal static void Closed() => Ready = false;
+
         public static async Task<bool> Initialize(CancellationToken ct, int timeoutMs = 6000)
         {
+            // No project linked: there is no server to reach, so nothing is attempted.
+            if (!Linked) return Ready = false;
             try
             {
                 var init = Init();
@@ -66,24 +77,30 @@ namespace Fogbound.Services
 
     /// <summary>
     /// Local-first save with a Cloud Save mirror. DECISION: the device copy is the truth (offline play, instant
-    /// writes); every write is mirrored best-effort, and a fresh install restores from the cloud copy.
+    /// writes); every write is mirrored best-effort, and a fresh install restores from the cloud copy. Only what
+    /// <see cref="CloudCopy"/> lets through is uploaded: no typed words, no purchase rights.
     /// </summary>
-    public sealed class UgsStorage : IStorage
+    public sealed class UgsStorage : IStorage, ICloudCopy
     {
         private readonly IStorage _local;
+        private Task _mirror = Task.CompletedTask;
+        private string? _next;
 
         public UgsStorage(IStorage local) => _local = local;
+
+        public bool Paused { get; set; }
 
         public async Task<string?> Get(string key)
         {
             var local = await _local.Get(key);
-            if (local != null || !Ugs.Ready) return local;
+            if (local != null || !Ugs.Ready || Paused || key != SaveData.StorageKey) return local;
             try
             {
                 var items = await CloudSaveService.Instance.Data.Player.LoadAsync(new HashSet<string> { key });
-                if (!items.TryGetValue(key, out var item)) return null;
-                var json = item.Value.GetAsString();
-                await _local.Set(key, json);
+                if (Paused || !items.TryGetValue(key, out var item)) return null;
+                // Copies made by older test builds are cleaned on the way back too.
+                var json = CloudCopy.Outgoing(key, item.Value.GetAsString());
+                if (json != null) await _local.Set(key, json);
                 return json;
             }
             catch (Exception e)
@@ -93,29 +110,56 @@ namespace Fogbound.Services
             }
         }
 
-        public async Task DeleteAll()
+        public Task DeleteAll() => _local.DeleteAll();
+
+        public async Task DeleteCloudCopy()
         {
-            await _local.DeleteAll();
-            if (!Ugs.Ready) return;
+            Paused = true;
+            if (!Reachable()) return;
+            _next = null;
+            // An upload already on its way must land before the deletion, not after it.
+            await _mirror;
             await CloudSaveService.Instance.Data.Player.DeleteAllAsync(new Unity.Services.CloudSave.Models.Data.Player.DeleteAllOptions());
+        }
+
+        public async Task DeleteAccount()
+        {
+            if (!Reachable()) return;
             await AuthenticationService.Instance.DeleteAccountAsync();
+            Ugs.Closed();
+        }
+
+        /// <summary>False when there is no cloud at all (nothing to delete); throws when there is one but not now.</summary>
+        private static bool Reachable()
+        {
+            if (!Ugs.Linked) return false;
+            return Ugs.Ready ? true : throw new InvalidOperationException("cloud services are out of reach");
         }
 
         public async Task Set(string key, string json)
         {
             await _local.Set(key, json);
-            if (Ugs.Ready) _ = Mirror(key, json);
+            if (!Ugs.Ready || Paused || key != SaveData.StorageKey) return;
+            _next = json;
+            if (_mirror.IsCompleted) _mirror = Mirror();
         }
 
-        private static async Task Mirror(string key, string json)
+        /// <summary>One upload at a time; while one runs only the newest save waits, so an old save never lands last.</summary>
+        private async Task Mirror()
         {
-            try
+            while (_next != null && !Paused)
             {
-                await CloudSaveService.Instance.Data.Player.SaveAsync(new Dictionary<string, object> { [key] = json });
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"[ugs] cloud mirror failed: {e.Message}");
+                var json = CloudCopy.Outgoing(SaveData.StorageKey, _next);
+                _next = null;
+                if (json == null) return;
+                try
+                {
+                    await CloudSaveService.Instance.Data.Player.SaveAsync(new Dictionary<string, object> { [SaveData.StorageKey] = json });
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"[ugs] cloud mirror failed: {e.Message}");
+                }
             }
         }
     }
@@ -209,11 +253,12 @@ namespace Fogbound.Services
     /// <summary>
     /// UGS Analytics custom events (names/params of GDD §19.1; the event schema must exist in the dashboard).
     /// Also keeps the in-memory ring of <see cref="MockAnalytics"/> for the debug overlay.
+    /// Nothing is sent before <see cref="SetConsent"/> says yes; the boot passes on the player's stored answer.
     /// </summary>
     public sealed class UgsAnalytics : IAnalytics
     {
         private readonly IAnalytics _local;
-        private bool _consent = true;
+        private bool _consent;
 
         public UgsAnalytics(IAnalytics local) => _local = local;
 
@@ -227,20 +272,14 @@ namespace Fogbound.Services
             UnityEngine.UnityConsent.EndUserConsent.SetConsentState(consent);
         }
 
+        public bool AsksConsent => Ugs.Linked;
+
         public void RequestDataDeletion()
         {
             _local.RequestDataDeletion();
-            if (Ugs.Ready) AnalyticsService.Instance.RequestDataDeletion();
-        }
-
-        public void Start()
-        {
-            // DECISION: no personal data is sent (anonymous player id, gameplay events only); collection starts at boot.
-            // A regional consent prompt (e.g. EU) is added with store prep in M4.
-            if (!Ugs.Ready) return;
-            var consent = UnityEngine.UnityConsent.EndUserConsent.GetConsentState();
-            consent.AnalyticsIntent = UnityEngine.UnityConsent.ConsentStatus.Granted;
-            UnityEngine.UnityConsent.EndUserConsent.SetConsentState(consent);
+            if (!Ugs.Linked) return;
+            if (!Ugs.Ready) throw new InvalidOperationException("analytics is out of reach");
+            AnalyticsService.Instance.RequestDataDeletion();
         }
 
         public void Event(string name, IDictionary<string, object>? props = null)

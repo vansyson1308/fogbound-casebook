@@ -13,8 +13,8 @@ using UnityEngine.TestTools;
 namespace Fogbound.Tests.PlayMode
 {
     /// <summary>
-    /// M5: achievements unlock through the platform hook in the Editor (mock), and the seasonal case is listed only during
-    /// its Remote Config sale, then installs and plays like any pack.
+    /// M5: achievements unlock through the platform hook in the Editor (mock), and the seasonal case stays closed
+    /// in this release, whatever Remote Config says.
     /// </summary>
     public class M5FlowTests
     {
@@ -57,25 +57,16 @@ namespace Fogbound.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Should_SellSeasonalCaseOnlyDuringSale_When_Configured()
+        public IEnumerator Should_KeepSeasonalCaseClosed_When_ItIsNotPartOfThisRelease()
         {
-            yield return Boot();
-            var ctx = _boot.Context;
-            Assert.IsFalse(StoreCatalog.Listed(StoreCatalog.Find("seasonal_xmas"), ctx.Services.Config.Get(RemoteKeys.SeasonalSale, ""), false));
-            _boot.Context.CloseCase();
-            ServiceLocator.Uninstall();
-
+            // Even a remote flag cannot open a product the binary does not sell.
             yield return Boot(new DevConfig.Entry { key = RemoteKeys.SeasonalSale, value = StoreCatalog.Xmas });
-            ctx = _boot.Context;
-            var xmas = ctx.Cases.Index.FirstOrDefault(e => e.Pack == StoreCatalog.Xmas);
-            Assert.IsNotNull(xmas, "the seasonal case is in the index");
-            var buy = ctx.Shop.Buy("seasonal_xmas");
-            yield return Until(() => buy.IsCompleted && ctx.Shop.Packs.IsInstalled(StoreCatalog.Xmas));
-            var c = default(CaseController);
-            yield return Open(xmas.Id, x => c = x);
-            Assert.AreEqual(xmas.Id, c.Data.Id);
-            yield return SolveWithChips(c);
-            Assert.AreEqual(CaseStatus.Solved, c.State.Status);
+            var ctx = _boot.Context;
+            Assert.IsFalse(ctx.Shop.Offers(StoreCatalog.Xmas));
+            var buy = ctx.Shop.Buy("seasonal_xmas", default);
+            yield return Until(() => buy.IsCompleted);
+            Assert.AreEqual(BuyStatus.Unavailable, buy.Result.Status);
+            Assert.IsEmpty(ctx.Save.Current.OwnedPacks);
         }
 
         private IEnumerator Open(string caseId, Action<CaseController> done)

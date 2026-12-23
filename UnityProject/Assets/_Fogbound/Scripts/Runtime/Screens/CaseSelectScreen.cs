@@ -19,16 +19,31 @@ namespace Fogbound.Runtime
         [SerializeField] private Button doorTemplate;
         [SerializeField] private Button back;
 
+        private bool _offering;
+
         protected override void OnBound()
         {
             back.onClick.AddListener(Router.Pop);
+            Context.Shop.Changed += OnShopChanged;
             Rebuild();
         }
 
         public override void Show()
         {
             base.Show();
-            if (Context != null) Rebuild();
+            if (Context == null) return;
+            Rebuild();
+            _ = OfferPack();
+        }
+
+        private void OnDestroy()
+        {
+            if (Context?.Shop != null) Context.Shop.Changed -= OnShopChanged;
+        }
+
+        private void OnShopChanged(string productId)
+        {
+            if (this != null) Rebuild();
         }
 
         private void Rebuild()
@@ -62,7 +77,7 @@ namespace Fogbound.Runtime
                     badge.enabled = badge.sprite != null;
                 }
                 var id = entry.Id;
-                door.onClick.AddListener(() => _ = Open(id));
+                door.onClick.AddListener(() => _ = OpenStory(id));
             }
             AddPackDoors();
         }
@@ -70,11 +85,10 @@ namespace Fogbound.Runtime
         private void AddPackDoors()
         {
             var save = Context.Save.Current;
-            var sale = Context.Services.Config.Get(Services.RemoteKeys.SeasonalSale, Services.RemoteKeys.SeasonalSaleDefault);
             foreach (var entry in Context.Cases.Index.Where(e => e.InPack).OrderBy(e => e.Chapter).ThenBy(e => e.Order))
             {
-                var listing = StoreCatalog.ForPack(entry.Pack);
-                if (listing != null && !StoreCatalog.Listed(listing, sale, Entitlements.OwnsPack(save, entry.Pack), Context.ArtPending(entry.Pack))) continue;
+                // No door that leads nowhere: a pack nobody can buy here is shown to its owners only.
+                if (!Entitlements.OwnsPack(save, entry.Pack) && !Context.Shop.Offers(entry.Pack)) continue;
                 var door = UiList.Add(doorTemplate, doors, entry.Id);
                 var product = StoreCatalog.ForPack(entry.Pack);
                 Text(door, "Number").text = Context.Loc.Ui(product != null ? "ui.shop." + product.Id : "ui.cases.pack");
@@ -87,7 +101,7 @@ namespace Fogbound.Runtime
                 {
                     title.text = Context.Loc.Ui("ui.cases.packLocked");
                     status.text = Context.Loc.Ui("ui.cases.packShop");
-                    door.onClick.AddListener(() => Router.Push(Context.Screens.shop));
+                    door.onClick.AddListener(() => Router.Push(Context.Screens.shop).Source = "case_list");
                     continue;
                 }
                 var data = Context.Cases.Find(id);
@@ -110,40 +124,60 @@ namespace Fogbound.Runtime
                 bool ok;
                 try
                 {
-                    ok = await Context.Shop.Packs.Install(pack, destroyCancellationToken);
-                }
-                catch (OperationCanceledException)
-                {
-                    return;
+                    ok = await Context.Shop.InstallPack(pack);
                 }
                 finally
                 {
                     Context.Shop.Packs.Progress -= Show;
                 }
+                if (this == null) return;
                 if (!ok)
                 {
                     if (status != null) status.text = Context.Loc.Ui("ui.cases.packOffline");
                     return;
                 }
             }
-            await Open(caseId);
+            await OpenStory(caseId);
         }
 
-        private async Awaitable Open(string caseId)
+        /// <summary>
+        /// The one paid invitation: once, after every free case has had its verdict, and only while the store really
+        /// offers the pack. "Not now" goes back to the free game; the shop keeps the pack.
+        /// </summary>
+        private async Awaitable OfferPack()
         {
+            const string pack = StoreCatalog.Pack1;
+            if (_offering || Question != null || Context.Save.Current.OffersSeen.Contains(pack)) return;
+            if (!Journey.ArcComplete(Context.FreeCases, Context.Save.Current) || !Context.Shop.Offers(pack) || Entitlements.OwnsPack(Context.Save.Current, pack)) return;
+            _offering = true;
             try
             {
-                var c = await Context.OpenCase(caseId, destroyCancellationToken);
-                var fresh = c.State.Questions == 0 && c.State.Cards.Count <= c.Data.Reports.Count && c.State.Status == CaseStatus.InProgress;
-                Router.Push(fresh ? (ScreenBase)Context.Screens.briefing : Context.Screens.caseScreen);
+                var catalog = await Context.Shop.Catalog(destroyCancellationToken);
+                var item = Context.Shop.Items(catalog).FirstOrDefault(i => i.Product.Grant == pack && !i.Owned);
+                if (this == null || !gameObject.activeInHierarchy || item == null) return;
+                await Context.Save.Update(d => d with { OffersSeen = d.OffersSeen.Append(pack).ToArray() });
+                Context.Services.Analytics.Event("offer_view", new System.Collections.Generic.Dictionary<string, object> { ["productId"] = item.Product.Id });
+                Ask(new DialogText
+                {
+                    Body = Context.Loc.Ui("ui.offer.pack1") + "\n\n" + Context.Loc.UiFormat("ui.offer.price", item.Price),
+                    Yes = Context.Loc.Ui("ui.offer.look"),
+                    No = Context.Loc.Ui("ui.offer.later"),
+                }, yes =>
+                {
+                    if (yes) Router.Push(Context.Screens.shop).Source = "offer";
+                });
             }
             catch (OperationCanceledException)
             {
-                // Screen closed while loading.
+                // Screen closed while the store answered.
             }
             catch (Exception e)
             {
-                Debug.LogException(e);
+                Debug.LogWarning($"[shop] offer skipped: {e.Message}");
+            }
+            finally
+            {
+                _offering = false;
             }
         }
 

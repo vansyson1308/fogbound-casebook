@@ -9,7 +9,7 @@ using Fogbound.Core;
 namespace Fogbound.Services
 {
     /// <summary>
-    /// Scripted actor for the Editor and tests: answers from the case's own topics by alias match, otherwise a
+    /// Test double for the live actor (Editor and tests only; device builds never use it): answers from the case's own topics by alias match, otherwise a
     /// fallback line. It obeys the same contract as the live actor (facts ⊆ revealable, topicId ∈ offered topics ∪ none).
     /// </summary>
     public sealed class MockAiActor : IAiActor

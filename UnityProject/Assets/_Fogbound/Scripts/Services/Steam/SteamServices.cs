@@ -3,7 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using Fogbound.Core;
 using Steamworks;
 using UnityEngine;
 using CoreAchievements = Fogbound.Core.Achievements;
@@ -90,34 +92,48 @@ namespace Fogbound.Services
 
     /// <summary>
     /// Steam: the base game includes Chapter 1 + Pack 1 (premium, Design Bible §6); later packs are DLC. Ownership is
-    /// what Steam says; "buying" opens the store overlay. Prices come from Steam's store page.
+    /// what Steam says; "buying" opens the store overlay. Prices come from Steam's store page, so the shop lists nothing.
+    /// Not part of the first mobile release.
     /// </summary>
     public sealed class SteamPurchases : IPurchases
     {
-        public event Action<string>? Granted;
+        private IEntitlementJournal? _journal;
 
-        public Task<IReadOnlyList<Product>> Catalog() => Task.FromResult<IReadOnlyList<Product>>(
-            CoreCatalog.Products.Where(p => p.Kind == Core.ProductKind.Pack)
-                .Select(p => new Product(p.Id, "ui.shop." + p.Id, "", false)).ToArray());
+        public bool Configured => Steam.Ready;
+        public event Action<GrantInfo>? Granted;
+        public event Action<string>? Revoked { add { } remove { } }
 
-        public Task<PurchaseResult> Buy(string id)
+        public void Attach(IEntitlementJournal journal) => _journal = journal;
+
+        public Task<CatalogResult> Catalog(CancellationToken ct) => Task.FromResult(new CatalogResult(StoreCallStatus.Ok, Array.Empty<StoreListing>()));
+
+        public async Task<BuyResult> Buy(string id, CancellationToken ct)
         {
             var p = CoreCatalog.Find(id);
-            if (p == null || p.Kind != Core.ProductKind.Pack || !Steam.Ready) return Task.FromResult(new PurchaseResult(false, id, "unavailable"));
-            if (Owns(p.Grant)) return Task.FromResult(new PurchaseResult(true, id));
+            if (p == null || p.Kind != ProductKind.Pack || !Steam.Ready) return new BuyResult(BuyStatus.Unavailable, id);
+            await Reconcile(ct);
+            if (Owns(p.Grant)) return new BuyResult(BuyStatus.AlreadyOwned, id);
             if (SteamIds.DlcByPack.TryGetValue(p.Grant, out var dlc) && dlc != 0)
                 SteamFriends.ActivateGameOverlayToStore(new AppId_t(dlc), EOverlayToStoreFlag.k_EOverlayToStoreFlag_None);
-            return Task.FromResult(new PurchaseResult(false, id, "verification_pending"));
+            return new BuyResult(BuyStatus.Processing, id, "store_overlay");
         }
 
-        public Task<IReadOnlyList<string>> Owned() => Task.FromResult<IReadOnlyList<string>>(
-            CoreCatalog.Products.Where(p => p.Kind == Core.ProductKind.Pack && Owns(p.Grant)).Select(p => p.Id).ToArray());
-
-        public async Task<IReadOnlyList<string>> Restore()
+        public async Task<RestoreResult> Restore(CancellationToken ct)
         {
-            var owned = await Owned();
-            foreach (var id in owned) Granted?.Invoke(id);
-            return owned;
+            var before = _journal == null ? Array.Empty<string>() : _journal.Records.Keys.ToArray();
+            await Reconcile(ct);
+            var added = _journal == null ? Array.Empty<string>() : _journal.Records.Keys.Except(before).ToArray();
+            return new RestoreResult(!Steam.Ready ? RestoreStatus.Unavailable : added.Length > 0 ? RestoreStatus.Restored : RestoreStatus.AlreadyHere, added);
+        }
+
+        public async Task Reconcile(CancellationToken ct)
+        {
+            if (_journal == null) return;
+            foreach (var p in CoreCatalog.Products.Where(p => p.Kind == ProductKind.Pack && Owns(p.Grant) && !_journal.Owns(p.Id)))
+            {
+                var isNew = await _journal.Grant(p.Id, new EntitlementRecord { EntitlementId = "steam-" + p.Id, Store = "steam", Environment = "steam" });
+                Granted?.Invoke(new GrantInfo(p.Id, isNew, GrantSource.Restore, "steam"));
+            }
         }
 
         private static bool Owns(string pack)

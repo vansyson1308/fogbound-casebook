@@ -6,6 +6,8 @@ namespace Fogbound.EditorTools
     /// <summary>
     /// Import rules for Assets/_Fogbound/Art (Design Bible §5.8): sprites, sRGB, max 2048, centre pivot,
     /// ASTC 6×6 for Scenes/Chars/Engravings and 4×4 for Evidence/UI/Brand on mobile. Applied on every (re)import.
+    /// Rules go by folder, so the Pack 1 and Christmas engravings (portrait_c04_*, portrait_c05_*, portrait_c05l_*,
+    /// portrait_c06_*) get exactly the settings of portrait_c01..c03.
     /// </summary>
     public sealed class ArtImportRules : AssetPostprocessor
     {
@@ -34,12 +36,28 @@ namespace Fogbound.EditorTools
         public static TextureImporterFormat MobileFormat(string group) =>
             group == "Scenes" || group == "Chars" || group == "Engravings" ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4;
 
+        /// <summary>Evidence id prefixes that SpriteAtlasBuilder packs. Add a prefix here together with its atlas.</summary>
+        public static readonly string[] AtlasedEvidence = { "ev_c01_", "ev_arc_", "ev_c02_", "ev_c03_" };
+
+        /// <summary>Glass overlays of the suspect portrait (batch B13, 768×1152 with alpha).</summary>
+        public static bool IsPortraitCrack(string path) =>
+            Group(path) == "UI" && System.IO.Path.GetFileName(path).StartsWith("ui_portrait_crack_", System.StringComparison.Ordinal);
+
         /// <summary>
         /// Textures packed into a Sprite Atlas (UI, 256-px evidence icons) import uncompressed: the atlas compresses
         /// per platform, and pre-compressed sources would be compressed twice.
+        /// DECISION (M7): the crack overlays stand alone (three 768×1152 panes would take a sixth of the UI atlas and only
+        /// one shows at a time), and an evidence icon counts as atlased only if its case has an atlas. Before, a Pack 1 or
+        /// Christmas icon would have shipped as raw RGBA32.
         /// </summary>
-        public static bool Atlased(string path) =>
-            Group(path) == "UI" || (Group(path) == "Evidence" && path.EndsWith("_256.png", System.StringComparison.OrdinalIgnoreCase));
+        public static bool Atlased(string path)
+        {
+            var group = Group(path);
+            if (group == "UI") return !IsPortraitCrack(path);
+            if (group != "Evidence" || !path.EndsWith("_256.png", System.StringComparison.OrdinalIgnoreCase)) return false;
+            var file = System.IO.Path.GetFileName(path);
+            return System.Array.Exists(AtlasedEvidence, prefix => file.StartsWith(prefix, System.StringComparison.Ordinal));
+        }
 
         /// <summary>
         /// DECISION: no mipmaps anywhere. Scenes had them (they are zoomed out in landscape), but a non-power-of-two

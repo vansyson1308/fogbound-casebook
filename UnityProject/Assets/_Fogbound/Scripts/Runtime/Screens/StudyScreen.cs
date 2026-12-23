@@ -203,6 +203,7 @@ namespace Fogbound.Runtime
                 var read = row.Find("Read").GetComponent<Button>();
                 read.onClick.AddListener(() => _ = OpenReader(data, progress));
                 var share = row.Find("Share").GetComponent<Button>();
+                share.gameObject.SetActive(Context.Services.Share.Images);
                 share.onClick.AddListener(() => _ = ShareCase(data, progress));
             }
         }

@@ -15,6 +15,7 @@ namespace Fogbound.Services
         public const string CorruptBackupKey = SaveData.StorageKey + "_corrupt";
 
         private readonly IStorage _storage;
+        private Task _writing = Task.CompletedTask;
 
         public SaveStore(IStorage storage)
         {
@@ -53,14 +54,41 @@ namespace Fogbound.Services
             return Current;
         }
 
-        /// <summary>Replaces the snapshot and writes it.</summary>
-        public async Task Save(SaveData data)
+        /// <summary>
+        /// Replaces the snapshot and writes it. The task completes once a write that includes this change is on disk, and
+        /// fails when it is not. Writes run one after another, each with the newest snapshot, so an older save can never
+        /// overwrite a newer one.
+        /// </summary>
+        public Task Save(SaveData data)
         {
             Current = data ?? throw new ArgumentNullException(nameof(data));
             Changed?.Invoke(Current);
+            return _writing = WriteAfter(_writing);
+        }
+
+        private async Task WriteAfter(Task previous)
+        {
+            if (!previous.IsCompleted)
+            {
+                try
+                {
+                    await previous;
+                }
+                catch (Exception)
+                {
+                    // Reported to whoever asked for that write; this one tries again with everything in it.
+                }
+            }
             await _storage.Set(SaveData.StorageKey, SaveCodec.ToJson(Current));
         }
 
         public Task Update(Func<SaveData, SaveData> change) => Save(change(Current));
+
+        /// <summary>After "Delete my data": back to a first launch in memory. Nothing is written.</summary>
+        public void Forget()
+        {
+            Current = SaveData.New();
+            IsFresh = true;
+        }
     }
 }

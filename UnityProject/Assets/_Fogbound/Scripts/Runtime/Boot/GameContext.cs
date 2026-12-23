@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -68,7 +69,14 @@ namespace Fogbound.Runtime
         /// <summary>Live-AI calls made this app session (Interrogation budget).</summary>
         public int ActorCallsThisSession { get; set; }
 
-        /// <summary>Live questions left this session, or int.MaxValue when uncapped.</summary>
+        /// <summary>
+        /// Typed questions reach an actor outside the written dialogue. False in the first release: they are matched on
+        /// the device, nothing is sent, and no AI setting or consent sheet is shown.
+        /// </summary>
+        public bool LiveAi => Services.Ai.Enabled
+                              && (!(Services.Ai is IRemoteActor) || Services.Config.Get(RemoteKeys.AiEnabled, RemoteKeys.AiEnabledDefault));
+
+        /// <summary>Live questions left this session (0 = none).</summary>
         public int InterrogationsLeft => InterrogationBudget.Remaining(
             Services.Config.Get(RemoteKeys.InterrogationCap, RemoteKeys.InterrogationCapDefault),
             Services.Config.Get(RemoteKeys.InterrogationCapPerPack, RemoteKeys.InterrogationCapPerPackDefault),
@@ -89,7 +97,7 @@ namespace Fogbound.Runtime
             var next = change(Settings);
             var langChanged = next.Lang != Settings.Lang;
             await Save.Update(d => d with { Settings = next });
-            Services.Analytics.SetConsent(next.Analytics);
+            Services.Analytics.SetConsent(next.AnalyticsAllowed);
             if (langChanged)
             {
                 await ApplyLocale(next.Lang);
@@ -109,28 +117,57 @@ namespace Fogbound.Runtime
             return ActiveCase;
         }
 
+        private const string AccountStep = "account";
+
+        /// <summary>Every place that holds something about the player, the device first (it always works).</summary>
+        private static IReadOnlyList<DeletionStep> DeletionSteps(ServiceSet services)
+        {
+            var steps = new List<DeletionStep> { new DeletionStep("device", _ => services.Storage.DeleteAll()) };
+            if (services.Ai is IRemoteActor remote) steps.Add(new DeletionStep("server", ct => remote.DeleteMyData(ct)));
+            steps.Add(new DeletionStep("analytics", _ =>
+            {
+                services.Analytics.RequestDataDeletion();
+                return Task.CompletedTask;
+            }));
+            if (services.Storage is ICloudCopy cloud)
+            {
+                steps.Add(new DeletionStep("cloud", _ => cloud.DeleteCloudCopy()));
+                steps.Add(new DeletionStep(AccountStep, _ => cloud.DeleteAccount()));
+            }
+            return steps;
+        }
+
+        private static Task<DeletionReport> RunDeletion(ServiceSet services, DeletionTicket ticket, CancellationToken ct) =>
+            DataDeletion.Run(ticket, DeletionSteps(services), AccountStep,
+                t => services.Storage.Set(DeletionTicket.StorageKey, DeletionTicket.Store(t)), ct);
+
         /// <summary>
-        /// "Delete my data": the proxy's logs/reports for this device, analytics, the cloud copy and account, then the
-        /// local save. The caller reloads the Boot scene afterwards (a fresh start).
+        /// "Delete my data". Places that cannot be reached now stay on a ticket that every later start tries again, and
+        /// the report names them. The caller reloads the Boot scene afterwards (a fresh start).
         /// </summary>
-        public async Task DeleteAllData()
+        public async Task<DeletionReport> DeleteAllData()
         {
             CloseCase();
-            if (Services.Ai is IRemoteActor remote)
-            {
-                try
-                {
-                    await remote.DeleteMyData(CancellationToken.None);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogWarning($"[privacy] proxy deletion failed: {e.Message}");
-                }
-            }
-            Services.Analytics.RequestDataDeletion();
-            await Services.Storage.DeleteAll();
-            await Save.Save(SaveData.New());
-            UnityEngine.PlayerPrefs.DeleteAll();
+            // No copy of the old save may be uploaded again while the rest is being deleted.
+            if (Services.Storage is ICloudCopy cloud) cloud.Paused = true;
+            var steps = DeletionSteps(Services);
+            var ticket = new DeletionTicket { RequestedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Remaining = steps.Select(s => s.Id).ToArray() };
+            var report = await RunDeletion(Services, ticket, CancellationToken.None);
+            Save.Forget();
+            Services.Analytics.SetConsent(false);
+            // The sign-in token lives there: without it the account could never be deleted later.
+            if (report.Complete) PlayerPrefs.DeleteAll();
+            return report;
+        }
+
+        /// <summary>At boot, before the save is read: finishes an interrupted deletion as far as it can within the time limit.</summary>
+        public static async Task ResumeDeletion(ServiceSet services, TimeSpan limit, CancellationToken ct)
+        {
+            var ticket = DeletionTicket.FromJson(await services.Storage.Get(DeletionTicket.StorageKey), DeletionSteps(services).Select(s => s.Id));
+            if (ticket == null) return;
+            if (services.Storage is ICloudCopy cloud) cloud.Paused = true;
+            var run = RunDeletion(services, ticket, ct);
+            await Task.WhenAny(run, Task.Delay(limit, ct));
         }
 
         /// <summary>Opens (or returns the already open) Morning Edition for <paramref name="pick"/>.</summary>
@@ -150,9 +187,16 @@ namespace Fogbound.Runtime
             ActiveCase = null;
         }
 
+        /// <summary>Chapter 1, in order. Always free.</summary>
+        public string[] FreeCases => Cases.Index.Where(e => !e.InPack).Select(e => e.Id).ToArray();
+
+        /// <summary>The next free case without a verdict, or null once the free arc is complete.</summary>
+        public string NextFreeCaseId() => Journey.Next(FreeCases, Save.Current);
+
         /// <summary>The case to resume from the title's Continue button, if any.</summary>
         public string InProgressCaseId() =>
             Save.Current.Cases.Where(kv => !kv.Key.StartsWith("me:") && Cases.Index.Any(e => e.Id == kv.Key) && Cases.IsLoaded(kv.Key)
+                                           && Entitlements.OwnsPack(Save.Current, Cases.Index.First(e => e.Id == kv.Key).Pack)
                                            && kv.Value.Status == CaseProgressMapper.StatusName(CaseStatus.InProgress) && kv.Value.Cards.Count > 0)
                 .Select(kv => kv.Key).FirstOrDefault();
 

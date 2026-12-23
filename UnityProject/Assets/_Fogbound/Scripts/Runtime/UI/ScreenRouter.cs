@@ -83,7 +83,10 @@ namespace Fogbound.Runtime
 
         public void Back()
         {
-            if (Top != null && !Top.OnBack()) Pop();
+            if (Top == null) return;
+            // Leaving an open question is a no.
+            if (Top.Question != null) Top.Question.Answer(false);
+            else if (!Top.OnBack()) Pop();
         }
 
         private void Update()

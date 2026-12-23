@@ -46,7 +46,8 @@ namespace Fogbound.Services
 
     /// <summary>
     /// Picks the speech service: native recogniser on Android/iOS, cloud /v1/stt when the native one is missing and
-    /// Remote Config enables it, otherwise none (desktop in M2 — whisper.cpp later; the mic stays hidden).
+    /// Remote Config enables it, otherwise none. Voice is compiled in only with the define FOGBOUND_VOICE (off in the first
+    /// release: no microphone code, permission or usage text in the build). Without it there is no mic (desktop in M2 — whisper.cpp later; the mic stays hidden).
     /// </summary>
     public static class SpeechFactory
     {
@@ -55,13 +56,13 @@ namespace Fogbound.Services
         public static ISpeech Create(IRemoteConfig config, ITranscriber? transcriber)
         {
             ISpeech native = new MockSpeech();
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_ANDROID && FOGBOUND_VOICE && !UNITY_EDITOR
             native = new AndroidSpeech();
-#elif UNITY_IOS && !UNITY_EDITOR
+#elif UNITY_IOS && FOGBOUND_VOICE && !UNITY_EDITOR
             native = new IosSpeech();
 #endif
             if (native.Available) return native;
-#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+#if (UNITY_ANDROID || UNITY_IOS) && FOGBOUND_VOICE && !UNITY_EDITOR
             if (transcriber != null && config.Get(CloudFlag, false)) return new CloudSpeech(transcriber);
 #endif
             return native;
