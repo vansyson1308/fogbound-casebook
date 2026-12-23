@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using Fogbound.Core;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Fogbound.Runtime
 {
@@ -14,6 +15,7 @@ namespace Fogbound.Runtime
         public const string Office = "office";
         public const string Settings = "settings";
         public const string Language = "language";
+        private const float RowGap = 12f;
 
         [SerializeField] private ScreenBase settingsScreen;
         [Tooltip("'Coming soon' note shown when a stub button is pressed.")]
@@ -30,14 +32,20 @@ namespace Fogbound.Runtime
             if (comingSoon != null) comingSoon.SetActive(false);
             AddLanguageButtons();
             Context.SettingsChanged += OnSettings;
+            Context.Shop.Changed += OnShop;
         }
 
         private void OnDestroy()
         {
-            if (Context != null) Context.SettingsChanged -= OnSettings;
+            if (Context == null) return;
+            Context.SettingsChanged -= OnSettings;
+            Context.Shop.Changed -= OnShop;
         }
 
         private void OnSettings(SettingsData settings) => Refresh();
+
+        // A pack is loaded after the title appears: a case in progress there can be continued only then.
+        private void OnShop(string productId) => Refresh();
 
         public override void Show()
         {
@@ -64,12 +72,26 @@ namespace Fogbound.Runtime
 
         private string Other => Context.Settings.Lang == "vi" ? "en" : "vi";
 
-        /// <summary>One tap to the other language, on the first screen (in both layouts).</summary>
+        /// <summary>
+        /// One tap to the other language, on the first screen (in both layouts). It shares the row of Settings: a sixth
+        /// row would run off the bottom of a phone held sideways.
+        /// </summary>
         private void AddLanguageButtons()
         {
             foreach (var settings in GetComponentsInChildren<MenuAction>(true).Where(m => m.action == Settings).ToArray())
             {
-                var b = Instantiate(settings, settings.transform.parent, false);
+                var menu = settings.transform.parent;
+                var row = new GameObject("SettingsRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+                row.transform.SetParent(menu, false);
+                row.transform.SetSiblingIndex(settings.transform.GetSiblingIndex());
+                var across = row.GetComponent<HorizontalLayoutGroup>();
+                across.spacing = RowGap;
+                across.childControlWidth = across.childControlHeight = across.childForceExpandWidth = true;
+                across.childForceExpandHeight = false;
+                // Five rows of 110 have to fit the 602 units of the smallest landscape phone.
+                if (menu.TryGetComponent<VerticalLayoutGroup>(out var column)) column.spacing = RowGap;
+                settings.transform.SetParent(row.transform, false);
+                var b = Instantiate(settings, row.transform, false);
                 b.name = b.action = Language;
                 b.GetComponentInChildren<LocalizedText>(true).key = "";
                 var button = b.GetComponent<UnityEngine.UI.Button>();

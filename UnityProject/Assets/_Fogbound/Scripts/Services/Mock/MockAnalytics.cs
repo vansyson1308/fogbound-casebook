@@ -35,7 +35,11 @@ namespace Fogbound.Services
 
         public void SetConsent(bool granted) => Consent = granted;
 
-        public void RequestDataDeletion() => _recent.Clear();
+        public System.Threading.Tasks.Task RequestDataDeletion()
+        {
+            _recent.Clear();
+            return System.Threading.Tasks.Task.CompletedTask;
+        }
 
         private void Record(string name, IDictionary<string, object>? props, bool milestone)
         {

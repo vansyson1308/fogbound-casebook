@@ -48,6 +48,19 @@ namespace Fogbound.Tests.EditMode
         }
 
         [Test]
+        public void Should_WriteNothingMore_When_StoreIsClosedForDeletion()
+        {
+            var storage = new MockStorage(_dir);
+            var store = new SaveStore(storage);
+            store.Save(SaveData.New() with { Xp = 77 }).GetAwaiter().GetResult();
+            store.Close().GetAwaiter().GetResult();
+            storage.DeleteAll().GetAwaiter().GetResult();
+            Assert.AreEqual(0, store.Current.Xp);
+            Assert.Throws<InvalidOperationException>(() => store.Update(d => d with { Xp = 1 }).GetAwaiter().GetResult());
+            Assert.IsNull(storage.Get(SaveData.StorageKey).GetAwaiter().GetResult(), "nothing comes back after the deletion");
+        }
+
+        [Test]
         public void Should_RoundTripSave_When_StoreSavesAndLoads()
         {
             var storage = new MockStorage(_dir);

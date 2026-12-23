@@ -21,6 +21,11 @@ namespace Fogbound.Services
         [SerializeField] private DevConfig? devConfig;
 
         private static ServiceSet? _current;
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+        // One per run, also across the restart after "Delete my data": the store connection belongs to the process, and
+        // two coordinators would both answer the same payment. Each boot attaches its own save.
+        private static IPurchases? _livePurchases;
+#endif
 
         public static bool IsReady => _current != null;
 
@@ -131,7 +136,7 @@ namespace Fogbound.Services
             {
                 case CommerceMode.Scripted: return new MockPurchases();
 #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
-                case CommerceMode.Live: return new PurchaseCoordinator(new UnityStoreGateway(), new HttpEntitlementVerifier(build.CommerceUrl));
+                case CommerceMode.Live: return _livePurchases ??= new PurchaseCoordinator(new UnityStoreGateway(), new HttpEntitlementVerifier(build.CommerceUrl));
 #endif
                 default: return new UnavailablePurchases();
             }

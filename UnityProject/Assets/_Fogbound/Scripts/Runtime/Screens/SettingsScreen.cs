@@ -21,6 +21,9 @@ namespace Fogbound.Runtime
 
         public bool DeleteAsking => deletePanel != null && deletePanel.activeSelf;
 
+        /// <summary>From the player's yes until the restart nothing here can be left or changed.</summary>
+        private bool _deleting;
+
         protected override void OnBound()
         {
             foreach (var choice in GetComponentsInChildren<SettingChoice>(true))
@@ -30,7 +33,10 @@ namespace Fogbound.Runtime
             }
             foreach (var item in GetComponentsInChildren<MenuAction>(true))
             {
-                if (item.action == BackAction) item.GetComponent<Button>().onClick.AddListener(Router.Pop);
+                if (item.action == BackAction) item.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    if (!_deleting) Router.Pop();
+                });
                 if (item.action == DeleteAction) item.GetComponent<Button>().onClick.AddListener(AskDelete);
             }
             AddLinks();
@@ -48,6 +54,7 @@ namespace Fogbound.Runtime
 
         private async Awaitable Choose(string group, string value)
         {
+            if (_deleting) return;
             try
             {
                 await Context.UpdateSettings(s => SettingsRules.Apply(s, group, value));
@@ -76,7 +83,6 @@ namespace Fogbound.Runtime
                 var code = Instantiate(privacy, column, false);
                 code.name = "PlayerCode";
                 code.GetComponent<LocalizedText>().key = "";
-                code.GetComponent<TMPro.TMP_Text>().text = Context.Loc.UiFormat("ui.settings.playerCode", Context.Services.Player.Id);
                 code.SetAsLastSibling();
             }
         }
@@ -110,7 +116,12 @@ namespace Fogbound.Runtime
         /// </summary>
         public async Awaitable DeleteEverything()
         {
-            deleteConfirm.interactable = false;
+            if (_deleting) return;
+            _deleting = true;
+            deleteConfirm.interactable = deleteCancel.interactable = false;
+            var label = deleteConfirm.GetComponentInChildren<LocalizedText>(true);
+            if (label != null) label.SetKey("ui.settings.deleting");
+            var context = Context;
             var code = Context.Services.Player.Id;
             var body = Context.Loc.Ui("ui.settings.deleteFailed");
             try
@@ -124,24 +135,29 @@ namespace Fogbound.Runtime
             {
                 Debug.LogException(e);
             }
-            if (this == null) return;
+            if (this == null)
+            {
+                Restart(context);
+                return;
+            }
             deletePanel.SetActive(false);
             Ask(new DialogText
             {
                 // The code disappears with the account, so this is the last chance to note it.
                 Body = body + "\n\n" + Context.Loc.UiFormat("ui.settings.deleteBoard", code), Yes = Context.Loc.Ui("ui.common.close"), Tall = true,
-            }, _ => Restart());
+            }, _ => Restart(context));
         }
 
-        private void Restart()
+        private static void Restart(GameContext context)
         {
             // The deleted account must not be reused: real services sign in again as somebody new.
-            if (Context.Services.Storage is Services.ICloudCopy) Services.ServiceLocator.Uninstall();
+            if (context.Services.Storage is Services.ICloudCopy) Services.ServiceLocator.Uninstall();
             UnityEngine.SceneManagement.SceneManager.LoadScene("Boot");
         }
 
         public override bool OnBack()
         {
+            if (_deleting) return true;
             if (DeleteAsking)
             {
                 deletePanel.SetActive(false);
@@ -158,6 +174,7 @@ namespace Fogbound.Runtime
                 choice.transform.parent.parent.gameObject.SetActive(live);
             foreach (var t in GetComponentsInChildren<TMPro.TMP_Text>(true))
             {
+                if (t.name == "PlayerCode") t.text = Context.Loc.UiFormat("ui.settings.playerCode", Context.Services.Player.Id);
                 if (t.name != "Budget") continue;
                 t.gameObject.SetActive(live && Context.Services.Ai is Services.IRemoteActor);
                 t.text = Context.Loc.UiFormat("ui.settings.budget", Context.InterrogationsLeft);

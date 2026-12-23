@@ -417,6 +417,45 @@ namespace Fogbound.Tests.Core
         }
 
         [Test]
+        public void Should_NoticeAndReconnect_When_StoreConnectionIsLostLater()
+        {
+            var app = Run();
+            Assert.IsTrue(Now(app.Purchases.Catalog(None)).Available);
+            app.Store.Lost = true;
+            Assert.IsFalse(Now(app.Purchases.Catalog(None)).Available, "an earlier success is not remembered");
+            app.Store.Lost = false;
+            Assert.AreEqual(BuyStatus.Owned, Now(app.Purchases.Buy(Pack, None)).Status);
+        }
+
+        [Test]
+        public async Task Should_AskTheStoreOneAtATime_When_RestoreMeetsReconcile()
+        {
+            Now(Run().Purchases.Buy(Pack, None));
+            _disk = new Disk();
+            var app = Run();
+            var slow = new TaskCompletionSource<bool>();
+            app.Store.OrdersGate = slow.Task;
+            var reconcile = app.Purchases.Reconcile(None);
+            var restore = app.Purchases.Restore(None);
+            Assert.IsFalse(restore.IsCompleted);
+            slow.SetResult(true);
+            await reconcile;
+            Assert.That((await restore).Status, Is.EqualTo(RestoreStatus.Restored).Or.EqualTo(RestoreStatus.AlreadyHere));
+            Assert.IsTrue(app.OwnsPack);
+            Assert.AreEqual(1, app.Store.OrdersOpenAtOnce);
+        }
+
+        [Test]
+        public async Task Should_StillConnect_When_TheScreenThatAskedFirstCloses()
+        {
+            var app = Run();
+            var gone = new CancellationTokenSource();
+            gone.Cancel();
+            Assert.CatchAsync<OperationCanceledException>(() => app.Purchases.Catalog(gone.Token));
+            Assert.IsTrue((await app.Purchases.Catalog(None)).Available);
+        }
+
+        [Test]
         public void Should_GiveNothing_When_CommerceIsNotConfigured()
         {
             var none = new UnavailablePurchases();

@@ -60,6 +60,14 @@ namespace Fogbound.Runtime
 
         private async Task<bool> Run(string packId, CancellationToken ct)
         {
+            var ok = await Load(packId, ct);
+            // The end of the bar, also after a failure: nothing may stay at "Fetching... 40%".
+            Progress?.Invoke(packId, 1f);
+            return ok;
+        }
+
+        private async Task<bool> Load(string packId, CancellationToken ct)
+        {
             var label = PackPaths.Label(packId);
             try
             {
@@ -86,7 +94,6 @@ namespace Fogbound.Runtime
                 foreach (var text in await LoadAll<TextAsset>(label, ct))
                     _cases.RegisterPackCase(text.text);
                 _art.Register(await LoadAll<Sprite>(label, ct));
-                Progress?.Invoke(packId, 1f);
                 // A half-delivered pack is not "ready": every case the index promises has to be there.
                 var missing = _cases.Index.Where(e => e.Pack == packId && !_cases.IsLoaded(e.Id)).Select(e => e.Id).ToArray();
                 if (missing.Length > 0 || _cases.Index.All(e => e.Pack != packId))

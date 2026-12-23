@@ -62,7 +62,7 @@ namespace Fogbound.Services
         void SetConsent(bool granted);
 
         /// <summary>Asks the analytics backend to forget this player (part of "Delete my data"). Throws when it could not be asked.</summary>
-        void RequestDataDeletion();
+        Task RequestDataDeletion();
     }
 
     public interface INotify { Task Schedule(string id, DateTime local, string text); Task Cancel(string id); }

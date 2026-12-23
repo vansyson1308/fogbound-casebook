@@ -191,6 +191,8 @@ namespace Fogbound.Tests.PlayMode
             Click(Find<Button>(settings, "DeleteData"));
             Assert.IsTrue(settings.DeleteAsking);
             Click(Find<Button>(settings.DialogTemplate.transform, "Confirm"));
+            Assert.IsTrue(settings.OnBack(), "nobody leaves in the middle of a deletion");
+            Assert.AreSame(settings, _boot.Router.Top);
             yield return Until(() => settings.Question != null);
             Assert.AreEqual(0, _boot.Context.Save.Current.Xp);
             Click(settings.Question.Yes);

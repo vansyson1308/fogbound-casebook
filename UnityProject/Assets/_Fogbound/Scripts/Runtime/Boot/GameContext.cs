@@ -124,11 +124,7 @@ namespace Fogbound.Runtime
         {
             var steps = new List<DeletionStep> { new DeletionStep("device", _ => services.Storage.DeleteAll()) };
             if (services.Ai is IRemoteActor remote) steps.Add(new DeletionStep("server", ct => remote.DeleteMyData(ct)));
-            steps.Add(new DeletionStep("analytics", _ =>
-            {
-                services.Analytics.RequestDataDeletion();
-                return Task.CompletedTask;
-            }));
+            steps.Add(new DeletionStep("analytics", _ => services.Analytics.RequestDataDeletion()));
             if (services.Storage is ICloudCopy cloud)
             {
                 steps.Add(new DeletionStep("cloud", _ => cloud.DeleteCloudCopy()));
@@ -137,9 +133,14 @@ namespace Fogbound.Runtime
             return steps;
         }
 
-        private static Task<DeletionReport> RunDeletion(ServiceSet services, DeletionTicket ticket, CancellationToken ct) =>
-            DataDeletion.Run(ticket, DeletionSteps(services), AccountStep,
+        private static Task<DeletionReport> RunDeletion(ServiceSet services, DeletionTicket ticket, CancellationToken ct)
+        {
+            // No copy of the old save may be uploaded again, and statistics end before their deletion is asked for.
+            if (services.Storage is ICloudCopy cloud) cloud.Paused = true;
+            services.Analytics.SetConsent(false);
+            return DataDeletion.Run(ticket, DeletionSteps(services), AccountStep,
                 t => services.Storage.Set(DeletionTicket.StorageKey, DeletionTicket.Store(t)), ct);
+        }
 
         /// <summary>
         /// "Delete my data". Places that cannot be reached now stay on a ticket that every later start tries again, and
@@ -148,13 +149,10 @@ namespace Fogbound.Runtime
         public async Task<DeletionReport> DeleteAllData()
         {
             CloseCase();
-            // No copy of the old save may be uploaded again while the rest is being deleted.
-            if (Services.Storage is ICloudCopy cloud) cloud.Paused = true;
+            await Save.Close();
             var steps = DeletionSteps(Services);
             var ticket = new DeletionTicket { RequestedAtMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), Remaining = steps.Select(s => s.Id).ToArray() };
             var report = await RunDeletion(Services, ticket, CancellationToken.None);
-            Save.Forget();
-            Services.Analytics.SetConsent(false);
             // The sign-in token lives there: without it the account could never be deleted later.
             if (report.Complete) PlayerPrefs.DeleteAll();
             return report;
@@ -165,7 +163,6 @@ namespace Fogbound.Runtime
         {
             var ticket = DeletionTicket.FromJson(await services.Storage.Get(DeletionTicket.StorageKey), DeletionSteps(services).Select(s => s.Id));
             if (ticket == null) return;
-            if (services.Storage is ICloudCopy cloud) cloud.Paused = true;
             var run = RunDeletion(services, ticket, ct);
             await Task.WhenAny(run, Task.Delay(limit, ct));
         }

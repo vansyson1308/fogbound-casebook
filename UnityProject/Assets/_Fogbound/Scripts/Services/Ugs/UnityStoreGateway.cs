@@ -25,7 +25,8 @@ namespace Fogbound.Services
 
         private readonly Dictionary<string, TaskCompletionSource<StoreCall>> _confirming = new Dictionary<string, TaskCompletionSource<StoreCall>>();
         private StoreController? _store;
-        private bool _connected;
+        // The store's own word: Connect() of IAP 5 ends normally even when it failed, and a connection can be lost later.
+        private bool Connected => _store != null && _store.GetConnectionState() == ConnectionState.Connected;
         private TaskCompletionSource<ProductsFetch>? _products;
         private TaskCompletionSource<OrdersFetch>? _orders;
 
@@ -37,7 +38,7 @@ namespace Fogbound.Services
 
         public async Task<StoreCall> Connect(CancellationToken ct)
         {
-            if (_connected) return StoreCall.Success;
+            if (Connected) return StoreCall.Success;
             if (_store == null)
             {
                 _store = UnityIAPServices.StoreController();
@@ -48,8 +49,7 @@ namespace Fogbound.Services
                 var connect = _store.Connect();
                 if (!await EndsWithin(connect, ConnectLimit, ct)) return new StoreCall(StoreCallStatus.TimedOut, "connect");
                 await connect;
-                _connected = true;
-                return StoreCall.Success;
+                return Connected ? StoreCall.Success : new StoreCall(StoreCallStatus.Unavailable, "not_connected");
             }
             catch (Exception e) when (!(e is OperationCanceledException))
             {
@@ -59,11 +59,8 @@ namespace Fogbound.Services
 
         private void Listen(StoreController store)
         {
-            store.OnStoreDisconnected += why =>
-            {
-                Debug.LogWarning($"[iap] store disconnected: {why.message}");
-                _connected = false;
-            };
+            store.OnStoreConnected += () => Debug.Log("[iap] store connected");
+            store.OnStoreDisconnected += why => Debug.LogWarning($"[iap] store disconnected: {why.message}");
             store.OnProductsFetched += list => _products?.TrySetResult(new ProductsFetch(StoreCallStatus.Ok,
                 list.Where(p => p.availableToPurchase && p.metadata != null)
                     .Select(p => new StoreListing(p.definition.id, p.metadata.localizedPriceString ?? "", p.definition.type == ProductType.Consumable)).ToArray()));
@@ -86,7 +83,7 @@ namespace Fogbound.Services
 
         public async Task<ProductsFetch> FetchProducts(IReadOnlyList<StoreProduct> products, CancellationToken ct)
         {
-            if (_store == null || !_connected) return new ProductsFetch(StoreCallStatus.Unavailable, Array.Empty<StoreListing>(), "not_connected");
+            if (_store == null || !Connected) return new ProductsFetch(StoreCallStatus.Unavailable, Array.Empty<StoreListing>(), "not_connected");
             var answer = _products = new TaskCompletionSource<ProductsFetch>();
             _store.FetchProducts(products.Select(p => new ProductDefinition(p.Id, p.Consumable ? ProductType.Consumable : ProductType.NonConsumable)).ToList());
             return await EndsWithin(answer.Task, FetchLimit, ct)
@@ -96,7 +93,7 @@ namespace Fogbound.Services
 
         public async Task<OrdersFetch> FetchOrders(CancellationToken ct)
         {
-            if (_store == null || !_connected) return OrdersFetch.Failed(StoreCallStatus.Unavailable, "not_connected");
+            if (_store == null || !Connected) return OrdersFetch.Failed(StoreCallStatus.Unavailable, "not_connected");
             var answer = _orders = new TaskCompletionSource<OrdersFetch>();
             _store.FetchPurchases();
             return await EndsWithin(answer.Task, FetchLimit, ct) ? await answer.Task : OrdersFetch.Failed(StoreCallStatus.TimedOut, "purchases");
@@ -104,7 +101,7 @@ namespace Fogbound.Services
 
         public async Task<StoreCall> SyncAccount(CancellationToken ct)
         {
-            if (_store == null || !_connected) return new StoreCall(StoreCallStatus.Unavailable, "not_connected");
+            if (_store == null || !Connected) return new StoreCall(StoreCallStatus.Unavailable, "not_connected");
             var done = new TaskCompletionSource<StoreCall>();
             _store.RestoreTransactions((ok, error) => done.TrySetResult(ok ? StoreCall.Success : new StoreCall(StoreCallStatus.Unavailable, error ?? "")));
             return await EndsWithin(done.Task, SyncLimit, ct) ? await done.Task : new StoreCall(StoreCallStatus.TimedOut, "sync");
@@ -112,7 +109,7 @@ namespace Fogbound.Services
 
         public void StartPurchase(string productId)
         {
-            var product = _connected ? _store?.GetProductById(productId) : null;
+            var product = Connected ? _store!.GetProductById(productId) : null;
             if (product == null) PurchaseFailed?.Invoke(new StoreFailure(productId, StoreFailureKind.Unavailable, "no_product"));
             else _store!.PurchaseProduct(product);
         }

@@ -274,12 +274,24 @@ namespace Fogbound.Services
 
         public bool AsksConsent => Ugs.Linked;
 
-        public void RequestDataDeletion()
+        // Written by com.unity.services.analytics 6.3.0 (AnalyticsForgetter); 2 = Unity has received the request. The
+        // package has no public way to ask. Check both when the package is updated: a wrong key never reports success.
+        private const string DeletionStatusPref = "unity.services.analytics.data_deletion_status";
+        private const int DeletionReceived = 2;
+
+        /// <summary>Needs consent to be withdrawn first (the package refuses otherwise). Ends when Unity has the request.</summary>
+        public async Task RequestDataDeletion()
         {
-            _local.RequestDataDeletion();
+            await _local.RequestDataDeletion();
             if (!Ugs.Linked) return;
             if (!Ugs.Ready) throw new InvalidOperationException("analytics is out of reach");
             AnalyticsService.Instance.RequestDataDeletion();
+            for (var i = 0; i < 40; i++)
+            {
+                if (PlayerPrefs.GetInt(DeletionStatusPref) == DeletionReceived) return;
+                await Task.Delay(200);
+            }
+            throw new TimeoutException("the analytics deletion request is not confirmed yet");
         }
 
         public void Event(string name, IDictionary<string, object>? props = null)

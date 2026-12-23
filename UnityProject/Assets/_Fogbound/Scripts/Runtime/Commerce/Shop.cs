@@ -17,7 +17,7 @@ namespace Fogbound.Runtime
     /// written by the purchase coordinator (after the server verified them and before the store order is finished);
     /// nothing here can grant one.
     /// </summary>
-    public sealed class Shop
+    public sealed class Shop : IDisposable
     {
         private readonly GameContext _ctx;
 
@@ -27,6 +27,13 @@ namespace Fogbound.Runtime
             Packs = packs;
             _ctx.Services.Purchases.Granted += OnGranted;
             _ctx.Services.Purchases.Revoked += OnRevoked;
+        }
+
+        /// <summary>The purchases outlive this game context (a restart after "Delete my data"); this object must not.</summary>
+        public void Dispose()
+        {
+            _ctx.Services.Purchases.Granted -= OnGranted;
+            _ctx.Services.Purchases.Revoked -= OnRevoked;
         }
 
         public PackInstaller Packs { get; }
@@ -103,7 +110,8 @@ namespace Fogbound.Runtime
             if (Packs.IsInstalled(pack)) return true;
             var ok = await Packs.Install(pack);
             _ctx.Services.Analytics.Event(ok ? "pack_ready" : "pack_failed", new Dictionary<string, object> { ["pack"] = pack });
-            if (StoreCatalog.ForPack(pack) is { } p) Changed?.Invoke(p.Id);
+            // Not after a failure: a rebuilt list would wipe the message the asking screen is about to show.
+            if (ok && StoreCatalog.ForPack(pack) is { } p) Changed?.Invoke(p.Id);
             return ok;
         }
 
@@ -114,7 +122,8 @@ namespace Fogbound.Runtime
             try
             {
                 if (grant.IsNew && grant.Source == GrantSource.Purchase) Event("purchase", grant.ProductId, ("environment", grant.Environment));
-                Changed?.Invoke(grant.ProductId);
+                // The store repeats what is already owned at every start and resume: nothing has changed then.
+                if (grant.IsNew) Changed?.Invoke(grant.ProductId);
                 if (StoreCatalog.Find(grant.ProductId) is { Kind: ProductKind.Pack } p) await InstallPack(p.Grant);
             }
             catch (Exception e)

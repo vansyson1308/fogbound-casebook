@@ -115,6 +115,10 @@ namespace Fogbound.Runtime
             else if (IsBooted) _ = Context.Shop.Reconcile(destroyCancellationToken);
         }
 
-        private void OnDestroy() => Context?.CloseCase();
+        private void OnDestroy()
+        {
+            Context?.CloseCase();
+            Context?.Shop?.Dispose();
+        }
     }
 }

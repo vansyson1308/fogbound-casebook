@@ -82,20 +82,28 @@ namespace Fogbound.Tests.Core
         /// <summary>When set, orders arrive only after this completes (a slow store).</summary>
         public Task? OrdersGate;
 
+        /// <summary>The connection broke after it had worked.</summary>
+        public bool Lost;
+        /// <summary>The most order questions that were open at the same time: a real store answers them through one shared event.</summary>
+        public int OrdersOpenAtOnce;
+        private int _ordersOpen;
+
         public ScriptedStore(StoreAccount account) => _account = account;
         public string Store => "apple";
         public event Action<StoreOrder>? OrderPaid;
         public event Action<string>? OrderDeferred;
         public event Action<StoreFailure>? PurchaseFailed;
 
-        public Task<StoreCall> Connect(CancellationToken ct) => Task.FromResult(ConnectResult);
+        public Task<StoreCall> Connect(CancellationToken ct) => Task.FromResult(Lost ? new StoreCall(StoreCallStatus.Unavailable, "lost") : ConnectResult);
 
         public Task<ProductsFetch> FetchProducts(IReadOnlyList<StoreProduct> products, CancellationToken ct) => Task.FromResult(new ProductsFetch(Products,
             Products == StoreCallStatus.Ok ? products.Select(p => new StoreListing(p.Id, Price, p.Consumable)).ToArray() : Array.Empty<StoreListing>()));
 
         public async Task<OrdersFetch> FetchOrders(CancellationToken ct)
         {
+            OrdersOpenAtOnce = Math.Max(OrdersOpenAtOnce, ++_ordersOpen);
             if (OrdersGate != null) await OrdersGate;
+            _ordersOpen--;
             if (Orders != StoreCallStatus.Ok) return OrdersFetch.Failed(Orders, "fetch");
             // Like StoreKit and Play: refunded and deferred transactions are not listed as purchases.
             var live = _account.Transactions.Where(t => !t.Refunded && !t.Deferred).ToArray();

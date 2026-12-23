@@ -16,6 +16,7 @@ namespace Fogbound.Services
 
         private readonly IStorage _storage;
         private Task _writing = Task.CompletedTask;
+        private bool _closed;
 
         public SaveStore(IStorage storage)
         {
@@ -61,6 +62,8 @@ namespace Fogbound.Services
         /// </summary>
         public Task Save(SaveData data)
         {
+            // Failing is the honest answer: a purchase that arrives now must stay open for the next start.
+            if (_closed) return Task.FromException(new InvalidOperationException("the save is closed: its data is being deleted"));
             Current = data ?? throw new ArgumentNullException(nameof(data));
             Changed?.Invoke(Current);
             return _writing = WriteAfter(_writing);
@@ -84,11 +87,24 @@ namespace Fogbound.Services
 
         public Task Update(Func<SaveData, SaveData> change) => Save(change(Current));
 
-        /// <summary>After "Delete my data": back to a first launch in memory. Nothing is written.</summary>
-        public void Forget()
+        /// <summary>
+        /// "Delete my data", before anything is deleted: memory goes back to a first launch and this store never writes
+        /// again, so nothing old can come back while the slower places are being cleared. Completes once a write that
+        /// was already on its way has ended.
+        /// </summary>
+        public async Task Close()
         {
+            _closed = true;
             Current = SaveData.New();
             IsFresh = true;
+            try
+            {
+                await _writing;
+            }
+            catch (Exception)
+            {
+                // Reported to whoever asked for that write.
+            }
         }
     }
 }

@@ -42,6 +42,8 @@ namespace Fogbound.Core
         private IEntitlementJournal? _journal;
         private Task<StoreCall>? _connecting;
         private Task? _reconciling;
+        private readonly SemaphoreSlim _ordersTurn = new SemaphoreSlim(1, 1);
+        private readonly SemaphoreSlim _productsTurn = new SemaphoreSlim(1, 1);
         private IReadOnlyList<StoreListing> _listings = Array.Empty<StoreListing>();
 
         public PurchaseCoordinator(IStoreGateway store, IEntitlementVerifier verifier, PurchasePolicy? policy = null,
@@ -72,7 +74,7 @@ namespace Fogbound.Core
             var connected = await Connect(ct);
             if (!connected.Ok) return new CatalogResult(connected.Status, Array.Empty<StoreListing>());
             var wanted = StoreCatalog.Products.Where(p => p.OnSale).ToArray();
-            var fetch = await _store.FetchProducts(wanted, ct);
+            var fetch = await InTurn(_productsTurn, () => _store.FetchProducts(wanted, ct), ct);
             // Without the store's own price there is nothing to show: never a guess, never a cached figure.
             _listings = fetch.Status == StoreCallStatus.Ok
                 ? fetch.Products.Where(l => !string.IsNullOrWhiteSpace(l.PriceText) && wanted.Any(p => p.Id == l.ProductId)).ToArray()
@@ -82,21 +84,33 @@ namespace Fogbound.Core
 
         private async Task<StoreCall> Connect(CancellationToken ct)
         {
-            var attempt = _connecting ??= _store.Connect(ct);
-            StoreCall result;
-            try
-            {
-                result = await attempt;
-            }
-            catch
-            {
-                if (_connecting == attempt) _connecting = null;
-                throw;
-            }
-            // A failed connection is not remembered: the next visit to the shop tries again.
-            if (!result.Ok && _connecting == attempt) _connecting = null;
+            // Only a running attempt is shared. Its result is never remembered: a connection can fail now and work a
+            // minute later, or be lost in between, and the gateway answers at once while it holds. The attempt belongs to
+            // nobody in particular, so one screen closing does not end it for the others.
+            if (!(_connecting is { IsCompleted: false })) _connecting = _store.Connect(CancellationToken.None);
+            var result = await _connecting;
+            ct.ThrowIfCancellationRequested();
             return result;
         }
+
+        /// <summary>
+        /// One question at a time: the store answers through a shared event, so a second question would take the answer
+        /// of the first. Not shared either: Restore needs a list made after the account was synchronised.
+        /// </summary>
+        private static async Task<T> InTurn<T>(SemaphoreSlim turn, Func<Task<T>> ask, CancellationToken ct)
+        {
+            await turn.WaitAsync(ct);
+            try
+            {
+                return await ask();
+            }
+            finally
+            {
+                turn.Release();
+            }
+        }
+
+        private Task<OrdersFetch> FetchOrders(CancellationToken ct) => InTurn(_ordersTurn, () => _store.FetchOrders(ct), ct);
 
         // ---------- buying ----------
 
@@ -301,7 +315,7 @@ namespace Fogbound.Core
             var connected = await Connect(ct);
             if (!connected.Ok) return RestoreFailed(connected.Status, connected.Error);
             var sync = await _store.SyncAccount(ct);
-            var orders = await _store.FetchOrders(ct);
+            var orders = await FetchOrders(ct);
             if (orders.Status != StoreCallStatus.Ok) return RestoreFailed(orders.Status, orders.Error);
 
             var (fresh, known, waiting, reason) = await DeliverAll(orders);
@@ -351,7 +365,7 @@ namespace Fogbound.Core
             var connected = await Connect(ct);
             if (connected.Ok)
             {
-                var orders = await _store.FetchOrders(ct);
+                var orders = await FetchOrders(ct);
                 if (orders.Status == StoreCallStatus.Ok) await DeliverAll(orders);
             }
             foreach (var order in _open.Values.ToArray()) await Deliver(order, GrantSource.Purchase, paid: true);
