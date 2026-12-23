@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -33,6 +34,7 @@ namespace Fogbound.Runtime
         private readonly CaseRepository _cases;
         private readonly ArtCatalog _art;
         private readonly HashSet<string> _installed = new HashSet<string>();
+        private readonly Dictionary<string, Task<bool>> _running = new Dictionary<string, Task<bool>>();
 
         public PackInstaller(CaseRepository cases, ArtCatalog art)
         {
@@ -45,9 +47,27 @@ namespace Fogbound.Runtime
         /// <summary>Progress 0..1 of the current install of <paramref name="packId"/>, for the UI.</summary>
         public event Action<string, float> Progress;
 
-        public async Awaitable<bool> Install(string packId, CancellationToken ct)
+        /// <summary>
+        /// Callers that ask while an install runs share it. It is not tied to the screen that asked first: leaving the
+        /// shop must not stop a purchase from arriving.
+        /// </summary>
+        public Task<bool> Install(string packId)
         {
-            if (_installed.Contains(packId)) return true;
+            if (_installed.Contains(packId)) return Task.FromResult(true);
+            if (_running.TryGetValue(packId, out var running) && !running.IsCompleted) return running;
+            return _running[packId] = Run(packId, Application.exitCancellationToken);
+        }
+
+        private async Task<bool> Run(string packId, CancellationToken ct)
+        {
+            var ok = await Load(packId, ct);
+            // The end of the bar, also after a failure: nothing may stay at "Fetching... 40%".
+            Progress?.Invoke(packId, 1f);
+            return ok;
+        }
+
+        private async Task<bool> Load(string packId, CancellationToken ct)
+        {
             var label = PackPaths.Label(packId);
             try
             {
@@ -71,17 +91,14 @@ namespace Fogbound.Runtime
                 }
                 Addressables.Release(size);
 
-                var caseCount = 0;
                 foreach (var text in await LoadAll<TextAsset>(label, ct))
-                {
                     _cases.RegisterPackCase(text.text);
-                    caseCount++;
-                }
                 _art.Register(await LoadAll<Sprite>(label, ct));
-                Progress?.Invoke(packId, 1f);
-                if (caseCount == 0)
+                // A half-delivered pack is not "ready": every case the index promises has to be there.
+                var missing = _cases.Index.Where(e => e.Pack == packId && !_cases.IsLoaded(e.Id)).Select(e => e.Id).ToArray();
+                if (missing.Length > 0 || _cases.Index.All(e => e.Pack != packId))
                 {
-                    Debug.LogWarning($"[packs] {packId} has no cases");
+                    Debug.LogWarning($"[packs] {packId} is incomplete: {string.Join(", ", missing)}");
                     return false;
                 }
                 _installed.Add(packId);

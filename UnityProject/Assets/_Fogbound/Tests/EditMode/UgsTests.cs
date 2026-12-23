@@ -54,7 +54,7 @@ namespace Fogbound.Tests.EditMode
             var off = SettingsRules.Apply(new SettingsData(), SettingsRules.Analytics, SettingsRules.Off);
             Assert.IsFalse(off.Analytics);
             Assert.AreEqual(SettingsRules.Off, SettingsRules.Selected(off, SettingsRules.Analytics));
-            Assert.IsTrue(new SettingsData().Analytics, "on by default");
+            Assert.IsFalse(new SettingsData().AnalyticsAllowed, "off until the player says yes");
         }
     }
 }

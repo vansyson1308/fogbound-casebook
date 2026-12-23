@@ -1,4 +1,5 @@
 #nullable enable
+#if FOGBOUND_VOICE || UNITY_EDITOR
 using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
@@ -89,3 +90,4 @@ namespace Fogbound.Services
         }
     }
 }
+#endif

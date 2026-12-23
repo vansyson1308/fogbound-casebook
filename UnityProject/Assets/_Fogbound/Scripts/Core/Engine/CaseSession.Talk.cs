@@ -82,6 +82,29 @@ namespace Fogbound.Core
         }
 
         /// <summary>
+        /// No live actor in this build (or it is switched off) and no suggested question matches the line: the suspect
+        /// answers with one of their written lines in the player's language. Costs nothing: the player asked something
+        /// the case has no answer for.
+        /// </summary>
+        public TurnResult NotUnderstood(string suspect, string line)
+        {
+            var guard = GuardSuspect(suspect);
+            if (guard != CommandError.None) return TurnResult.Fail(guard, suspect);
+            var text = FallbackLine(suspect, out var key);
+            // Without written fallback lines the suspect keeps silent (localised) rather than showing a bare "…".
+            key ??= SilenceKey;
+            Commit(AppendTranscript(State, new TranscriptEntry
+            {
+                Suspect = suspect, Source = TurnSource.Actor, QuestionText = line, AnswerKey = key, AnswerText = text, Mood = State.MoodOf(suspect),
+            }));
+            return new TurnResult
+            {
+                Suspect = suspect, Source = TurnSource.Actor, AnswerKey = key, AnswerText = text, NotUnderstood = true,
+                Mood = State.MoodOf(suspect), PatienceAfter = State.PatienceOf(suspect), PressureAfter = State.PressureOf(suspect),
+            };
+        }
+
+        /// <summary>
         /// Shows a card. A trigger for this suspect/variant plays its reaction, adds Pressure, reveals facts and opens topics
         /// (once). Confronting the culprit-deduction's suspect adds Pressure too. Anything else is deflected. Costs 1 Patience.
         /// </summary>

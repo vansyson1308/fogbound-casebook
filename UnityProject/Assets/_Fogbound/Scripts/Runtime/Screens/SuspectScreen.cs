@@ -24,7 +24,8 @@ namespace Fogbound.Runtime
         [SerializeField] private Image cupTemplate;
         [SerializeField] private Sprite cupFull;
         [SerializeField] private Sprite cupEmpty;
-        [SerializeField] private Image[] cracks = new Image[3];
+        [Tooltip("Pre-M7 prefabs only: the flat red lines. PortraitView draws the cracks now; these are switched off.")]
+        [SerializeField] private Image[] cracks = Array.Empty<Image>();
         [SerializeField] private TMP_Text statusTag;
         [SerializeField] private Button tea;
         [SerializeField] private ScrollRect logScroll;
@@ -60,10 +61,13 @@ namespace Fogbound.Runtime
 
         public string SuspectId => _suspect;
         public bool Busy => _busy;
+        public PortraitView Portrait => portrait;
 
         protected override void OnBound()
         {
             _case = Context.ActiveCase;
+            foreach (var line in cracks)
+                if (line != null) line.gameObject.SetActive(false);
             back.onClick.AddListener(Router.Pop);
             send.onClick.AddListener(() => _ = SendLine(AskMode.Free));
             input.characterLimit = MaxLineChars;
@@ -144,6 +148,12 @@ namespace Fogbound.Runtime
                     input.text = line;
                     toast.Show(Context.Loc.Ui("ui.consent.declined"), 4f);
                 }
+                else if (r.NotUnderstood)
+                {
+                    // Free: the line stays so it can be reworded, and the chips show what this suspect can answer.
+                    input.text = line;
+                    toast.Show(Context.Loc.Ui("ui.suspect.unmatched"), 5f);
+                }
                 else if (r.Ok && r.AnswerKey == CaseSession.SilenceKey)
                 {
                     _fogUntil = Time.unscaledTime + FogSeconds;
@@ -174,7 +184,7 @@ namespace Fogbound.Runtime
         {
             if (_busy || _listening || !input.interactable || !Context.VoiceAvailable) return;
             // Cloud transcription sends audio to our server: the consent sheet comes first; the player then holds again.
-            if (Context.Services.Speech is CloudSpeech && !Context.Settings.AiConsent)
+            if (Context.Services.Speech is Services.ICloudSpeech && !Context.Settings.AiConsent)
             {
                 _ = EnsureConsent();
                 return;
@@ -311,7 +321,8 @@ namespace Fogbound.Runtime
                 var cup = UiList.Add(cupTemplate, cups, "cup_" + i);
                 cup.sprite = i < state.PatienceOf(_suspect) ? cupFull : cupEmpty;
             }
-            for (var i = 0; i < cracks.Length; i++) cracks[i].enabled = i < state.PressureOf(_suspect);
+            var pressure = Mathf.Clamp(state.PressureOf(_suspect), 0, PortraitView.MaxCracks);
+            portrait.ShowCracks(pressure, pressure > 0 ? Context.Art.Get(PortraitView.CrackArtId + pressure) : null, Context.Theme.ink);
 
             var tag = state.IsBroken(_suspect) ? "ui.suspect.brokenTag" : state.IsLocked(_suspect) ? "ui.suspect.lockedTag" : null;
             statusTag.text = tag != null ? Context.Loc.Ui(tag) : "";
@@ -362,6 +373,7 @@ namespace Fogbound.Runtime
                 var answer = AnswerText(e);
                 aLine.Find("Text").GetComponent<TMP_Text>().text = $"{Context.Loc.Ui("ui.suspect.a")} {answer}";
                 var report = aLine.Find("Report").GetComponent<Button>();
+                // Only words a model wrote can be reported; written lines (also the "not understood" ones) are ours.
                 var isAi = e.Source == TurnSource.Actor && e.AnswerKey == null;
                 report.gameObject.SetActive(isAi);
                 report.onClick.AddListener(() =>
@@ -370,6 +382,7 @@ namespace Fogbound.Runtime
                     toast.Show(Context.Loc.Ui("ui.suspect.reported"));
                 });
                 var share = aLine.Find("Share").GetComponent<Button>();
+                share.gameObject.SetActive(Context.Services.Share.Available);
                 var exchange = $"{q}\n— {answer}";
                 share.onClick.AddListener(() =>
                 {

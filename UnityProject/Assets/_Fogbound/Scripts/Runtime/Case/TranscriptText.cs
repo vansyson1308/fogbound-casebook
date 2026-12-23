@@ -15,7 +15,8 @@ namespace Fogbound.Runtime
             }
             if (e.Source == TurnSource.Chip && e.QuestionKey != null)
                 return ctx.Loc.Get(data.Id, e.QuestionKey, e.QuestionText);
-            if (e.QuestionText == null) return null;
+            // Restored from the cloud: the player's own words never left the old device, the matched question did.
+            if (e.QuestionText == null) return e.QuestionKey != null ? ctx.Loc.Get(data.Id, e.QuestionKey, "") : null;
             if (e.Source == TurnSource.IntentMatch || e.Source == TurnSource.ActorTopic)
                 return e.QuestionText + "\n" + ctx.Loc.UiFormat("ui.suspect.matched", ctx.Loc.Get(data.Id, e.QuestionKey, ""));
             return e.QuestionText;

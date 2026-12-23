@@ -57,7 +57,7 @@ namespace Fogbound.Tests.PlayMode
             var storage = new MockStorage(_dir);
             _actor = new FakeRemoteActor();
             ServiceLocator.Install(new ServiceSet(storage, _actor, new MockSpeech(), new MockPurchases(), new MockLeaderboard("T"),
-                new MockShare(), new MockAnalytics(false), new MockNotify(), new MockRemoteConfig(new DevConfig.Entry[0]),
+                new MockShare(), new MockAnalytics(false), new MockNotify(), new MockRemoteConfig(new[] { new DevConfig.Entry { key = RemoteKeys.AiEnabled, value = "true" } }),
                 new MockPlayer("trust-player", "T", "en")));
             var seed = SaveData.New() with { Cases = new Dictionary<string, CaseProgress> { [CaseId] = new CaseProgress { Variant = "A" } } };
             storage.Set(SaveData.StorageKey, SaveCodec.ToJson(seed)).GetAwaiter().GetResult();

@@ -34,6 +34,14 @@ namespace Fogbound.Runtime
         [SerializeField] private RectTransform pointer;
         [SerializeField] private CardDetailView cardDetail;
 
+        /// <summary>
+        /// Top-bar title, 18 → 12 pt in canvas units. At 390×844 one unit is 0.398 pt (CanvasScaler 1080×1920, match 0.5).
+        /// </summary>
+        public const float TitleMaxSize = 45f;
+        public const float TitleMinSize = 30f;
+        private const string TitleBlock = "TitleBlock";
+
+        private OrientationWatcher _orientation;
         private CaseController _case;
         private int _hintTier;
         private string _activeBeat;
@@ -45,11 +53,16 @@ namespace Fogbound.Runtime
         public SceneTab SceneTab => sceneTab;
         public BoardTab BoardTab => boardTab;
         public CardDetailView CardDetail => cardDetail;
+        public TMP_Text TitleLabel => title;
 
         protected override void OnBound()
         {
             _case = Context.ActiveCase;
             title.text = Context.Loc.Get(_case.Data.Id, StringKeys.CaseTitle(_case.Data.Id), _case.Data.Title);
+            _orientation = GetComponent<OrientationWatcher>();
+            ArrangeTopBar(title, questions, back);
+            LayoutTopBar(_orientation != null && _orientation.IsLandscape);
+            if (_orientation != null) _orientation.Changed += LayoutTopBar;
             back.onClick.AddListener(Leave);
             hint.onClick.AddListener(() => ShowHint(1));
             menu.onClick.AddListener(() => Router.Push(Context.Screens.settings));
@@ -75,12 +88,77 @@ namespace Fogbound.Runtime
         private void OnDestroy()
         {
             if (_case != null) _case.Changed -= OnCaseEvent;
+            if (_orientation != null) _orientation.Changed -= LayoutTopBar;
+        }
+
+        // ---------- top bar ----------
+
+        /// <summary>
+        /// Puts the title and the question counter into one block that takes the free width of the bar. DECISION: in one
+        /// row the title had 147 units (58 pt) at 390 pt width, too little for any title at 12 pt; stacked over the counter
+        /// it has 549. Runs on prefabs saved before M7 and in M1ScreenBuilder, so both have the same tree.
+        /// </summary>
+        public static void ArrangeTopBar(TMP_Text title, TMP_Text questions, Button back)
+        {
+            var bar = title.transform.parent;
+            if (bar.name != TitleBlock)
+            {
+                var go = new GameObject(TitleBlock, typeof(RectTransform)) { layer = title.gameObject.layer };
+                var block = (RectTransform)go.transform;
+                block.SetParent(bar, false);
+                block.SetSiblingIndex(title.transform.GetSiblingIndex());
+                var size = go.AddComponent<LayoutElement>();
+                size.preferredWidth = 0;
+                size.flexibleWidth = 1;
+                title.transform.SetParent(block, false);
+                questions.transform.SetParent(block, false);
+                Region(title, new Vector2(0, 0.42f), Vector2.one, Vector2.zero, new Vector2(0.76f, 1));
+                Region(questions, Vector2.zero, new Vector2(1, 0.42f), new Vector2(0.78f, 0), Vector2.one);
+            }
+            // Never broken mid-word (QC M6): shrink first, ellipsis last.
+            title.enableAutoSizing = true;
+            title.overflowMode = TextOverflowModes.Ellipsis;
+            StyleTopBar(title, questions, back, landscape: false);
+        }
+
+        /// <summary>Portrait: title on one line over the counter. Landscape: up to two title lines, the counter at the right.</summary>
+        public static void StyleTopBar(TMP_Text title, TMP_Text questions, Button back, bool landscape)
+        {
+            title.GetComponent<AdaptiveRect>().Apply(landscape);
+            questions.GetComponent<AdaptiveRect>().Apply(landscape);
+            title.textWrappingMode = landscape ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+            title.alignment = TextAlignmentOptions.MidlineLeft;
+            questions.alignment = landscape ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft;
+            var row = title.transform.parent.parent.GetComponent<HorizontalLayoutGroup>();
+            row.spacing = landscape ? 16 : 8;
+            row.padding = landscape ? new RectOffset(16, 16, 10, 10) : new RectOffset(8, 8, 10, 10);
+            back.GetComponent<LayoutElement>().preferredWidth = landscape ? 180 : 150;
+        }
+
+        private static void Region(TMP_Text label, Vector2 portraitMin, Vector2 portraitMax, Vector2 landscapeMin, Vector2 landscapeMax)
+        {
+            var region = label.gameObject.AddComponent<AdaptiveRect>();
+            region.portraitMin = portraitMin;
+            region.portraitMax = portraitMax;
+            region.landscapeMin = landscapeMin;
+            region.landscapeMax = landscapeMax;
+        }
+
+        /// <summary>Applies one orientation to the top bar; the floor stays 12 pt at every text-size setting.</summary>
+        public void LayoutTopBar(bool landscape)
+        {
+            StyleTopBar(title, questions, back, landscape);
+            var themed = title.GetComponent<ThemedText>();
+            themed.baseSize = TitleMaxSize;
+            themed.minSizeRatio = TitleMinSize / (TitleMaxSize * SettingsRules.Scale(Context.Settings.TextSize));
+            themed.Apply(Context.Theme, Context.Settings);
         }
 
         public override void Show()
         {
             base.Show();
             if (_case == null) return;
+            LayoutTopBar(_orientation != null && _orientation.IsLandscape); // the text size may have changed in Settings
             if (Context.ActiveCase != _case || _case.State.Status != CaseStatus.InProgress)
             {
                 // The case was closed or finished behind us (verdict, reopen): leave cleanly.

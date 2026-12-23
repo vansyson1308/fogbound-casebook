@@ -1,21 +1,26 @@
 {
   "name": "fogbound-proxy",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --env dev",
+    "deploy": "echo \"Name the environment: npm run deploy:staging or npm run deploy:production\" && exit 1",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"test/**/*.test.ts\""
+    "test": "node --test \"test/**/*.test.ts\"",
+    "test:unit": "node --test \"test/*.test.ts\"",
+    "test:workerd": "node --test \"test/workerd/*.test.ts\""
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261014.1",
+    "@types/node": "^24.0.0",
     "typescript": "^5.6.0",
-    "wrangler": "^4.0.0",
-    "@types/node": "^24.0.0"
+    "wrangler": "^4.0.0"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.133.0"
+    "@anthropic-ai/sdk": "^0.133.0",
+    "jose": "^6.3.1"
   },
   "type": "module"
 }

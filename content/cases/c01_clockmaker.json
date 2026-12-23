@@ -664,6 +664,9 @@
       "id": "f_lottie_bottle_missing",
       "type": "testimony",
       "source": "lottie",
+      "required": [
+        "B"
+      ],
       "variants": [
         "B"
       ],
@@ -872,7 +875,10 @@
         "last night",
         "alibi",
         "what did you do yesterday evening",
-        "ở đâu",
+        "cô ở đâu",
+        "cô đã ở đâu",
+        "cô đang ở đâu",
+        "đêm qua",
         "tối qua"
       ],
       "answer": {
@@ -903,7 +909,18 @@
         "about your uncle",
         "what was he like",
         "tell me about edwin",
-        "about mr harrow"
+        "about mr harrow",
+        "về bác cô",
+        "bác cô là người thế nào",
+        "bác cô là người ra sao",
+        "nghĩ sao về bác cô",
+        "về ông harrow",
+        "ông harrow là người thế nào",
+        "ông harrow là người ra sao",
+        "nghĩ sao về ông harrow",
+        "bác của cô là người thế nào",
+        "what kind of man was he",
+        "what did you make of mr harrow"
       ],
       "answer": {
         "all": "The best escapement man in London and the worst judge of people. He trusted everyone with a kind word and a bad debt."
@@ -919,7 +936,22 @@
         "enemies",
         "who hated him",
         "who would want him dead",
-        "anyone wish him harm"
+        "anyone wish him harm",
+        "kẻ thù",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "Half of Fetter Lane owed him money and the other half he owed. Ask the moneylender. Ask anyone."
@@ -936,7 +968,14 @@
         "stopped",
         "twenty to ten",
         "9:40",
-        "pendulum"
+        "pendulum",
+        "đồng hồ ngừng",
+        "đồng hồ dừng",
+        "đồng hồ đều dừng",
+        "đồng hồ đứng",
+        "chín giờ bốn mươi",
+        "dừng đồng hồ",
+        "con lắc"
       ],
       "answer": {
         "all": "Thirty-one clocks don't stop at the same minute by themselves. Someone held every pendulum. Someone who knew which side to touch."
@@ -955,11 +994,16 @@
         "voss",
         "future of the shop",
         "selling",
-        "the sale"
+        "the sale",
+        "bán cửa tiệm",
+        "bán tiệm",
+        "tương lai của cửa tiệm",
+        "voss & sons",
+        "lời đề nghị mua"
       ],
       "answer": {
         "A": "Uncle had an offer from Voss & Sons. He'd never sell. He said so every week.",
-        "B": "He'd never sell. He said so every week.",
+        "B": "He always told me he'd never sell. Every week, he said so.",
         "C": "Uncle had an offer from Voss & Sons. He'd never sell. He said so every week."
       },
       "reveals": [],
@@ -976,7 +1020,11 @@
         "evenings",
         "what do you do at night",
         "after class",
-        "where do you go"
+        "where do you go",
+        "buổi tối cô thường làm gì",
+        "buổi tối cô làm gì",
+        "sau lớp học",
+        "mỗi tối"
       ],
       "answer": {
         "all": "Classes. Reading. Is that a crime now?"
@@ -1001,7 +1049,10 @@
         "last night",
         "alibi",
         "what did you do yesterday evening",
-        "ở đâu",
+        "ông ở đâu",
+        "ông đã ở đâu",
+        "ông đang ở đâu",
+        "đêm qua",
         "tối qua"
       ],
       "answer": {
@@ -1020,7 +1071,15 @@
         "about harrow",
         "what was he like",
         "tell me about edwin",
-        "your relationship"
+        "your relationship",
+        "về ông harrow",
+        "ông harrow là người thế nào",
+        "ông harrow là người ra sao",
+        "nghĩ sao về ông harrow",
+        "what kind of man was he",
+        "what did you make of edwin harrow",
+        "what did you make of mr harrow",
+        "quen ông harrow"
       ],
       "answer": {
         "all": "A craftsman, my friend. Craftsmen are poor at sums. I was helping him with his sums."
@@ -1035,7 +1094,22 @@
       "aliases": [
         "enemies",
         "who hated him",
-        "who would want him dead"
+        "who would want him dead",
+        "kẻ thù",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "all": "A man who owes money has creditors, not enemies. I am a creditor. I prefer my debtors alive."
@@ -1053,7 +1127,13 @@
         "shouting",
         "ruin me",
         "eight o'clock",
-        "you'll not ruin me"
+        "you'll not ruin me",
+        "cãi vã",
+        "cãi nhau",
+        "to tiếng",
+        "tranh cãi",
+        "lúc tám giờ",
+        "shout at"
       ],
       "answer": {
         "A": "A business matter. He was… ungrateful. Voices were raised. Mine, mostly.",
@@ -1082,7 +1162,14 @@
         "forty pounds",
         "£40",
         "the debt",
-        "money he owed"
+        "money he owed",
+        "lá thư",
+        "bốn mươi bảng",
+        "món nợ",
+        "nợ tiền",
+        "đòi nợ",
+        "owe you",
+        "owed you"
       ],
       "answer": {
         "all": "Forty pounds, overdue since Michaelmas. A letter is not a crime, my friend. It is good manners."
@@ -1100,7 +1187,15 @@
         "clocks",
         "stopped",
         "twenty to ten",
-        "9:40"
+        "9:40",
+        "đồng hồ ngừng",
+        "đồng hồ dừng",
+        "đồng hồ đều dừng",
+        "đồng hồ đứng",
+        "chín giờ bốn mươi",
+        "dừng đồng hồ",
+        "stop the clocks",
+        "stop all the clocks"
       ],
       "answer": {
         "all": "Twenty to ten? Then he died while I was at the Crown & Anchor with a dozen witnesses. How very convenient — for me."
@@ -1119,8 +1214,13 @@
         "last night",
         "alibi",
         "what did you do yesterday evening",
-        "ở đâu",
-        "tối qua"
+        "bà ở đâu",
+        "bà đã ở đâu",
+        "bà đang ở đâu",
+        "đêm qua",
+        "tối qua",
+        "come back to the house",
+        "quay lại nhà"
       ],
       "answer": {
         "A": "Made the master's cocoa at nine and left it on the stove, bolted the yard door, and home to my Tommy in Clerkenwell by a quarter to ten.",
@@ -1149,7 +1249,17 @@
         "about the master",
         "what was he like",
         "tell me about edwin",
-        "about mr harrow"
+        "about mr harrow",
+        "về ông harrow",
+        "ông harrow là người thế nào",
+        "ông harrow là người ra sao",
+        "nghĩ sao về ông harrow",
+        "về ông chủ",
+        "ông chủ là người thế nào",
+        "ông chủ là người ra sao",
+        "nghĩ sao về ông chủ",
+        "what kind of man was he",
+        "ông chủ của bà"
       ],
       "answer": {
         "all": "Twenty years, sir. A kind man, a careless one. He'd give his last shilling away and forget he'd done it."
@@ -1165,7 +1275,22 @@
         "enemies",
         "who hated him",
         "who would want him dead",
-        "anyone threaten him"
+        "anyone threaten him",
+        "kẻ thù",
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn ông ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted him dead",
+        "want him dead"
       ],
       "answer": {
         "A": "Mr Crane! Shouting 'You'll not ruin me, Harrow!' at eight o'clock. And a constable from Bow Street came on Monday, asking about stolen watches.",
@@ -1195,7 +1320,11 @@
         "your son",
         "tommy",
         "children",
-        "husband"
+        "husband",
+        "gia đình",
+        "con trai bà",
+        "chồng bà",
+        "con cái"
       ],
       "answer": {
         "all": "Just my Tommy, sir. He's a good boy, only he's fallen in with card-players."
@@ -1213,7 +1342,11 @@
         "cocoa",
         "the cup",
         "his drink",
-        "what did he drink"
+        "what did he drink",
+        "ca cao",
+        "tách ca cao",
+        "uống gì",
+        "who made the cocoa"
       ],
       "answer": {
         "all": "Every night at nine, sir, and he'd warm it himself when he was ready. Bitter, he liked it. No sugar."
@@ -1231,7 +1364,12 @@
         "yard door",
         "bolted",
         "unbolted",
-        "back door"
+        "back door",
+        "cửa sân",
+        "sân sau",
+        "cài then",
+        "chốt cửa",
+        "cửa sau"
       ],
       "answer": {
         "all": "I bolted it myself, sir, same as every night. If it's open now, someone opened it from inside."
@@ -1851,6 +1989,16 @@
       "text": "Two of these cards disagree. Pin one onto the other.",
       "point": "tab:board",
       "milestoneOnDeduction": "d_time_faked"
+    },
+    {
+      "id": "tb_patience",
+      "when": "cards>=4",
+      "text": "Every question costs Patience. Run out and they stop talking — but Mrs. Pell's tea can win back one suspect, once per case."
+    },
+    {
+      "id": "tb_pressure",
+      "when": "has:d_time_faked",
+      "text": "Now show a suspect the card that gives them away. That raises Pressure. If one shuts up for good, Gully will get what we need."
     },
     {
       "id": "tb_accuse",

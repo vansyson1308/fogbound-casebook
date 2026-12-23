@@ -60,6 +60,8 @@ namespace Fogbound.Runtime
         {
             back.onClick.AddListener(Router.Pop);
             shopButton.onClick.AddListener(() => Router.Push(Context.Screens.shop));
+            // A free release has no shop: no button that leads to an empty page.
+            shopButton.gameObject.SetActive(Context.Shop.Exists);
             var ids = new[] { RoomTab, LibraryTab, AchievementsTab };
             for (var i = 0; i < tabs.Length; i++)
             {
@@ -140,7 +142,7 @@ namespace Fogbound.Runtime
             var save = Context.Save.Current;
             var placed = Study.Placed(save, slot);
             UiList.Clear(shopList, shopRowTemplate.gameObject);
-            foreach (var item in Study.ForSlot(slot))
+            foreach (var item in Study.Shown(save, slot))
             {
                 var row = UiList.Add(shopRowTemplate, shopList, item.Id);
                 row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.decor." + item.Id);
@@ -203,6 +205,7 @@ namespace Fogbound.Runtime
                 var read = row.Find("Read").GetComponent<Button>();
                 read.onClick.AddListener(() => _ = OpenReader(data, progress));
                 var share = row.Find("Share").GetComponent<Button>();
+                share.gameObject.SetActive(Context.Services.Share.Images);
                 share.onClick.AddListener(() => _ = ShareCase(data, progress));
             }
         }

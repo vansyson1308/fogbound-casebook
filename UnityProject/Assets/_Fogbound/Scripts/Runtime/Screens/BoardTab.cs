@@ -47,7 +47,7 @@ namespace Fogbound.Runtime
                 view.Bind(info, _ctx, c.Data.Id, c.State.Starred.Contains(id), false, Tap, null);
                 view.SetSelected(id == _first);
             }
-            help.text = _ctx.Loc.Ui("ui.board.help");
+            help.text = _ctx.Loc.Ui(_first == null ? "ui.board.help" : "ui.board.help2");
         }
 
         /// <summary>Selects a card; the second tap links the pair.</summary>
@@ -58,6 +58,7 @@ namespace Fogbound.Runtime
             {
                 _first = _first == cardId ? null : cardId;
                 foreach (var v in pins.GetComponentsInChildren<CardView>()) v.SetSelected(v.CardId == _first);
+                help.text = _ctx.Loc.Ui(_first == null ? "ui.board.help" : "ui.board.help2");
                 return;
             }
             var a = _first;
@@ -79,7 +80,12 @@ namespace Fogbound.Runtime
                 if (r.OfferHint)
                     _screen.Hattie.Show(face, _ctx.Loc.Ui("ui.board.offer"), _ctx.Loc.Ui("ui.case.hint"), () => _screen.ShowHint(1), _ctx.Loc.Ui("ui.common.close"), null);
                 else
-                    _screen.Hattie.Show(face, _ctx.Loc.Ui("ui.board.fail"), _ctx.Loc.Ui("ui.common.close"), null);
+                    _screen.Hattie.Show(face, _ctx.Loc.Ui(r.Miss switch
+                    {
+                        LinkMiss.PartnerInCasebook => "ui.board.fail.partner",
+                        LinkMiss.PartnerNotFound => "ui.board.fail.missing",
+                        _ => "ui.board.fail",
+                    }), _ctx.Loc.Ui("ui.common.close"), null);
             }
             Refresh();
         }

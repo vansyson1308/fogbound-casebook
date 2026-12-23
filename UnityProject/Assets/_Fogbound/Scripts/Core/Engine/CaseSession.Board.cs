@@ -25,12 +25,21 @@ namespace Fogbound.Core
                 var offer = fails >= FailedLinksBeforeHintOffer;
                 _pending.Add(new DeductionFailed(cardA, cardB, offer));
                 Commit(State with { FailedLinks = offer ? 0 : fails });
-                return new LinkResult { CardA = cardA, CardB = cardB, OfferHint = offer };
+                return new LinkResult { CardA = cardA, CardB = cardB, OfferHint = offer, Miss = WhyWrong(cardA, cardB) };
             }
 
             var s = MakeDeduction(State with { FailedLinks = 0 }, d);
             Commit(s);
             return new LinkResult { CardA = cardA, CardB = cardB, DeductionId = d.Id, Made = true, Suspect = d.Suspect };
+        }
+
+        /// <summary>Teaches the relation (a claim against a fact) without naming a card or saying which of the two matters.</summary>
+        private LinkMiss WhyWrong(string cardA, string cardB)
+        {
+            var open = Case.Deductions.Where(d => d.Variants.Contains(State.Variant) && !State.Knows(d.Id)
+                                                  && (d.Pair.Contains(cardA) || d.Pair.Contains(cardB))).ToArray();
+            if (open.Length == 0) return LinkMiss.NothingToSettle;
+            return open.Any(d => d.Pair.All(State.Knows)) ? LinkMiss.PartnerInCasebook : LinkMiss.PartnerNotFound;
         }
 
         /// <summary>

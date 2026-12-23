@@ -37,6 +37,9 @@ namespace Fogbound.Core
         public SuspectAsk? Ask { get; init; }
         public ValidatedReply? Validated { get; init; }
 
+        /// <summary>Answered on the device with a written line because nothing in the case matches the question. Free.</summary>
+        public bool NotUnderstood { get; init; }
+
         public static TurnResult Fail(CommandError e, string suspect = "") => new TurnResult { Error = e, Suspect = suspect };
     }
 
@@ -52,6 +55,17 @@ namespace Fogbound.Core
         public bool FirstVisit { get; init; }
     }
 
+    public enum LinkMiss
+    {
+        None,
+        /// <summary>Neither card contradicts anything that is still open.</summary>
+        NothingToSettle,
+        /// <summary>One of the two contradicts another card the player already holds.</summary>
+        PartnerInCasebook,
+        /// <summary>One of the two matters, but the card it contradicts has not been found.</summary>
+        PartnerNotFound,
+    }
+
     public sealed record LinkResult
     {
         public CommandError Error { get; init; }
@@ -63,6 +77,8 @@ namespace Fogbound.Core
         public bool AlreadyMade { get; init; }
         public bool OfferHint { get; init; }
         public string? Suspect { get; init; }
+        /// <summary>Why a wrong pair is wrong (what kind of card is missing, never which).</summary>
+        public LinkMiss Miss { get; init; }
     }
 
     public sealed record AccusationResult

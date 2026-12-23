@@ -132,9 +132,14 @@ export function fallbackReply(a: SuspectAsk, reason: string): SuspectReply {
   return { reply: line, facts: [], topicId: "none", mood: "neutral", intent: "question", source: "fallback", reason };
 }
 
-/** Cache key material: same case/variant/suspect/language, same revealable set, same normalised line. */
-export function cacheMaterial(a: SuspectAsk): { line: string; mask: string } {
+/**
+ * Cache key material: same case/variant/suspect/language, same revealable set, same normalised line, same instructions.
+ * The client sends the instructions, so a caller who changes them must only ever read back its own answers. Patience and
+ * pressure change the manner of a reply, never its facts; they stay out of the key or nothing would be found again.
+ */
+export function cacheMaterial(a: SuspectAsk): { line: string; mask: string; system: string } {
   return {
+    system: buildSystem({ ...a, patience: 0, pressure: 0 }),
     line: a.line.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim(),
     mask: a.revealable.map((f) => f.id).sort().join(","),
   };

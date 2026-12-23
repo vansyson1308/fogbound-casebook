@@ -179,7 +179,7 @@
   "topics": [
     {
       "id": "t_py_where", "suspect": "pymm", "label": "Where were you this morning?",
-      "aliases": ["where were you", "this morning", "alibi", "the kitchen", "ở đâu", "sáng nay"],
+      "aliases": ["where were you", "this morning", "alibi", "the kitchen", "bà ở đâu", "bà đã ở đâu", "bà đang ở đâu", "đêm qua", "sáng nay"],
       "answer": { "all": "I let Mr Crane in at ten, sir, and took him a cup of tea at twenty to eleven. Otherwise I was in the kitchen at the master's pie till the curate rang." },
       "reveals": ["f_pymm_alibi"],
       "requires": []
@@ -204,7 +204,7 @@
     },
     {
       "id": "t_cr_where", "suspect": "crane", "label": "Where were you this morning?",
-      "aliases": ["where were you", "this morning", "alibi", "by the window", "ở đâu", "sáng nay"],
+      "aliases": ["where were you", "this morning", "alibi", "by the window", "ông ở đâu", "ông đã ở đâu", "ông đang ở đâu", "đêm qua", "sáng nay"],
       "answer": { "all": "I put a sixpence in the tin as I came in at ten, my friend, then read the paper by the window. I never went near the counter again." },
       "reveals": ["f_crane_alibi"],
       "requires": []

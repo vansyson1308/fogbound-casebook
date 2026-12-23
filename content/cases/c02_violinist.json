@@ -722,6 +722,9 @@
       "id": "f_ashby_stairs",
       "type": "testimony",
       "source": "ashby",
+      "required": [
+        "A"
+      ],
       "variants": [
         "A"
       ],
@@ -1010,9 +1013,16 @@
         "alibi",
         "after the gala",
         "what did you do after the concert",
-        "ở đâu",
+        "ông ở đâu",
+        "ông đã ở đâu",
+        "ông đang ở đâu",
+        "đêm qua",
         "tối qua",
-        "sau buổi hòa nhạc"
+        "sau buổi hoà nhạc",
+        "where did you go",
+        "after the concert",
+        "once the concert ended",
+        "ông đi đâu"
       ],
       "answer": {
         "all": "One toast with Isadora at eleven — a triumph deserves a coda — then out by the front at a quarter past and a cab home to Bedford Square. My wife will tell you the hour."
@@ -1035,7 +1045,11 @@
         "cô vance",
         "were you close",
         "your relationship",
-        "lovers"
+        "lovers",
+        "quan hệ với isadora",
+        "ông và isadora",
+        "isadora là người thế nào",
+        "người tình"
       ],
       "answer": {
         "all": "The finest bow arm in London, my dear Detective. Temperamental, of course. All great soloists are. After every gala she would play to the river from Lark Stairs, like a girl."
@@ -1059,7 +1073,20 @@
         "who would want her dead",
         "anyone wish her harm",
         "kẻ thù",
-        "ai ghét cô ấy"
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn cô ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted her dead",
+        "want her dead"
       ],
       "answer": {
         "all": "A first violin has no enemies, only a second violin. Ask Miss Delacroix how she enjoys the view of Isadora's back."
@@ -1079,7 +1106,12 @@
         "string snapped",
         "the solo",
         "buổi dạ tiệc",
-        "dây đàn"
+        "dây đàn",
+        "buổi diễn",
+        "buổi hoà nhạc",
+        "buổi biểu diễn",
+        "đứt dây",
+        "khúc độc tấu"
       ],
       "answer": {
         "all": "Her E string went in the middle of the solo. She finished it on three strings without dropping a note, and the house rose. I have never been prouder of anyone."
@@ -1099,7 +1131,10 @@
         "violin case",
         "missing violin",
         "cây đàn",
-        "đàn vĩ cầm"
+        "đàn vĩ cầm",
+        "cây vĩ cầm",
+        "vĩ cầm của cô ấy",
+        "hộp đàn"
       ],
       "answer": {
         "all": "Two hundred years old, Italian, and worth more than this theatre. Isadora called her the Countess because she had better manners than most of the peerage."
@@ -1118,7 +1153,9 @@
         "delacroix",
         "second violin",
         "about rosa",
-        "về rosa"
+        "về rosa",
+        "cô rosa",
+        "cô delacroix"
       ],
       "answer": {
         "A": "Rosa plays beautifully when nobody is listening, which is most of the time.",
@@ -1144,7 +1181,9 @@
         "stagehand",
         "mudlark",
         "about reek",
-        "về reek"
+        "về reek",
+        "anh reek",
+        "phu sân khấu"
       ],
       "answer": {
         "A": "A stagehand. He fetches, he carries, he smells faintly of the river. I have never had a conversation with him and I intend to keep it that way.",
@@ -1170,9 +1209,15 @@
         "alibi",
         "after the gala",
         "what did you do after the concert",
-        "ở đâu",
+        "cô ở đâu",
+        "cô đã ở đâu",
+        "cô đang ở đâu",
+        "đêm qua",
         "tối qua",
-        "sau buổi hòa nhạc"
+        "sau buổi hoà nhạc",
+        "where did you go",
+        "after the concert",
+        "cô đi đâu"
       ],
       "answer": {
         "A": "Out by the front at half past eleven, home to my lodgings in Lambeth. I never went near her room. Why would I? To applaud?",
@@ -1203,7 +1248,9 @@
         "what was she like",
         "tell me about the victim",
         "về isadora",
-        "cô vance"
+        "cô vance",
+        "isadora là người thế nào",
+        "quan hệ với isadora"
       ],
       "answer": {
         "all": "Talented. Adored. Unbearable. After every gala she went down to Lark Stairs and played to the river. Showing off to the fish, I called it."
@@ -1223,7 +1270,20 @@
         "who would want her dead",
         "anyone wish her harm",
         "kẻ thù",
-        "ai ghét cô ấy"
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn cô ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted her dead",
+        "want her dead"
       ],
       "answer": {
         "all": "Everyone she ever stood in front of, chérie. Which is everyone."
@@ -1241,7 +1301,10 @@
         "conductor",
         "about the conductor",
         "his wife",
-        "về ashby"
+        "về ashby",
+        "ông ashby",
+        "nhạc trưởng",
+        "vợ ông ấy"
       ],
       "answer": {
         "all": "Julian married money. Mrs Ashby's fortune pays for every chair in that orchestra, and everyone knows it but her. Draw your own conclusions; the whole pit has."
@@ -1263,7 +1326,13 @@
         "string snapped",
         "the solo",
         "buổi dạ tiệc",
-        "dây đàn"
+        "dây đàn",
+        "buổi diễn",
+        "buổi hoà nhạc",
+        "buổi biểu diễn",
+        "đứt dây",
+        "khúc độc tấu",
+        "string break"
       ],
       "answer": {
         "all": "Her E string snapped in the solo. She finished on three. Of course she did. They stood up for her. Of course they did."
@@ -1283,7 +1352,10 @@
         "violin case",
         "missing violin",
         "cây đàn",
-        "đàn vĩ cầm"
+        "đàn vĩ cầm",
+        "cây vĩ cầm",
+        "vĩ cầm của cô ấy",
+        "hộp đàn"
       ],
       "answer": {
         "all": "I would have given my right hand to play the Countess for one evening. My right hand, Detective — not hers."
@@ -1303,9 +1375,15 @@
         "alibi",
         "after the gala",
         "what did you do after the concert",
-        "ở đâu",
+        "anh ở đâu",
+        "anh đã ở đâu",
+        "anh đang ở đâu",
+        "đêm qua",
         "tối qua",
-        "sau buổi hòa nhạc"
+        "sau buổi hoà nhạc",
+        "where did you go",
+        "after the concert",
+        "anh đi đâu"
       ],
       "answer": {
         "A": "Locked up at midnight — heard Mr Ashby laughing in Miss Vance's room as I did, he often stays. Pint at the Half Moon, then out in the skiff on the low tide at two. Foreshore by Blackfriars till dawn.",
@@ -1337,7 +1415,9 @@
         "the gala",
         "what did you do",
         "ice",
-        "công việc"
+        "công việc",
+        "làm gì trong buổi dạ tiệc",
+        "việc của anh"
       ],
       "answer": {
         "A": "Shifted flats, fetched ice for Miss Vance's champagne at eleven, trimmed the stage-door lamp. Same as always.",
@@ -1363,7 +1443,8 @@
         "what was she like",
         "tell me about the victim",
         "về isadora",
-        "cô vance"
+        "cô vance",
+        "isadora là người thế nào"
       ],
       "answer": {
         "all": "She was kind to me, guv. A shilling every gala and 'thank you, Tobias'. Nobody else in this place knows my Christian name."
@@ -1381,7 +1462,20 @@
         "who would want her dead",
         "anyone wish her harm",
         "kẻ thù",
-        "ai ghét cô ấy"
+        "ai ghét",
+        "thù ghét",
+        "căm ghét",
+        "ghen ghét",
+        "thù oán",
+        "hiềm khích",
+        "muốn hại",
+        "muốn giết",
+        "ai muốn cô ấy chết",
+        "grudge",
+        "have it in for",
+        "had it in for",
+        "who wanted her dead",
+        "want her dead"
       ],
       "answer": {
         "all": "Up there they all smile and bite. Down here we just bite. Ask the fiddlers, not me."
@@ -1400,7 +1494,10 @@
         "foreshore",
         "tide",
         "sông",
-        "con sông"
+        "con sông",
+        "dòng sông",
+        "thuỷ triều",
+        "sông thames"
       ],
       "answer": {
         "all": "Mudlarked from six years old — coal, copper, bones, the odd ring. River gives you what it wants to. Low tide was at half past two last night."
@@ -1419,7 +1516,11 @@
         "rowing boat",
         "the rope",
         "thuyền",
-        "xuồng"
+        "xuồng",
+        "chiếc thuyền",
+        "chiếc xuồng",
+        "con thuyền",
+        "sợi thừng"
       ],
       "answer": {
         "A": "Took her out on the low tide at two, back at dawn. Foreshore by Blackfriars. Ask any lighterman.",
@@ -1442,7 +1543,10 @@
         "locked",
         "bolted",
         "who has keys",
-        "cửa sau"
+        "cửa sau",
+        "cửa hậu trường",
+        "chìa khoá cửa",
+        "khoá cửa"
       ],
       "answer": {
         "all": "Bolts from the inside, opens on the stairs. I bolt it at midnight. Anyone inside can let themselves out; nobody outside gets in unless someone opens it."

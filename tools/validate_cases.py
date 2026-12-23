@@ -20,12 +20,45 @@ Checks, for every variant of every case:
   7. Strings: if --strings given, every clueToken of every fact appears in the localised CARD text for each language
      (a token may list alternatives with '|', e.g. "9:40|twenty to ten").
   8. Hotspots: shapes inside 0..1; `placeholder: true` hotspots reported as warnings (dev hotspot tool must fix).
+  9. No dead ends: with every suspect silenced before saying anything (Patience spent, tea gone), reports + scene +
+     Gully's rescue (`required` facts) + the Board still give every `proof` card. Otherwise a hint can ask for a card
+     the player can never get.
+ 10. Variant leakage: per-variant maps cover exactly the variants the item exists in; a card never carries the
+     whole clue (every token) of another variant; a trigger's or deduction's cards exist in its variants.
+ 11. String tables: `en` matches the case file; no orphan keys; other languages hold no leftover English (outside quoted
+     documents), no text typed without diacritics (vi), and nothing longer than LENGTH_BUDGET (warning).
 """
 from __future__ import annotations
-import argparse, json, os, sys, glob
+import argparse, json, os, re, sys, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from extract_strings import extract
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
 
 OK, WARN, FAIL = "ok", "warn", "FAIL"
+
+# Characters that fit the tightest place each string is shown on a 360 px wide screen. Those labels auto-size, so past
+# this they get too small to read rather than overflow. A guard against outliers, not a substitute for a screenshot.
+LENGTH_BUDGET = [
+    (re.compile(r"^case\..+\.title$"), 32), (re.compile(r"^case\..+\.headline$"), 92),
+    (re.compile(r"^case\..+\.hattieOpener$"), 180), (re.compile(r"^scene\..+\.title$"), 52),
+    (re.compile(r"^suspect\..+\.name$"), 28), (re.compile(r"^suspect\..+\.role$"), 105),
+    (re.compile(r"^topic\..+\.label$"), 52), (re.compile(r"^(motive|method)\."), 78),
+    (re.compile(r"^hotspot\..+\.text$"), 165), (re.compile(r"^fact\..+\.card(\.\w+)?$"), 185),
+    (re.compile(r"^deduction\..+\.result$"), 235), (re.compile(r"^tutorial\..+\.text$"), 145),
+]
+
+# English words that are not also Vietnamese syllables once lower-cased ("to", "me", "in" and "on" are left out).
+ENGLISH_WORDS = {"the", "and", "with", "that", "this", "was", "were", "your", "you", "have", "from", "what", "where", "when",
+                 "who", "which", "would", "could", "should", "there", "their", "they", "because", "about", "his", "she"}
+QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"|“[^”]*”|‘[^’]*’|«[^»]*»")
+
+def leftover_english(text):
+    """English function words outside quoted documents (telegrams, letters and titles stay in English on purpose)."""
+    return [w for w in re.findall(r"[^\W\d_]+", QUOTED.sub(" ", text)) if w.lower() in ENGLISH_WORDS and not w.isupper()]
+
+def lacks_diacritics(text):
+    """A Vietnamese sentence of any length has accented letters; none at all means it was typed without them."""
+    return len(re.findall(r"[^\W\d_]+", text)) >= 6 and not re.search(r"[^\x00-\x7f–—…“”‘’«»£°·½¼×]", text)
 
 class Report:
     def __init__(self, verbose=False):
@@ -91,6 +124,83 @@ def reach(case, v):
                 known.add(d["id"]); log.append(f"deduction {d['id']}"); changed = True
     return known, log
 
+def is_required(fact, v):
+    req = fact.get("required", False)
+    return req is True or (isinstance(req, list) and v in req)
+
+def worst_case(case, v):
+    """Cards still obtainable when every suspect was silenced before revealing anything."""
+    suspects = {s["id"] for s in case["suspects"]}
+    scene = {h["fact"] for s in case["scenes"] for h in s["hotspots"] if h.get("fact")}
+    known = {f["id"] for f in case["facts"] if in_variant(f, v)
+             and (f["id"] in case.get("reports", []) or f["id"] in scene or (f.get("source") in suspects and is_required(f, v)))}
+    while True:
+        new = {d["id"] for d in case["deductions"] if in_variant(d, v) and set(d["pair"]) <= known} - known
+        if not new: return known
+        known |= new
+
+def check_variant_leaks(case, rep: Report):
+    cid = case["id"]
+    ids = [v["id"] for v in case["variants"]]
+    facts = {f["id"]: f for f in case["facts"]}
+    def cover(what, item, key, complete=True):
+        m = item.get(key)
+        if not isinstance(m, dict): return
+        here = [v for v in ids if in_variant(item, v)]
+        stray = sorted(set(m) - set(here) - {"all"})
+        if stray: rep.add(FAIL, f"{cid}: {what} {key} has text for variant(s) {stray} it does not exist in")
+        gone = [v for v in here if v not in m and (key.startswith("variant") or "all" not in m)]
+        if complete and gone: rep.add(FAIL, f"{cid}: {what} {key} has nothing for variant(s) {gone}")
+    for f in case["facts"]:
+        for key in ("variantText", "variantCardText", "iconByVariant"): cover(f"fact {f['id']}", f, key)
+        cover(f"fact {f['id']}", f, "clueTokensByVariant", complete=False)
+        by = f.get("clueTokensByVariant") or {}
+        for v in ids:
+            if not in_variant(f, v): continue
+            card = card_for(f, v).lower()
+            shows = lambda t: any(re.search(r"\b" + re.escape(a.lower()) + r"\b", card) for a in t.split("|"))
+            for other, toks in by.items():
+                # One shared word is normal (the same vase in another state); the whole clue of another variant is a leak.
+                if other == v or not in_variant(f, other) or not set(toks) - set(tokens_for(f, v)): continue
+                if len(toks) >= 2 and all(shows(t) for t in toks):
+                    rep.add(FAIL, f"{cid}/{v}: card {f['id']} gives away variant {other}'s clue {toks}")
+    for t in case["topics"]:
+        cover(f"topic {t['id']}", t, "answer")
+        cover(f"topic {t['id']}", t, "repeatAnswer")
+        cover(f"topic {t['id']}", t, "reveals", complete=False)
+        for v in ids:
+            if in_variant(t, v):
+                for fid in reveals_for(t, v) + reveals_for(t, v, "revealsOnRepeat"):
+                    if fid not in facts: rep.add(FAIL, f"{cid}: topic {t['id']} reveals unknown fact {fid}")
+                    elif not in_variant(facts[fid], v): rep.add(FAIL, f"{cid}/{v}: topic {t['id']} reveals {fid}, which this variant does not have")
+    for x in case["triggers"]:
+        for v in ids:
+            if not in_variant(x, v): continue
+            for fid in [x["card"]] + reveals_for(x, v):
+                if fid in facts and not in_variant(facts[fid], v):
+                    rep.add(FAIL, f"{cid}/{v}: trigger {x['id']} uses {fid}, which this variant does not have")
+    for d in case["deductions"]:
+        for v in ids:
+            gone = [p for p in d["pair"] if in_variant(d, v) and p in facts and not in_variant(facts[p], v)]
+            if gone: rep.add(FAIL, f"{cid}/{v}: deduction {d['id']} pairs {gone}, which this variant does not have")
+
+def check_table(cid, lang, table, expected, rep: Report):
+    orphans = sorted(set(table) - set(expected))
+    if orphans: rep.add(FAIL, f"{cid}: {lang} has {len(orphans)} orphan key(s) nothing shows, e.g. {orphans[0]}")
+    if lang == "en":
+        stale = sorted(k for k, val in expected.items() if table.get(k) != val)
+        if stale: rep.add(FAIL, f"{cid}: en table is out of date with the case file ({len(stale)}), e.g. {stale[0]} — run tools/extract_strings.py")
+    for key, text in table.items():
+        if not isinstance(text, str) or not text.strip():
+            rep.add(FAIL, f"{cid}: {lang} {key} is empty"); continue
+        for pattern, limit in LENGTH_BUDGET:
+            if pattern.match(key) and len(text) > limit:
+                rep.add(WARN, f"{cid}: {lang} {key} is {len(text)} characters (budget {limit} on a 360 px screen)")
+        if lang == "en" or key.endswith(".name"): continue
+        english = leftover_english(text)
+        if english: rep.add(WARN, f"{cid}: {lang} {key} has leftover English {english[:4]}")
+        if lang == "vi" and lacks_diacritics(text): rep.add(WARN, f"{cid}: vi {key} has no diacritics")
+
 def validate_case(case, rep: Report, strings_dir: str | None):
     cid = case.get("id", "?")
     suspects = {s["id"] for s in case["suspects"]}
@@ -154,6 +264,8 @@ def validate_case(case, rep: Report, strings_dir: str | None):
             if p not in card_ids: rep.add(FAIL, f"{cid}: deduction {d['id']} pairs unknown card {p}")
         if d.get("suspect") and d["suspect"] not in suspects: rep.add(FAIL, f"{cid}: deduction {d['id']} unknown suspect")
 
+    check_variant_leaks(case, rep)
+
     for var in case["variants"]:
         v = var["id"]
         culprit = var["culprit"]
@@ -164,9 +276,10 @@ def validate_case(case, rep: Report, strings_dir: str | None):
         known, log = reach(case, v)
         missing = [p for p in var["proof"] if p not in known]
         rep.add(FAIL if missing else OK, f"{cid}/{v}: all proof reachable via chips+scene+board" + (f" — unreachable {missing}" if missing else f" ({len(known)} cards reachable)"))
+        lost = [p for p in var["proof"] if p in known and p not in worst_case(case, v)]
+        rep.add(FAIL if lost else OK, f"{cid}/{v}: proof survives silenced suspects" + (f" — {lost} lost: mark the suspect facts behind them as required" if lost else ""))
         for f in case["facts"]:
-            req = f.get("required", False)
-            if req is True or (isinstance(req, list) and v in req):
+            if is_required(f, v):
                 if in_variant(f, v) and f["id"] not in known:
                     rep.add(FAIL, f"{cid}/{v}: required fact {f['id']} unreachable")
         culprit_deds = [d for d in case["deductions"] if in_variant(d, v) and d.get("suspect") == culprit]
@@ -189,11 +302,13 @@ def validate_case(case, rep: Report, strings_dir: str | None):
 
     # Strings / clue tokens
     if strings_dir and os.path.isdir(strings_dir):
+        expected = extract(case)
         for lang in sorted(os.listdir(strings_dir)):
             path = os.path.join(strings_dir, lang, f"{cid}.json")
             if not os.path.exists(path):
                 rep.add(WARN if lang != "en" else FAIL, f"{cid}: no {lang} string table at {path}"); continue
             table = json.load(open(path, encoding="utf-8"))
+            check_table(cid, lang, table, expected, rep)
             todo = [k for k, val in table.items() if isinstance(val, str) and val.startswith("TODO:")]
             if todo: rep.add(FAIL, f"{cid}: {lang} has {len(todo)} untranslated TODO string(s), e.g. {todo[0]}")
             if lang != "en":

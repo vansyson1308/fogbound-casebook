@@ -151,13 +151,14 @@ namespace Fogbound.Runtime
             }
 
             var ai = _ctx.Services.Ai;
-            if (!ai.Enabled || !_ctx.Services.Config.Get(RemoteKeys.AiEnabled, RemoteKeys.AiEnabledDefault))
+            if (!_ctx.LiveAi)
             {
-                analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "disabled" });
-                return Session.ActorFailed(suspect, line);
+                // The count only: what was typed never leaves the device.
+                analytics.Event("question_unmatched", new Dictionary<string, object> { ["caseId"] = Data.Id, ["suspect"] = suspect });
+                return Session.NotUnderstood(suspect, line);
             }
             if (ai is IRemoteActor && ensureConsent != null && !await ensureConsent()) return first;
-            if (_ctx.InterrogationsLeft <= 0)
+            if (ai is IRemoteActor && _ctx.InterrogationsLeft <= 0)
             {
                 // Session cap reached: suggested questions keep working; nothing is sent or charged.
                 analytics.Event("ai_error", new Dictionary<string, object> { ["reason"] = "cap" });
@@ -219,7 +220,7 @@ namespace Fogbound.Runtime
         /// </summary>
         public HintResult Hint(int tier)
         {
-            var access = HintPolicy.Check(IsDaily, State.Hints, _ctx.Save.Current.HintsOwned);
+            var access = HintPolicy.Check(IsDaily, State.Hints, _ctx.Save.Current.HintsOwned, StoreCatalog.HintsOnSale);
             if (access == HintAccess.NeedsPurchase) return new HintResult { Error = CommandError.HintsExhausted };
             var r = Session.Hint(tier);
             if (r.Ok && access == HintAccess.UsesOwned)
@@ -345,7 +346,7 @@ namespace Fogbound.Runtime
                     Funnel("accused");
                     a.Event("accusation", new Dictionary<string, object>
                     {
-                        ["correct"] = m.Result.Correct, ["score"] = m.Result.Score?.Total ?? 0, ["questions"] = State.Questions,
+                        ["caseId"] = Data.Id, ["variant"] = State.Variant, ["correct"] = m.Result.Correct, ["score"] = m.Result.Score?.Total ?? 0, ["questions"] = State.Questions,
                     });
                     if (m.Result.Status != CaseStatus.InProgress) _ = Settle(m.Result);
                     break;
@@ -366,6 +367,7 @@ namespace Fogbound.Runtime
         {
             var solved = result.Status == CaseStatus.Solved;
             var score = result.Score?.Total ?? State.Score;
+            var arcBefore = Journey.ArcComplete(_ctx.FreeCases, _ctx.Save.Current);
             try
             {
                 // Write the closed case first: achievements read VariantsSolved from the save (the save is debounced).
@@ -389,6 +391,7 @@ namespace Fogbound.Runtime
                     var caseId = Data.Id;
                     var variant = State.Variant;
                     await _ctx.Save.Update(d => Progression.RewardCase(d, caseId, variant, score, solved));
+                    if (!arcBefore && Journey.ArcComplete(_ctx.FreeCases, _ctx.Save.Current)) _ctx.Services.Analytics.Event("free_arc_complete");
                 }
                 await GrantAchievements();
             }

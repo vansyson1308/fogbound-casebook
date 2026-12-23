@@ -33,7 +33,7 @@ namespace Fogbound.Core
                 case Hunches: return s with { Hunches = ParseOnOff(value) };
                 case AccessibleFont: return s with { AccessibleFont = ParseOnOff(value) };
                 case AiReplies: return s with { AiConsent = ParseOnOff(value) };
-                case Analytics: return s with { Analytics = ParseOnOff(value) };
+                case Analytics: return s with { Analytics = ParseOnOff(value), AnalyticsAsked = true };
                 case Lang:
                     if (Array.IndexOf(Languages, value) < 0) throw new ArgumentException($"Unsupported language '{value}'.", nameof(value));
                     return s with { Lang = value };
@@ -49,7 +49,7 @@ namespace Fogbound.Core
             Hunches => OnOff(s.Hunches),
             AccessibleFont => OnOff(s.AccessibleFont),
             AiReplies => OnOff(s.AiConsent),
-            Analytics => OnOff(s.Analytics),
+            Analytics => OnOff(s.AnalyticsAllowed),
             Lang => s.Lang,
             _ => throw new ArgumentException($"Unknown settings group '{group}'.", nameof(group)),
         };

@@ -1,5 +1,7 @@
 # LiveOps runbook — Fogbound Casebook
 
+> **Read first:** for the first release, `store_sale_enabled` (default `true`) stops new sales; live AI is off in the build itself, so `ai_enabled` has no effect; only `pack1_lamplighter` can be sold, whatever Remote Config says. See [`release/ROLLBACK_RUNBOOK.md`](release/ROLLBACK_RUNBOOK.md).
+
 Everything here changes the live game **without an app update**, through Unity Gaming Services Remote Config
 (cloud.unity.com → project → Remote Config → environment `production`). The game reads keys at boot (3 s timeout) and
 falls back to the in-build defaults in `Fogbound.Services.RemoteKeys` when offline.

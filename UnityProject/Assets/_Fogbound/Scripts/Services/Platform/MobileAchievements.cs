@@ -11,12 +11,15 @@ namespace Fogbound.Services
     /// </summary>
     public static class MobileAchievements
     {
-        /// <summary>The platform's achievements service on device; null in the Editor and on desktop (mock/Steam).</summary>
+        /// <summary>
+        /// The platform's achievements service on device; null in the Editor and on desktop (mock/Steam), and in builds
+        /// without the define FOGBOUND_GAMECENTER (the first release: nobody is asked to sign in to an empty service).
+        /// </summary>
         public static IPlatformAchievements? ForCurrentPlatform()
         {
-#if UNITY_IOS && !UNITY_EDITOR
+#if UNITY_IOS && FOGBOUND_GAMECENTER && !UNITY_EDITOR
             return new GameCenterAchievements();
-#elif UNITY_ANDROID && !UNITY_EDITOR
+#elif UNITY_ANDROID && FOGBOUND_GAMECENTER && !UNITY_EDITOR
             return new PlayGamesAchievements();
 #else
             return null;
@@ -30,7 +33,7 @@ namespace Fogbound.Services
     /// </summary>
     public sealed class GameCenterAchievements : IPlatformAchievements
     {
-#if UNITY_IOS && !UNITY_EDITOR
+#if UNITY_IOS && FOGBOUND_GAMECENTER && !UNITY_EDITOR
         [System.Runtime.InteropServices.DllImport("__Internal")] private static extern void FBGameKit_Authenticate();
         [System.Runtime.InteropServices.DllImport("__Internal")] private static extern void FBGameKit_Report(string identifier);
 #else
@@ -51,14 +54,14 @@ namespace Fogbound.Services
     /// </summary>
     public sealed class PlayGamesAchievements : IPlatformAchievements
     {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_ANDROID && FOGBOUND_GAMECENTER && !UNITY_EDITOR
         private bool _initialized;
         private bool _disabled;
 #endif
 
         public void Unlock(string achievementId)
         {
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_ANDROID && FOGBOUND_GAMECENTER && !UNITY_EDITOR
             if (_disabled) return;
             try
             {

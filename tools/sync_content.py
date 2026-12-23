@@ -6,6 +6,7 @@ Copy canonical content into the Unity project.
   content/strings/<lang>/*.json     → UnityProject/Assets/_Fogbound/Localization/Source/<lang>/   (imported by an Editor script into String Tables)
   content/prompts/*                 → UnityProject/Assets/StreamingAssets/prompts/  (the proxy also bundles them)
 Paid cases (free: false) go to UnityProject/Assets/_Fogbound/Content/Packs/<pack>/ for Addressables (index lists them with "pack").
+  Assets/_Fogbound/Fonts/*.txt       → UnityProject/Assets/StreamingAssets/licences/  (font licence texts, shipped in the app)
 Runs the validator first and aborts on failure.
 """
 import json, os, shutil, subprocess, sys, glob
@@ -53,5 +54,8 @@ for lang in os.listdir(os.path.join(root, "content", "strings")):
         put(p, os.path.join(up, "_Fogbound", "Localization", "Source", lang, os.path.basename(p)))
 for p in glob.glob(os.path.join(root, "content", "prompts", "*")):
     put(p, os.path.join(up, "StreamingAssets", "prompts", os.path.basename(p)))
+# The OFL and Apache licences ask for their texts to travel with the fonts.
+for p in sorted(glob.glob(os.path.join(up, "_Fogbound", "Fonts", "*.txt"))):
+    put(p, os.path.join(up, "StreamingAssets", "licences", os.path.basename(p)))
 put(os.path.join(root, "content", "schema", "case.schema.json"), os.path.join(up, "StreamingAssets", "schema", "case.schema.json"))
 print("synced")

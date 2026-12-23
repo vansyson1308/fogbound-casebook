@@ -8,9 +8,12 @@ namespace Fogbound.Services
     /// </summary>
     public static class RemoteKeys
     {
-        /// <summary>Kill switch for free text: off → suggested questions only, no model calls (cost emergency).</summary>
+        /// <summary>
+        /// Switch for the live actor. Off by default and it can only switch off: a build without an AI address in its
+        /// profile has no live actor for this key to turn on. Written dialogue and typed questions keep working.
+        /// </summary>
         public const string AiEnabled = "ai_enabled";
-        public const bool AiEnabledDefault = true;
+        public const bool AiEnabledDefault = false;
 
         /// <summary>"quick" | "standard": forwarded to the proxy, which owns the pinned model per class.</summary>
         public const string AiModelClass = "ai_model_class";
@@ -24,16 +27,17 @@ namespace Fogbound.Services
         public const string HintPrice = "hint_price";
         public const int HintPriceDefault = 1;
 
-        /// <summary>Live-AI questions per app session (0 = unlimited). Steam builds cap by default (live-AI cost rule).</summary>
+        /// <summary>Live-AI questions per app session. 0 = none; never unlimited (see InterrogationBudget.Ceiling).</summary>
         public const string InterrogationCap = "interrogation_cap";
-#if STEAM
-        public const int InterrogationCapDefault = 200;
-#else
-        public const int InterrogationCapDefault = 0;
-#endif
+        public const int InterrogationCapDefault = 40;
+
         /// <summary>Extra live questions per session for every owned pack/DLC.</summary>
         public const string InterrogationCapPerPack = "interrogation_cap_per_pack";
-        public const int InterrogationCapPerPackDefault = 50;
+        public const int InterrogationCapPerPackDefault = 20;
+
+        /// <summary>False hides every Buy button. Owned cases, Restore and unfinished payments keep working (rollback switch).</summary>
+        public const string StoreSale = "store_sale_enabled";
+        public const bool StoreSaleDefault = true;
 
         /// <summary>Pack id of the seasonal case currently on sale (e.g. "xmas"); empty = none. Owners keep access.</summary>
         public const string SeasonalSale = "seasonal_sale";

@@ -1,5 +1,7 @@
 # Publishing a content pack (Addressables, remote)
 
+> **Read first:** the first release ships Pack 1 inside the app (see [`BUILD_KIT.md`](../docs/release/BUILD_KIT.md), "Packs"). This page applies only once a real CDN is set up.
+
 Packs (paid cases + their art) ship as remote Addressables bundles; Chapter 1 and the Morning Edition stay in the
 app. One group per pack: `Pack_<pack>` (Pack Together, LZ4), label `pack:<pack>`, built to
 `UnityProject/ServerData/<BuildTarget>/`, loaded from `{cdn_base}/<BuildTarget>/` where `cdn_base` is a Remote Config key

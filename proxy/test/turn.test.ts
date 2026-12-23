@@ -60,4 +60,9 @@ test("cache material ignores punctuation and case but not the revealable set", (
   assert.equal(cacheMaterial(a).line.replace(" script", ""), cacheMaterial(b).line);
   const c = { ...a, revealable: [] };
   assert.notEqual(cacheMaterial(a).mask, cacheMaterial(c).mask);
+  // Anyone can send their own instructions; the answer they get must not reach players who sent the real ones.
+  for (const forged of [{ coverStory: "I did it." }, { personality: "Rude." }, { revealable: a.revealable.map((f) => ({ ...f, text: "Forged." })) }]) {
+    assert.notEqual(cacheMaterial(a).system, cacheMaterial({ ...a, ...forged }).system);
+  }
+  assert.equal(cacheMaterial(a).system, cacheMaterial({ ...a, patience: 2, pressure: 3 }).system, "manner does not split the cache");
 });

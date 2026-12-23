@@ -81,10 +81,31 @@ namespace Fogbound.Runtime
             // The daily has one attempt: no reopen; Done returns to the front page.
             reopen.gameObject.SetActive(!_case.IsDaily);
             done.onClick.AddListener(Leave);
+            share.gameObject.SetActive(Context.Services.Share.Available);
+            shareImage.gameObject.SetActive(Context.Services.Share.Images);
+            AddNextCase();
             ShowUnlocked();
             _case.Settled += ShowUnlocked;
             _case.Funnel("verdict_seen");
             _ = _case.Flush();
+        }
+
+        /// <summary>The natural next step is another case of the same arc; it stands before "Back to the cases".</summary>
+        private void AddNextCase()
+        {
+            var entry = _case.IsDaily ? null : Context.Cases.Index.FirstOrDefault(e => e.Id == _case.Data.Id);
+            if (entry == null) return;
+            // Within the free arc or within the owned pack; this case is closed although its save may still be on the way.
+            var chain = Context.Cases.Index.Where(e => e.Pack == entry.Pack && e.Id != entry.Id && Context.Cases.IsLoaded(e.Id)).Select(e => e.Id);
+            var next = Journey.Next(chain, Context.Save.Current);
+            if (next == null) return;
+            var b = Instantiate(done, done.transform.parent, false);
+            b.name = "NextCase";
+            b.GetComponentInChildren<LocalizedText>(true).key = "";
+            b.GetComponentInChildren<TMP_Text>(true).text = Context.Loc.Ui("ui.verdict.next");
+            b.transform.SetSiblingIndex(done.transform.GetSiblingIndex());
+            b.onClick.RemoveAllListeners();
+            b.onClick.AddListener(() => _ = OpenStory(next, replace: true));
         }
 
         private void OnDestroy()

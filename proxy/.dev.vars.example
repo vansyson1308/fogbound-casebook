@@ -1,0 +1,9 @@
+# Copy to .dev.vars (git-ignored). Local values only: never paste a production secret here.
+# Random values: openssl rand -hex 32   and, for LEDGER_KEY:   openssl rand -base64 32
+ENTITLEMENT_SECRET=
+LEDGER_KEY=
+SESSION_SECRET=
+# Optional: when set, /v1/session needs this bearer
+DEV_TOKEN=
+# Optional AI
+ANTHROPIC_API_KEY=

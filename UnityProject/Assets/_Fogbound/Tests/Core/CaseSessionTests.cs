@@ -142,6 +142,28 @@ namespace Fogbound.Tests.Core
         }
 
         [Test]
+        public void Should_NotCallTheCaseSolved_When_AnInnocentBreaks()
+        {
+            var c = Clockmaker;
+            var fresh = CaseSession.Start(c, "A").State;
+            Assert.IsFalse(CaseSession.Resume(c, fresh with { Broken = new[] { "lottie" } }).AccuseReady);
+            Assert.IsTrue(CaseSession.Resume(c, fresh with { Broken = new[] { "crane" } }).AccuseReady);
+        }
+
+        [Test]
+        public void Should_TeachTheRelationOnly_When_PairIsWrong()
+        {
+            var c = Clockmaker;
+            var s = CaseSession.Resume(c, CaseSession.Start(c, "A").State with { Cards = new[] { "f_tod_window", "f_cause", "f_found" } });
+            Assert.AreEqual(LinkMiss.PartnerNotFound, s.Link("f_tod_window", "f_cause").Miss, "the window of death matters, the clocks are not found yet");
+            s = CaseSession.Resume(c, s.State with { Cards = new[] { "f_tod_window", "f_cause", "f_found", "f_clocks_stopped" } });
+            Assert.AreEqual(LinkMiss.PartnerInCasebook, s.Link("f_tod_window", "f_cause").Miss);
+            Assert.AreEqual(LinkMiss.NothingToSettle, s.Link("f_cause", "f_found").Miss);
+            var right = s.Link("f_clocks_stopped", "f_tod_window");
+            Assert.AreEqual(LinkMiss.None, right.Miss);
+        }
+
+        [Test]
         public void Should_RaisePressure_When_ConfrontedWithOwnDeduction()
         {
             var c = Clockmaker;
@@ -330,6 +352,20 @@ namespace Fogbound.Tests.Core
             Assert.IsEmpty(r.NewCards);
             Assert.AreEqual(2, r.PatienceCost);
             Assert.IsTrue(r.Validated!.UsedFallback);
+        }
+
+        [Test]
+        public void Should_AnswerWithAWrittenLineForFree_When_NoActorAndNothingMatches()
+        {
+            var s = CaseSession.Start(Clockmaker, "A");
+            var before = s.State;
+            var asked = s.AskFree("pymm", "Zebra quantum?", "vi");
+            Assert.IsTrue(asked.NeedsActor);
+            var r = s.NotUnderstood("pymm", "Zebra quantum?");
+            Assert.IsTrue(r.Ok && r.NotUnderstood);
+            Assert.AreEqual((0, before.PatienceOf("pymm"), before.Questions), (r.PatienceCost, s.State.PatienceOf("pymm"), s.State.Questions));
+            StringAssert.StartsWith("suspect.pymm.fallback", r.AnswerKey, "a localised line, not English text");
+            Assert.AreEqual(r.AnswerKey, s.State.TranscriptOf("pymm").Last().AnswerKey);
         }
 
         [Test]

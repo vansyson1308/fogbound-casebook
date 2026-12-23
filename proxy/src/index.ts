@@ -1,241 +1,194 @@
 /**
- * Fogbound Casebook — LLM/STT proxy (Cloudflare Worker).
+ * Fogbound Casebook — Cloudflare Worker: purchase verification, player sessions, and the optional AI features.
  *
- * Endpoints
- *   POST /v1/session  { deviceId }                          → { token, expiresAt }     (dev: Authorization: Bearer <DEV_TOKEN>)
- *   POST /v1/turn     SuspectAsk (Design Bible §5.5)        → SuspectReply (strict JSON)
- *   POST /v1/stt      audio/wav|webm body, ?lang=vi-VN       → { text }                  (cloud STT fallback)
- *   POST /v1/report   { sessionId, turn, reason, reply }     → { ok }
- *   POST /v1/delete   {}                                     → { removed }  (player's "Delete my data")
- *   POST /v1/iap/verify { store, productId, receipt, transactionId } → { valid, productId, reason? }
+ * Commerce (docs/release/COMMERCE_CONTRACT.md; no session, never touches the AI budget)
+ *   POST /v1/commerce/verify          store evidence → owned | pending | revoked | rejected | retry
+ *   POST /v1/commerce/status          { entitlementIds } → recorded state, re-checked with the store
+ *   POST /v1/commerce/notify/apple    App Store Server Notifications V2 (hint)
+ *   POST /v1/commerce/notify/google   Google Play RTDN through Pub/Sub push (hint, OIDC-authenticated)
+ *   cron                              bounded reconciliation with the stores
+ *   POST /v1/iap/verify               removed: 410
+ *
+ * Player session and data (work whether AI is on or off)
+ *   POST /v1/session  Authorization: Bearer <Unity Authentication access token> → { token, expiresAt }
+ *   POST /v1/report   { sessionId, turn, reason, reply }  → { ok }
+ *   POST /v1/delete   {}                                  → { ok, removed, failed }, 503 when anything is left
  *   GET  /v1/reports?since=<ms>&limit=<n>  (Authorization: Bearer <ADMIN_TOKEN>) → reported replies for review
+ *
+ * Optional AI (AI_ENABLED=true)
+ *   POST /v1/turn     SuspectAsk (Design Bible §5.5)      → SuspectReply (strict JSON)
+ *   POST /v1/stt      audio/wav|webm body, ?lang=vi-VN    → { text }
  *   GET  /healthz
  *
- * Guarantees (Design Bible §2.9, §5.6): provider keys never leave the Worker; per-device token bucket (Durable
- * Object); daily USD budget kill switch (KV) → canned fallback lines; model ID pinned via vars; every reply validated
- * against the request's revealable fact ids (the client validates again); the culprit's true account is never in a
- * prompt because the client never sends it (and author marks are stripped here too).
- * A served fallback carries `source: "fallback"` + `reason`, so the client treats it as "actor unavailable".
+ * Guarantees (Design Bible §2.9, §5.6): provider and store keys never leave the Worker; the model ID is pinned via vars;
+ * every reply is validated against the request's revealable fact ids (the client validates again); the culprit's true
+ * account is never in a prompt because the client never sends it (and author marks are stripped here too). Logs never
+ * hold receipts, tokens, transaction ids, addresses or player text.
  */
-import { askClaude } from "./anthropic.ts";
-import { askOpenAI } from "./openai.ts";
-import { buildSystem, cacheMaterial, fallbackReply, sanitizeAsk, validateReply } from "./turn.ts";
-import { deleteDeviceData, listReports, parseVerify, verifyPurchase } from "./store.ts";
-import type { SuspectReply } from "./types.ts";
+import { stt, turn } from "./ai.ts";
+import { appleConfigured } from "./commerce/apple.ts";
+import { googleConfigured } from "./commerce/google.ts";
+import { ledgerConfigured } from "./commerce/identity.ts";
+import { notifyApple, notifyGoogle, notifyResponse, type NotifyOutcome } from "./commerce/notify.ts";
+import { MAX_BODY_BYTES } from "./commerce/receipt.ts";
+import { reconcile } from "./commerce/reconcile.ts";
+import { retryResponse, status, verify, wellFormedStatus, wellFormedVerify, type Commerce, type LedgerPort } from "./commerce/service.ts";
+import type { VerifyResponse } from "./commerce/types.ts";
+import { isOn, num, type Env } from "./env.ts";
+import { bearer, hmac, ipBucket, json, parseJson, readCapped, sameSecret } from "./http.ts";
+import type { Hit } from "./limiter.ts";
+import { deletePlayerData, listReports, putReport } from "./records.ts";
+import { authenticate, identify, issue, sessionConfigured } from "./session.ts";
 
-export interface Env {
-  KV: KVNamespace;
-  RATE: DurableObjectNamespace;
-  ANTHROPIC_API_KEY: string;
-  OPENAI_API_KEY?: string;
-  DEEPGRAM_API_KEY?: string;
-  SESSION_SECRET: string;
-  DEV_TOKEN?: string;
-  MODEL_PRIMARY: string;
-  MODEL_FALLBACK: string;
-  MAX_TOKENS: string;
-  THINKING: string;
-  EFFORT: string;
-  DAILY_BUDGET_USD: string;
-  CALLS_PER_12_MIN: string;
-  CALLS_PER_HOUR: string;
-  ENV: string;
-  AI_GATEWAY_BASE: string;
-  /** Bearer for GET /v1/reports (moderation review export). Unset = export disabled. */
-  ADMIN_TOKEN?: string;
-  APPLE_ISSUER_ID?: string;
-  APPLE_KEY_ID?: string;
-  APPLE_PRIVATE_KEY?: string;
-  APPLE_BUNDLE_ID?: string;
-  GOOGLE_SERVICE_ACCOUNT?: string;
-  GOOGLE_PACKAGE?: string;
-}
+export { EntitlementLedger, RateLimiter, SpendLedger } from "./do.ts";
 
-const json = (data: unknown, status = 200, extra: Record<string, string> = {}): Response =>
-  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", ...extra } });
+const TEN_MINUTES = 600_000;
+/** Notification bodies are small; Apple's nested signatures fit well inside this. */
+const NOTIFY_MAX_BYTES = 256 * 1024;
 
-async function hmac(secret: string, msg: string): Promise<string> {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg));
-  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/=+$/, "");
-}
+/** Anyone can send an Apple notice, so a purchase is only looked up this often because of one. */
+const HINTS_PER_MINUTE = 3;
 
-async function makeToken(env: Env, deviceId: string): Promise<{ token: string; expiresAt: number }> {
-  const expiresAt = Date.now() + 15 * 60 * 1000;
-  const payload = `${deviceId}.${expiresAt}`;
-  return { token: `${payload}.${await hmac(env.SESSION_SECRET, payload)}`, expiresAt };
-}
+const commerce = (env: Env): Commerce => ({
+  env,
+  fetch: (input, init) => fetch(input, init),
+  now: () => Date.now(),
+  shard: (name) => env.LEDGER.get(env.LEDGER.idFromName(`shard:${name}`)) as unknown as LedgerPort,
+  mayFollowHint: async (id) => (await env.RATE.get(env.RATE.idFromName(`hint:${id}`)).count(HINTS_PER_MINUTE, 60_000)).ok,
+});
 
-async function verifyToken(env: Env, auth: string | null): Promise<string | null> {
-  if (!auth?.startsWith("Bearer ")) return null;
-  const t = auth.slice(7);
-  if (env.ENV === "dev" && env.DEV_TOKEN && t === env.DEV_TOKEN) return "dev-device";
-  const [deviceId, exp, sig] = t.split(".");
-  if (!deviceId || !exp || !sig || Number(exp) < Date.now()) return null;
-  return (await hmac(env.SESSION_SECRET, `${deviceId}.${exp}`)) === sig ? deviceId : null;
-}
+/** One IPv6 customer often holds a whole /48, which is 65,536 of the networks counted first. */
+const NETWORK_FACTOR = 10;
 
-// ---------- rate limiter (Durable Object, one per device) ----------
-export class RateLimiter {
-  state: DurableObjectState;
-  env: Env;
-  constructor(state: DurableObjectState, env: Env) {
-    this.state = state;
-    this.env = env;
-  }
-  async fetch(): Promise<Response> {
-    const now = Date.now();
-    const stamps = ((await this.state.storage.get<number[]>("t")) ?? []).filter((t) => now - t < 3600_000);
-    const last12 = stamps.filter((t) => now - t < 12 * 60_000).length;
-    if (last12 >= Number(this.env.CALLS_PER_12_MIN) || stamps.length >= Number(this.env.CALLS_PER_HOUR)) return new Response("limit", { status: 429 });
-    stamps.push(now);
-    await this.state.storage.put("t", stamps);
-    return new Response("ok");
-  }
-}
-
-async function turn(req: Request, env: Env, ctx: ExecutionContext, deviceId: string): Promise<Response> {
-  const a = sanitizeAsk(await req.json().catch(() => null));
-  if (!a) return json({ error: "bad request" }, 400);
-
-  // 1. rate limit per device
-  const rl = await env.RATE.get(env.RATE.idFromName(deviceId)).fetch("https://rate/");
-  if (rl.status === 429) return json(fallbackReply(a, "rate"), 429);
-
-  // 2. daily budget kill switch
+/** Counts one request against its address. The address is only ever used as a daily-salted hash. */
+async function limitedByAddress(req: Request, env: Env, scope: string, secret: string, perIp: number): Promise<Hit> {
   const day = new Date().toISOString().slice(0, 10);
-  const spent = Number((await env.KV.get(`spend:${day}`)) ?? "0");
-  if (spent >= Number(env.DAILY_BUDGET_USD)) return json(fallbackReply(a, "budget"));
-
-  // 3. cache (chip-equivalent questions repeat a lot)
-  const { line, mask } = cacheMaterial(a);
-  const key = `turn:${a.caseId}:${a.variant}:${a.suspectId}:${a.lang}:${await hmac(env.SESSION_SECRET, `${mask}|${line}`)}`;
-  const cached = await env.KV.get(key);
-  if (cached) return json({ ...(JSON.parse(cached) as SuspectReply), source: "cache" });
-
-  // 4. model (primary → optional fallback), validated
-  const system = buildSystem(a);
-  let reply: SuspectReply | null = null;
-  let usd = 0;
-  // DECISION: the model stays pinned here (CLAUDE.md). ai_model_class is recorded per turn for the A/B readout;
-  // a "standard" model needs its own pinned ID and per-token prices, which arrive with LiveOps (M5).
-  let modelUsed = env.MODEL_PRIMARY;
-  let problem = "invalid";
-  try {
-    const r = await askClaude({
-      apiKey: env.ANTHROPIC_API_KEY,
-      model: env.MODEL_PRIMARY,
-      maxTokens: Number(env.MAX_TOKENS) || 1024,
-      thinking: env.THINKING === "disabled" ? "disabled" : "adaptive",
-      effort: env.EFFORT === "medium" || env.EFFORT === "high" ? env.EFFORT : "low",
-      baseURL: env.AI_GATEWAY_BASE ? `${env.AI_GATEWAY_BASE}/anthropic` : undefined,
-      timeoutMs: 12000,
-    }, a, system);
-    usd = r.usd;
-    if (r.problem) problem = r.problem;
-    else reply = validateReply(r.raw, a);
-  } catch (e) {
-    // Status + error class only: never log request text or keys.
-    console.warn("model_error", (e as { status?: number }).status ?? "", (e as Error).name);
-    problem = "model_error";
-    if (env.OPENAI_API_KEY) {
-      try {
-        const r = await askOpenAI(env.OPENAI_API_KEY, env.MODEL_FALLBACK, Number(env.MAX_TOKENS) || 1024, env.AI_GATEWAY_BASE, a, system);
-        usd = r.usd;
-        modelUsed = env.MODEL_FALLBACK;
-        reply = validateReply(r.raw, a);
-      } catch {
-        // fall through to the canned line
-      }
-    }
-  }
-  const final = reply ?? fallbackReply(a, problem);
-
-  ctx.waitUntil((async () => {
-    await env.KV.put(`spend:${day}`, String(spent + usd), { expirationTtl: 3 * 86400 });
-    if (final.source === "model") await env.KV.put(key, JSON.stringify(final), { expirationTtl: 7 * 86400 });
-    // 30-day log, device id hashed (Design Bible §5.6)
-    const device = await hmac(env.SESSION_SECRET, deviceId);
-    await env.KV.put(`log:${Date.now()}:${device}`, JSON.stringify({ sessionId: a.sessionId, caseId: a.caseId, suspectId: a.suspectId, q: a.line, r: final, model: modelUsed, modelClass: a.modelClass, usd }), { expirationTtl: 30 * 86400 });
-  })());
-  return json(final, 200, { "x-model": modelUsed, "x-cost-usd": usd.toFixed(6) });
+  const address = req.headers.get("cf-connecting-ip");
+  const count = async (kind: string, bucket: string, limit: number): Promise<Hit> =>
+    env.RATE.get(env.RATE.idFromName(`${scope}:${kind}:${await hmac(secret, `${kind}|${day}|${bucket}`)}`)).count(limit, TEN_MINUTES);
+  const mine = await count("ip", ipBucket(address), perIp);
+  return mine.ok && address?.includes(":") ? count("net", ipBucket(address, 3), perIp * NETWORK_FACTOR) : mine;
 }
 
-const STT_MAX_BYTES = 1_000_000;
+/** Counts one request against everyone's total. Only for requests that would cost something: junk must not use it up. */
+const limitedGlobally = async (env: Env, scope: string, limit: number): Promise<Hit> =>
+  env.RATE.get(env.RATE.idFromName(`${scope}:global`)).count(limit, TEN_MINUTES);
+
+async function limited(req: Request, env: Env, scope: string, secret: string, perIp: number, global: number): Promise<Hit> {
+  const mine = await limitedByAddress(req, env, scope, secret, perIp);
+  return mine.ok ? limitedGlobally(env, scope, global) : mine;
+}
+
+const retryHttp = (body: VerifyResponse): Response =>
+  json(body, body.reason === "rate_limited" ? 429 : 503, { "retry-after": String(body.retryAfterSec) });
+
+async function commerceRoute(req: Request, env: Env, path: string): Promise<Response> {
+  const c = commerce(env);
+  if (path === "notify/google") {
+    // Authenticated before anything else is looked at.
+    return notified("google", await notifyGoogle(c, bearer(req), parseJson(await readCapped(req, NOTIFY_MAX_BYTES))));
+  }
+  if (path !== "verify" && path !== "status" && path !== "notify/apple") return json({ error: "not found" }, 404);
+  if (!ledgerConfigured(env)) {
+    console.error("commerce_not_configured");
+    return retryHttp(retryResponse("", "not_configured"));
+  }
+  const perIp = num(env.COMMERCE_PER_IP_10_MIN, 60);
+  // Apple sends every notification from a few addresses, and one for a purchase we do not know costs no store call.
+  const scope = path === "notify/apple" ? "notify" : "commerce";
+  const slowDown = (hit: Hit): Response => retryHttp(retryResponse("", "rate_limited", hit.retryAfterSec));
+  const mine = await limitedByAddress(req, env, scope, env.ENTITLEMENT_SECRET!, path === "notify/apple" ? perIp * 50 : perIp);
+  if (!mine.ok) return slowDown(mine);
+  const body = parseJson(await readCapped(req, path === "notify/apple" ? NOTIFY_MAX_BYTES : MAX_BODY_BYTES));
+  if (path === "notify/apple" ? typeof body?.signedPayload === "string" : path === "status" ? wellFormedStatus(body) : wellFormedVerify(env, body)) {
+    const all = await limitedGlobally(env, scope, num(env.COMMERCE_GLOBAL_10_MIN, 6000));
+    if (!all.ok) return slowDown(all);
+  }
+
+  if (path === "notify/apple") return notified("apple", await notifyApple(c, body));
+  if (path === "status") {
+    const r = await status(c, body);
+    if (!r) return json({ error: "bad_request" }, 400);
+    return "state" in r ? json(r, 503, { "retry-after": String(r.retryAfterSec) }) : json(r);
+  }
+  const r = await verify(c, body);
+  const store = body?.store === "apple" || body?.store === "google" ? body.store : "other";
+  console.log("commerce_verify", store, r.state, r.reason ?? "", r.environment ?? "");
+  return r.state === "retry" ? retryHttp(r) : json(r);
+}
+
+function notified(store: string, outcome: NotifyOutcome): Response {
+  console.log("commerce_notify", store, outcome);
+  return notifyResponse(outcome);
+}
+
+async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const url = new URL(req.url);
+  const path = url.pathname;
+  if (req.method === "GET" && path === "/healthz") {
+    return json({
+      ok: true, env: env.ENV ?? "", ai: isOn(env.AI_ENABLED), model: env.MODEL_PRIMARY ?? "", session: sessionConfigured(env),
+      commerce: { ledger: ledgerConfigured(env), apple: appleConfigured(env), google: googleConfigured(env), sandbox: isOn(env.ALLOW_SANDBOX) },
+    });
+  }
+  if (req.method === "GET" && path === "/v1/reports") {
+    if (!env.ADMIN_TOKEN || !(await sameSecret(bearer(req), env.ADMIN_TOKEN))) return json({ error: "unauthorized" }, 401);
+    const limit = Math.min(1000, Math.max(1, num(url.searchParams.get("limit") ?? undefined, 200)));
+    return json({ reports: await listReports(env.KV, num(url.searchParams.get("since") ?? undefined, 0), limit) });
+  }
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  if (path.startsWith("/v1/commerce/")) return commerceRoute(req, env, path.slice("/v1/commerce/".length));
+  if (path === "/v1/iap/verify") return json({ error: "gone", use: "/v1/commerce/verify" }, 410);
+
+  const now = Date.now();
+  if (path === "/v1/session") {
+    if (!sessionConfigured(env)) return json({ error: "not_configured" }, 503);
+    const hit = await limited(req, env, "session", env.SESSION_SECRET!, 60, 6000);
+    if (!hit.ok) return json({ error: "rate" }, 429, { "retry-after": String(hit.retryAfterSec) });
+    const who = await identify(env, bearer(req), parseJson(await readCapped(req, 8192))?.deviceId, (i, init) => fetch(i, init), now);
+    return "error" in who ? json({ error: who.error }, who.status) : json(await issue(env, who.player, now));
+  }
+
+  const player = await authenticate(env, bearer(req), now);
+  if (!player) return json({ error: "unauthorized" }, 401);
+
+  if (path === "/v1/report") {
+    const hit = await limited(req, env, "report", env.SESSION_SECRET!, 60, 3000);
+    if (!hit.ok) return json({ error: "rate" }, 429, { "retry-after": String(hit.retryAfterSec) });
+    const body = parseJson(await readCapped(req, 16 * 1024)) ?? {};
+    await putReport(env.KV, player, now, {
+      sessionId: String(body.sessionId ?? "").slice(0, 64),
+      caseId: String(body.caseId ?? "").slice(0, 64),
+      suspectId: String(body.suspectId ?? "").slice(0, 64),
+      turn: Number(body.turn ?? 0),
+      reason: String(body.reason ?? "").slice(0, 200),
+      reply: String(body.reply ?? "").slice(0, 400),
+      device: player,
+    });
+    return json({ ok: true });
+  }
+  if (path === "/v1/delete") {
+    const { complete, removed, failed } = await deletePlayerData(env.KV, player);
+    return complete ? json({ ok: true, removed, failed: 0 }) : json({ ok: false, error: "incomplete", removed, failed, retry: true }, 503);
+  }
+  if (path === "/v1/stt") return stt(req, env, url, player);
+  if (path === "/v1/turn") return turn(req, env, ctx, player);
+  return json({ error: "not found" }, 404);
+}
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const url = new URL(req.url);
-    if (req.method === "GET" && url.pathname === "/healthz") return json({ ok: true, model: env.MODEL_PRIMARY, env: env.ENV });
-    if (req.method === "GET" && url.pathname === "/v1/reports") {
-      if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "unauthorized" }, 401);
-      const since = Number(url.searchParams.get("since") ?? "0") || 0;
-      const limit = Math.min(1000, Math.max(1, Number(url.searchParams.get("limit") ?? "200") || 200));
-      return json({ reports: await listReports(env.KV, since, limit) });
+    try {
+      return await route(req, env, ctx);
+    } catch (e) {
+      // Class name only: a message could quote a request.
+      console.error("unhandled", (e as Error)?.name ?? "");
+      if (new URL(req.url).pathname.startsWith("/v1/commerce/")) return retryHttp(retryResponse("", "store_unavailable"));
+      return json({ error: "unavailable" }, 503);
     }
-    if (req.method !== "POST") return json({ error: "method" }, 405);
-
-    if (url.pathname === "/v1/session") {
-      // TODO(M4): verify App Attest / Play Integrity / Steam ticket here; dev accepts any deviceId.
-      const body = (await req.json().catch(() => ({}))) as { deviceId?: string };
-      const auth = req.headers.get("authorization");
-      if (env.ENV !== "dev" && !(env.DEV_TOKEN && auth === `Bearer ${env.DEV_TOKEN}`)) return json({ error: "attestation required" }, 401);
-      const deviceId = (body.deviceId ?? "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64) || crypto.randomUUID();
-      return json(await makeToken(env, deviceId));
-    }
-
-    const deviceId = await verifyToken(env, req.headers.get("authorization"));
-    if (!deviceId) return json({ error: "unauthorized" }, 401);
-
-    if (url.pathname === "/v1/report") {
-      const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-      const report = {
-        sessionId: String(body.sessionId ?? "").slice(0, 64),
-        caseId: String(body.caseId ?? "").slice(0, 64),
-        suspectId: String(body.suspectId ?? "").slice(0, 64),
-        turn: Number(body.turn ?? 0),
-        reason: String(body.reason ?? "").slice(0, 200),
-        reply: String(body.reply ?? "").slice(0, 400),
-        device: await hmac(env.SESSION_SECRET, deviceId),
-      };
-      await env.KV.put(`report:${Date.now()}:${report.device}`, JSON.stringify(report), { expirationTtl: 90 * 86400 });
-      return json({ ok: true });
-    }
-
-    if (url.pathname === "/v1/delete") {
-      return json({ removed: await deleteDeviceData(env.KV, await hmac(env.SESSION_SECRET, deviceId)) });
-    }
-
-    if (url.pathname === "/v1/iap/verify") {
-      const v = parseVerify(await req.json().catch(() => null));
-      if (!v) return json({ valid: false, productId: "", reason: "bad_request" }, 400);
-      const result = await verifyPurchase(v, {
-        env: env.ENV,
-        appleIssuerId: env.APPLE_ISSUER_ID, appleKeyId: env.APPLE_KEY_ID, applePrivateKey: env.APPLE_PRIVATE_KEY, appleBundleId: env.APPLE_BUNDLE_ID,
-        googleServiceAccount: env.GOOGLE_SERVICE_ACCOUNT, googlePackage: env.GOOGLE_PACKAGE,
-      }, env.KV, await hmac(env.SESSION_SECRET, deviceId));
-      return json(result);
-    }
-
-    if (url.pathname === "/v1/stt") {
-      if (!env.DEEPGRAM_API_KEY) return json({ error: "stt disabled" }, 503);
-      // 15 s of 16 kHz mono PCM is ~480 KB; refuse anything far beyond a single spoken question.
-      const length = Number(req.headers.get("content-length") ?? "0");
-      if (!(length > 0) || length > STT_MAX_BYTES) return json({ error: "audio too large" }, 413);
-      const lang = (url.searchParams.get("lang") ?? "en").split("-")[0];
-      // mip_opt_out: keep players' audio out of Deepgram's model-improvement programme.
-      const r = await fetch(`https://api.deepgram.com/v1/listen?model=nova-3&language=${encodeURIComponent(lang)}&smart_format=true&mip_opt_out=true`, {
-        method: "POST",
-        headers: { authorization: `Token ${env.DEEPGRAM_API_KEY}`, "content-type": req.headers.get("content-type") ?? "audio/wav" },
-        body: req.body,
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!r.ok) return json({ error: "stt failed" }, 502);
-      const d = (await r.json()) as { results?: { channels?: { alternatives?: { transcript?: string }[] }[] } };
-      return json({ text: d.results?.channels?.[0]?.alternatives?.[0]?.transcript ?? "" });
-    }
-
-    if (url.pathname === "/v1/turn") return turn(req, env, ctx, deviceId);
-    return json({ error: "not found" }, 404);
+  },
+  async scheduled(_event: ScheduledController, env: Env): Promise<void> {
+    const r = await reconcile(commerce(env));
+    console.log("commerce_reconcile", r.checked, r.revoked, r.failed, r.voided);
   },
 } satisfies ExportedHandler<Env>;

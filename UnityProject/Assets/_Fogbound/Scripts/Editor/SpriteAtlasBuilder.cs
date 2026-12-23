@@ -27,7 +27,7 @@ namespace Fogbound.EditorTools
             Build("Evidence", evidence.Where(p => p.Contains("/ev_c01_") || p.Contains("/ev_arc_")), 2048, TextureImporterFormat.ASTC_4x4);
             Build("Evidence_c02", evidence.Where(p => p.Contains("/ev_c02_")), 2048, TextureImporterFormat.ASTC_4x4);
             Build("Evidence_c03", evidence.Where(p => p.Contains("/ev_c03_")), 2048, TextureImporterFormat.ASTC_4x4);
-            Build("UI", Pngs(EditorPaths.ArtRoot + "/UI"), 4096, TextureImporterFormat.ASTC_4x4);
+            Build("UI", Pngs(EditorPaths.ArtRoot + "/UI").Where(ArtImportRules.Atlased), 4096, TextureImporterFormat.ASTC_4x4);
             AssetDatabase.SaveAssets();
             Debug.Log("[art] sprite atlases built in " + AtlasDir);
         }

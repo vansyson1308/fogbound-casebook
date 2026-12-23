@@ -1,0 +1,28 @@
+row,kind,low,base,high,note
+price_usd,owner,3.99,3.99,3.99,"proposed US price without sales tax, not approved"
+tax_in_price,rule,0.0,0.0,0.0,0 where the shown price excludes tax (US). Use e.g. 0.10 where tax is inside the price
+fee_apple,rule,0.3,0.15,0.15,15 % only after enrolment in the Small Business Program; low = not enrolled
+fee_google,rule,0.3,0.15,0.15,first 1M USD: 10 % service + 5 % billing in US/UK/EEA/AU/JP; 15 % elsewhere only if enrolled; low = not enrolled
+apple_share,assumption,0.5,0.5,0.5,share of installs that come from Apple
+refund_rate,assumption,0.1,0.05,0.02,share of purchases refunded or voided
+finish_rate,assumption,0.05,0.1,0.2,installs that finish all three Chapter 1 cases
+buy_rate,target,0.01,0.02,0.04,finishers who buy; base = the 2 % design target in docs/TELEMETRY.md
+ad_cost_per_install,owner,0.0,0.0,0.0,paid promotion; 0 = none planned
+proceeds_per_sale_apple,result,2.793,3.3915,3.3915,for 1000 installs
+proceeds_per_sale_google,result,2.793,3.3915,3.3915,for 1000 installs
+buyers,result,0.5,2.0,8.0,for 1000 installs
+sales_kept,result,0.45,1.9,7.84,for 1000 installs
+proceeds,result,1.2569,6.4439,26.5894,for 1000 installs
+promotion,result,0.0,0.0,0.0,for 1000 installs
+contribution,result,1.2569,6.4439,26.5894,for 1000 installs
+contribution_per_install,result,0.0013,0.0064,0.0266,for 1000 installs
+max_affordable_cost_per_install,result,0.0013,0.0064,0.0266,for 1000 installs
+apple_membership,cost,99.0,99.0,99.0,"first year, USD"
+google_registration,cost,,,,NOT ENTERED
+domain_and_mail,cost,,,,NOT ENTERED
+cloudflare,cost,,,,NOT ENTERED
+unity_services,cost,,,,NOT ENTERED
+art,cost,,,,NOT ENTERED
+legal_and_tax_advice,cost,,,,NOT ENTERED
+test_devices,cost,,,,NOT ENTERED
+installs_to_cover_entered_costs,result,78769,15364,3724,ignores costs marked NOT ENTERED

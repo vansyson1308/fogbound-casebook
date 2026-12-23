@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using Fogbound.Core;
 using TMPro;
 using UnityEngine;
@@ -9,9 +7,9 @@ using UnityEngine.UI;
 namespace Fogbound.Runtime
 {
     /// <summary>
-    /// The shop (Design Bible §6): case packs, the hint bundle and cosmetics with store-formatted prices shown before
-    /// purchase, Restore purchases, and pack download progress. No energy, no timers, nothing that buys answers in the
-    /// Morning Edition.
+    /// The shop (Design Bible §6): what this release sells, with the store's own prices shown before purchase, Restore
+    /// purchases, and pack install progress. No energy, no timers, nothing that buys answers in the Morning Edition.
+    /// Every way a purchase can end has its own words: nobody is told "nothing was charged" unless that is known.
     /// </summary>
     public sealed class ShopScreen : ScreenBase
     {
@@ -23,20 +21,30 @@ namespace Fogbound.Runtime
         [SerializeField] private TMP_Text hintsOwned;
         [SerializeField] private Toast toast;
 
-        private IReadOnlyList<Services.Product> _catalog = Array.Empty<Services.Product>();
+        private CatalogResult _catalog;
         private bool _busy;
 
         public bool Loaded { get; private set; }
+
+        /// <summary>Where the player came from (analytics).</summary>
+        public string Source { get; set; } = "study";
 
         protected override void OnBound()
         {
             back.onClick.AddListener(Router.Pop);
             restore.onClick.AddListener(() => _ = Restore());
+            restore.gameObject.SetActive(Context.Services.Purchases.Configured);
+            hintsOwned.gameObject.SetActive(StoreCatalog.HintsOnSale || Context.Save.Current.HintsOwned > 0);
             Context.Shop.Changed += OnChanged;
             Context.Shop.Packs.Progress += OnProgress;
             status.text = Context.Loc.Ui("ui.shop.loading");
+            Rebuild();
             _ = Load();
         }
+
+        // One frame after Push, when the opener has set Source.
+        private void Start() =>
+            Context.Services.Analytics.Event("shop_open", new System.Collections.Generic.Dictionary<string, object> { ["source"] = Source });
 
         private void OnDestroy()
         {
@@ -49,39 +57,46 @@ namespace Fogbound.Runtime
         {
             try
             {
-                _catalog = await Context.Shop.Catalog();
-                if (this == null) return;
-                status.text = _catalog.Count == 0 ? Context.Loc.Ui("ui.shop.unavailable") : "";
-                Loaded = true;
-                Rebuild();
+                _catalog = await Context.Shop.Catalog(destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
             }
             catch (Exception e)
             {
                 Debug.LogWarning($"[shop] catalog unavailable: {e.Message}");
-                if (this != null) status.text = Context.Loc.Ui("ui.shop.unavailable");
             }
+            if (this == null) return;
+            Loaded = true;
+            status.text = "";
+            Rebuild();
+            if (list.childCount <= 1) status.text = Context.Loc.Ui("ui.shop.unavailable");
         }
 
         private void Rebuild()
         {
-            var save = Context.Save.Current;
-            hintsOwned.text = Context.Loc.UiFormat("ui.shop.hintsOwned", save.HintsOwned);
+            hintsOwned.text = Context.Loc.UiFormat("ui.shop.hintsOwned", Context.Save.Current.HintsOwned);
             UiList.Clear(list, rowTemplate.gameObject);
-            var sale = Context.Services.Config.Get(Services.RemoteKeys.SeasonalSale, Services.RemoteKeys.SeasonalSaleDefault);
-            foreach (var p in _catalog)
+            foreach (var item in Context.Shop.Items(_catalog))
             {
-                var def = StoreCatalog.Find(p.Id);
-                if (def != null && !StoreCatalog.Listed(def, sale, Entitlements.Owns(save, p.Id), def.Kind == ProductKind.Pack && Context.ArtPending(def.Grant))) continue;
-                var row = UiList.Add(rowTemplate, list, p.Id);
-                row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui(p.TitleKey);
-                row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui(p.TitleKey + ".desc");
-                var buy = row.Find("Buy").GetComponent<Button>();
-                var label = buy.GetComponentInChildren<TMP_Text>();
-                var owned = Entitlements.Owns(save, p.Id);
-                label.text = owned ? Context.Loc.Ui("ui.shop.owned") : Context.Loc.UiFormat("ui.shop.buy", p.PriceText);
-                buy.interactable = !owned && !_busy;
-                var id = p.Id;
-                buy.onClick.AddListener(() => _ = Buy(id));
+                var id = item.Product.Id;
+                var row = UiList.Add(rowTemplate, list, id);
+                row.Find("Name").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.shop." + id);
+                row.Find("Desc").GetComponent<TMP_Text>().text = Context.Loc.Ui("ui.shop." + id + ".desc");
+                var button = row.Find("Buy").GetComponent<Button>();
+                var label = button.GetComponentInChildren<TMP_Text>();
+                if (!item.Owned)
+                {
+                    label.text = Context.Loc.UiFormat("ui.shop.buy", item.Price);
+                    button.interactable = !_busy;
+                    button.onClick.AddListener(() => _ = Buy(id));
+                    continue;
+                }
+                label.text = Context.Loc.Ui(item.Ready ? "ui.shop.owned" : "ui.shop.downloadAgain");
+                button.interactable = !item.Ready && !_busy;
+                var pack = item.Product.Grant;
+                button.onClick.AddListener(() => _ = Download(pack));
             }
         }
 
@@ -90,55 +105,104 @@ namespace Fogbound.Runtime
             if (_busy) return;
             _busy = true;
             Rebuild();
+            status.text = Context.Loc.Ui("ui.shop.buying");
+            var message = "ui.shop.failed";
             try
             {
-                var r = await Context.Shop.Buy(productId);
-                if (this == null) return;
-                if (!r.Success) toast.Show(Context.Loc.Ui(r.Error == "verification_pending" ? "ui.shop.pending" : "ui.shop.failed"), 4f);
+                // Leaving the shop does not stop a purchase; the coordinator finishes it and the save gets the right.
+                message = Message((await Context.Shop.Buy(productId, Application.exitCancellationToken)).Status);
+            }
+            catch (Exception e)
+            {
+                // The payment may have gone through: say so, never "not charged".
+                message = "ui.shop.processing";
+                Debug.LogWarning($"[shop] buy: {e.Message}");
             }
             finally
             {
                 _busy = false;
-                if (this != null) Rebuild();
             }
+            if (this == null) return;
+            status.text = "";
+            if (message != null) toast.Show(Context.Loc.Ui(message), 6f);
+            Rebuild();
         }
+
+        /// <summary>Null when <see cref="OnChanged"/> already thanked the player, or when they changed their mind.</summary>
+        private static string Message(BuyStatus status) => status switch
+        {
+            BuyStatus.Owned => null,
+            BuyStatus.Cancelled => null,
+            BuyStatus.AlreadyOwned => "ui.shop.alreadyOwned",
+            BuyStatus.Deferred => "ui.shop.deferred",
+            BuyStatus.Processing => "ui.shop.processing",
+            BuyStatus.Unavailable => "ui.shop.unavailable",
+            BuyStatus.Rejected => "ui.shop.rejected",
+            BuyStatus.Revoked => "ui.shop.revoked",
+            _ => "ui.shop.failed",
+        };
 
         private async Awaitable Restore()
         {
             if (_busy) return;
             _busy = true;
             status.text = Context.Loc.Ui("ui.shop.restoring");
+            var message = "";
             try
             {
-                var n = await Context.Shop.Restore();
-                if (this == null) return;
-                status.text = "";
-                toast.Show(Context.Loc.UiFormat("ui.shop.restored", n));
+                var r = await Context.Shop.Restore(Application.exitCancellationToken);
+                message = r.Status switch
+                {
+                    RestoreStatus.Restored => Context.Loc.UiFormat("ui.shop.restored", r.Restored.Count),
+                    RestoreStatus.AlreadyHere => Context.Loc.Ui("ui.shop.alreadyHere"),
+                    RestoreStatus.NothingFound => Context.Loc.Ui("ui.shop.nothingFound"),
+                    RestoreStatus.Processing => Context.Loc.Ui("ui.shop.processing"),
+                    _ => Context.Loc.Ui("ui.shop.restoreFailed"),
+                };
             }
             catch (Exception e)
             {
                 Debug.LogWarning($"[shop] restore failed: {e.Message}");
-                if (this != null) status.text = Context.Loc.Ui("ui.shop.failed");
+                message = Context.Loc.Ui("ui.shop.restoreFailed");
             }
             finally
             {
                 _busy = false;
-                if (this != null) Rebuild();
             }
+            if (this == null) return;
+            status.text = "";
+            toast.Show(message, 6f);
+            Rebuild();
+        }
+
+        private async Awaitable Download(string pack)
+        {
+            if (_busy) return;
+            _busy = true;
+            Rebuild();
+            var ok = await Context.Shop.InstallPack(pack);
+            _busy = false;
+            if (this == null) return;
+            status.text = "";
+            if (!ok) toast.Show(Context.Loc.Ui("ui.cases.packOffline"), 5f);
+            Rebuild();
         }
 
         private void OnChanged(string productId)
         {
-            if (this == null || !Loaded) return;
-            var p = StoreCatalog.Find(productId);
-            var installed = p?.Kind == ProductKind.Pack && Context.Shop.Packs.IsInstalled(p.Grant);
-            toast.Show(Context.Loc.Ui(installed ? "ui.shop.packReady" : "ui.shop.thanks"));
+            if (this == null) return;
+            if (Entitlements.Owns(Context.Save.Current, productId))
+            {
+                var p = StoreCatalog.Find(productId);
+                var ready = p?.Kind == ProductKind.Pack && Context.Shop.Packs.IsInstalled(p.Grant);
+                toast.Show(Context.Loc.Ui(ready ? "ui.shop.packReady" : "ui.shop.thanks"), 4f);
+            }
             Rebuild();
         }
 
         private void OnProgress(string packId, float progress)
         {
-            if (this != null) status.text = Context.Loc.UiFormat("ui.shop.downloading", Mathf.RoundToInt(progress * 100));
+            if (this != null) status.text = progress >= 1f ? "" : Context.Loc.UiFormat("ui.shop.downloading", Mathf.RoundToInt(progress * 100));
         }
     }
 }

@@ -30,9 +30,16 @@ namespace Fogbound.Services
         /// <summary>Local ring only: kept for the debug overlay regardless of consent (nothing leaves the device).</summary>
         public bool Consent { get; private set; } = true;
 
+        /// <summary>Tests set it to walk through the first-launch question.</summary>
+        public bool AsksConsent { get; set; }
+
         public void SetConsent(bool granted) => Consent = granted;
 
-        public void RequestDataDeletion() => _recent.Clear();
+        public System.Threading.Tasks.Task RequestDataDeletion()
+        {
+            _recent.Clear();
+            return System.Threading.Tasks.Task.CompletedTask;
+        }
 
         private void Record(string name, IDictionary<string, object>? props, bool milestone)
         {

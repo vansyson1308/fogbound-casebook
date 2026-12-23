@@ -9,7 +9,6 @@
         "Unity.Services.Leaderboards",
         "Unity.Services.RemoteConfig",
         "Unity.Services.Analytics",
-        "Unity.Services.PushNotifications",
         "Unity.Purchasing",
         "Unity.Notifications.Android",
         "Unity.Notifications.iOS",
@@ -24,6 +23,12 @@
     ],
     "autoReferenced": false,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.purchasing",
+            "expression": "",
+            "define": "FOGBOUND_IAP"
+        }
+    ],
     "noEngineReferences": false
 }

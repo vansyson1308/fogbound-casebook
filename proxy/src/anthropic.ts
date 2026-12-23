@@ -24,11 +24,15 @@ export interface ActorResult {
 
 // Claude Haiku 5.5 rates for prompts up to 100K tokens (USD per token); cache reads are billed at 0.1x input,
 // cache writes at 1.25x. Pinned with the model ID: changing the model is a release (Design Bible §2.8).
-const INPUT_USD = 0.1 / 1e6;
-const OUTPUT_USD = 0.5 / 1e6;
+export const INPUT_USD = 0.1 / 1e6;
+export const OUTPUT_USD = 0.5 / 1e6;
+export const CACHE_WRITE_RATE = 1.25;
+const MAX_RETRIES = 1;
+/** Requests one `askClaude` call may bill: the first try plus the SDK's retries. */
+export const MAX_ATTEMPTS = 1 + MAX_RETRIES;
 
 export async function askClaude(cfg: ActorConfig, a: SuspectAsk, system: string): Promise<ActorResult> {
-  const client = new Anthropic({ apiKey: cfg.apiKey, baseURL: cfg.baseURL || undefined, timeout: cfg.timeoutMs, maxRetries: 1 });
+  const client = new Anthropic({ apiKey: cfg.apiKey, baseURL: cfg.baseURL || undefined, timeout: cfg.timeoutMs, maxRetries: MAX_RETRIES });
   const messages: Anthropic.MessageParam[] = [];
   for (const h of a.history) {
     messages.push({ role: "user", content: `The detective says: "${h.q}"` });
@@ -47,7 +51,7 @@ export async function askClaude(cfg: ActorConfig, a: SuspectAsk, system: string)
   });
 
   const u = response.usage;
-  const inputTokens = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) * 0.1 + (u.cache_creation_input_tokens ?? 0) * 1.25;
+  const inputTokens = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) * 0.1 + (u.cache_creation_input_tokens ?? 0) * CACHE_WRITE_RATE;
   const usd = inputTokens * INPUT_USD + (u.output_tokens ?? 0) * OUTPUT_USD;
 
   if (response.stop_reason === "refusal") return { raw: null, usd, problem: "refusal" };

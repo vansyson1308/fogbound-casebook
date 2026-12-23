@@ -1,47 +1,105 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using Fogbound.Core;
 
 namespace Fogbound.Services
 {
-    /// <summary>Every product of the game's catalog at placeholder prices; every purchase succeeds in the Editor.</summary>
+    /// <summary>
+    /// A practice shop for the Editor, tests and explicit dev builds: the real <see cref="PurchaseCoordinator"/> over a
+    /// store that always pays and a server that always agrees. Never evidence of a working sale, and never reachable in
+    /// a release build (<see cref="BuildProfile.Commerce"/>).
+    /// </summary>
     public sealed class MockPurchases : IPurchases
     {
         public static readonly IReadOnlyDictionary<string, string> Prices = new Dictionary<string, string>
         {
-            ["pack1_lamplighter"] = "$4.99", ["seasonal_xmas"] = "$2.99", ["hints_10"] = "$0.99", ["decor_gaslight"] = "$1.99",
-            ["outfit_scarf"] = "$0.99", ["outfit_bowtie"] = "$0.49",
+            ["pack1_lamplighter"] = "$3.99 (test)",
         };
 
-        private readonly HashSet<string> _owned = new HashSet<string>();
+        private readonly Till _till = new Till();
+        private readonly PurchaseCoordinator _coordinator;
+
+        public MockPurchases() => _coordinator = new PurchaseCoordinator(_till, new Agree());
 
         /// <summary>When set, the next Buy fails with this error (tests).</summary>
-        public string? FailNext { get; set; }
+        public string? FailNext { get => _till.FailNext; set => _till.FailNext = value; }
 
-        public Task<IReadOnlyList<Product>> Catalog() => Task.FromResult<IReadOnlyList<Product>>(
-            Core.StoreCatalog.Products.Select(p => new Product(p.Id, "ui.shop." + p.Id, Prices.TryGetValue(p.Id, out var price) ? price : "$0.99", p.Consumable)).ToArray());
+        /// <summary>When set, the next Buy waits for approval instead of paying (tests).</summary>
+        public bool DeferNext { get => _till.DeferNext; set => _till.DeferNext = value; }
 
-        public Task<PurchaseResult> Buy(string id)
+        /// <summary>What the pretend store account has paid for.</summary>
+        public IReadOnlyList<string> Paid => _till.Paid.Select(o => o.ProductId).ToArray();
+
+        public bool Configured => true;
+        public void Attach(IEntitlementJournal journal) => _coordinator.Attach(journal);
+        public Task<CatalogResult> Catalog(CancellationToken ct) => _coordinator.Catalog(ct);
+        public Task<BuyResult> Buy(string productId, CancellationToken ct) => _coordinator.Buy(productId, ct);
+        public Task<RestoreResult> Restore(CancellationToken ct) => _coordinator.Restore(ct);
+        public Task Reconcile(CancellationToken ct) => _coordinator.Reconcile(ct);
+        public event Action<GrantInfo>? Granted { add => _coordinator.Granted += value; remove => _coordinator.Granted -= value; }
+        public event Action<string>? Revoked { add => _coordinator.Revoked += value; remove => _coordinator.Revoked -= value; }
+
+        private sealed class Till : IStoreGateway
         {
-            var product = Core.StoreCatalog.Find(id);
-            if (product == null) return Task.FromResult(new PurchaseResult(false, id, "unknown_product"));
-            if (FailNext != null)
+            public readonly List<StoreOrder> Paid = new List<StoreOrder>();
+            private readonly List<StoreOrder> _pending = new List<StoreOrder>();
+            public string? FailNext;
+            public bool DeferNext;
+
+            public string Store => "mock";
+            public Task<StoreCall> Connect(CancellationToken ct) => Task.FromResult(StoreCall.Success);
+            public Task<StoreCall> SyncAccount(CancellationToken ct) => Task.FromResult(StoreCall.Success);
+
+            public Task<ProductsFetch> FetchProducts(IReadOnlyList<StoreProduct> products, CancellationToken ct) =>
+                Task.FromResult(new ProductsFetch(StoreCallStatus.Ok, products.Where(p => Prices.ContainsKey(p.Id))
+                    .Select(p => new StoreListing(p.Id, Prices[p.Id], p.Consumable)).ToArray()));
+
+            public Task<OrdersFetch> FetchOrders(CancellationToken ct) =>
+                Task.FromResult(new OrdersFetch(StoreCallStatus.Ok, Paid.Except(_pending).ToArray(), _pending.ToArray()));
+
+            public void StartPurchase(string productId)
             {
-                var error = FailNext;
-                FailNext = null;
-                return Task.FromResult(new PurchaseResult(false, id, error));
+                if (FailNext is { } error)
+                {
+                    FailNext = null;
+                    PurchaseFailed?.Invoke(new StoreFailure(productId, error == "cancelled" ? StoreFailureKind.Cancelled : StoreFailureKind.Other, error));
+                    return;
+                }
+                if (DeferNext)
+                {
+                    DeferNext = false;
+                    OrderDeferred?.Invoke(productId);
+                    return;
+                }
+                var order = new StoreOrder(productId, "mock-" + productId, "mock-receipt");
+                Paid.Add(order);
+                _pending.Add(order);
+                OrderPaid?.Invoke(order);
             }
-            if (!product.Consumable) _owned.Add(id);
-            Granted?.Invoke(id);
-            return Task.FromResult(new PurchaseResult(true, id));
+
+            public Task<StoreCall> Finalize(StoreOrder order, CancellationToken ct)
+            {
+                _pending.RemoveAll(o => o.TransactionId == order.TransactionId);
+                return Task.FromResult(StoreCall.Success);
+            }
+
+            public event Action<StoreOrder>? OrderPaid;
+            public event Action<string>? OrderDeferred;
+            public event Action<StoreFailure>? PurchaseFailed;
         }
 
-        public Task<IReadOnlyList<string>> Owned() => Task.FromResult<IReadOnlyList<string>>(_owned.ToArray());
+        private sealed class Agree : IEntitlementVerifier
+        {
+            public Task<Verification> Verify(string store, StoreOrder order, CancellationToken ct) =>
+                Task.FromResult(new Verification(VerifyState.Owned, order.ProductId, "mock-right-" + order.ProductId, "mock"));
 
-        public Task<IReadOnlyList<string>> Restore() => Owned();
-
-        public event System.Action<string>? Granted;
+            public Task<IReadOnlyDictionary<string, RightState>?> Status(IReadOnlyList<string> entitlementIds, CancellationToken ct) =>
+                Task.FromResult<IReadOnlyDictionary<string, RightState>?>(entitlementIds.ToDictionary(id => id, _ => RightState.Owned));
+        }
     }
 
     public sealed class MockLeaderboard : ILeaderboard
