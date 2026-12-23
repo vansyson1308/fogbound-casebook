@@ -1,111 +1,77 @@
-# Fogbound Casebook — Age-rating questionnaires (draft answers)
+# Age rating answers - first release
 
-Last updated: 2026-10-15. Target (Design Bible §2.9, GDD §1.2): **13+ / Teen**. Under-13 play is not supported. If it ever is, under-13 players get suggested questions only.
+Basis: a word scan of all English strings plus reading of the case files on 2026-12-23. Scope: c01-c06 and minis m01-m20. The Christmas case is not in this release. **The pictures were not inspected here** (they are Git LFS pointers in this checkout): the owner must look for blood, bodies, weapons, bottles and smoking in the final art before answering.
 
-## Content facts the answers rely on (checked against `content/strings/en`)
+## 1. What is in the content
 
-| Topic | What is in the game | Where |
+Numbers are strings that contain a matching word, out of all strings in that file. They overcount harmless uses and are evidence of frequency, not a rating.
+
+| Theme | Where | Strongest example |
 |---|---|---|
-| Violence | Murders are **discovered, never shown**. There is no blood, gore, wounds or combat. Deaths are described in text: poisoning (laudanum in cocoa, Case 1), a drowning in the Thames (Case 2), a collapse at a club after a poisoned telegram (Case 3). One wrong-answer accusation option reads "Strangled with a violin string", and one confession mentions "one stroke of my music knife". Mild peril and tension; nothing is interactive. | Cases 1–3, Verdict "how it happened" text |
-| Fear / horror | Fog, gaslight, a mysterious "Lamplighter" signature. No jump scares, no horror imagery. | All |
-| Drugs | **Laudanum** (a period opium tincture, then sold by chemists) is the poison in Case 1 and appears in about 11 strings. Chloral and digitalis (period medicines/poisons) appear in Case 3. These are references only. No one uses drugs recreationally, and drug use is never shown or rewarded. | c01, c03 |
-| Alcohol / tobacco | Brandy and port appear in text and as props (a club's port spills on a wager book). Cigars and snuff are period props and clue tokens. No consumption is rewarded. | c03, m08, minis |
-| Gambling | **Story theme only:** gentlemen's-club wager books, card debts, a "Card-Room Cheat" mini, a forged IOU. **There is no simulated gambling, no betting mechanic, no loot boxes and no real-money wagering.** | c03, m05, m06, m08, m13 |
-| Sexual content / nudity | None. No romance content. | — |
-| Language | No profanity in scripted text ("dash it" is the strongest). AI replies are filtered and length-limited but can't be fully guaranteed, so declare **user-influenced generated text**. | — |
-| Discrimination | None intended. | — |
-| User interaction | **No user-to-user chat or content.** The player types free text to fictional AI suspects. Replies are only shown to that player. There is a daily leaderboard (auto-generated display name + score). Sharing goes through the OS share sheet. | Suspect screen, Morning Edition |
-| Location sharing | None. | — |
-| Purchases | In-app purchases (planned: case pack, hint bundle, cosmetics). No ads. | — |
-| Unrestricted web access | None. | — |
-| Generative AI | Live LLM replies to player-typed or spoken questions (see `disclosure.md`). | Suspect screen |
+| Murder and death | All six cases; told in text, never shown as an act | Bruises shaped like fingers on a drowned man (c02 variant B); "strangled with a violin string" as a wrong answer |
+| Poison and medicine used to kill | Laudanum in c01 (11 of 223 strings with drug or poison words), chloral in c02 (11 of 256), foxglove in port in c03 (49 of 259), prussic acid in c06 (18 of 296) | A victim is poisoned through a drink. No instructions, no recreational use |
+| Alcohol | c03: 39 of 259; m08 "port": 22 of 121; m05: 8 of 117; a few elsewhere | Port and brandy as evidence. Nobody is rewarded for drinking |
+| Tobacco | c03: 10; m06: 9; c01: 7; m08: 5; a few elsewhere (the hits in m12 are candle smoke, not tobacco) | Cigars, snuff and pipes as clues |
+| Fear | c05: 32 of 254 (a supposed ghost); m10: 22 of 138 | Eerie rumour with a natural explanation |
+| Gambling | m08, m13, m06: wagers and card cheating in the story | No betting by the player |
+| Language | "poor devil"; "Am I to hang" | No profanity found |
+| Sex, nudity | None. An affair can be named as a motive in c02 | - |
+| Weapons | A "music knife" (m04); a gun carriage in a name | Never used on screen, as far as the text shows |
+| Contests | A new daily ranking every day | Skill score only, no prize |
 
----
+## 2. Apple questionnaire (scale 4+, 9+, 13+, 16+, 18+)
 
-## 1. IARC questionnaire (Google Play Console → Content rating; also covers the Microsoft Store, Nintendo eShop and others)
-
-Category: **Game**. Answers by section (wording differs slightly between IARC revisions; pick the closest option):
-
-| Section | Question (paraphrased) | Answer | Notes / description to enter |
-|---|---|---|---|
-| Violence | Does the game depict violence? | **Yes, references/implied only** | Deaths happen off-screen and are described in text. No blood, gore or interactive violence. If asked whether violence is realistic and visible: **No**. Whether it is against humans: **implied/text only**. |
-| Violence | Blood / gore / dismemberment | **No** | — |
-| Fear | Scary or horror content | **No** (or "mild" if the only choice is none/mild) | Atmospheric fog and mystery, no horror |
-| Sexuality / nudity | Any | **No** | — |
-| Language | Profanity or crude humour | **No** in authored content | Mention AI-generated dialogue under "user interaction / generated content" |
-| Controlled substances | References to **drugs** | **Yes, references** | "A historical medicine (laudanum) is used as a poison in a murder mystery. Drug use is not depicted or encouraged." |
-| Controlled substances | References to **alcohol / tobacco** | **Yes, references** | Period props (port, brandy, cigars, snuff). No consumption is depicted or rewarded. |
-| Controlled substances | Depicted use / encouraged use | **No** | — |
-| Gambling | Simulated gambling | **No** | Wagering appears in stories only, with no betting mechanic |
-| Gambling | Real-money gambling / loot boxes | **No** | — |
-| Crude humour | — | **No** | — |
-| Miscellaneous | Users can interact or exchange content | **No** | No chat, no UGC between players. Leaderboard shows names and scores only. |
-| Miscellaneous | Shares user's location | **No** | — |
-| Miscellaneous | Digital purchases | **Yes** | IAP |
-| Miscellaneous | Unrestricted internet access | **No** | — |
-| Miscellaneous | Generative AI / AI-generated content (if asked) | **Yes** | "Fictional suspects answer the player's typed questions with AI-generated text, filtered and limited to two sentences. Every reply can be reported in-app." |
-
-**Expected IARC results:**
-
-| Authority | Expected | Descriptors |
+| Question | Draft answer | Effect by Apple's table |
 |---|---|---|
-| ESRB (via IARC) | **T (Teen)** | Violent References, Drug Reference, Alcohol and Tobacco Reference · Interactive elements: In-Game Purchases |
-| PEGI | **12** (risk: 16) | Violence, Drugs (reference). The drug answer is the main risk of a 16. Keep the wording "historical medicine used as a poison, references only". If IARC returns 16, appeal with that context. |
-| USK | 12 | — |
-| ClassInd | 12 | Violence, drugs |
-| ACB | M | Mild themes, drug references |
-| Google Play generic | **Teen** | — |
+| Realistic violence | Infrequent: murders are described, not depicted | 13+ |
+| Cartoon or fantasy violence | None | - |
+| Horror or fear themes | Infrequent (Frequent also gives 13+) | 9+ |
+| **Alcohol, tobacco, or drug use or references** | **Owner decision, see below** | Infrequent 13+; **Frequent 18+** |
+| Contests | Frequent (one per day) | 13+ |
+| **Mature or suggestive themes** (Apple's examples include "real-world crimes") | **Owner decision.** Draft: Infrequent, because the crimes are invented | Infrequent 9+; **Frequent 16+** |
+| Medical or treatment information | None | - |
+| Guns or other weapons (Apple counts references and objects that can cause harm) | Infrequent; check the art | 9+ |
+| Profanity or crude humour, sexual content, nudity | None | - |
+| Simulated gambling, gambling, loot boxes | None | - |
+| Unrestricted web access, messaging, social media, user-generated content, advertising | None | - |
+| Shared Location; Dating and Relationships (asked since 16 Nov 2026) | No; No | - |
+| Parental controls, age assurance | None | - |
 
-These are estimates. IARC computes the real rating from the answers. Do not tune answers to hit a rating.
+**Expected result: 13+. It becomes 16+ if mature themes are answered "Frequent", and 18+ if alcohol, tobacco and drugs are answered "Frequent".**
 
----
+The honest difficulty: Apple counts *references*, not only use, and gives no number for "frequent". In c03, one of the three free cases, port, cigars and poison are the centre of the story, and m08 turns on a glass of port. In most other files such words are rare or absent. Two defensible routes:
 
-## 2. Apple age rating (App Store Connect; 2026 questionnaire with 4+/9+/13+/16+/18+ tiers)
+- **Infrequent**, with these facts written in the review notes, accepting that Apple may correct it.
+- **Reduce the references** in c03 and m08 before release. That is content work and needs the validator and the string check.
 
-| Item | Answer |
+Do not answer "None", and do not choose "Infrequent" only because 18+ would sell less. A later change of rating counts as a significant change under the Texas rules Apple describes (matrix row A19), so settle it before launch.
+
+## 3. Google Play (IARC questionnaire)
+
+The question wording could not be opened here. Prepared facts:
+
+| Topic | Answer |
 |---|---|
-| Cartoon or Fantasy Violence | **None** |
-| Realistic Violence | **Infrequent/Mild** (murders implied and described, never shown) |
-| Prolonged Graphic or Sadistic Realistic Violence | None |
-| Guns or Other Weapons | **Infrequent/Mild** (knife and violin string mentioned in text only) *(if this item is present)* |
-| Profanity or Crude Humor | None |
-| Mature or Suggestive Themes | **Infrequent/Mild** (murder as the central theme) |
-| Horror/Fear Themes | **Infrequent/Mild** |
-| Medical or Treatment Information | None |
-| Alcohol, Tobacco, or Drug Use or References | **Infrequent/Mild** (references only) |
-| Simulated Gambling | **None** (wagering is story only) |
-| Sexual Content or Nudity / Graphic Sexual Content and Nudity | None |
-| Contests | None |
-| Unrestricted Web Access | No |
-| User-Generated Content | **No** (no content between players). AI replies are app-generated and covered by the review notes in `disclosure.md`. If the form asks about AI chatbots or generated content, answer **Yes** and describe the guardrails. |
-| Messaging and Chat | **No** (players talk only to fictional AI characters, not to people) |
-| Advertising | No |
-| Parental Controls / Age Assurance | No |
-| Made for Kids | No |
+| Category | Game |
+| Violence | Yes: references to murder, no depiction, no blood in the text, nothing the player does is violent |
+| Fear | Mild |
+| Sexual content | No |
+| Drugs, alcohol, tobacco | Yes: references, including drugs misused as poison |
+| Gambling | No simulated gambling; story references to wagers |
+| Language | Mild at most |
+| Users interact or share content with each other | No chat. Generated names and scores are visible on a daily board |
+| Shares location | No |
+| Digital purchases | Yes |
 
-**Expected result: 13+.** The mild descriptors alone could come out at 9+. If the tool calculates 9+, **raise the rating to 13+** with the "override to higher age" option. Reasons: research 03 §2 (murder mystery → 13+), live AI text that can't be fully pre-reviewed, and COPPA (typed questions are personal information, so the game must not target under-13s).
+Copy the certificate and the regional ratings here when they are issued: `not issued yet`.
 
----
+## 4. Vietnam and other countries
 
-## 3. Steam — Content Survey (Mature Content section + AI section)
+Apple applies regional rules for Vietnam, Australia, Brazil and Korea on top of the global rating. Vietnam also requires a licence and is not selected (matrix rows A17, G16).
 
-| Survey item | Answer | Text |
-|---|---|---|
-| Some Nudity or Sexual Content | No | — |
-| Frequent Violence or Gore | **No** | Violence is implied and textual only |
-| Adult Only Sexual Content | No | — |
-| Gratuitous Sexual Content | No | — |
-| **General Mature Content** | **Yes** (recommended for transparency) | "A cozy murder-mystery set in 1890 London. Murders (poisoning, drowning) are described in text but never shown. No blood or gore. Historical references to alcohol, tobacco, gambling debts and laudanum. Suspects' replies to your own questions are AI-generated and filtered." |
-| AI Generated Content | Yes. Use the pre-generated and live-generated texts from `disclosure.md` §1. | — |
+## 5. Tóm tắt tiếng Việt
 
-Expected: **no age gate** (this applies only when the violence/gore or sexual categories are ticked). The General Mature Content note appears on the store page. Optionally attach the IARC/ESRB/PEGI ratings above in the Steam store-page ratings section. *(Verify in Steamworks whether ticking General Mature Content alone adds any gate, since it has changed before.)*
-
----
-
-## Reasoning summary
-
-1. **AI-generated, user-influenced text** is the main rating driver beyond the theme. A filtered persona prompt, allow-listed facts, a 320-character clamp and the Report button cut the risk, but no store treats live LLM text as fully pre-reviewed. That supports 13+/Teen and the "override upward" on Apple.
-2. **Violence is mild and implied.** It is text-only, with no depiction, which supports T / PEGI 12 rather than M / 16.
-3. **No gambling.** Wagers and card debts are story motives, with no mechanic to stake anything. Answer "No" to simulated gambling everywhere.
-4. **Drug references** (laudanum) are historical and used as the murder method. They are the one item that could move PEGI to 16, so describe them precisely.
-5. **No player-to-player interaction**, location sharing or web access. IAP yes, ads no.
+- Nội dung: án mạng kể bằng chữ, không có cảnh máu me; thuốc độc, rượu port, xì gà và thuốc hít là tang vật; không khí ma mị ở vụ 5; không chửi thề, không tình dục, không cờ bạc cho người chơi; có bảng xếp hạng mỗi ngày.
+- Mức dự kiến của Apple là **13+**. Nếu trả lời "thường xuyên" cho chủ đề người lớn (gồm tội phạm) thì là **16+**; cho rượu, thuốc lá và chất gây nghiện thì là **18+**.
+- Chủ sở hữu cần quyết định: trả lời "không thường xuyên" kèm giải thích trong ghi chú duyệt, hoặc giảm các chi tiết này trong vụ 3 và số báo m08 trước khi phát hành.
+- Phải xem lại toàn bộ tranh trước khi trả lời, vì tài liệu này chỉ kiểm tra phần chữ.

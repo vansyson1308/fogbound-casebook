@@ -1,127 +1,337 @@
-# Fogbound Casebook — Store listing copy
+# Store listing - first release
 
-Last updated: 2026-10-15. Sources: GDD v1 §1–2, §10–13; Design Bible v2 §2.6, §2.9, §6. Uses original cast only (no Holmes canon).
+Status: draft. Nothing here has been submitted. `python tools/check_listing.py` reads the marked fields and checks lengths, forbidden claims, counts and button names.
+Order of work: fill the values in `disclosure.md` section 6, replace the screenshots, run the checker with `--strict`, then copy each field into the console.
 
-> **Before publishing:** (1) The AI line at the end of the full description must match the Option A/B choice in `disclosure.md`. "Designed by hand" is used here because the case design, culprits and solutions are authored and validator-checked; do not write "written by hand" unless the owner confirms it. (2) GDD v1 flags a trademark/store-name search for "Fogbound Casebook". (3) Store text must not promise features the build lacks (e.g. Steam Deck text input, Lamplighter pack) at submission time.
+**Two ways to launch, owner's choice**
 
-## Short description (Google Play, 80 chars max)
+- **Route A (all texts below):** submit when Pack 1 has its final art. The version and the product go to review together.
+- **Route B:** launch free first. Remove the paragraph between `[PACK]` and `[/PACK]` from the full descriptions, use the "free only" review notes in section 7 and leave the product unsubmitted. The pack then arrives with a later version, and that first product still has to be submitted together with a version.
 
-| Lang | Text | Chars |
+The markers `[PACK]` and `[/PACK]` are removed by hand before pasting. No price appears in any text; the store shows it.
+
+## 1. Names
+
+<!-- field: apple.name.en -->
+```
+Fogbound Casebook
+```
+<!-- field: apple.name.vi -->
+```
+Fogbound Casebook
+```
+<!-- field: apple.subtitle.en -->
+```
+Cozy Victorian murder mystery
+```
+<!-- field: apple.subtitle.vi -->
+```
+Phá án ở London mù sương
+```
+<!-- field: play.title.en -->
+```
+Fogbound Casebook: Mystery
+```
+<!-- field: play.title.vi -->
+```
+Fogbound Casebook: Phá án
+```
+
+## 2. Short texts
+
+<!-- field: play.short.en -->
+```
+Search the scene, question suspects and prove who did it in foggy old London.
+```
+<!-- field: play.short.vi -->
+```
+Khám xét hiện trường, hỏi nghi phạm và chứng minh ai là thủ phạm ở London xưa.
+```
+<!-- field: apple.promo.en -->
+```
+Three complete cases and a small daily mystery, free to play. Every case can be solved with the clues and questions in the game.
+```
+<!-- field: apple.promo.vi -->
+```
+Ba vụ án trọn vẹn và một bí ẩn nhỏ mỗi ngày, chơi miễn phí. Vụ nào cũng giải được bằng manh mối và câu hỏi có sẵn trong trò chơi.
+```
+
+## 3. Keywords (Apple; 100 bytes, commas without spaces)
+
+<!-- field: apple.keywords.en -->
+```
+detective,clue,whodunit,deduction,crime,suspect,logic,puzzle,story,london,sleuth,noir,case,evidence
+```
+<!-- field: apple.keywords.vi -->
+```
+trinh thám,suy luận,manh mối,thám tử,vụ án,câu đố,nghi phạm,bí ẩn
+```
+
+## 4. Full description (both stores)
+
+<!-- field: description.en -->
+```
+London, in the age of gaslight. The fog is thick, someone is dead, and the police have a tidy answer that does not fit.
+
+You are the detective. Search the scene, collect clue cards, question the suspects and find the two facts that cannot both be true. Then name who did it, why and how, and prove it.
+
+HOW A CASE WORKS
+- Examine the scene for clues.
+- Choose questions, show a clue card and watch a story change.
+- Join two cards on the board to expose a contradiction.
+- Make your accusation and back it with evidence.
+
+FREE TO PLAY
+- Chapter 1: three complete cases, The Clockmaker's Last Hour, The Drowned Violinist and The Midnight Telegram.
+- Each case has three versions with a different culprit, so you can open it again.
+- The Morning Edition: a short mystery for each day, with a daily ranking.
+
+[PACK]
+THE LAMPLIGHTER (SOLD SEPARATELY)
+Three connected cases follow a trail of crossed matches: The Lamplighter's Round, The Gasworks Ghost and The Last Light. It is one purchase inside the app, with no subscription.
+[/PACK]
+
+GOOD TO KNOW
+- Suggested questions are enough to solve every case.
+- You can also type a question. The game matches it to the topics written for that suspect.
+- Text size, reduced motion and an easy-read font are in Settings.
+- English and Vietnamese.
+- No ads.
+
+The stories deal with murder and mention poison, alcohol and tobacco.
+```
+<!-- field: description.vi -->
+```
+London, thời đèn khí. Sương mù dày đặc, một người đã chết, và cảnh sát có sẵn một lời giải gọn gàng nhưng không khớp.
+
+Bạn là thám tử. Hãy khám xét hiện trường, thu thập thẻ manh mối, hỏi nghi phạm và tìm ra hai sự thật không thể cùng đúng. Sau đó chỉ ra ai là thủ phạm, vì sao, bằng cách nào, và chứng minh điều đó.
+
+MỘT VỤ ÁN DIỄN RA THẾ NÀO
+- Khám xét hiện trường để tìm manh mối.
+- Chọn câu hỏi, đưa thẻ manh mối ra và xem lời khai thay đổi.
+- Ghép hai thẻ trên bảng để vạch ra mâu thuẫn.
+- Đưa ra lời buộc tội kèm chứng cứ.
+
+CHƠI MIỄN PHÍ
+- Chương 1: ba vụ án trọn vẹn, Giờ Cuối Của Người Thợ Đồng Hồ, Nghệ Sĩ Vĩ Cầm Chết Đuối và Bức Điện Tín Lúc Nửa Đêm.
+- Mỗi vụ có ba phiên bản với thủ phạm khác nhau, nên bạn có thể mở lại.
+- Báo Buổi Sáng: mỗi ngày một bí ẩn ngắn, kèm bảng xếp hạng trong ngày.
+
+[PACK]
+NGƯỜI THẮP ĐÈN (BÁN RIÊNG)
+Ba vụ án nối tiếp theo dấu những que diêm bắt chéo: Vòng Đèn Của Người Thắp Đèn, Bóng Ma Nhà Máy Khí và Ngọn Đèn Cuối Cùng. Mua một lần ngay trong ứng dụng, không có thuê bao.
+[/PACK]
+
+NÊN BIẾT
+- Chỉ cần câu hỏi gợi ý là đủ để giải mọi vụ án.
+- Bạn cũng có thể gõ câu hỏi. Trò chơi so nó với các chủ đề viết sẵn cho nghi phạm đó.
+- Cỡ chữ, giảm chuyển động và phông chữ dễ đọc nằm trong Cài đặt.
+- Tiếng Anh và tiếng Việt.
+- Không có quảng cáo.
+
+Truyện kể về án mạng và có nhắc đến thuốc độc, rượu và thuốc lá.
+```
+
+## 5. In-app purchase
+
+Product id `pack1_lamplighter`, non-consumable. Proposed US base price 3.99 USD, **not approved by the owner**.
+
+<!-- field: iap.name.en -->
+```
+The Lamplighter
+```
+<!-- field: iap.name.vi -->
+```
+Người Thắp Đèn
+```
+<!-- field: iap.desc.en -->
+```
+Three connected cases. One-time purchase.
+```
+<!-- field: iap.desc.vi -->
+```
+Ba vụ án nối tiếp nhau. Chỉ mua một lần.
+```
+<!-- field: iap.review.en -->
+```
+Non-consumable. Unlocks three story cases that ship inside the app: The Lamplighter's Round, The Gasworks Ghost and The Last Light.
+Path: on the title screen tap "Office", then "Shop". Tap the "Buy" button on The Lamplighter. Then go back to the title screen, tap "Cases" and scroll below Chapter 1.
+"Restore purchases" is on the same shop screen.
+```
+
+## 6. Release notes
+
+Apple does not offer "What's New" for a first version. Use this on Google Play now, and as a pattern later.
+
+<!-- field: play.notes.en -->
+```
+First release: three complete cases in Chapter 1 and a daily Morning Edition. English and Vietnamese.
+```
+<!-- field: play.notes.vi -->
+```
+Bản phát hành đầu tiên: ba vụ án trọn vẹn trong Chương 1 và Báo Buổi Sáng mỗi ngày. Tiếng Anh và tiếng Việt.
+```
+
+## 7. Notes for the reviewer
+
+Route A, shortest honest path. Every name in double quotes is a button or label in the game.
+
+<!-- field: review.notes.en -->
+```
+No sign-in is needed. Contact: REPLACE_WITH_REVIEW_CONTACT. Build: REPLACE_WITH_BUILD.
+
+WHAT IT IS
+A single-player detective story. Three cases and a daily mystery are free. One non-consumable, pack1_lamplighter, unlocks three more cases that are already inside the app.
+
+FIND AND BUY THE PACK
+1. Title screen: tap "Office".
+2. In "The Study" tap "Shop".
+3. In "The Shop" find "The Lamplighter" and tap its "Buy" button. The store's payment sheet opens.
+4. The app checks the purchase with our server, so please stay online. The shop then shows "Owned".
+Other way in: title screen, "Cases", scroll below Chapter 1, tap a door marked "Locked" / "Available in the shop".
+
+PLAY IT
+Go back to the title screen, tap "Cases", scroll below Chapter 1 and open The Lamplighter's Round. Chapter 1 does not have to be finished first. Tap "Take the case" after the briefing. Inside a case use the tabs "Scene", "Suspects", "Casebook" and "Board", and "Accuse" to finish.
+
+RESTORE
+Delete and reinstall the app, or use a second device with the same sandbox account. Title screen, "Office", "Shop", "Restore purchases".
+
+DELETE DATA
+Title screen, "Settings", "Delete my data", "Delete everything". The app creates an anonymous player account automatically; this deletes it. A purchase can be restored afterwards.
+
+NO LIVE AI
+Suspects speak lines written in advance. A typed question is matched on the device to those lines. The words typed stay on the device. The app does not use the microphone.
+
+CONTENT
+The stories describe murder in text and mention poison, alcohol and tobacco. There is no gore, no gambling and no advertising. The Morning Edition shows a daily ranking with generated names.
+```
+<!-- field: review.notes.freeonly.en -->
+```
+No sign-in is needed. Contact: REPLACE_WITH_REVIEW_CONTACT. Build: REPLACE_WITH_BUILD.
+
+A single-player detective story. Everything in this version is free; nothing is sold. From the title screen tap "Cases" and open the first case, or tap "Morning Edition" for the daily mystery. Inside a case use "Scene", "Suspects", "Casebook" and "Board", and "Accuse" to finish.
+
+To delete the anonymous player account and its data: title screen, "Settings", "Delete my data", "Delete everything".
+
+Suspects speak lines written in advance. A typed question is matched on the device to those lines, and the words typed stay on the device. The app does not use the microphone. The stories describe murder in text and mention poison, alcohol and tobacco. There is no gore, no gambling and no advertising.
+```
+
+Conditions that must be true before the notes are sent (they are promises to the reviewer):
+
+- [ ] The pack is visible in the shop: `artPending` is off for c04-c06 and the product is ready in both consoles.
+- [ ] The production Worker is deployed and accepts sandbox purchases (`ALLOW_SANDBOX=true`), because reviewers buy in the sandbox.
+- [ ] Buy, restore and delete were each done once on the submitted build, on a real device.
+- [ ] No screen shows AI, a microphone or a sign-in sheet, and the traffic check shows no AI request and no typed words (implemented in code, not yet observed on a device).
+- [ ] Settings shows the privacy policy, help and player code, and both links open the live pages.
+- [ ] The final art was checked: "no gore" is so far confirmed for the text only.
+- [ ] On route B, the shop does not show an empty or broken page.
+
+## 8. Screenshots: six, in this order
+
+Take them from the **release build** with real cases, in both languages, at 1290x2796 for iPhone, the 13-inch iPad size, and phone size for Google Play. The files now in `docs/store/assets/screenshots/` are from 15 October 2026 and show an older interface: do not submit them. Do not show a pack case unless its caption says that it is sold separately, and do not show the solution of a case.
+
+| # | Screen | What must be visible |
 |---|---|---|
-| EN | Question Victorian suspects in your own words. Your culprit may not be mine. | 76 |
-| EN alt | A cozy Victorian murder mystery. Ask suspects anything; your culprit may differ. | 80 |
-| VI | Thẩm vấn nghi phạm bằng lời của bạn. Mỗi người chơi một hung thủ khác nhau. | 75 |
+| 1 | Scene, c01 | The workshop with one clue being examined |
+| 2 | Suspect, c01 | The suggested questions and one answer |
+| 3 | Suspect, c01 | A clue card being shown |
+| 4 | Board, c01 | Two cards joined, without naming the culprit |
+| 5 | Accusation, c02 | Step 1 of 4, nobody selected |
+| 6 | Morning Edition | Today's headline and the start button |
 
-App Store **subtitle** (30 chars): EN "Cozy Victorian murder mystery" (29) · VI "Bí ẩn án mạng London 1890" (25).
-App Store **promotional text** (170 chars): "A fresh mini-mystery every morning, the same for everyone. Keep your streak, climb the leaderboard, and share a spoiler-free result card."
-
-## Full description — EN (~1,600 chars incl. line breaks; trim the "About the AI" paragraph last)
-
+<!-- field: caption.1.en -->
 ```
-London, November 1890. The fog is thick, the gas lamps are lit, and Inspector Gully has a body and three people who all swear they were somewhere else.
-
-You are London's newest consulting detective. Walk the scene, pocket the clues, then question the suspects: tap a suggested question or ask in your own words, typed or spoken. They lie, they sulk, they slip. Catch the contradiction, link the evidence on your board, and name the culprit, the motive and the method.
-
-YOUR CULPRIT MIGHT NOT BE MINE
-Every case has three possible culprits, and the game picks yours. Compare notes with a friend without spoiling a thing.
-
-FAIR PLAY, ALWAYS
-Every mystery, clue and solution is designed by hand, and every case can be solved with the suggested questions alone. After the verdict, Hattie's casebook shows exactly how it happened.
-
-THE MORNING EDITION
-A fresh mini-mystery every day, the same for everyone. Build a streak, climb the daily leaderboard and share a spoiler-free result card. Works offline.
-
-COZY, NOT GORY
-Ink-and-watercolour London, a tea-pouring landlady, a dry-witted army nurse and Inkwell the office cat. Deaths are discovered, never shown.
-
-• Chapter 1, "A London Particular": three full cases
-• 14 daily mini-mysteries
-• Decorate your study at 9 Fogmoor Lane
-• English and Vietnamese · easy-read font, text size, reduce motion
-
-About the AI: when you ask your own questions, a language model phrases the suspect's reply in character. It reveals only clues the game has unlocked and cannot change what is true. It asks your consent first, can be switched off, and every reply can be reported.
+Search the scene
 ```
-
-Per-store tweaks:
-- **iOS/Android** (free + unlock, Design Bible §6): append "Chapter 1 and the Morning Edition are free. Unlock the full casebook with a one-time purchase. No ads, no energy, no timers."
-- **Steam** (premium): replace the bullets' first line with "Chapter 1 plus The Lamplighter pack" only if Pack 1 ships in the base game. Add "Play with mouse, touch or controller; suggested questions mean you never have to type." Do not mention a free tier.
-- Remove "Works offline" if the daily schedule ever requires Remote Config at first launch. Today the in-build default schedule covers offline play *(owner to confirm)*.
-
-## Full description — VI (draft, needs a native read-through)
-
+<!-- field: caption.2.en -->
 ```
-London, tháng Mười Một năm 1890. Sương mù dày đặc, đèn khí đã thắp, và Thanh tra Gully có một thi thể cùng ba người ai cũng thề rằng lúc ấy mình ở nơi khác.
-
-Bạn là thám tử tư vấn mới nhất của London. Khám xét hiện trường, thu nhặt manh mối, rồi thẩm vấn nghi phạm: chọn câu hỏi gợi ý hoặc tự hỏi bằng lời của bạn, gõ hay nói đều được. Họ nói dối, họ dỗi, họ lỡ lời. Bắt lấy mâu thuẫn, nối các chứng cứ trên bảng suy luận, rồi chỉ ra hung thủ, động cơ và thủ đoạn.
-
-HUNG THỦ CỦA BẠN CÓ THỂ KHÁC CỦA TÔI
-Mỗi vụ án có ba hung thủ khả dĩ, và trò chơi chọn ra hung thủ của bạn. So kết quả với bạn bè mà không lo lộ đáp án.
-
-LUÔN CÔNG BẰNG
-Mọi bí ẩn, manh mối và lời giải đều được thiết kế thủ công, và vụ nào cũng giải được chỉ bằng các câu hỏi gợi ý. Sau phán quyết, sổ ghi chép của Hattie kể lại chính xác chuyện gì đã xảy ra.
-
-BÁO BUỔI SÁNG
-Mỗi ngày một vụ án nhỏ, giống nhau cho mọi người. Giữ chuỗi ngày, leo bảng xếp hạng và chia sẻ thẻ kết quả không lộ đáp án. Chơi được khi không có mạng.
-
-ẤM CÚNG, KHÔNG MÁU ME
-London màu mực và màu nước, bà chủ nhà mê pha trà, cô y tá quân đội hóm hỉnh và chú mèo văn phòng Inkwell. Cái chết chỉ được phát hiện, không bao giờ được phô bày.
-
-• Chương 1 "A London Particular": ba vụ án trọn vẹn
-• 14 vụ án nhỏ hằng ngày
-• Trang trí phòng làm việc ở số 9 Fogmoor Lane
-• Tiếng Anh và tiếng Việt · phông chữ dễ đọc, cỡ chữ, giảm chuyển động
-
-Về AI: khi bạn tự đặt câu hỏi, một mô hình ngôn ngữ sẽ diễn đạt câu trả lời của nghi phạm theo đúng vai. Nó chỉ tiết lộ những manh mối trò chơi đã mở khoá và không thể thay đổi sự thật. Trò chơi hỏi ý bạn trước, bạn có thể tắt tính năng này, và mọi câu trả lời đều có thể báo cáo.
+Question the suspects
+```
+<!-- field: caption.3.en -->
+```
+Show them the evidence
+```
+<!-- field: caption.4.en -->
+```
+Find the contradiction
+```
+<!-- field: caption.5.en -->
+```
+Name the culprit and prove it
+```
+<!-- field: caption.6.en -->
+```
+A short mystery every day
+```
+<!-- field: caption.1.vi -->
+```
+Khám xét hiện trường
+```
+<!-- field: caption.2.vi -->
+```
+Hỏi từng nghi phạm
+```
+<!-- field: caption.3.vi -->
+```
+Đưa chứng cứ ra
+```
+<!-- field: caption.4.vi -->
+```
+Tìm ra mâu thuẫn
+```
+<!-- field: caption.5.vi -->
+```
+Chỉ ra thủ phạm và chứng minh
+```
+<!-- field: caption.6.vi -->
+```
+Mỗi ngày một bí ẩn ngắn
 ```
 
-Note: the in-game VI copy addresses the player as "ngài" (period voice). Store copy uses "bạn" for marketing clarity. Keep or switch to "ngài" to match the game; owner's call. "Morning Edition" uses the in-game name "Báo Buổi Sáng" (`ui.title.morning`).
+## 9. Preview video: 20 seconds
 
-## Keywords
+Screen recording of the release build only, portrait, up to 30 frames per second (Apple accepts 15-30 seconds). No device frame, no price, no other store's name, no filmed people. Sound: the game's own audio, once its licence is proven.
 
-- **App Store keyword field** (100 chars, comma-separated, no spaces, no words already in the title):
-  `detective,mystery,murder,victorian,london,clue,deduction,interrogation,whodunit,cozy,daily,puzzle` (97)
-- **VI App Store keywords:** `thám tử,bí ẩn,án mạng,trinh thám,manh mối,suy luận,giải đố,london,hằng ngày,ấm cúng` *(check the byte count in App Store Connect)*
-- **Google Play:** no keyword field. The words above are already in the short and full descriptions.
-- **Steam tags** (up to 20, most important first): Detective, Mystery, Investigation, Puzzle, Cozy, Story Rich, Historical, Victorian, Conversation, Point & Click, 2D, Hand-drawn, Singleplayer, Casual, Interactive Fiction, Text-Based, Crime, Atmospheric, Relaxing, Logic.
-
-## Categories
-
-| Store | Primary | Secondary / tags |
+| Time | Shot | Text on screen (EN / VI) |
 |---|---|---|
-| App Store | Games → **Puzzle** | Games → Adventure |
-| Google Play | Game → **Puzzle** | Tags: Detective, Mystery, Crime, Offline (if accurate), Single player, Stylized |
-| Steam | Genre: **Adventure, Indie, Casual** | Tags above. Ensure "AI Generated Content Disclosure" is filled |
+| 0-3 s | c01 scene; one tap on the clock and a clue card slides in | Someone stopped the clock. / Có người đã làm đồng hồ dừng lại. |
+| 3-7 s | A suspect; tap a suggested question; the answer appears | Ask. / Hỏi. |
+| 7-10 s | Show a clue card; the answer changes | Show the evidence. / Đưa chứng cứ. |
+| 10-14 s | Board: join two cards; the deduction appears | Find what doesn't fit. / Tìm điều không khớp. |
+| 14-17 s | Accusation, step 1 of 4; the finger stops above the choice | Who did it? / Ai là thủ phạm? |
+| 17-20 s | Morning Edition headline, then the title screen | Three cases free. / Ba vụ án miễn phí. |
 
-## Screenshots — what to capture (output to `docs/store/assets/`)
+Do not show the moment that reveals the culprit. The first shot is also the poster frame: choose one with a visible clue.
 
-Rules: no spoilers (never show a culprit's name, a Verdict reveal or a confession), real gameplay only (Apple 2.3.3), and use a deterministic test player so the same variant appears. Captions are optional overlays in parchment/ink (fonts per CLAUDE.md). Existing references in `docs/reports/M1–M3` show the framing. Re-capture at store sizes, don't upscale.
+## 10. Three short social hooks
 
-| # | Screen | Purpose / caption (EN) | Reference capture |
-|---|---|---|---|
-| 1 | Title with fog + gaslight | "Gaslight, fog, and a suspect who talks back." | `docs/reports/M2/Title_fog_portrait_390x844.jpg` |
-| 2 | Suspect screen mid-interrogation, a typed question and an in-character reply visible (Case 1, a non-incriminating exchange) | "Ask in your own words." | `M1/Suspect_portrait_390x844.jpg` |
-| 3 | Scene investigation (shop, hotspot highlighted) | "Search the scene. Pocket the clues." | `M1/Scene_portrait_390x844.jpg` |
-| 4 | Deduction board with a linked contradiction | "Catch the contradiction." | `M1/Board_portrait_390x844.jpg` |
-| 5 | Accusation step (culprit/motive/method chooser, no answer selected) | "Name the culprit, the motive and the method." | `M1/Accusation_portrait_390x844.jpg` |
-| 6 | Morning Edition front page | "A new mini-mystery every morning." | `M3/MorningEdition_portrait_390x844.jpg` |
-| 7 | Morning Edition results + leaderboard + streak | "Keep your streak. Share without spoilers." | `M3/MorningEdition_results_portrait_390x844.jpg` |
-| 8 | The Study with Inkwell | "Make 9 Fogmoor Lane your own." | `M3/Study_portrait_390x844.jpg` |
-| 9 (optional) | Voice listening | "Or just say it." | `M2/Voice_listening_portrait_390x844.jpg` |
-| 10 (optional) | Consent sheet / Report button | Not a marketing shot. Keep it for review notes and the press kit. | `M2/Consent_portrait_390x844.jpg`, `M2/Report_portrait_390x844.jpg` |
+<!-- field: hook.1.en -->
+```
+The clock stopped at the wrong time. Two clues cannot both be true. Which one is lying?
+```
+<!-- field: hook.2.en -->
+```
+Three suspects. Each has a story. Show the right card and watch one of them change.
+```
+<!-- field: hook.3.en -->
+```
+Same crime scene, three versions, three culprits. Did you accuse the right one in yours?
+```
+<!-- field: hook.1.vi -->
+```
+Đồng hồ dừng sai giờ. Hai manh mối không thể cùng đúng. Cái nào đang nói dối?
+```
+<!-- field: hook.2.vi -->
+```
+Ba nghi phạm, ba câu chuyện. Đưa đúng tấm thẻ và xem một câu chuyện thay đổi.
+```
+<!-- field: hook.3.vi -->
+```
+Cùng một hiện trường, ba phiên bản, ba thủ phạm. Bạn đã buộc tội đúng người chưa?
+```
 
-Avoid `M1/Verdict_*` (reveals the culprit) and `M1/Briefing_*` unless cropped to the newspaper headline.
+## 11. Categories and storefronts
 
-Required sizes and file names:
-
-| Target | Size (px) | Count | File pattern |
-|---|---|---|---|
-| iPhone 6.9" (required) | 1320 × 2868 portrait | 3–10 | `ios_69_01_title.png` … |
-| iPad 13" (if iPad is supported) | 2064 × 2752 portrait | 3–10 | `ipad_13_01_title.png` … |
-| Google Play phone | 1080 × 1920 (9:16) portrait | 4–8 | `play_phone_01_title.png` … |
-| Google Play 7"/10" tablet (optional) | 1600 × 2560 / 1920 × 1200 landscape | 4+ | `play_tab_01_…` |
-| Google Play feature graphic | 1024 × 500 | 1 | `play_feature_1024x500.png` (fog street + logo, no text near edges) |
-| Google Play / App Store icon | 512 × 512 / 1024 × 1024 | 1 | from `../assets/brand/app_icon*.png` |
-| Steam screenshots | 1920 × 1080 landscape | 5+ | `steam_01_suspect.png` … (use the landscape layouts: `M1/Suspect_landscape_1920x1080.jpg`, `M3/MorningEdition_landscape_1920x1080.jpg`, `M3/Study_landscape_1920x1080.jpg`) |
-| Steam capsules | header 920×430 · small 462×174 · main 1232×706 · vertical 748×896 · library 600×900 · library hero 3840×1240 · library logo 1280×720 (transparent) | 1 each | `steam_capsule_<name>.png` |
-
-Also capture a VI set (screens 1, 2, 6) for the Vietnamese localised listing.
+- Apple: Games, with Adventure and Puzzle as subcategories. Google Play: Adventure. Owner confirms.
+- Languages: English and Vietnamese texts are ready. A Vietnamese text does not mean the Vietnam storefront is selected.
+- Proposed storefronts: `docs/release/LAUNCH_KIT.md` section 2. Vietnam, the EEA and the UK are not selected.

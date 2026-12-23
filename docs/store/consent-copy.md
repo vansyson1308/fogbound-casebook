@@ -1,74 +1,52 @@
-# Fogbound Casebook — In-game consent and privacy copy
+# Consent and permission copy - first release
 
-Last updated: 2026-10-15. Copied verbatim from `content/strings/en/ui.json` and `content/strings/vi/ui.json` (do not edit here; the JSON is the source of truth).
+These strings were a **proposal** to the engineering team. The behaviour in sections 1-3 is implemented in code, not yet observed on a device; the wording that ships is the one in `content/strings/<lang>/ui.json`, which is owned by others. Compare the two before submission.
 
-## Where it is shown
+## 1. Statistics: ask before the first event (new)
 
-- **Consent sheet** (`ui.consent.*`): on the Suspect screen, the first time a typed or spoken question needs the live AI actor. Questions matched on the device to a scripted topic, or answered from the on-device reply cache, never trigger it. Code: `SuspectScreen.EnsureConsent()` called from `CaseController.AskFree(...)` just before the `/v1/turn` request. "I agree" stores `AiConsent = true` in the save file. "Suggested questions only" sends nothing and shows the `ui.consent.declined` toast; the typed line stays in the field.
-- **Settings** (`ui.settings.aiReplies`): On/Off row bound to `AiConsent`. Turning it Off withdraws consent, and the sheet is shown again before the next AI call.
-- **Settings** (`ui.settings.privacy`): a static paragraph under the settings list (built in `M0ScreenBuilder`).
-- **Report** (`ui.suspect.report` / `ui.suspect.reported`): on every suspect reply bubble. Included here for reviewers.
+Show once, after the language is known and before any event is sent. No answer means no.
 
-## English (`content/strings/en/ui.json`)
+What Google asks of such a question (https://support.google.com/googleplay/android-developer/answer/10144311, read 2026-12-23), as a checklist for the screen:
 
-| Key | Text |
-|---|---|
-| `ui.consent.title` | Before you ask your own questions |
-| `ui.consent.body` | Typed or spoken questions are sent to our server and to a third-party AI model, which only phrases the suspect's reply in character. It can reveal only clues the game has unlocked and cannot change what is true. Only the text is sent; nothing is stored with your identity. You can turn this off in Settings, and suggested questions always work without it. |
-| `ui.consent.agree` | I agree |
-| `ui.consent.decline` | Suggested questions only |
-| `ui.consent.declined` | Fine — the suggested questions will serve. |
-| `ui.settings.aiReplies` | Own questions (AI) |
-| `ui.settings.privacy` | Voice is recognised on your device where possible. If cloud voice is used, the recording of your question is sent to our server only to be turned into text and is not kept. |
-| `ui.suspect.report` | Report |
-| `ui.suspect.reported` | Thank you — this reply has been reported. |
+- [ ] It appears in normal use, not only in Settings, and not only in the privacy policy.
+- [ ] It says which data is sent, to whom and why, and is not mixed with other terms.
+- [ ] A clear tap is needed for yes. Leaving, going back or closing is a no, and the question does not disappear by itself.
+- [ ] Nothing is collected before the yes.
+- [ ] House rule: both buttons have the same size and weight.
 
-## Vietnamese (`content/strings/vi/ui.json`)
+| Key (proposed) | English | Tiếng Việt |
+|---|---|---|
+| `ui.stats.title` | May we count footprints? | Cho phép chúng tôi đếm dấu chân nhé? |
+| `ui.stats.body` | With your permission, the game sends play statistics to Unity: cases opened, clues found, scores, time played, shop visits, language and device type. They carry a random player id, never your name. We use them to find where players get stuck. The game works the same either way. You can change this in Settings. | Nếu ngài đồng ý, trò chơi gửi thống kê chơi tới Unity: vụ án đã mở, manh mối đã tìm, điểm, thời gian chơi, lượt vào cửa hàng, ngôn ngữ và loại máy. Thống kê đi kèm một mã người chơi ngẫu nhiên, không bao giờ có tên ngài. Chúng tôi dùng chúng để biết người chơi bị kẹt ở đâu. Chọn thế nào thì trò chơi vẫn như nhau. Ngài có thể đổi lại trong Cài đặt. |
+| `ui.stats.yes` | Share statistics | Chia sẻ thống kê |
+| `ui.stats.no` | Don't share | Không chia sẻ |
+| `ui.stats.policy` | Privacy policy | Chính sách quyền riêng tư |
 
-| Key | Text |
-|---|---|
-| `ui.consent.title` | Trước khi ngài tự đặt câu hỏi |
-| `ui.consent.body` | Câu hỏi ngài gõ hoặc nói sẽ được gửi tới máy chủ của chúng tôi và một mô hình AI bên thứ ba, chỉ để diễn đạt câu trả lời của nghi phạm. Nó chỉ tiết lộ những manh mối trò chơi đã mở khoá và không thể thay đổi sự thật. Chỉ văn bản được gửi đi; không có gì được lưu kèm danh tính của ngài. Ngài có thể tắt tính năng này trong Cài đặt, và các câu hỏi gợi ý luôn hoạt động mà không cần nó. |
-| `ui.consent.agree` | Tôi đồng ý |
-| `ui.consent.decline` | Chỉ dùng câu hỏi gợi ý |
-| `ui.consent.declined` | Được thôi — các câu hỏi gợi ý là đủ. |
-| `ui.settings.aiReplies` | Câu hỏi tự đặt (AI) |
-| `ui.settings.privacy` | Giọng nói được nhận dạng ngay trên thiết bị khi có thể. Nếu dùng nhận dạng qua máy chủ, bản ghi câu hỏi chỉ được gửi tới máy chủ của chúng tôi để chuyển thành chữ và không được lưu lại. |
-| `ui.suspect.report` | Báo cáo |
-| `ui.suspect.reported` | Cảm ơn — câu trả lời này đã được báo cáo. |
+## 2. Settings texts that no longer match (replace)
 
----
+| Key | Today | Proposed English | Đề xuất tiếng Việt |
+|---|---|---|---|
+| `ui.settings.analytics` | Share anonymous play statistics | Share play statistics | Chia sẻ thống kê chơi |
+| `ui.settings.privacy` | Mentions our server and Deepgram | Your own questions are matched on this device and stay on it. They are not sent to us, to an AI company or to the cloud copy. | Câu hỏi của ngài được so khớp và lưu ngay trên máy này. Chúng không được gửi tới chúng tôi, tới công ty AI hay vào bản sao đám mây. |
+| `ui.settings.deleteAsk` | Mentions "your questions kept on our server" | Delete your progress, its cloud copy and your player account? This cannot be undone. Anything you bought can be restored in the shop. | Xóa tiến trình, bản sao trên đám mây và tài khoản người chơi của ngài? Không thể hoàn tác. Các món đã mua có thể khôi phục trong cửa hàng. |
+| `ui.settings.aiReplies` | Own questions (AI) | **Row absent**: no AI address in the build profile | **Không có dòng này**: hồ sơ bản dựng không có địa chỉ AI |
+| `ui.consent.*` | AI consent sheet | **Not reachable** in this release | **Không hiện** trong bản này |
+| `ui.settings.policy` (new) | - | Privacy policy | Chính sách quyền riêng tư |
+| `ui.settings.playerCode` (new) | - | Player code: {0} | Mã người chơi: {0} |
+| `ui.settings.deletePending` (new) | - | Deleted here. These parts are still waiting and will be deleted the next time you open the game online: {0}. Please keep the game until then. | Đã xóa trên máy này. Các phần sau còn chờ và sẽ được xóa khi ngài mở trò chơi có mạng lần tới: {0}. Xin giữ trò chơi cho đến lúc đó. |
+| `ui.settings.deleteBoard` (new) | - | Daily board entries leave the board at the daily reset. To have one removed, write to us with your player code: {0} | Các dòng trên bảng xếp hạng ngày sẽ rời bảng khi bảng được làm mới. Muốn xóa một dòng, hãy viết cho chúng tôi kèm mã người chơi: {0} |
+| `ui.settings.deleteDone` (new) | - | Your data has been deleted. | Dữ liệu của ngài đã được xóa. |
 
-## Suggested edits (proposals only; `ui.json` not changed)
+`ui.settings.privacy` is true only while D3 and D4 in the data map hold. Show `deleteBoard` in the deletion dialog: the player code disappears with the account.
 
-### 1. Name the AI providers (Apple 5.1.2(i), research 03 §2)
+## 3. Microphone and speech recognition
 
-Apple asks apps to say clearly who personal data is shared with when it goes to third-party AI. "A third-party AI model" is vague. Proposed `ui.consent.body`:
+Not in the first release: no microphone button, no `RECORD_AUDIO`, no iOS usage texts, so there is nothing to ask. Usage texts come back only together with the feature, a new policy version and new store forms.
 
-- **EN:** "Questions you type or speak are sent to our server and then to an AI model from Anthropic (or OpenAI as a backup). It only phrases the suspect's reply in character. It can reveal only clues the game has unlocked and cannot change what is true. Only text is sent. We keep questions and replies for up to 30 days under a scrambled device code, never with your name or account. You can turn this off in Settings, and suggested questions always work without it."
-- **VI:** "Câu hỏi ngài gõ hoặc nói sẽ được gửi tới máy chủ của chúng tôi, rồi tới một mô hình AI của Anthropic (hoặc OpenAI khi dự phòng). Nó chỉ diễn đạt câu trả lời của nghi phạm. Nó chỉ tiết lộ những manh mối trò chơi đã mở khoá và không thể thay đổi sự thật. Chỉ văn bản được gửi đi. Câu hỏi và câu trả lời được lưu tối đa 30 ngày dưới một mã thiết bị đã mã hoá, không bao giờ kèm tên hay tài khoản của ngài. Ngài có thể tắt tính năng này trong Cài đặt, và các câu hỏi gợi ý luôn hoạt động mà không cần nó."
+## 4. Reminders
 
-### 2. Make "nothing is stored with your identity" precise
+The present copy (`ui.me.notifyAsk`, "Yes, please", "No, thank you") is optional, asked after the first daily case and shown before the system prompt. No change.
 
-The proxy does keep the question and reply for 30 days (`log:` keys in `proxy/src/index.ts`), keyed by an HMAC of the install id. Under GDPR a hashed device id is still pseudonymous personal data, so "nothing is stored" can read as "nothing is stored at all". Edit 1 already replaces it with the 30-day wording.
+## 5. When live AI returns
 
-### 3. Add a link to the privacy policy
-
-Both stores expect the policy to be reachable in the app. Add a button to the sheet and to Settings:
-
-- `ui.consent.privacyLink`: **EN** "Privacy policy" · **VI** "Chính sách quyền riêng tư" (opens `https://REPLACE_WITH_DOMAIN/privacy`).
-
-### 4. Cover cloud voice, which currently bypasses the sheet
-
-With `stt_cloud` on, audio goes to our server and **Deepgram** on mic release, *before* `EnsureConsent` runs. "Only the text is sent" is then untrue for that path. Either gate cloud voice behind the same consent (preferred, code change) **and** extend `ui.settings.privacy`:
-
-- **EN:** "Voice is recognised on your device where possible (by Apple or Google's speech service). If cloud voice is used, the recording of your question is sent to our server and to Deepgram only to be turned into text, and is not kept by us."
-- **VI:** "Giọng nói được nhận dạng ngay trên thiết bị khi có thể (bằng dịch vụ nhận dạng giọng nói của Apple hoặc Google). Nếu dùng nhận dạng qua máy chủ, bản ghi câu hỏi được gửi tới máy chủ của chúng tôi và Deepgram chỉ để chuyển thành chữ, và chúng tôi không lưu lại."
-
-Note: on Android, `SpeechRecognizer` uses the device's default service (often Google, possibly online), and the plugin does not set `EXTRA_PREFER_OFFLINE`. On iOS, `requiresOnDeviceRecognition` is set only when the locale supports it. "On your device where possible" stays accurate only with the provider named.
-
-### 5. Optional: say what Off does
-
-`ui.settings.aiReplies` could gain a hint line, `ui.settings.aiReplies.hint`: **EN** "Off: suspects answer suggested questions only. Your typed questions stay on this device." · **VI** "Tắt: nghi phạm chỉ trả lời các câu hỏi gợi ý. Câu hỏi ngài gõ sẽ ở lại trên thiết bị." This only holds if Off actually blocks the call; today Off re-shows the sheet, which is also acceptable. Pick the behaviour, then the wording.
-
-After any edit: run `python tools/extract_strings.py` if keys are added, `python tools/validate_cases.py --strings content/strings`, and `python tools/sync_content.py`.
+The old AI consent sheet cannot simply be switched back on. It needs a new version of the policy and of both store forms, a new review by Apple (guidelines 2.5.19 and 5.1.2(i)) and a new age-rating check. Explicit permission is needed before the first question is sent.

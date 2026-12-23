@@ -1,124 +1,110 @@
-# Fogbound Casebook — AI disclosure and store data forms
+# Store disclosure answers - first release
 
-Last updated: 2026-10-15. Source: Design Bible v2 §2.9, research 03 §1–2, `proxy/src/*.ts`, client `Services/` and `Runtime/`. See `privacy-policy.md` for data details and `age-rating.md` for ratings.
+Draft answers from the code on 2026-12-23. The person who submits must compare them with the traffic check (`docs/release/DATA_MAP.md` section 5) first. Where two readings are possible, the answer that declares more is used. Rows marked `[code]` rest on changes that are implemented in code, not yet observed on a device (`DATA_MAP.md` section 3).
 
-> **Owner decision needed before using any text below — "written by hand".** Design Bible §2.9 says "Every mystery, clue and solution … is written by hand" and "No AI-generated art". The git history shows the content commits for Cases 2–3, the 14 minis and the Vietnamese tables (`293cda0`, `3051e5e`) were co-authored with an AI coding assistant. The art provenance (`../assets`) is not recorded anywhere in the repo. Steam's survey counts AI-assisted story, localisation and art as **pre-generated** content. Choose **Option A** only if every shipped string and image was written or drawn by a human (an AI tool only edited code). Otherwise use **Option B**. A false "hand-written" claim is the kind of thing that triggers backlash and store action.
+## 1. Apple: App Privacy
 
----
+"Collect" means sending data off the device so that we or a partner can access it for longer than needed to answer the request (https://developer.apple.com/app-store/app-privacy-details/, read 2026-12-23). Data tied to an assigned player id counts as linked.
 
-## 1. Steam — "AI Generated Content Disclosure" (Content Survey §3)
-
-### 1a. Pre-generated
-
-**Option A (nothing player-facing made with AI):**
-> No pre-generated AI content. All cases, clues, solutions, dialogue scripts, translations and artwork were created by people.
-
-**Option B (AI-assisted writing, human-reviewed). Recommended if any shipped text began as AI output:**
-> Some case text and the Vietnamese translation were drafted with the help of AI writing tools, then edited, fact-checked and play-tested by the developer. Every case, clue, culprit and solution is designed by a person and checked by an automated validator that proves each case is fair and solvable. REPLACE_WITH_ART_STATEMENT (e.g. "All artwork was drawn by REPLACE_WITH_ARTIST." or "Character portraits were generated with AI tools and retouched by hand.")
-
-### 1b. Live-generated
-
-> When you type or speak your own question to a suspect, a large language model (Anthropic Claude, with OpenAI as a backup) writes that suspect's reply in character while the game is running. Suggested questions, the daily Morning Edition, the story, the clues, the confessions and the solutions are all fixed and work without AI.
->
-> **Guardrails:**
-> - **The game engine owns the truth.** The model only phrases dialogue. It is never told the real solution, it cannot decide what you have found, and it cannot change whether your accusation is correct.
-> - **Allow-listed facts.** The model may mention only clues the engine has already unlocked. Its structured reply is validated on our server and again in the game. Anything outside the allow-list is discarded.
-> - **Content filters.** Replies are capped at two short sentences (320 characters). Replies mentioning AI, modern technology, links or other out-of-period content are rejected, and any rejected or unsafe reply is replaced by a pre-written line. Player input is limited to 200 characters and stripped of markup.
-> - **Limits.** Per-player rate limits and a daily budget switch. When either is reached, suspects fall back to pre-written lines.
-> - **Reporting.** Every AI reply has a "Report" button in the game. Players can also report through the Steam overlay. We review reports and adjust filters and prompts.
-> - **No player-to-player content.** AI replies are only shown to the player who asked. There is no chat between players.
-
-**Internal notes (not for the store page):**
-- Steam's ongoing-cost rule: live AI cost must be paid through Steam. The base price includes a per-session cap on free-text calls, and DLC raises it (Design Bible §6). Do not sell AI credits off Steam.
-- The Steam build currently runs on local mock services (`ServiceLocator.Build`: "Steam profile not implemented yet"). Steam auth-ticket verification on `/v1/session` is still a TODO (`index.ts`). Verify both before submitting.
-
-### 1c. Store-page short line (all stores, adjust per Option A/B)
-
-> *Every mystery, clue and solution in Fogbound Casebook is designed by hand. A language model is used only to phrase suspects' replies in character. It can reveal only facts the game engine has unlocked and cannot change what is true. Replies are filtered and can be reported in-game. Suggested questions always work without AI.* (Append "No AI-generated art." only if true.)
-
----
-
-## 2. Apple App Store
-
-### 2a. App Review notes (App Store Connect → App Review Information → Notes)
-
-> Fogbound Casebook is a single-player Victorian mystery. No login is needed. Players sign in anonymously through Unity Gaming Services.
->
-> **AI feature (Guidelines 1.2, 5.1.2(i)):** In a case, open the **Suspects** tab and pick a suspect. Tap a suggested question: this uses no AI. Then type your own question (e.g. "Where were you at nine?"). Before the first such question leaves the device, a consent sheet ("Before you ask your own questions") explains that the text goes to our server and a third-party AI model (Anthropic Claude; OpenAI as a backup). The player can choose "Suggested questions only". Consent can be withdrawn in **Settings → Own questions (AI)**.
->
-> The AI only phrases the suspect's reply. The game engine decides all facts and the solution, and replies are filtered on our server and in the app. Every AI reply has a **Report** button. Reports are sent to our server and reviewed within REPLACE_WITH_N days. There is no user-to-user communication. Moderation contact: REPLACE_WITH_SUPPORT_EMAIL.
->
-> **Voice:** holding the mic button uses Apple Speech (on-device where supported). Microphone and speech permissions are requested only on first use.
->
-> **Purchases:** REPLACE_WITH_IAP_LIST (planned: The Lamplighter case pack, hint bundle, Study décor/outfits). Use a sandbox account. Chapter 1 and the daily Morning Edition are free.
->
-> **Fast path:** Cases → Case 1 "The Clockmaker's Last Hour" → Take the case → Suspects. The Morning Edition (title screen) never uses AI.
-
-### 2b. App Privacy ("nutrition label")
-
-Tracking: **No**. The app does not track users across apps or websites, and has no ads, ad SDKs or IDFA.
-
-| Apple data type | Collected? | Linked to user? | Used for tracking? | Purposes | Notes |
+| Apple data type | Declare | Linked to user | Tracking | Purposes | Basis (data map row) |
 |---|---|---|---|---|---|
-| Contact info (name, email, phone…) | No | — | — | — | Only if the player emails support (outside the app) |
-| Health, Financial info, Location, Contacts, Browsing/Search history, Sensitive info | No | — | — | — | — |
-| Purchases → Purchase History | Yes (once IAP ships) | Yes | No | App Functionality | Entitlements are stored in the save file under the player id |
-| User Content → **Other User Content** | Yes | **No** *(see note)* | No | App Functionality | Typed or spoken-then-transcribed questions sent to the AI. Logged 30 days with a hashed device code only. |
-| User Content → **Audio Data** | Yes, **only if cloud voice (`stt_cloud`) is enabled** | No | No | App Functionality | Forwarded to Deepgram, not stored. With on-device recognition only, answer **No**. |
-| User Content → Gameplay Content | Yes | Yes | No | App Functionality | Cloud Save file, leaderboard scores |
-| User Content → Customer Support | No | — | — | — | Reports contain only the AI reply, no player text |
-| Identifiers → User ID | Yes | Yes | No | App Functionality, Analytics | Unity anonymous player id |
-| Identifiers → Device ID | Yes | No | No | App Functionality | Random install id (not the IDFV), stored server-side only as an HMAC hash |
-| Usage Data → Product Interaction | Yes | Yes | No | Analytics | Unity Analytics gameplay events keyed to the player id |
-| Diagnostics → Other Diagnostic Data | Yes | Yes | No | Analytics | Device model, OS and app version sent by the Unity Analytics SDK *(owner to confirm against Unity's privacy-manifest guidance)* |
+| User ID | Yes | Yes | No | App Functionality, Analytics | D1, D7 |
+| Gameplay Content | Yes | Yes | No | App Functionality | D2, D7 |
+| Coarse Location | Yes: Unity's manifests list it | Yes | No | App Functionality, Analytics | D1, D2, D6-D8 |
+| Purchase History | Yes | Yes | **See below** | App Functionality; Analytics (`purchase` events, if allowed) | D9, D10, D5 |
+| Product Interaction | Yes, if the player allows statistics | Yes | No | Analytics | D5 |
+| Device ID | Yes: Unity's Analytics and Remote Config manifests list it | Yes | **See below** | App Functionality, Analytics | D6, D8 |
+| Performance Data, Other Diagnostic Data, Other Data Types | Yes: the Analytics manifest lists them | Yes | No | Analytics | D6, D18 |
+| Crash Data | Check: the Authentication and Remote Config manifests list it, not linked | No | No | App Functionality | D1, D8 |
+| Email Address, Other Contact Info, Customer Support | Check: the Authentication manifest lists them for sign-in methods we do not use | - | No | - | D1 |
+| Advertising Data | Check: the Analytics manifest lists it; the game has no ads | - | No | - | D6 |
+| Other User Content (typed questions) | **No** `[code]`: the words stay on the device | - | - | - | D3 |
+| Audio Data | **No** `[code]`: no microphone in this release | - | - | - | D4 |
+| Payment Info, Name, Precise Location, Contacts, Browsing History | No | - | - | - | Not in code |
 
-Note on "linked": Apple counts data as linked when it is tied to an account or device identifier. The AI logs use a one-way HMAC of the install id that we can still match to the same install, so a strict reading is **Linked = Yes**. Declaring "Linked" is the safer choice. "Not linked" is defensible only if the owner accepts that interpretation.
+A type the player can refuse is still listed: the label shows what the app may collect.
 
-Also: ship the Unity SDK privacy manifests (`PrivacyInfo.xcprivacy`) and check that Xcode's privacy report agrees with this table.
+**Tracking: open, do not answer "No" yet.** The game has no ad SDK, no data broker and no App Tracking Transparency prompt, and our own use is not tracking. But Unity's Analytics manifest (6.3.0, read 2026-12-23) marks **Device ID** and **Purchase History** as used for tracking, while its `NSPrivacyTracking` is false. Before submitting: read Unity's current declaration, check the Xcode privacy report, and look for a dashboard setting that stops use for advertising. If the marks stand, either ship without Unity Analytics or answer "Yes" and add the permission prompt. A "No" next to a manifest that says otherwise invites a rejection.
 
----
+## 2. Google Play: Data safety
 
-## 3. Google Play
+Definitions read on 2026-12-23 at https://support.google.com/googleplay/android-developer/answer/10787469: "collect" means sending data off the device, SDKs included; data processed only on the device is not declared; pseudonymous data is declared; a transfer to a service provider is not "sharing"; "optional" needs a real choice for **every** user.
 
-### 3a. Data safety form
+| Google data type | Collected | Shared | Required or optional | Purposes | Basis |
+|---|---|---|---|---|---|
+| User IDs | Yes | No (Unity acts as service provider; confirm its terms) | Required | App functionality, Analytics | D1 |
+| Approximate location | Yes, inferred from the IP address according to Unity's manifests | No | Required | App functionality, Analytics | D1, D6-D8 |
+| Other actions (Google's example: gameplay) | Yes | No | Required | App functionality | D2, D7 |
+| App interactions | Yes | No | Optional: the game asks first `[code]` | Analytics | D5 |
+| Purchase history | Yes | No | Optional: only buyers | App functionality; Fraud prevention, security and compliance; Analytics | D9, D10 |
+| Device or other IDs | Yes: Unity's manifests list a device id | No | Required (Remote Config runs without a choice) | App functionality, Analytics | D6, D8, D13 |
+| Diagnostics, Other app performance data | Yes: the Analytics manifest lists them | No | Optional `[code]`, if D18 sends nothing | Analytics | D6, D18 |
+| Crash logs | Check | - | - | - | D1, D8 |
+| Other user-generated content (typed questions) | **No** `[code]`: processed and kept on the device only | - | - | - | D3 |
+| Voice or sound recordings | **No** `[code]`: no microphone in this release | - | - | - | D4 |
+| Name, email, precise location, contacts, messages, photos, health, payment details | No | - | - | - | Not in code |
 
-General answers:
+- Encrypted in transit: yes by design (HTTPS); confirm in the capture.
+- Deletion questions (all developers answer them): in the app, and at `https://REPLACE_WITH_DOMAIN/delete`. Kept: purchase record; daily board rows until the reset or archive removes them.
+- If the traffic check shows less than a manifest lists, a row may be removed. Write down the capture that proves it.
+- Unity publishes a declaration for each service we use, including one for IAP 5.4 and later. Read each before submitting (matrix row G8).
 
-| Question | Answer |
+## 3. Use of AI
+
+**In the game:** this release makes no live AI call. Suspects speak lines written in advance. A typed question is matched on the device to those lines. Store texts must not suggest otherwise.
+
+**In making the game:** AI tools assisted with code and text. The repository also holds prompts written for generating artwork (`docs/ART_BATCHES_B9-B13.md`), and it does not prove how each picture was made. Therefore:
+
+- never claim "handmade", "hand-drawn", "human-made" or "no AI" about any part of the game;
+- the owner must complete an art and audio register (file, maker or tool, licence, date) before submission;
+- if a store or a country asks about AI-made content, answer yes for text and code, and answer for art from the register.
+
+Wording to use when a store, player or journalist asks. The owner picks one and records the choice in `docs/release/release_manifest.json`:
+
+- **Option A**, only if the register proves that every picture and sound was made without generative AI: "AI tools assisted with code and text. The artwork and audio were made without generative AI. The game makes no live AI calls."
+- **Option B**, in every other case, and **the only one that can be used today**: "AI tools were used during development, including for code and text. The game makes no live AI calls: suspects speak lines written in advance."
+
+Neither option claims that a person wrote the text. Design Bible section 2.9 still contains such claims ("written by hand", "No AI-generated art"); the git history contradicts the first and nothing proves the second.
+
+## 4. Other declarations
+
+| Question | Draft answer |
 |---|---|
-| Does your app collect or share any of the required user data types? | **Yes** |
-| Is all user data encrypted in transit? | **Yes** (HTTPS to the proxy, Unity and Google) |
-| Do you provide a way for users to request that their data be deleted? | **Yes**: email privacy@REPLACE_WITH_DOMAIN; web form REPLACE_WITH_DELETION_URL (Play requires a URL; the in-game option is still missing, see privacy-policy note E) |
-| Account creation | No user-created accounts (anonymous Unity sign-in) |
-| Independent security review | No |
-| Committed to Play Families policy | No (not designed for children) |
+| Ads | No |
+| In-app purchases | Yes: one non-consumable |
+| Real-money gambling, simulated gambling, loot boxes | No. Wagers and cards appear only in story text |
+| Chat between players, user profiles | No. The daily board shows generated names only |
+| Encryption (Apple) | Standard HTTPS and operating-system encryption, as far as the code shows. Owner answers |
+| Sign-in needed for review | No |
+| Made for children | No |
+| News, health, finance, government app | No |
+| Content rights | Owner. Fonts carry OFL or Apache licences in the repo; art is not proven |
 
-Data types (service providers acting for us, i.e. Cloudflare, Anthropic, OpenAI, Deepgram and Unity, count as **collection, not sharing** under Play's definitions):
+## 5. Vietnamese summary / Tóm tắt tiếng Việt
 
-| Category → type | Collected | Shared | Ephemeral | Required / optional | Purposes |
-|---|---|---|---|---|---|
-| Personal info (name, email, address, phone…) | No | — | — | — | — |
-| Financial info → Purchase history | Yes (once IAP ships) | No | No | Required for purchases | App functionality |
-| Messages → **Other in-app messages** | Yes | No | No | **Optional** (consent sheet) | App functionality (typed questions to suspects) |
-| Audio → Voice or sound recordings | Yes, **only if `stt_cloud` is on** | No | **Yes** (not stored by us) | Optional | App functionality |
-| App activity → App interactions | Yes | No | No | Required | Analytics, App functionality |
-| App activity → Other user-generated content | Yes | No | No | Optional | App functionality (reply reports) |
-| App info and performance → Diagnostics | Yes | No | No | Required | Analytics (Unity SDK device/app data) |
-| Device or other IDs | Yes | No | No | Required | App functionality, Analytics, Fraud prevention/security (Unity player id; hashed install id) |
-| Location, Contacts, Photos, Files, Calendar, Health, Web history | No | — | — | — | — |
+- Bản này không gọi AI trực tiếp. Lời nghi phạm được viết sẵn; câu người chơi gõ được so khớp ngay trên máy.
+- AI có hỗ trợ viết mã và viết chữ. Nguồn gốc từng bức tranh chưa được chứng minh trong kho mã, vì vậy không bao giờ quảng cáo "vẽ tay", "do người làm" hay "không dùng AI".
+- Phải khai: mã người chơi, vị trí gần đúng (Unity suy ra từ IP), nội dung chơi, lịch sử mua, mã thiết bị, dữ liệu kỹ thuật, và tương tác trong ứng dụng khi người chơi đồng ý. Câu người chơi gõ và giọng nói không phải khai trong bản này, vì câu gõ chỉ nằm trên máy và bản này không có micro (đã có trong mã, chưa quan sát trên thiết bị).
+- Mục "theo dõi" của Apple **còn mở**: gói thống kê của Unity tự đánh dấu mã thiết bị và lịch sử mua là dùng để theo dõi. Phải làm rõ với Unity trước khi trả lời "Không". Trò chơi không có quảng cáo.
+- Trước khi điền biểu mẫu trên hai cửa hàng, phải chạy phép kiểm tra lưu lượng mạng trong `docs/release/DATA_MAP.md`.
 
-If the device's Google speech service processes audio, that is Google's own collection under the OS, not the app's. Do not declare it, but keep the privacy-policy wording.
+## 6. Values only the owner can supply
 
-### 3b. Generative AI policy notes ("AI-Generated Content" + UGC policy)
+This is the single list. The same tokens are used in every file. Delete a row once its value is filled in everywhere: the release gate counts the tokens below as still open.
 
-- **What is generated:** text replies of fictional suspects, in character, for free-text questions only. No images, audio or video are generated.
-- **Restricted content prevention:** the model gets a constrained persona prompt with allow-listed facts and the strict JSON schema shown in §1b. Server-side and client-side validation, an out-of-period/AI/URL word filter, a length clamp and an input cap apply, and anything that fails is replaced by a pre-written line. The real solution is never sent to the model. AI can be disabled remotely (`ai_enabled`) without an update.
-- **In-app reporting without leaving the app:** a **Report** button on every AI reply bubble (`ui.suspect.report`) sends the reply to `/v1/report` (kept 90 days) and confirms with "Thank you — this reply has been reported." We review reports and use them to adjust filters and prompts. Target response time: REPLACE_WITH_N days.
-- **No user-to-user interaction:** AI output is shown only to the player who asked. The "Share this exchange" image goes out through the OS share sheet at the player's choice.
-- **Opt-out:** consent sheet before the first AI call. **Settings → Own questions (AI)** withdraws it. Suggested questions always work.
-- **Play Console declarations:** answer "Yes" to any generative-AI / AI-generated content question. In the content-rating questionnaire, describe the feature as above (see `age-rating.md`).
-
-**Gaps to close before submission (from the code review for this doc):**
-1. **Cloud voice is sent before consent.** With `stt_cloud` on, `CloudSpeech` uploads audio to `/v1/stt` (Deepgram) when the mic is released, but `EnsureConsent` only gates `/v1/turn`. Gate cloud voice behind the same consent, and name Deepgram, before turning the flag on.
-2. The consent sheet does not name the AI provider. Research 03 §2 reads Apple 5.1.2(i) as requiring that. See `consent-copy.md` → Suggested edits.
-3. There is no in-app deletion path or visible player id (privacy-policy note E).
+| Token | Meaning | Used in |
+|---|---|---|
+| `REPLACE_WITH_LEGAL_NAME` | Publisher exactly as in the store accounts | policies, deletion page, listing |
+| `REPLACE_WITH_POSTAL_ADDRESS` | Contact address | policies |
+| `REPLACE_WITH_COUNTRY` | Country of the publisher | policies |
+| `REPLACE_WITH_DOMAIN` | Public site; also the `privacy@` and `support@` mailboxes | all |
+| `REPLACE_WITH_EFFECTIVE_DATE` | Date the policy goes live | policies |
+| `REPLACE_WITH_MINIMUM_AGE` | After the age rating and legal advice | policies |
+| `REPLACE_WITH_TRANSFER_STATEMENT` | International transfers, from counsel and vendor terms | policies |
+| `REPLACE_WITH_ANALYTICS_RETENTION` | From the Unity dashboard | policies |
+| `REPLACE_WITH_LEADERBOARD_RETENTION` | From the leaderboard archive setting | policies |
+| `REPLACE_WITH_SUPPORT_RETENTION` | Mailbox | policies, data map |
+| `REPLACE_WITH_RESPONSE_TIME` | A promise you can keep | support, deletion page, macros |
+| `REPLACE_WITH_REVIEW_CONTACT` | Name, phone and email for App Review | listing |
+| `REPLACE_WITH_BUILD` | Build number submitted | listing |
+| `REPLACE_WITH_NOTES_RETENTION` | How long playtest notes are kept | `docs/release/PLAYTEST_SCRIPT.md` |
