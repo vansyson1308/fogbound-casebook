@@ -26,7 +26,7 @@ Questions and requests about your data: **privacy@REPLACE_WITH_DOMAIN**.
 - There are no ads in the game and we do not sell your data.
 - The questions you type stay on your device. They are not sent to an AI company, to our own server or to the cloud copy. <!-- S2 -->
 - Your progress is saved on your device, with a copy in Unity's cloud.
-- We receive play statistics only if you say yes when the game asks. You can change your mind in Settings. <!-- S1 -->
+- We receive play statistics only if you say yes when the game asks. You can change your mind in Settings. Unity's purchase component sends Unity some technical data either way; it is listed below. <!-- S1, D13 -->
 - If you buy a case pack, Apple or Google takes the payment. We check the purchase, but never see your card.
 - Settings > Delete my data deletes your progress, its cloud copy and your player account.
 
@@ -39,6 +39,7 @@ Questions and requests about your data: **privacy@REPLACE_WITH_DOMAIN**.
 | **Questions you type**. The game matches them to its written topics on your device <!-- S2 --> | To answer you, and to show you the conversation again | Nobody. Your words stay in the save file on your device; the cloud copy keeps only the matching topic | Until you delete your data or remove the game |
 | **Approximate location**, such as your country or city, which Unity may work out from your IP address. The game never asks for your location | To run its services, and for statistics if you allow them | Unity | We keep no copy. Unity keeps it with the other records in this table |
 | **Play statistics, only if you say yes**: cases opened, clues found, scores, time played, visits to the shop and purchases, language, app version, device type, a device or installation id and similar technical data <!-- S1 --> | To find out where players get stuck and to fix problems | Unity (analytics) | REPLACE_WITH_ANALYTICS_RETENTION |
+| **Technical data sent by Unity's purchase component**, when the game goes online and when you buy: installation and player ids, device model, language, system version, app version, and for a purchase the product, price, transaction number and the store's proof of purchase <!-- D13 --> | Unity uses it to run and measure its purchase service. **It is sent whatever you answer about play statistics** | Unity | REPLACE_WITH_ANALYTICS_RETENTION |
 | **Daily board entry**: a generated player name, your score, number of questions, whether hints were used, and the date | To rank Morning Edition results. **Other players can see it** | Unity | It leaves the board at the daily reset. Stored copies: REPLACE_WITH_LEADERBOARD_RETENTION <!-- S4 --> |
 | **Purchase check**: product and the store's transaction reference | To confirm a purchase, restore it, handle refunds and prevent fraud | Our server, run on Cloudflare, which asks Apple or Google | We keep a purchase record: a scrambled code, the product, its status, dates, and the store's reference in encrypted form so that we can ask the store again. No name, account or price, and not the receipt. Kept while the purchase is valid, and 400 days after a refund <!-- S6 --> |
 | **IP address**, sent with every internet request | To deliver the answer and stop abuse | Unity, Cloudflare, Apple, Google | We do not write it to our own logs. To limit abuse our server uses a scrambled form that changes every day |

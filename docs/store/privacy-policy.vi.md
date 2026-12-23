@@ -17,7 +17,7 @@ Mọi câu hỏi và yêu cầu về dữ liệu của bạn: **privacy@REPLACE_
 - Trò chơi không có quảng cáo và chúng tôi không bán dữ liệu của bạn.
 - Câu hỏi bạn gõ ở lại trên máy của bạn. Chúng không được gửi tới công ty AI, máy chủ của chúng tôi hay bản sao đám mây. <!-- S2 -->
 - Tiến trình được lưu trên máy của bạn, kèm một bản sao trên đám mây của Unity.
-- Chúng tôi chỉ nhận thống kê chơi nếu bạn đồng ý khi trò chơi hỏi. Bạn có thể đổi ý trong Cài đặt. <!-- S1 -->
+- Chúng tôi chỉ nhận thống kê chơi nếu bạn đồng ý khi trò chơi hỏi. Bạn có thể đổi ý trong Cài đặt. Dù bạn chọn thế nào, thành phần mua hàng của Unity vẫn gửi cho Unity một số dữ liệu kỹ thuật, có ghi bên dưới. <!-- S1, D13 -->
 - Khi bạn mua gói vụ án, Apple hoặc Google thu tiền. Chúng tôi chỉ kiểm tra giao dịch và không bao giờ thấy thẻ của bạn.
 - Cài đặt > Xóa dữ liệu của tôi sẽ xóa tiến trình, bản sao trên đám mây và tài khoản người chơi của bạn.
 
@@ -30,6 +30,7 @@ Mọi câu hỏi và yêu cầu về dữ liệu của bạn: **privacy@REPLACE_
 | **Câu hỏi bạn gõ**. Trò chơi so câu hỏi với các chủ đề viết sẵn ngay trên máy <!-- S2 --> | Để trả lời và để bạn xem lại cuộc hội thoại | Không ai cả. Lời của bạn nằm trong tệp lưu trên máy; bản sao đám mây chỉ giữ chủ đề khớp với câu hỏi | Đến khi bạn xóa dữ liệu hoặc gỡ trò chơi |
 | **Vị trí gần đúng**, như quốc gia hoặc thành phố, mà Unity có thể suy ra từ địa chỉ IP. Trò chơi không bao giờ hỏi vị trí của bạn | Để vận hành dịch vụ, và để thống kê nếu bạn cho phép | Unity | Chúng tôi không giữ bản nào. Unity giữ cùng các dữ liệu khác trong bảng này |
 | **Thống kê chơi, chỉ khi bạn đồng ý**: vụ án đã mở, manh mối đã tìm, điểm, thời gian chơi, lượt vào cửa hàng và giao dịch mua, ngôn ngữ, phiên bản, loại máy, mã thiết bị hoặc mã cài đặt và dữ liệu kỹ thuật tương tự <!-- S1 --> | Biết người chơi bị kẹt ở đâu và sửa lỗi | Unity (phân tích) | REPLACE_WITH_ANALYTICS_RETENTION |
+| **Dữ liệu kỹ thuật do thành phần mua hàng của Unity gửi**, khi trò chơi có mạng và khi bạn mua: mã cài đặt và mã người chơi, loại máy, ngôn ngữ, phiên bản hệ thống, phiên bản trò chơi; khi mua còn có sản phẩm, giá, mã giao dịch và bằng chứng mua hàng của cửa hàng <!-- D13 --> | Unity dùng để vận hành và đo lường dịch vụ mua hàng. **Dữ liệu này được gửi dù bạn trả lời thế nào về thống kê chơi** | Unity | REPLACE_WITH_ANALYTICS_RETENTION |
 | **Dòng trên bảng xếp hạng ngày**: tên người chơi tạo tự động, điểm, số câu hỏi, có dùng gợi ý hay không, ngày | Xếp hạng kết quả Báo Buổi Sáng. **Người chơi khác nhìn thấy** | Unity | Rời khỏi bảng khi bảng được làm mới mỗi ngày. Bản lưu trữ: REPLACE_WITH_LEADERBOARD_RETENTION <!-- S4 --> |
 | **Kiểm tra giao dịch**: sản phẩm và mã giao dịch của cửa hàng | Xác nhận, khôi phục, hoàn tiền và chống gian lận | Máy chủ của chúng tôi, chạy trên Cloudflare, và máy chủ này hỏi lại Apple hoặc Google | Chúng tôi giữ một bản ghi mua hàng: một mã đã xáo trộn, sản phẩm, trạng thái, ngày tháng, và mã giao dịch của cửa hàng ở dạng mã hóa để có thể hỏi lại cửa hàng. Không có tên, tài khoản hay giá tiền, và không giữ biên nhận. Lưu trong thời gian giao dịch còn hiệu lực, và 400 ngày sau khi hoàn tiền <!-- S6 --> |
 | **Địa chỉ IP**, đi kèm mọi yêu cầu qua mạng | Trả kết quả và chống lạm dụng | Unity, Cloudflare, Apple, Google | Chúng tôi không ghi vào nhật ký của mình. Để chống lạm dụng, máy chủ dùng một dạng xáo trộn được đổi mỗi ngày |

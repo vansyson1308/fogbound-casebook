@@ -1,4 +1,6 @@
 # STATUS (updated 2026-10-15 05:20)
+
+> **Read first:** the launch work of 23 December 2026 starts at [`release/README.md`](release/README.md). The deploy commands, `proxyUrl`, the voice checks and the test counts below are out of date.
 Current milestone: M7  QC round-2 fixes + art landing pipeline (docs/prompts/M7-art-landing.md). QC 19 Oct: Core 362/362, EditMode 82/82, PlayMode 18/18 confirmed headless. Art batches for the owner: ../art_direction/source-prompts-B9-B13.md (copy in docs/ART_BATCHES_B9-B13.md).
 Next action: run docs/prompts/M7-art-landing.md in the RUN_ALL loop (M7 TODO).
 Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL · M5 PARTIAL · M6 DONE · M7 TODO (every PARTIAL waits only on accounts, keys, devices, art or the Vietnamese review)

@@ -14,11 +14,11 @@ Source: Unity Analytics events in `docs/TELEMETRY.md`. Users = distinct player i
 | F4 | Tutorial done | milestone `tutorial_complete` | F1 numerator | 24 h | T |
 | F5 | Accused in case 1 | `step=accused` | users with `step=briefing_seen` | 72 h | T |
 | F6 | Finished case 1 | `funnel_c01_clockmaker{step=verdict_seen}` | F1 numerator | 72 h | T |
-| F7 | Finished Chapter 1 | users with `step=verdict_seen` on c01, c02 **and** c03 | F1 numerator | 7 days | T |
-| F7b | Saw the offer | users with `shop_open` | F7 numerator. Split by `source` | 7 days | T |
+| F7 | Finished Chapter 1 | users with `free_arc_complete` | F1 numerator | 7 days | T |
+| F7b | Saw the offer | users with `offer_view` | F7 numerator | 7 days | T |
 | F8 | Tried to buy | `purchase_started{productId=pack1_lamplighter}` | F7 numerator; report buyers who skipped Chapter 1 separately | 7 days | T, S |
 | F9 | Bought | `purchase{productId=pack1_lamplighter}` | F8 numerator | 24 h after F8 | T, S. A pending payment is not a failure |
-| F10 | Failed purchase | `purchase_failed` | F8 numerator | 24 h | T, S. Split by `error`; a cancelled sheet is not a fault |
+| F10 | Failed purchase | `purchase_not_completed` | F8 numerator | 24 h | T, S. Split by `status`; `cancelled` and `deferred` are not faults |
 | F11 | Played what was bought | `case_open{caseId=c04_lamplighter_1}` | F9 numerator | 48 h after F9 | T, S |
 | F12 | Came back for the daily | `daily_complete` on at least 2 dates | users with one `daily_complete` | 7 days | T |
 
@@ -57,7 +57,7 @@ Owner of each check: the person on duty, named before launch. No name, no launch
 | When | Look at | Act if |
 |---|---|---|
 | **Launch, first 2 hours** | Store page in each country, price and product visible; install from the store on both phones; free case, purchase, restore; Worker `/healthz` and error count | Any payment without a pack, or a crash at start: runbook R1 or R2 |
-| **24 hours** | Crashes and ANRs in both consoles; F1-F4; `purchase_failed` by error; Worker `retry` and `rejected` counts; unanswered mail; first reviews | A buyer without access: solve that before anything else |
+| **24 hours** | Crashes and ANRs in both consoles; F1-F4; `purchase_not_completed` by status; Worker `retry` and `rejected` counts; unanswered mail; first reviews | A buyer without access: solve that before anything else |
 | **72 hours** | **Google acknowledgement:** no order unacknowledged or automatically refunded; refunds against sales; store orders against ledger rows; F5, F6; daily board loads | One automatic refund for missing acknowledgement: stop sales (R2) and fix |
 | **Day 7** | F7-F12 in counts; real rates into `tools/economics.py`; list of the five most common complaints; storefront stage decision | Decide: continue, fix, or stop. Write down why |
 

@@ -2,7 +2,7 @@
 
 Events are sent through `IAnalytics` (Unity Analytics in device builds; the Editor's MockAnalytics logs them). Every
 custom event must exist in the UGS Analytics **Event Manager** with the parameters below (owner task), otherwise UGS
-drops it. Players can turn statistics off in Settings (consent revoked at once).
+drops it. **Nothing is sent until the player answers yes** to one question on the first screen; Settings turns it off at any time.
 
 ## Events (all emitted by the build; file references for each)
 
@@ -15,7 +15,8 @@ drops it. Players can turn statistics off in Settings (consent revoked at once).
 | `clue_found` | caseId, factId | `CaseController.OnSessionEvent` |
 | `question_asked` | caseId, suspect, mode: suggested · free · voice · intent | `CaseController.Question` |
 | `ai_reply` | latencyMs, source (model/cache), rejectedFacts, topicOverride, filtered | `CaseController.AskFree` |
-| `ai_error` | reason (timeout, disabled, cap, http_*, network, …) | `CaseController.AskFree` |
+| `question_unmatched` | caseId, suspect (never the words). The normal ending of an unrecognised question while live AI is off | `CaseController.AskFree` |
+| `ai_error` | reason (timeout, cap, http_*, network, …) | `CaseController.AskFree` |
 | `ai_fact_rejected` | count | `CaseController.AskFree` |
 | `ai_reply_reported` | caseId, suspect, turn | `CaseController.ReportReply` |
 | `evidence_presented` | hit, suspect | `CaseController.Present` |
@@ -23,7 +24,8 @@ drops it. Players can turn statistics off in Settings (consent revoked at once).
 | `hint_used` | tier | `CaseController.OnSessionEvent` |
 | `patience_out` | suspect | idem |
 | `gully_rescue` | — | idem |
-| `accusation` | correct, score, questions | idem |
+| `accusation` | caseId, variant, correct, score, questions | idem |
+| `free_arc_complete` | - : the last of the three free cases has its verdict | `CaseController.Settle` |
 | `share` | type: story · story_image · exchange · daily_grid · daily_image · library_case | Verdict, MorningEdition, Suspect, Study screens |
 | `voice_used` / `voice_unavailable` | lang, chars / reason | `Runtime/Screens/SuspectScreen.cs` |
 | `daily_open` | miniId, variant, number | `CaseController.OpenDaily` |
@@ -31,7 +33,14 @@ drops it. Players can turn statistics off in Settings (consent revoked at once).
 | `notify_optin` | enabled | `MorningEditionScreen.AnswerNotify` |
 | `achievement_unlocked` | id | `CaseController.GrantAchievements` |
 | `inkwell_found` | caseId, hotspot | `CaseController.FoundInkwell` |
-| `purchase_started` / `purchase` / `purchase_failed` / `purchases_restored` | productId (error / count) | `Runtime/Commerce/Shop.cs` |
+| `offer_view` | productId; the one-time invitation, shown only with a real price from the store | `CaseSelectScreen.OfferPack` |
+| `shop_open` | source: study · case_list · offer | `ShopScreen` |
+| `purchase_started` | productId | `Runtime/Commerce/Shop.cs` |
+| `purchase` | productId, environment (production · sandbox · mock). Only a new, server-verified purchase; never a restore | idem |
+| `purchase_not_completed` | productId, status (cancelled · deferred · processing · unavailable · rejected · revoked · failed), reason | idem |
+| `purchase_revoked` | productId | idem |
+| `purchases_restored` | status, count | idem |
+| `pack_ready` / `pack_failed` | pack | idem |
 | `decor_bought` / `decor_placed` | item, price | `Runtime/Screens/StudyScreen.cs` |
 
 ## KPI queries (UGS Analytics → Data Explorer / SQL Data Explorer)
@@ -68,7 +77,7 @@ SELECT o.d, c.n / NULLIF(o.n, 0) AS completion, c.offline / NULLIF(c.n, 0) AS of
        FROM EVENTS WHERE EVENT_NAME = 'daily_complete' GROUP BY 1) c USING (d);
 ```
 
-**AI error rate (< 2 %)**: `ai_error` / (`ai_reply` + `ai_error`) per day (exclude reason `cap` and `disabled`, which are policy, not failures).
+**AI error rate (< 2 %)**: `ai_error` / (`ai_reply` + `ai_error`) per day (exclude reason `cap`, which is policy, not a failure).
 
 **Tutorial complete (≥ 70 %)**: users with milestone `tutorial_complete` / users with `case_open{caseId=c01_clockmaker}`.
 

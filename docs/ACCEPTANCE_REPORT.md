@@ -1,5 +1,7 @@
 # Fogbound Casebook — Acceptance Report (2026-10-15)
 
+> **Read first:** this report describes build 1.0.31. The first release has no live AI, voice or hint sale, and purchases work differently. Current state: [`release/RELEASE_LEDGER.md`](release/RELEASE_LEDGER.md).
+
 Build **1.0.31** (`main` @ M5 milestone). Milestones: M0 DONE · M1 DONE · M2 PARTIAL · M3 PARTIAL · M4 PARTIAL · M5
 PARTIAL · M6 DONE (QC fixes, VI fonts, polish, Pack 1 — `docs/reports/M6-report.md`). Every PARTIAL is blocked **only** on owner items: accounts, keys, devices, art and Vietnamese review (§6).
 Everything buildable and testable on this machine is built, tested and committed. Per-milestone detail is in

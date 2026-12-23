@@ -42,6 +42,8 @@ jobs:
       - run: python -m unittest discover -s tools/tests/release
       # Fails on defects in the repository only; evidence that is still missing is printed as blocked.
       - run: python tools/release_check.py offline
+      # Field lengths, forbidden claims and matching languages in the store texts.
+      - run: python tools/check_listing.py
   art-tools:
     runs-on: ubuntu-latest
     steps:

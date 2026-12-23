@@ -1,7 +1,7 @@
 # Data map - Fogbound Casebook, first release
 
 Written on 2026-12-23 from the source code, not from a running build. Paths are relative to `UnityProject/Assets/_Fogbound/Scripts/`.
-**TC** = must be confirmed by a device traffic capture (section 5). **Code** = read in source. The purchase client, the Worker's commerce code and the deletion flow were being changed by other agents on this date: reread their rows against the release commit.
+**TC** = must be confirmed by a device traffic capture (section 5). **Code** = read in source. Read the rows again against the release commit.
 
 ## 1. Inventory
 
@@ -19,7 +19,7 @@ Written on 2026-12-23 from the source code, not from a running build. Paths are 
 | D10 | Purchase ledger: HMAC entitlement id, store, product, state, environment, times, and **the store's transaction id or purchase token in encrypted form** (`sealed`, AES-256-GCM, key held by the Worker). Notification ids | Our Worker | Restore, refunds; an hourly job asks the store again | Cloudflare Durable Object (SQLite) | Only for buyers | n/a | Owned rows: **no end date in code**. Revoked rows 400 days. Notification ids 30 days. The owner must approve these | Not removed by Delete my data. The policy says so | `proxy/src/commerce/ledger.ts`, `identity.ts` (working tree, 2026-12-23) |
 | D11 | IP address | Network | Delivery and rate limiting | Cloudflare, Unity, Apple, Google | Unavoidable online | n/a | Our code does not log it; `invocation_logs = false`. The limiter uses an HMAC of the address that changes daily. Cloudflare's own logs not verified | n/a | `proxy/src/index.ts`, `proxy/wrangler.toml` |
 | D12 | Payment details | Player | Payment | Apple or Google only. We never receive them | Only when buying | Store sheet | Store policy | Store | Unity IAP |
-| D13 | Data collected by Unity IAP itself | Unity package | Unity documents this for direct-to-consumer payments; ad identifiers only with ads consent | Unity | Not established | We never grant ads consent | Not verified | Not verified | TC. Unity docs, secondary (matrix row G8) |
+| D13 | **Sent by Unity IAP itself**, straight to Unity (`prd.insights.analytics.unity3d.com`). At every online sign-in: installation id, player id, analytics id, vendor id (iOS), device model, language, OS version, disk size, boot time, app version, install time. At a purchase also: product, price, store transaction id, and **the store's signed proof of purchase** | Unity package 5.4.4 | Unity's own measurement of its purchase service | Unity | **Automatic, no off switch in the package**. It also asks `services.unity.com` for its settings | **None. It passes on the player's statistics answer but does not wait for it** | Not verified | Not verified | Package source read 2026-12-23: `SessionEventEmitter.cs`, `PurchaseEventEmitter.cs`, `PlayerData.cs`. Advertising ids are read only with ads consent, which we never give. TC |
 | D14 | Random install id `fogbound.playerId` | The game | Used only by the AI proxy, which is off | Device only in this release | No | n/a | Until app data is cleared | `PlayerPrefs.DeleteAll()` | TC: confirm it is not sent |
 | D15 | Reminder choice and hour (local reminders, no push package) | Player | Local notifications | Device (and D2) | Optional | Asked in the game, then the OS prompt | As D2 | As D2 | `Services`, `com.unity.mobile.notifications`; no push token requested |
 | D16 | Game Center or Play Games player | - | - | **Not in the first release** `[code]`: no sign-in at boot. Achievements stay inside the game | - | - | - | - | Check the built app for the entitlement |
@@ -37,25 +37,25 @@ Written on 2026-12-23 from the source code, not from a running build. Paths are 
 | Tempting sentence | Why it is false |
 |---|---|
 | "Nothing leaves your device" | D1, D2 (cloud copy), D7 and D8 do. True version: "the words you type stay on your device" |
-| "We collect nothing without asking" | The question covers statistics (D5, D6) only. D1, D2, D7 and D8 happen without one |
+| "We collect nothing without asking" | The question covers statistics (D5, D6) only. D1, D2, D7, D8 and D13 happen without one |
 | "Delete my data removes everything" | D7 and D10 stay, and deletion may finish at a later launch |
 | "Daily board entries disappear after a day" | Only from the visible board. An archive may keep them (D7) |
 | "Anonymous" without explanation | Records hang on a player id, so they are pseudonymous. Google: "User data collected pseudonymously must be disclosed." Apple treats an assigned user id as "User ID" |
 
 ## 3. Code changes behind this map
 
-`[code]` in this file means **implemented in code, not yet observed on a device**. The integrator decided and was still writing these changes on 2026-12-23. "Seen in source" is what this reader found in the working tree at 03:57 UTC that day: update it at the release commit, and treat a row that is not "yes" there as **not done**, wherever `[code]` is used in the store documents. The last column is filled only from a capture or a device run. If a change is dropped, the rows, the policy and both store forms go back with it.
+`[code]` in this file means **implemented in code, not yet observed on a device**. "In source" was read again after integration on 2026-12-23. The last column is filled only from a capture or a device run. If a change is dropped, the rows, the policy and both store forms go back with it.
 
-| # | Change | Rows | Seen in source | Observed on a device |
+| # | Change | Rows | In source | Observed on a device |
 |---|---|---|---|---|
 | 1 | Typed words, purchase rights and bought hints are removed from the copy sent to Unity Cloud Save | D2, D3 | yes: `CloudCopy.cs`, used by `UgsStorage`, with a test | no |
-| 2 | No statistics until a one-time question is answered; no answer means off | D5, D6 | partly: default off, `UgsAnalytics.Start()` gone. Question screen not found. `Bootstrapper` and `GameContext` pass `Settings.Analytics` instead of `AnalyticsAllowed`, so a yes from an older save still counts | no |
-| 3 | Settings shows a privacy policy link, a help link and a player code. Links come from the build profile (`privacyUrl`, `supportUrl`) and are hidden when missing; `release_check.py` must block a release without them | D1 | partly: build profile fields and the gate check. Settings rows not found | no |
-| 4 | Deletion ticket, resumed at the next launch, with an honest partial message | section 4 | partly: `DataDeletion.cs` with tests. `GameContext.DeleteAllData` still runs the old flow, and the new `UgsStorage.DeleteAll` clears the device only | no |
-| 5 | `store_sale_enabled` (default true) hides only the Buy button | - | partly: key and default. Not read by the shop yet | no |
-| 6 | No live AI without an AI address in the build profile | - | partly: no live actor without an address (except through `DevConfig`). Setting row and consent sheet not checked | no |
-| 7 | No microphone, no push-notifications package, no Game Center or Play Games sign-in at boot | D4, D15, D16 | no: push package still in the manifest; speech and Game Center still created at start | no |
-| 8 | `accusation` carries `caseId`; new event `shop_open` with `source` | D5 | no | no |
+| 2 | No statistics until a one-time question is answered; no answer means off, and a yes from an older save does not count | D5, D6 | yes: `TitleScreen.AskStatistics`; `Bootstrapper` and `GameContext` use `AnalyticsAllowed` | no |
+| 3 | Settings shows a privacy policy link, a help link and a player code; a link without an address is hidden | D1 | yes: `SettingsScreen.AddLinks` | no |
+| 4 | Deletion ticket, resumed at the next launch, with an honest partial message | section 4 | yes: `GameContext.DeleteAllData`, `ResumeDeletion`, `DataDeletion.cs` with tests | no |
+| 5 | `store_sale_enabled` (default true) can stop new sales; owned packs and Restore stay | - | yes: `Shop.Selling` | no |
+| 6 | No live AI without an AI address in the build profile | - | yes: no actor, setting row or consent sheet | no |
+| 7 | No microphone, no push-notifications package, no Game Center or Play Games sign-in | D4, D15, D16 | yes: package removed; native plug-ins left out by `FeatureBuildSteps` | no |
+| 8 | `accusation` carries `caseId`; new events `shop_open`, `offer_view`, `question_unmatched` | D5 | yes: `docs/TELEMETRY.md` | no |
 
 ## 4. Deletion
 
@@ -67,7 +67,7 @@ Each place is tried in order and kept on a ticket on the device until it succeed
 | Cloud Save | Yes, now or at the next online launch | The screen must say what is still waiting |
 | Unity Analytics | Request sent, now or at the next online launch | Unity's processing time not verified |
 | Automatic player account | Yes, last step | |
-| Leaderboard rows (D7) | **No** | The client cannot delete a row (package 2.3.4). It leaves the visible board at the daily reset. Removal on request needs the player code, and **that code is gone from Settings once the account is deleted**: show it in the deletion dialog, or tell the player to note it first. Whether the Unity dashboard can delete one player's row or archived row is **unresolved** (docs.unity.com is blocked here). Simplest: switch archiving off |
+| Leaderboard rows (D7) | **No** | The client cannot delete a row (package 2.3.4). It leaves the visible board at the daily reset. Removal on request needs the player code, and **that code is gone from Settings once the account is deleted**: so the closing message of the deletion shows it once more. Whether the Unity dashboard can delete one player's row or archived row is **unresolved** (docs.unity.com is blocked here). Simplest: switch archiving off |
 | Purchase ledger (D10) | No, by design | Said in the policy; the owner approves the period |
 | Removing the app before the ticket is finished | Stops it | The rest then needs an email request |
 
@@ -82,7 +82,7 @@ Run on the **release-candidate binary**, one iPhone and one Android phone. Statu
 4. For every host note: owner, path, fields, identifiers, trigger, and whether it matches a row above.
 5. Pass rules:
    - no host outside Apple, Google, Unity and our Worker;
-   - no analytics event or analytics session before a yes, after a no, or after switching off (S1, S2, S3);
+   - none **of our** analytics events or sessions before a yes, after a no, or after switching off (S1, S2, S3). Unity IAP's own messages (D13) are expected: check that their fields match the row;
    - no request to any AI or speech path, and the markers appear **nowhere** outside the phone;
    - the Worker receives only the fields in the commerce contract;
    - no advertising identifier anywhere;
@@ -91,6 +91,7 @@ Run on the **release-candidate binary**, one iPhone and one Android phone. Statu
 
 ## 6. Owner and legal decisions
 
+- Whether D13 is acceptable without a choice. Ways out: ask Unity how to switch it off for this project (their "Developer Data framework" in the dashboard); or launch the free game without the purchase package.
 - Approve the ledger retention now in code (no end date while owned, 400 days after a refund), and set it for the support mailbox and Unity Analytics.
 - Whether the daily board needs its own choice before a row is published, and whether its archive is switched off.
 - What Unity's "tracking" marks on Device ID and Purchase History mean for the Apple label (`docs/store/disclosure.md` section 1).

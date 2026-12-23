@@ -53,11 +53,11 @@ is `owned`, `revoked` or `unknown`; 503 `{state:"retry"}` during an outage. Lets
 4. Pack 1 is never consumed. Consumables are not sold in this release; the Worker answers `rejected` / `unsupported_product`.
 5. Store notifications (Apple V2, Google RTDN) are hints: the Worker takes the transaction identity from them and asks the store again.
 6. `sandbox` purchases are honoured by the production Worker only while `ALLOW_SANDBOX=true` (App Review and TestFlight use sandbox).
-7. Logs never hold receipts, tokens, transaction ids or IP addresses.
+7. Logs never hold receipts, tokens, transaction ids or IP addresses. The ledger keeps the store identity encrypted, so the store can be asked again; revoked rows end after 400 days.
 
 ## Build profile
 
 The player reads `StreamingAssets/build_profile.json`, written by the build script:
-`{ "schema": 1, "channel": "dev|internal|release", "commerceUrl": "https://…", "aiUrl": "", "version": "1.0.42", "build": 42, "commit": "<sha>", "contentHash": "<sha256>", "builtAtUtc": "…" }`.
+`{ "schema": 1, "channel": "dev|internal|release", "commerceUrl": "https://…", "aiUrl": "", "privacyUrl": "https://…", "supportUrl": "https://…", "version": "1.0.42", "build": 42, "commit": "<sha>", "contentHash": "<sha256>", "builtAtUtc": "…" }`.
 No profile, or an unreadable one, means `release` with no commerce: the shop says it is unavailable and the free game works.
 Only an explicit `dev` channel may use the mock store.

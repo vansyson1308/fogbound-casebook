@@ -11,9 +11,9 @@ Draft answers from the code on 2026-12-23. The person who submits must compare t
 | User ID | Yes | Yes | No | App Functionality, Analytics | D1, D7 |
 | Gameplay Content | Yes | Yes | No | App Functionality | D2, D7 |
 | Coarse Location | Yes: Unity's manifests list it | Yes | No | App Functionality, Analytics | D1, D2, D6-D8 |
-| Purchase History | Yes | Yes | **See below** | App Functionality; Analytics (`purchase` events, if allowed) | D9, D10, D5 |
+| Purchase History | Yes | Yes | **See below** | App Functionality; Analytics (Unity IAP always; our `purchase` events if allowed) | D9, D10, D13, D5 |
 | Product Interaction | Yes, if the player allows statistics | Yes | No | Analytics | D5 |
-| Device ID | Yes: Unity's Analytics and Remote Config manifests list it | Yes | **See below** | App Functionality, Analytics | D6, D8 |
+| Device ID | Yes: Unity's Analytics and Remote Config manifests list it, and Unity IAP sends it | Yes | **See below** | App Functionality, Analytics | D6, D8 |
 | Performance Data, Other Diagnostic Data, Other Data Types | Yes: the Analytics manifest lists them | Yes | No | Analytics | D6, D18 |
 | Crash Data | Check: the Authentication and Remote Config manifests list it, not linked | No | No | App Functionality | D1, D8 |
 | Email Address, Other Contact Info, Customer Support | Check: the Authentication manifest lists them for sign-in methods we do not use | - | No | - | D1 |
@@ -36,9 +36,9 @@ Definitions read on 2026-12-23 at https://support.google.com/googleplay/android-
 | Approximate location | Yes, inferred from the IP address according to Unity's manifests | No | Required | App functionality, Analytics | D1, D6-D8 |
 | Other actions (Google's example: gameplay) | Yes | No | Required | App functionality | D2, D7 |
 | App interactions | Yes | No | Optional: the game asks first `[code]` | Analytics | D5 |
-| Purchase history | Yes | No | Optional: only buyers | App functionality; Fraud prevention, security and compliance; Analytics | D9, D10 |
+| Purchase history | Yes | No | Optional: only buyers | App functionality; Fraud prevention, security and compliance; Analytics | D9, D10, D13 |
 | Device or other IDs | Yes: Unity's manifests list a device id | No | Required (Remote Config runs without a choice) | App functionality, Analytics | D6, D8, D13 |
-| Diagnostics, Other app performance data | Yes: the Analytics manifest lists them | No | Optional `[code]`, if D18 sends nothing | Analytics | D6, D18 |
+| Diagnostics, Other app performance data | Yes: the Analytics manifest lists them; Unity IAP sends device model, OS version, disk size and boot time | No | Required, because of Unity IAP | Analytics | D6, D18 |
 | Crash logs | Check | - | - | - | D1, D8 |
 | Other user-generated content (typed questions) | **No** `[code]`: processed and kept on the device only | - | - | - | D3 |
 | Voice or sound recordings | **No** `[code]`: no microphone in this release | - | - | - | D4 |
@@ -48,6 +48,7 @@ Definitions read on 2026-12-23 at https://support.google.com/googleplay/android-
 - Deletion questions (all developers answer them): in the app, and at `https://REPLACE_WITH_DOMAIN/delete`. Kept: purchase record; daily board rows until the reset or archive removes them.
 - If the traffic check shows less than a manifest lists, a row may be removed. Write down the capture that proves it.
 - Unity publishes a declaration for each service we use, including one for IAP 5.4 and later. Read each before submitting (matrix row G8).
+- **Unity IAP 5.4.4 sends device ids at every sign-in, and purchase details with each sale, without waiting for a choice** (`DATA_MAP.md` D13, read in the package source). So Device ID, Purchase History and technical data are collected and *not* optional, on both stores.
 
 ## 3. Use of AI
 
