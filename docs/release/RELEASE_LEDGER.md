@@ -24,7 +24,7 @@ One line per check, with what it proves. Update it at every candidate build. "No
 | Store texts | `python tools/check_listing.py` | none | 43 fields, 0 failures, 4 owner values open |
 | C# against the real Unity 6000.3.25f1 libraries | compiler only, no Editor | not known | Editor, Android and iOS targets: 0 errors, 0 warnings, both without the store package (this release) and with the real Unity IAP 5.4.4 source |
 | Unity EditMode and PlayMode tests | Unity Editor | 82 and 18 reported on 19 October, not reproduced | **not run** |
-| GitHub Actions | `content.yml` | failing since October | **not run**: GitHub refuses to start jobs because of the account's billing. The same commands were run by hand; results above |
+| GitHub Actions | `content.yml` | failing since October | pass on `eed6b80` (23 December 2026): rules engine, content, Worker, release gates, art pipeline. The Unity tests are not part of it |
 | Phone or tablet | - | none | **not run** |
 | Store sandbox | - | none | **not run** |
 

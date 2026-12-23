@@ -46,7 +46,6 @@ Lệnh dựng từng bản nằm trong `BUILD_KIT.md`.
 
 | # | Việc | Ở đâu | Chọn gì | Bằng chứng | Gấp |
 |---|---|---|---|---|---|
-| C0 | GitHub không chạy kiểm tra tự động: tài khoản có khoản thanh toán lỗi hoặc hết hạn mức | github.com > Settings > Billing and licensing | Sửa thẻ hoặc nâng hạn mức, rồi bấm "Re-run all jobs" | Dấu xanh trên pull request | - |
 | C1 | Tài khoản Apple Developer | developer.apple.com > Account | 99 USD mỗi năm | Trạng thái "Active" | Chờ duyệt |
 | C2 | Tài khoản Google Play | play.google.com/console | Kiểm tra loại tài khoản: tài khoản cá nhân mở sau 13/11/2023 phải có 12 người thử trong 14 ngày | Trang chủ Console | **Hai tuần** |
 | C3 | Đăng trang chính sách, trang xóa dữ liệu, trang hỗ trợ | Tên miền của anh | Nội dung trong `docs/store` sau khi có A2, A3 | Ba địa chỉ https | - |
