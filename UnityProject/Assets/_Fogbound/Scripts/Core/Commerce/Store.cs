@@ -23,8 +23,9 @@ namespace Fogbound.Core
 
         public static readonly IReadOnlyList<StoreProduct> Products = new[]
         {
-            // DECISION: first release sells one product (docs/release/RELEASE_LEDGER.md). The others keep their ids and
-            // grants, so an entitlement that already exists is honoured, but they cannot be offered or bought.
+            // DECISION: the first release is free and has no till at all (docs/release/SELLING_PACK1.md). When sales open,
+            // this one product is on sale. The others keep their ids and grants, so an entitlement that already exists is
+            // honoured, but they cannot be offered or bought.
             new StoreProduct("pack1_lamplighter", ProductKind.Pack, false, Pack1, OnSale: true),
             new StoreProduct("seasonal_xmas", ProductKind.Pack, false, Xmas, Seasonal: true),
             new StoreProduct("hints_10", ProductKind.Hints, true, Amount: 10),

@@ -154,6 +154,10 @@ GATES = {
         ("empty", lambda p: p.write(rc.ASSETS + "/_Fogbound/Art/Scenes/scene_c01_shop.png", ""), "fail"),
         ("a new id without a picture", lambda p: both(p, "scene_c04_court", "scene_c04_yard"), "fail"),
     ],
+    "commerce.mode": [
+        ("package not resolved", lambda p: p.edit(rc.PACKAGES + "/packages-lock.json", rc.IAP_PACKAGE, "com.x"), "fail"),
+        ("package left behind", lambda p: p.edit(rc.PACKAGES + "/manifest.json", rc.IAP_PACKAGE, "com.x"), "fail"),
+    ],
     "commerce.product_ids": [
         ("Worker has another id", lambda p: p.edit("proxy/src/catalog.ts", "hints_10", "hints_20"), "fail"),
         ("Worker lacks the pack", lambda p: p.edit("proxy/src/catalog.ts", "  pack1_lamplighter: { enabled: true },", ""), "fail"),
@@ -390,6 +394,62 @@ class Evidence(Case):
         self.assertEqual("pass", self.project.run()["docs.listing_claims"].status)
 
 
+class Free(Case):
+    """A release without the store package: nothing about selling is asked, and nothing of it may be inside."""
+
+    INTERNET = ("android.permission.INTERNET",)
+
+    def setUp(self):
+        super().setUp()
+        p = self.project
+        for name in ("manifest.json", "packages-lock.json"):
+            p.commit(f"{rc.PACKAGES}/{name}", '{"dependencies": {}}')
+        for s in rc.SPECS:
+            if s.sale:
+                p.evidence(s.key, value=None, evidence="", date=None, verifiedBy="")
+        self.build()
+
+    def build(self, prof=None, pack=False, permissions=INTERNET, at="free") -> None:
+        prof = {"commerceUrl": "", **(prof or {})}
+        self.project.rebuild(prof=prof, pack=pack, permissions=permissions)
+        self.project.xcode = fakes.xcode(self.project.root, Path(self._dir.name) / at / "xcode", prof=prof, pack=pack)
+
+    def test_passes_release_without_any_proof_of_sales(self):
+        gates = self.project.run()
+        self.assertEqual({}, {i: g.evidence for i, g in gates.items() if g.blocking})
+        for key in ("sandbox_purchase_ios", "sandbox_refund_android", "product_ready_ios", "payments_agreement_android", "commerce_worker_url"):
+            self.assertEqual("not_applicable", gates["evidence." + key].status)
+        for key in ("privacy_form_ios", "device_smoke_android", "territories_approved", "publish_approval"):
+            self.assertEqual("pass", gates["evidence." + key].status)
+
+    def test_unfinished_pack_does_not_hold_it_back(self):
+        both(self.project, '"free": false', '"free": false, "artPending": true')
+        gates = self.project.run("offline", artifacts=False)
+        self.assertEqual("not_applicable", gates["content.art_pending"].status)
+        self.assertEqual("not_applicable", gates["content.standin_art"].status)
+
+    def test_refuses_anything_of_a_store(self):
+        self.build(prof={"commerceUrl": fakes.WORKER}, pack=True, permissions=(*self.INTERNET, rc.BILLING_PERMISSION), at="sold")
+        (self.project.xcode / "UnityPurchasing.m").write_text("")
+        gates = self.project.run()
+        for id in ("android.profile", "android.pack1", "android.permissions", "ios.profile", "ios.pack1", "ios.storekit_config"):
+            self.assertEqual("fail", gates[id].status, id)
+
+    def test_dev_build_may_hold_the_packs(self):
+        self.build(prof={"channel": "dev"}, pack=True, at="dev")
+        gates = self.project.run("offline")
+        self.assertEqual("not_applicable", gates["android.pack1"].status)
+        self.assertEqual("not_applicable", gates["ios.pack1"].status)
+
+    def test_needs_no_server_but_still_refuses_a_wrong_one(self):
+        self.project.edit("proxy/wrangler.toml", "APPLE_BUNDLE_ID", 'X = "REPLACE_WITH_X"\nAPPLE_BUNDLE_ID')
+        self.assertEqual("blocked", self.project.run()["commerce.worker_config"].status, "live AI is approved in this record")
+        self.project.evidence("live_ai_approved", value=None)
+        self.assertEqual("not_applicable", self.project.run()["commerce.worker_config"].status)
+        self.project.edit("proxy/wrangler.toml", 'ENV = "production"', 'ENV = "dev"')
+        self.assertEqual("fail", self.project.run()["commerce.worker_config"].status)
+
+
 class Modes(Case):
     def blank_manifest(self) -> None:
         for s in rc.SPECS:
@@ -524,6 +584,12 @@ class ThisRepository(unittest.TestCase):
         self.assertEqual(rc.DEV_LABELS, set(re.findall(r'"([a-z]+)"', block)))
         self.assertIn(f'BundleId = "{rc.BUNDLE_ID}"', cs)
         self.assertEqual(set(rc.FEATURE_DEFINES), set(re.findall(r'\w+Define = "(FOGBOUND_\w+)"', cs)))
+
+    def test_the_switch_is_the_same_in_the_game(self):
+        services = (REPO / rc.ASSETS / "_Fogbound/Scripts/Services/Fogbound.Services.asmdef").read_text(encoding="utf-8-sig")
+        self.assertEqual([(rc.IAP_PACKAGE, "FOGBOUND_IAP")], [(d["name"], d["define"]) for d in json.loads(services)["versionDefines"]])
+        locator = (REPO / rc.ASSETS / "_Fogbound/Scripts/Services/ServiceLocator.cs").read_text(encoding="utf-8")
+        self.assertRegex(locator, r"#if FOGBOUND_IAP\s+public static bool HasStorePackage => true;")
 
     def test_build_kit_names_real_commands_and_variables(self):
         cs = (REPO / rc.ASSETS / "_Fogbound/Scripts/Editor/BuildScripts.cs").read_text(encoding="utf-8")

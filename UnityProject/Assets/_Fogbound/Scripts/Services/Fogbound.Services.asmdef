@@ -23,6 +23,12 @@
     ],
     "autoReferenced": false,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.purchasing",
+            "expression": "",
+            "define": "FOGBOUND_IAP"
+        }
+    ],
     "noEngineReferences": false
 }

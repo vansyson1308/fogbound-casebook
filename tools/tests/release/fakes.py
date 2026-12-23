@@ -184,7 +184,7 @@ def android(root: Path, path: Path, *, key=RELEASE_KEY, libs=None, prof=None, aa
     return path
 
 
-def xcode(root: Path, at: Path) -> Path:
+def xcode(root: Path, at: Path, *, prof=None, pack=True) -> Path:
     raw = at / "Data/Raw"
     (raw / "aa/iOS").mkdir(parents=True)
     (at / "UnityFramework").mkdir()
@@ -194,9 +194,10 @@ def xcode(root: Path, at: Path) -> Path:
     write_plist(at / "UnityFramework/PrivacyInfo.xcprivacy", {"NSPrivacyTracking": False, "NSPrivacyAccessedAPITypes": [{"NSPrivacyAccessedAPIType": "x"}]})
     (at / "Unity-iPhone.xcodeproj/project.pbxproj").write_text(
         f'PRODUCT_BUNDLE_IDENTIFIER = {rc.BUNDLE_ID};\nPRODUCT_BUNDLE_IDENTIFIER = "com.unity3d.framework";\nPrivacyInfo.xcprivacy in Resources\n')
-    (raw / "build_profile.json").write_bytes(profile(root))
+    (raw / "build_profile.json").write_bytes(profile(root, **(prof or {})))
     (raw / "aa/settings.json").write_text("{}")
-    (raw / "aa/iOS/pack_pack1_assets_all_0123.bundle").write_text("x")
+    if pack:
+        (raw / "aa/iOS/pack_pack1_assets_all_0123.bundle").write_text("x")
     (at.parent / "build_info.json").write_text(json.dumps({
         "artifactSha256": rc.tree_hash(at, False), "dirty": False, "toolchain": {"unity": UNITY}, "symbols": [], "features": []}))
     return at
@@ -226,7 +227,7 @@ def evidence(spec: rc.Spec, today: dt.date) -> dict:
 
 
 def repository(root: Path, today: dt.date) -> Path:
-    """The smallest tree in which every repository gate passes."""
+    """The smallest tree in which every repository gate passes. It sells Pack 1; `Free` in the tests takes the store away."""
     case = {"id": "c04_x", "chapter": 2, "free": False, "pack": "pack1", "scenes": [{"art": "scene_c04_court"}]}
     free = {"id": "c01_x", "chapter": 1, "free": True, "scenes": [{"art": "scene_c01_shop"}]}
     icon = "\n".join(f"  - m_BuildTarget: {p}\n    m_Icons:\n    - m_Textures:\n      - {{fileID: 2800000, guid: 36186c44775c69d46b1d5aa7e36ebb02, type: 3}}" for p in ("iPhone", "Android"))
@@ -251,6 +252,8 @@ def repository(root: Path, today: dt.date) -> Path:
   additionalCompilerArguments: {{}}
 """,
         rc.UNITY + "/ProjectSettings/ProjectVersion.txt": f"m_EditorVersion: {UNITY}\nm_EditorVersionWithRevision: {UNITY} (x)\n",
+        rc.PACKAGES + "/manifest.json": {"dependencies": {rc.IAP_PACKAGE: "5.4.4"}},
+        rc.PACKAGES + "/packages-lock.json": {"dependencies": {rc.IAP_PACKAGE: {"version": "5.4.4"}}},
         rc.CONFIG + "/DevConfig.asset": "MonoBehaviour:\n  proxyUrl: \n  devToken: \n",
         rc.CONFIG + "/ServiceLocator.asset": "MonoBehaviour:\n  playerProfile: 1\n",
         rc.STORE_CS: '''public const string Pack1 = "pack1";

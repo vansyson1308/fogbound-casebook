@@ -54,6 +54,7 @@ MIN_TARGET_SDK = 36
 PAGE_16K = 0x4000
 # Play refuses an upload key that expires before this date.
 MIN_CERT_EXPIRY = dt.date(2033, 10, 22)
+BILLING_PERMISSION = "com.android.vending.BILLING"
 # The privacy policy says no advertising id is collected, so AD_ID is absent here on purpose.
 ALLOWED_PERMISSIONS = {
     "android.permission.INTERNET",
@@ -62,7 +63,7 @@ ALLOWED_PERMISSIONS = {
     "android.permission.POST_NOTIFICATIONS",
     "android.permission.RECEIVE_BOOT_COMPLETED",
     "android.permission.WAKE_LOCK",
-    "com.android.vending.BILLING",
+    BILLING_PERMISSION,  # only in a release that sells
     "com.google.android.c2dm.permission.RECEIVE",
     BUNDLE_ID + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
 }
@@ -233,12 +234,13 @@ class Spec:
     mandatory: bool = True
     staging: bool = False
     environments: tuple[str, ...] = ()
+    sale: bool = False  # only asked of a release that sells something
 
 
 def _per_platform(key: str, title: str, kind: str, android: str, ios: str, type: str = "true", staging: bool = False,
-                  env: dict[str, tuple[str, ...]] | None = None) -> list[Spec]:
+                  env: dict[str, tuple[str, ...]] | None = None, sale: bool = False) -> list[Spec]:
     env = env or {}
-    return [Spec(f"{key}_{p}", title, p, kind, type, fix, True, staging, env.get(p, ())) for p, fix in (("android", android), ("ios", ios))]
+    return [Spec(f"{key}_{p}", title, p, kind, type, fix, True, staging, env.get(p, ()), sale) for p, fix in (("android", android), ("ios", ios))]
 
 
 # A StoreKit configuration file in Xcode fakes the store, so "xcode" is not an accepted environment.
@@ -250,26 +252,26 @@ SPECS: list[Spec] = [
                    "App Store Connect > TestFlight: enter the highest build number (0 if nothing was ever uploaded).", "int", True),
     *_per_platform("sandbox_purchase", "Pack 1 bought through the store test environment and unlocked", "sandbox",
                    "Buy pack1_lamplighter from an internal-testing build with a license tester; save the log or recording.",
-                   "Buy pack1_lamplighter in TestFlight or with a sandbox Apple account; save the log or recording.", env=_STORE_ENV),
+                   "Buy pack1_lamplighter in TestFlight or with a sandbox Apple account; save the log or recording.", env=_STORE_ENV, sale=True),
     *_per_platform("sandbox_restore", "Purchase restored on a clean install", "sandbox",
                    "Reinstall, open the shop, restore; the pack must open without paying again.",
-                   "Reinstall, open the shop, restore; the pack must open without paying again.", env=_STORE_ENV),
+                   "Reinstall, open the shop, restore; the pack must open without paying again.", env=_STORE_ENV, sale=True),
     *_per_platform("sandbox_refund", "Refund removes the pack and keeps progress", "sandbox",
                    "Refund the test order in Play Console, relaunch, confirm the pack is locked and progress is kept.",
-                   "Request a refund for the sandbox purchase, relaunch, confirm the pack is locked and progress is kept.", env=_STORE_ENV),
+                   "Request a refund for the sandbox purchase, relaunch, confirm the pack is locked and progress is kept.", env=_STORE_ENV, sale=True),
     *_per_platform("device_smoke", "Release candidate played on a physical phone", "device",
                    "Install the candidate from internal testing; finish Case 1 and a Morning Edition, both orientations.",
                    "Install the candidate from TestFlight; finish Case 1 and a Morning Edition, both orientations."),
     *_per_platform("offline_pack", "Bought pack opens in airplane mode", "device",
-                   "After buying, turn on airplane mode, relaunch, open Case 4.", "After buying, turn on airplane mode, relaunch, open Case 4."),
+                   "After buying, turn on airplane mode, relaunch, open Case 4.", "After buying, turn on airplane mode, relaunch, open Case 4.", sale=True),
     *_per_platform("test_track_build", "Store accepted the candidate on a test track", "store_config",
                    "Upload the AAB to internal testing and clear every pre-launch error.",
                    "Archive in Xcode, upload, wait for processing, clear every App Store Connect warning."),
     *_per_platform("product_ready", "pack1_lamplighter exists in the store and is ready to sell", "store_config",
                    "Play Console > Monetise > One-time products: create, price and activate it.",
-                   "App Store Connect > In-App Purchases: create, price, attach the review screenshot."),
+                   "App Store Connect > In-App Purchases: create, price, attach the review screenshot.", sale=True),
     *_per_platform("payments_agreement", "Payments, tax and banking agreement active", "legal",
-                   "Finish the Play payments profile.", "Sign the Paid Apps Agreement and complete tax and banking."),
+                   "Finish the Play payments profile.", "Sign the Paid Apps Agreement and complete tax and banking.", sale=True),
     *_per_platform("age_rating", "Age-rating questionnaire submitted", "store_config",
                    "Submit the IARC questionnaire (docs/store/age-rating.md).", "Submit the App Store age rating (docs/store/age-rating.md)."),
     *_per_platform("privacy_form", "Store privacy form matches the shipped build", "store_config",
@@ -283,8 +285,8 @@ SPECS: list[Spec] = [
     Spec("data_deletion_url", "Data deletion page is public", "both", "url", "url", "Publish the deletion instructions (Play needs a URL)."),
     Spec("support_contact", "Support contact answers", "both", "url", "contact", "Choose a support address or page and send it a test message."),
     Spec("commerce_worker_url", "Production commerce Worker deployed and answering", "both", "deployment", "url",
-         "Deploy proxy/ with its production configuration; save the response of a rejected test verification.", True, True),
-    Spec("territories_approved", "Countries and price approved", "both", "legal", "text", "Decide the countries and the price tier."),
+         "Deploy proxy/ with its production configuration; save the response of a rejected test verification.", True, True, sale=True),
+    Spec("territories_approved", "Countries approved (and the price, once something is sold)", "both", "legal", "text", "Decide the countries, and the price tier of anything on sale."),
     Spec("disclosure_option", "AI disclosure wording chosen", "both", "review", "choice:A|B", "Choose Option A or B in docs/store/disclosure.md."),
     Spec("vi_text_review", "Vietnamese text read by a native speaker", "both", "review", "true", "Read content/strings/vi and sign off."),
     Spec("name_clearance", "Trademark and store-name search done", "both", "legal", "true", "Search the name in both stores and the trademark registers."),
@@ -294,7 +296,7 @@ SPECS: list[Spec] = [
     Spec("human_authorship", "Text and art made without generative AI (only for a 'written by hand' claim)", "both", "review", "true",
          "Leave empty unless it is true; the listing must not make the claim otherwise.", False),
     Spec("pack1_embedded_size_mb", "Measured size Pack 1 adds to the app", "both", "store_config", "number",
-         "Read packBytes in build_info.json once the final art is in.", False),
+         "Read packBytes in build_info.json once the final art is in.", False, sale=True),
 ]
 SPEC_BY_KEY = {s.key: s for s in SPECS}
 # Whoever builds the game cannot vouch for facts that live in the owner's accounts.
@@ -389,7 +391,7 @@ def recorded(ctx: Ctx, key: str) -> Any:
 def external_gates(ctx: Ctx) -> list[Gate]:
     out = []
     for s in SPECS:
-        status, evidence, date = entry_status(ctx, s)
+        status, evidence, date = entry_status(ctx, s) if sells(ctx) or not s.sale else (NA, FREE, ctx.today.isoformat())
         out.append(Gate("evidence." + s.key, s.title, status, s.platform, evidence, "owner", date, s.fix, "external", s.mandatory, s.staging))
     return out
 
@@ -421,6 +423,21 @@ ASSETS = UNITY + "/Assets"
 CONFIG = ASSETS + "/_Fogbound/Config"
 SETTINGS = UNITY + "/ProjectSettings/ProjectSettings.asset"
 STORE_CS = ASSETS + "/_Fogbound/Scripts/Core/Commerce/Store.cs"
+PACKAGES = UNITY + "/Packages"
+IAP_PACKAGE = "com.unity.purchasing"
+FREE = "this release sells nothing"
+
+
+def sells(ctx: Ctx) -> bool:
+    """The switch between a free release and one that sells: the store package. ServiceLocator.HasStorePackage reads the same."""
+    return IAP_PACKAGE in json.loads(ctx.text(PACKAGES + "/manifest.json"))["dependencies"]
+
+
+def check_commerce_mode(ctx: Ctx) -> Outcome:
+    asked, locked = sells(ctx), IAP_PACKAGE in json.loads(ctx.text(PACKAGES + "/packages-lock.json"))["dependencies"]
+    if asked != locked:
+        return FAIL, f"{IAP_PACKAGE} is in {'manifest.json' if asked else 'packages-lock.json'} only"
+    return PASS, f"this release sells ({IAP_PACKAGE} is installed)" if asked else f"free release: {IAP_PACKAGE} is not in the project"
 
 
 def check_dev_token(ctx: Ctx) -> Outcome:
@@ -500,6 +517,10 @@ def check_addressables(ctx: Ctx) -> Outcome:
     problems = []
     if yaml_scalar(settings, "m_BuildRemoteCatalog") != "0" and not cdn_ok:
         problems.append("the remote catalog is on without a real CDN")
+    if not sells(ctx):
+        if problems:
+            return BLOCKED, "agent: " + problems[0]
+        return PASS, f"{FREE}: paid packs are left out; remote catalog off"
     if paths.get("Build") != names.get("Local.BuildPath") or paths.get("Load") != names.get("Local.LoadPath") or not paths:
         problems.append("Pack_pack1 is not on the local paths")
     if problems:
@@ -601,10 +622,13 @@ def cases_of(ctx: Ctx, pack: str) -> dict[str, dict[str, Any]]:
 
 
 def sold_packs(ctx: Ctx) -> list[str]:
+    """Packs of a release that sells. Callers answer for a free release first."""
     return [p.pack for p in store_products(ctx) if p.kind == "Pack" and p.on_sale]
 
 
 def check_art_pending(ctx: Ctx) -> Outcome:
+    if not sells(ctx):
+        return NA, FREE
     packs = sold_packs(ctx)
     if not packs:
         return FAIL, "no pack is on sale in Store.cs"
@@ -619,6 +643,8 @@ CHAPTER1_ART = re.compile(r'"((?:scene|char|ev|portrait)_c0[123]_[a-z0-9_]+)"')
 
 
 def check_standin_art(ctx: Ctx) -> Outcome:
+    if not sells(ctx):
+        return NA, FREE
     flagged, unflagged = [], []
     for pack in sold_packs(ctx):
         for id, c in cases_of(ctx, pack).items():
@@ -684,7 +710,8 @@ def check_product_ids(ctx: Ctx) -> Outcome:
                 if i not in ids:
                     problems.append(f"{p.relative_to(ctx.root).as_posix()} names {i}, Store.cs does not")
     problems += [f"no document names {i}, which is on sale" for i in sorted(sold - in_docs)]
-    return (FAIL, few(dict.fromkeys(problems))) if problems else (PASS, f"on sale: {', '.join(sorted(sold))}; the Worker and the docs agree")
+    return (FAIL, few(dict.fromkeys(problems))) if problems else (
+        PASS, f"{'on sale' if sells(ctx) else 'first product, once sales open'}: {', '.join(sorted(sold))}; the Worker and the docs agree")
 
 
 def walk_strings(v: Any, path: str = "") -> Iterator[tuple[str, str]]:
@@ -716,14 +743,21 @@ def check_worker_config(ctx: Ctx) -> Outcome:
     if wrong:
         return FAIL, f"wrong app id: {', '.join(wrong)}"
     open_ = [p for p, v in walk_strings(section) if PLACEHOLDER.search(v)]
+    if open_ and not sells(ctx) and recorded(ctx, "live_ai_approved") is not True:
+        return NA, f"{FREE} and has no live AI, so no server is deployed; still open in {where}: {few(open_)}"
     if open_:
         return BLOCKED, f"to fill in {where}: {few(open_)}"
     return PASS, f"{where}: ENV={env}"
 
 
+PACK_LISTING = "listing-pack1.md"  # the store texts that wait for the first sale
+
+
 def check_doc_placeholders(ctx: Ctx) -> Outcome:
     hits = []
     for p in sorted((ctx.root / "docs/store").rglob("*.md")):
+        if p.name == PACK_LISTING and not sells(ctx):
+            continue
         text = p.read_text(encoding="utf-8")
         n = len(re.findall(r"REPLACE_WITH", text)) + len(re.findall(r"owner to confirm|delete before publishing", text, re.I))
         if n:
@@ -777,13 +811,14 @@ def local_gates(ctx: Ctx) -> list[Gate]:
         g("repo.features", "Voice and Game Center are not switched on", check_features, "Remove the define from Player Settings; a dev build can use FOGBOUND_FEATURES."),
         g("repo.leftover_profile", "No generated build profile in the tree", check_leftover_profile, "Delete it (menu Fogbound > Build > Remove Leftover Build Profile)."),
         g("repo.app_icon", "App icon assigned", check_app_icon, "Assign Art icons in Player Settings > Icon (needs the Unity Editor) and commit.", staging=False),
-        g("repo.addressables", "Pack 1 ships inside the app, no placeholder CDN", check_addressables,
+        g("repo.addressables", "Packs are local or left out, no placeholder CDN", check_addressables,
           "Run Fogbound > Content > Build Pack Groups in the Unity Editor and commit the assets."),
         g("content.synced", "content/ matches the Unity project", check_synced, "python tools/sync_content.py, then commit."),
         g("content.vietnamese", "Every English string has Vietnamese text", check_vietnamese, "Fill the key in content/strings/vi and sync."),
         g("content.art_pending", "No pack on sale waits for art", check_art_pending, "Land the art in docs/ART_REQUESTS.md, then clear artPending.", staging=False),
         g("content.standin_art", "No pack on sale uses Chapter 1 stand-in art", check_standin_art, "Swap the ids in content/cases, or set artPending.", staging=False),
         g("content.pictures", "Every picture a case names exists", check_pictures, "Add the PNG with tools/convert_assets.py or tools/land_art.py."),
+        g("commerce.mode", "Free release or one that sells", check_commerce_mode, "docs/release/SELLING_PACK1.md; let Unity rewrite packages-lock.json."),
         g("commerce.product_ids", "Product ids agree: Store.cs, Worker, docs", check_product_ids, "Store.cs is the reference; correct the others."),
         g("commerce.worker_config", "Worker production configuration", check_worker_config, "Fill the production section of proxy/wrangler.toml."),
         g("docs.placeholders", "Public documents are filled in", check_doc_placeholders, "Fill the REPLACE_WITH fields and remove the owner notes.", staging=False),
@@ -1199,7 +1234,7 @@ SHIPPED_PATHS = (UNITY, "content", "proxy/src")
 
 def check_profile(ctx: Ctx, raw: bytes | None, build: Any, version: Any) -> Outcome:
     if raw is None:
-        return FAIL, "the artifact has no build_profile.json: the shop would be closed"
+        return FAIL, "the artifact has no build_profile.json: no privacy or support page, and no shop"
     p = json.loads(raw.decode("utf-8-sig"))
     channel, problems = p.get("channel"), []
     if p.get("schema") != 1:
@@ -1209,13 +1244,16 @@ def check_profile(ctx: Ctx, raw: bytes | None, build: Any, version: Any) -> Outc
     local = channel == "dev" and ctx.mode == "offline"
     commerce, ai = p.get("commerceUrl", ""), p.get("aiUrl", "")
     if not local:
-        if problem := url_problem(commerce):
+        if not sells(ctx):
+            if commerce:
+                problems.append(f"commerceUrl {commerce!r}: {FREE}, it must be empty")
+        elif problem := url_problem(commerce):
             problems.append(f"commerceUrl {commerce!r}: {problem}")
         if ai and (problem := url_problem(ai)):
             problems.append(f"aiUrl {ai!r}: {problem}")
         if ai and ctx.mode == "release" and recorded(ctx, "live_ai_approved") is not True:
             problems.append("live AI is switched on (aiUrl) without evidence.live_ai_approved")
-        deployed = recorded(ctx, "commerce_worker_url")
+        deployed = recorded(ctx, "commerce_worker_url") if sells(ctx) else None
         if deployed and str(deployed).rstrip("/") != str(commerce).rstrip("/"):
             problems.append(f"commerceUrl differs from the deployed Worker on record ({deployed})")
     for key in ("privacyUrl", "supportUrl"):
@@ -1240,7 +1278,7 @@ def check_profile(ctx: Ctx, raw: bytes | None, build: Any, version: Any) -> Outc
         problems.append("contentHash differs from content/ in this checkout: the artifact holds other cases")
     if problems:
         return FAIL, few(problems)
-    return PASS, f"{channel} {p['version']} from {commit[:12]}, commerce {commerce or 'scripted'}, AI {ai or 'off'}"
+    return PASS, f"{channel} {p['version']} from {commit[:12]}, commerce {commerce or ('scripted' if channel == 'dev' else 'none, free')}, AI {ai or 'off'}"
 
 
 def may_have_features(ctx: Ctx, raw_profile: bytes | None) -> bool:
@@ -1324,6 +1362,8 @@ def check_permissions(ctx: Ctx, a: AndroidArtifact) -> Outcome:
     if is_unresolved(*seen):
         return UNKNOWN, "a permission name could not be read"
     allowed = ALLOWED_PERMISSIONS | ({VOICE_PERMISSION} if may_have_features(ctx, a.read_asset("build_profile.json")) else set())
+    if not sells(ctx):
+        allowed.discard(BILLING_PERMISSION)
     extra = sorted(set(seen) - allowed)
     if extra:
         return FAIL, "not on the reviewed list: " + ", ".join(extra)
@@ -1386,11 +1426,18 @@ def placeholder_hosts(files: Iterable[tuple[str, bytes]]) -> Outcome:
         if b"REPLACE_WITH" in data or "REPLACE_WITH".encode("utf-16-le") in data:
             bad.append(name)
     if not n:
-        return FAIL, "no Addressables data inside: the strings and Pack 1 would be missing"
+        return FAIL, "no Addressables data inside: the strings would be missing"
     return (FAIL, "placeholder address in " + few(bad)) if bad else (PASS, f"{n} Addressables files, no placeholder address")
 
 
-def check_pack_embedded(names: Iterable[str]) -> Outcome:
+def check_pack_embedded(ctx: Ctx, names: Iterable[str], raw_profile: bytes | None) -> Outcome:
+    names = list(names)
+    if not sells(ctx):
+        # A dev build keeps the packs, so they can be tested with the scripted store.
+        if may_have_features(ctx, raw_profile):
+            return NA, "a dev build of a free release"
+        packs = [n for n in names if re.search(r"/aa/.*pack_[^/]*\.bundle$", n, re.I)]
+        return (FAIL, f"{FREE}, yet a paid pack is inside: " + few(packs, 2)) if packs else (PASS, "no paid pack inside, as in every free release")
     hit = [n for n in names if re.search(r"/aa/.*pack_pack1.*\.bundle$", n, re.I)]
     return (PASS, few(hit, 2)) if hit else (FAIL, "no Pack 1 bundle inside: a buyer would need a download that does not exist")
 
@@ -1437,7 +1484,7 @@ def android_gates(ctx: Ctx) -> list[Gate]:
         g("abi", "64-bit code", check_abis, "Player Settings > Target Architectures: ARM64, IL2CPP."),
         g("page_size", "16 KB pages", check_16k, "Update the plugin that ships the library."),
         g("addressables", "No placeholder address in the app data", lambda a: placeholder_hosts(aa_files(a)), "Run PackBuilder.BuildGroups, rebuild."),
-        g("pack1", "Pack 1 is inside the app", lambda a: check_pack_embedded(a.names), "Run PackBuilder.BuildGroups, rebuild."),
+        g("pack1", "Pack 1 is inside exactly when it is sold", lambda a: check_pack_embedded(ctx, a.names, a.read_asset("build_profile.json")), "Run PackBuilder.BuildGroups, rebuild."),
     ]
     if artifact:
         artifact.zip.close()
@@ -1513,6 +1560,9 @@ def ios_gates(ctx: Ctx) -> list[Gate]:
         schemes = [p.name for p in root.rglob("*.xcscheme") if "StoreKitConfigurationFileReference" in p.read_text(encoding="utf-8", errors="replace")]
         if files or schemes:
             return FAIL, "purchases would run against a local StoreKit file: " + few(files + schemes)
+        if not sells(ctx):
+            left = [p.relative_to(root).as_posix() for p in root.rglob("UnityPurchasing*")]
+            return (FAIL, f"{FREE}, yet the store plug-in is inside: " + few(left, 3)) if left else (PASS, "no store plug-in, no StoreKit configuration file")
         return PASS, "no StoreKit configuration file; purchases reach the App Store sandbox"
 
     def aa() -> Outcome:
@@ -1536,9 +1586,10 @@ def ios_gates(ctx: Ctx) -> list[Gate]:
         g("usage_strings", "Permission texts", usage, "Clear the text in Player Settings and rebuild without FOGBOUND_FEATURES."),
         g("features", "No voice or Game Center code", features, "Rebuild without FOGBOUND_FEATURES; FeatureBuildSteps keeps the plug-ins out."),
         g("privacy_manifest", "Privacy manifest", privacy, "Keep Unity's PrivacyInfo.xcprivacy in the project."),
-        g("storekit_config", "No local StoreKit configuration", storekit, "Remove the .storekit file from the project and the scheme."),
+        g("storekit_config", "Real store or no store", storekit, "Remove the .storekit file from the project and the scheme."),
         g("addressables", "No placeholder address in the app data", aa, "Run PackBuilder.BuildGroups, rebuild."),
-        g("pack1", "Pack 1 is inside the app", lambda: check_pack_embedded(p.relative_to(root).as_posix() for p in (root / "Data").rglob("*.bundle")), "Run PackBuilder.BuildGroups, rebuild."),
+        g("pack1", "Pack 1 is inside exactly when it is sold", lambda: check_pack_embedded(
+            ctx, (p.relative_to(root).as_posix() for p in (root / "Data").rglob("*.bundle")), raw_profile()), "Run PackBuilder.BuildGroups, rebuild."),
     ]
 
 

@@ -8,6 +8,17 @@ namespace Fogbound.Tests.Core
     public class StoreTests
     {
         [Test]
+        public void Should_HideStoreDecor_When_SetIsNeitherOwnedNorOnSale()
+        {
+            var save = new SaveData { Shillings = 999 };
+            foreach (var slot in Study.Slots)
+                Assert.IsFalse(Study.Shown(save, slot).Any(i => i.Premium), slot);
+            var owner = save with { DecorOwned = new[] { "desk_brass" } };
+            Assert.IsTrue(Study.Shown(owner, "desk").Any(i => i.Id == "desk_brass"), "owners keep theirs");
+            Assert.IsFalse(Study.Shown(owner, "wall").Any(i => i.Premium));
+        }
+
+        [Test]
         public void Should_UnlockPackOnce_When_PackBoughtOrRestoredTwice()
         {
             var s = Entitlements.Apply(SaveData.New(), "pack1_lamplighter");

@@ -130,12 +130,25 @@ namespace Fogbound.Services
             return build.LiveAi ? new ProxyAiActor(build.AiUrl, deviceId, "", modelClass) : (IAiActor)new WrittenDialogue();
         }
 
+        /// <summary>
+        /// Whether this project holds the store package (com.unity.purchasing): the one switch between a release that sells
+        /// and one that is free.
+        /// DECISION: the first release is free, so the package is left out, not only unused. Unity IAP 5.4.4 sends device
+        /// ids to Unity at every sign-in by itself, also when nothing is on sale (docs/release/DATA_MAP.md, D13).
+        /// How to put it back: docs/release/SELLING_PACK1.md.
+        /// </summary>
+#if FOGBOUND_IAP
+        public static bool HasStorePackage => true;
+#else
+        public static bool HasStorePackage => false;
+#endif
+
         private static IPurchases Purchases(BuildProfile build)
         {
             switch (build.Commerce(Application.isEditor))
             {
                 case CommerceMode.Scripted: return new MockPurchases();
-#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+#if FOGBOUND_IAP && (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
                 case CommerceMode.Live: return _livePurchases ??= new PurchaseCoordinator(new UnityStoreGateway(), new HttpEntitlementVerifier(build.CommerceUrl));
 #endif
                 default: return new UnavailablePurchases();

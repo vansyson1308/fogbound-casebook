@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Fogbound.Core;
 using Fogbound.Runtime;
+using Fogbound.Services;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
@@ -13,7 +14,7 @@ namespace Fogbound.EditorTools
     /// <summary>
     /// One Addressables group per content pack (Assets/_Fogbound/Content/Packs/&lt;pack&gt;/: case JSON + art): Pack
     /// Together, LZ4, label "pack:&lt;pack&gt;". Chapter 1 and the minis stay in StreamingAssets.
-    /// DECISION: Pack 1 ships inside the app (local build and load paths), so a buyer needs no download and can play
+    /// DECISION: in a release that sells, Pack 1 ships inside the app (local paths), so a buyer needs no download and can play
     /// offline. Every other pack is remote: "{PackPaths.CdnBase}/[BuildTarget]", built to ServerData/[BuildTarget].
     /// While PackPaths.DefaultCdnBase is a placeholder there is no remote catalog and remote packs are left out of the
     /// build, so the app never contacts a host that does not exist.
@@ -38,7 +39,13 @@ namespace Fogbound.EditorTools
         public static string GroupName(string pack) => "Pack_" + pack;
 
         [MenuItem("Fogbound/Content/Build Pack Groups", priority = 40)]
-        public static void BuildGroups()
+        public static void BuildGroups() => BuildGroups(ServiceLocator.HasStorePackage);
+
+        /// <param name="sellable">
+        /// False for a release without a store: its paid packs stay out of the app. Nobody could open them, and a store
+        /// reviewer would find cases the listing does not mention.
+        /// </param>
+        public static void BuildGroups(bool sellable)
         {
             var settings = AddressableAssetSettingsDefaultObject.Settings;
             if (settings == null) throw new System.InvalidOperationException("Addressables settings are missing.");
@@ -61,7 +68,7 @@ namespace Fogbound.EditorTools
                 var schema = group.GetSchema<BundledAssetGroupSchema>();
                 schema.BundleMode = BundledAssetGroupSchema.BundlePackingMode.PackTogether;
                 schema.Compression = BundledAssetGroupSchema.BundleCompressionMode.LZ4;
-                schema.IncludeInBuild = embedded || remote;
+                schema.IncludeInBuild = embedded ? sellable : remote;
                 SetPath(settings, schema.BuildPath, embedded ? AddressableAssetSettings.kLocalBuildPath : AddressableAssetSettings.kRemoteBuildPath);
                 SetPath(settings, schema.LoadPath, embedded ? AddressableAssetSettings.kLocalLoadPath : AddressableAssetSettings.kRemoteLoadPath);
                 group.GetSchema<ContentUpdateGroupSchema>().StaticContent = embedded;
@@ -77,7 +84,7 @@ namespace Fogbound.EditorTools
                     entry.address = Path.GetFileNameWithoutExtension(path);
                     entry.SetLabel(label, true, false, false);
                 }
-                var place = embedded ? "in the app" : remote ? "remote" : "left out (no CDN configured)";
+                var place = embedded ? sellable ? "in the app" : "left out (this release sells nothing)" : remote ? "remote" : "left out (no CDN configured)";
                 Debug.Log($"[packs] {GroupName(pack)}: {assets.Length} asset(s), label {label}, {place}");
             }
             EditorUtility.SetDirty(settings);

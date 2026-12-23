@@ -48,6 +48,13 @@ namespace Fogbound.Core
 
         public static IEnumerable<DecorItem> ForSlot(string slot) => Catalog.Where(i => i.Slot == slot);
 
+        /// <summary>
+        /// What the Study shows for a slot. A piece of a store set appears only to its owners, or while the set is on sale:
+        /// otherwise it would read "0 shillings" and then point to a shop that does not have it.
+        /// </summary>
+        public static IEnumerable<DecorItem> Shown(SaveData save, string slot) => ForSlot(slot).Where(i =>
+            !i.Premium || Owns(save, i) || StoreCatalog.Products.Any(p => p.Kind == ProductKind.Decor && p.Grant == i.Set && p.OnSale));
+
         public static bool Owns(SaveData save, DecorItem item) => (item.Price == 0 && !item.Premium) || save.DecorOwned.Contains(item.Id);
 
         /// <summary>Placed item per slot (the free starter until the player chooses).</summary>

@@ -41,8 +41,11 @@ namespace Fogbound.Runtime
         /// <summary>Raised when an entitlement or the state of its pack has changed (screens refresh).</summary>
         public event Action<string> Changed;
 
+        /// <summary>There is a shop to open: this build has a store. Owners can still restore while sales are closed.</summary>
+        public bool Exists => _ctx.Services.Purchases.Configured;
+
         /// <summary>New sales are possible here. The remote switch can only close the till, never open one.</summary>
-        public bool Selling => _ctx.Services.Purchases.Configured && _ctx.Services.Config.Get(RemoteKeys.StoreSale, RemoteKeys.StoreSaleDefault);
+        public bool Selling => Exists && _ctx.Services.Config.Get(RemoteKeys.StoreSale, RemoteKeys.StoreSaleDefault);
 
         /// <summary>The pack may be shown to somebody who does not own it.</summary>
         public bool Offers(string pack) => Selling && StoreCatalog.ForPack(pack) is { } p && Listed(p, owned: false);

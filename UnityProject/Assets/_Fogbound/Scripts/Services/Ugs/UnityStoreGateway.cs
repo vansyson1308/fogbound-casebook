@@ -1,3 +1,5 @@
+// Only with com.unity.purchasing in Packages/manifest.json (docs/release/SELLING_PACK1.md).
+#if FOGBOUND_IAP
 #nullable enable
 using System;
 using System.Collections.Generic;
@@ -163,3 +165,4 @@ namespace Fogbound.Services
         }
     }
 }
+#endif

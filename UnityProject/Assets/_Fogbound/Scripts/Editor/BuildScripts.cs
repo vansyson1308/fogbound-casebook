@@ -116,7 +116,7 @@ namespace Fogbound.EditorTools
         {
             RequireActiveTarget(target);
             if (!PackBuilder.RemoteEnabled) Fail("no remote pack to build: PackPaths.DefaultCdnBase is still a placeholder");
-            BuildAddressables();
+            BuildAddressables(ServiceLocator.HasStorePackage);
             var dir = Path.Combine(ProjectRoot, "ServerData", target.ToString());
             var files = Directory.Exists(dir) ? Directory.GetFiles(dir) : Array.Empty<string>();
             Debug.Log($"[packs] {target}: {files.Length} file(s), {files.Sum(f => new FileInfo(f).Length) / 1024} KB in {dir}");
@@ -189,7 +189,13 @@ namespace Fogbound.EditorTools
             ReadGit(plan, flavor, problems);
             (plan.Version, plan.Build) = Number(target, strict, release, problems);
 
-            if (strict || plan.CommerceUrl.Length > 0) AddUrlProblem(problems, CommerceUrlEnv, plan.CommerceUrl, !strict);
+            // A release sells with both the store package and its receipt server, or is free with neither.
+            if (!ServiceLocator.HasStorePackage)
+            {
+                if (plan.CommerceUrl.Length > 0)
+                    problems.Add($"{CommerceUrlEnv} is set, but com.unity.purchasing is not in Packages/manifest.json: this release is free. Clear it, or follow docs/release/SELLING_PACK1.md");
+            }
+            else if (strict || plan.CommerceUrl.Length > 0) AddUrlProblem(problems, CommerceUrlEnv, plan.CommerceUrl, !strict);
             if (plan.AiUrl.Length > 0) AddUrlProblem(problems, AiUrlEnv, plan.AiUrl, !strict);
             // Pages for players: https in every configuration. The game hides the button of an empty one.
             if (release || plan.PrivacyUrl.Length > 0) AddUrlProblem(problems, PrivacyUrlEnv, plan.PrivacyUrl, false);
@@ -565,9 +571,9 @@ namespace Fogbound.EditorTools
 
         private static string CommandLineName(BuildTarget target) => target == BuildTarget.StandaloneWindows64 ? "Win64" : target.ToString();
 
-        private static void BuildAddressables()
+        private static void BuildAddressables(bool withPaidPacks)
         {
-            PackBuilder.BuildGroups();
+            PackBuilder.BuildGroups(withPaidPacks);
             AddressableAssetSettings.BuildPlayerContent(out var result);
             if (!string.IsNullOrEmpty(result.Error)) Fail("Addressables build failed: " + result.Error);
         }
@@ -582,7 +588,8 @@ namespace Fogbound.EditorTools
                 // The tables players read are generated from content/strings; a stale one would show keys instead of text.
                 LocalizationSetup.ImportTables();
                 AssetDatabase.SaveAssets();
-                BuildAddressables();
+                // A Dev build has the scripted store, so its packs can be tested on a phone without the store package.
+                BuildAddressables(flavor == Flavor.Dev || ServiceLocator.HasStorePackage);
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = scenes,
@@ -645,6 +652,7 @@ namespace Fogbound.EditorTools
                 ["artifact"] = Path.GetFileName(artifact),
                 // For an Xcode project: the hash of the folder as exported (see TreeHash).
                 ["artifactSha256"] = folder ? TreeHash(artifact, false) : FileHash(artifact),
+                ["sells"] = ServiceLocator.HasStorePackage,
                 ["artifactBytes"] = folder ? (long?)null : new FileInfo(artifact).Length,
                 ["packBytes"] = EmbeddedPackBytes(),
                 ["symbols"] = new JArray(symbols.Cast<object>().ToArray()),
